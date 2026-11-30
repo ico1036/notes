@@ -565,6 +565,10 @@ body {
   max-width: 48rem;
 }
 
+.publications .dispatch-title { font-size: 1.06rem; }
+.publications .dispatch-meta { gap: 0.5rem; }
+.publications { margin-bottom: 3rem; }
+
 /* ============================================================
    FOOTER (VERIFIED PROVENANCE & CLEAR NEXT STEPS)
    ============================================================ */
@@ -960,11 +964,13 @@ a:focus-visible {
 
       <article class="evidence-card">
         <div class="evidence-label">Recognition // national academic bodies</div>
-        <div class="evidence-figure">2×<small>best paper awards</small></div>
+        <div class="evidence-figure">2×<small>national awards</small></div>
         <p class="evidence-body">
-          Best Paper Awards from the <strong>Korean Physical Society</strong> (2020) and the
-          <strong>Korean Society for Computational Science &amp; Engineering</strong> (2021). Ph.D. in particle
-          physics, Kyungpook National University (2024), on signal extraction under extreme noise at the LHC.
+          A presentation award from the <strong>Korean Physical Society</strong> (2020) and a poster award
+          from the <strong>Korean Society for Computational Science &amp; Engineering</strong> (2021).
+          Ph.D. in particle physics, Kyungpook National University (conferred 23 February 2024,
+          BK21-supported), on signal extraction under extreme noise at the LHC.
+          h-index <strong>10</strong>, including CMS collaboration papers.
         </p>
         <div class="evidence-source">
           Source: award certificates, degree record · details in the
@@ -973,6 +979,75 @@ a:focus-visible {
       </article>
 
     </section>
+
+    <div class="section-meta" id="publications">Peer-Reviewed Record · Primary Sources</div>
+    <div class="travelling-divider"></div>
+
+    <ul class="dispatches publications">
+
+      <li class="dispatch-item">
+        <div class="dispatch-meta">
+          <span>Physical Review D 112, 012009 · published 15 July 2025</span>
+          <span class="featured-badge">doi:10.1103/cm24-665b</span>
+        </div>
+        <a class="dispatch-title" href="https://doi.org/10.1103/cm24-665b" target="_blank" rel="noopener">Observation of WZ&gamma; production and constraints on new physics scenarios</a>
+        <p class="dispatch-standfirst">
+          CMS Collaboration, co-author. Contributed to the analysis with Peking University collaborators:
+          the observed significance of the WZ&gamma; signal is 5.4 standard deviations (3.8 expected).
+          The paper is the primary source behind this site's claim to recent peer-reviewed output.
+        </p>
+      </li>
+
+      <li class="dispatch-item">
+        <div class="dispatch-meta">
+          <span>Nature 652, 321–327 · published 8 April 2026</span>
+          <span class="featured-badge">co-author</span>
+        </div>
+        <a class="dispatch-title" href="https://doi.org/10.1038/s41586-026-10168-5" target="_blank" rel="noopener">High-precision measurement of the W boson mass with the CMS experiment</a>
+        <p class="dispatch-standfirst">
+          The CMS Collaboration's first W boson mass measurement at the LHC, 80,360.2 ± 9.9 MeV from 117
+          million selected W&rarr;&mu;&nu; events — in agreement with the standard-model prediction and in
+          tension with the earlier CDF result.
+        </p>
+      </li>
+
+      <li class="dispatch-item">
+        <div class="dispatch-meta">
+          <span>J. Phys.: Conf. Ser. 2438, 012103 · ACAT 2021 proceedings</span>
+          <span class="featured-badge">first author</span>
+        </div>
+        <a class="dispatch-title" href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">Multi-jet event classification with convolutional networks on CMS detector images</a>
+        <p class="dispatch-standfirst">
+          1.85&times; signal efficiency over the collaboration's hand-engineered variables at the same
+          false-positive rate, with distributed training across 1,024 KISTI Nurion nodes.
+        </p>
+      </li>
+
+      <li class="dispatch-item">
+        <div class="dispatch-meta">
+          <span>Frontiers of Physics 20(3), 035301 · 2025 review</span>
+          <span class="featured-badge">doi:10.15302/frontphys.2025.035301</span>
+        </div>
+        <a class="dispatch-title" href="https://doi.org/10.15302/frontphys.2025.035301" target="_blank" rel="noopener">Image and point-cloud classification for jet analysis in high-energy physics: A survey</a>
+        <p class="dispatch-standfirst">
+          An independent 2025 review that discusses both of the results above — the 1.85&times; efficiency
+          gain and the 1,024-node scaling — rather than a claim made by this lab.
+        </p>
+      </li>
+
+      <li class="dispatch-item">
+        <div class="dispatch-meta">
+          <span>CERN CMS Offline Software &amp; Computing · ServiceWork</span>
+          <span class="featured-badge">code</span>
+        </div>
+        <a class="dispatch-title" href="https://github.com/ico1036/ServiceWork" target="_blank" rel="noopener">Python tools for monitoring CPU and memory use in reconstruction software</a>
+        <p class="dispatch-standfirst">
+          Job-level monitoring written for the CMS reconstruction workflow, where an unbounded job is a
+          production incident rather than a slow page.
+        </p>
+      </li>
+
+    </ul>
 
     <div class="section-meta" id="tracks">Co-Evolving Parallel Research Pillars</div>
     <div class="travelling-divider"></div>
@@ -1096,8 +1171,9 @@ a:focus-visible {
       </div>
       <div class="founder-bio">
         <p>
-          Particle physics first: a Ph.D. at Kyungpook National University working on CERN LHC data,
-          where the job was to pull a signal out of overwhelming noise and be certain it had not been
+          Particle physics first: a Ph.D. at Kyungpook National University working on CERN LHC data
+          (conferred February 2024, supported by Korea's BK21 programme), where the job was to pull a
+          signal out of overwhelming noise and be certain it had not been
           manufactured. Convolutional networks replaced the collaboration's hand-designed variables and
           improved signal efficiency <strong>1.85×</strong> across a thousand compute nodes — published at
           ACAT 2021.
