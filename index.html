@@ -3,8 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JW Lab — Autonomous Agent Research Lab</title>
-<meta name="description" content="An autonomous agent research lab architecting multi-agent systems, recursive self-improvement loops, stigmergic optimization, and offline-first epistemic graphs.">
+<title>JW Lab — Autonomous Agent &amp; Recursive Self-Improvement Research Lab</title>
+<meta name="description" content="JW Lab is an independent research lab for autonomous agents and recursive self-improvement, founded by Jiwoong Kim, Ph.D. (Kyungpook National University; former CERN CMS researcher). Verified results, publications, and technical notes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JW Lab — Autonomous Agent &amp; Recursive Self-Improvement Research Lab">
+<meta property="og:description" content="An independent research lab building autonomous multi-agent systems that automate research itself. Founded by Jiwoong Kim, Ph.D. — CERN LHC, live ML capital, verified recursive self-improvement.">
+<meta property="og:url" content="https://ico1036.github.io/notes/">
+<link rel="canonical" href="https://ico1036.github.io/notes/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "JW Lab",
+  "alternateName": "제이더블유랩",
+  "url": "https://ico1036.github.io/notes/",
+  "description": "Independent research lab for autonomous multi-agent systems and recursive self-improvement, focused on research whose output is verifiable.",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "name": "Jiwoong Kim",
+    "honorificSuffix": "Ph.D.",
+    "jobTitle": "Founder & Principal Researcher",
+    "sameAs": [
+      "https://ico1036.github.io/jiwoong-resume/",
+      "https://github.com/ico1036",
+      "https://www.linkedin.com/in/jiwoong-kim-b9934417a"
+    ]
+  }
+}
+</script>
 <style>
 /* ============================================================
    JW LAB — NEOLAB BRUTALISM × RESTRAINED EDGE-GLOW ACCENTS
@@ -160,7 +187,9 @@ body {
   font-size: 0.78rem;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.1rem;
+  row-gap: 0.45rem;
   white-space: nowrap;
 }
 .nav-links a {
@@ -606,6 +635,182 @@ body {
 }
 
 /* ============================================================
+   CREDENTIAL STRIP, VERIFIED TRACK RECORD & FOUNDER
+   Text sanctuary: no canvas, no glow, no graphic behind type.
+   ============================================================ */
+.hero-credentials {
+  margin-top: 1.5rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.hero-credentials > div {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+.hero-credentials dt {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.hero-credentials dd { color: #cbd5e1; }
+.hero-credentials dd strong { color: #ffffff; font-weight: 500; }
+.hero-credentials a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+.hero-credentials a:hover, .hero-credentials a:focus-visible {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.method-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: #94a3b8;
+  border-left: 2px solid rgba(56, 189, 248, 0.35);
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  margin: -0.4rem 0 1.9rem;
+  max-width: 46rem;
+}
+.method-line strong { color: #cbd5e1; font-weight: 500; }
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3.8rem;
+}
+
+@media (max-width: 860px) {
+  .evidence-grid { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 3.2rem; }
+}
+
+.evidence-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.4rem 1.35rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+}
+
+.evidence-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.evidence-figure {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+.evidence-figure small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  margin-top: 0.35rem;
+}
+
+.evidence-body {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+.evidence-body strong { color: var(--ink); font-weight: 500; }
+
+.evidence-source {
+  margin-top: 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+.evidence-source a { color: var(--accent-cyan); text-decoration: none; }
+.evidence-source a:hover, .evidence-source a:focus-visible { text-decoration: underline; }
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 680px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .hero-credentials > div { grid-template-columns: 1fr; gap: 0.15rem; }
+  .evidence-figure { font-size: 1.85rem; }
+}
+
+.founder-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.founder-degree {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  margin-top: 0.55rem;
+  line-height: 1.55;
+}
+
+.founder-bio p {
+  font-size: 0.95rem;
+  line-height: 1.66;
+  color: var(--ink-2);
+  margin-bottom: 0.85rem;
+}
+.founder-bio p:last-of-type { margin-bottom: 1rem; }
+.founder-bio strong { color: var(--ink); font-weight: 500; }
+
+.founder-links {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 2;
+  color: #64748b;
+}
+.founder-links a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+}
+.founder-links a:hover, .founder-links a:focus-visible {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
    ACCESSIBILITY & PREFERS-REDUCED-MOTION GUARDRAILS
    ============================================================ */
 a:focus-visible {
@@ -644,11 +849,13 @@ a:focus-visible {
     <div class="top-bar">
       <div class="brand-wrapper">
         <a class="site-title" href="./index.html">JW Lab</a>
-        <span class="lab-badge">Autonomous Agent Research</span>
+        <span class="lab-badge">Independent Research Lab</span>
       </div>
       <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#evidence">Evidence</a>
         <a href="#tracks">Pillars</a>
         <a href="#dispatches">Notes</a>
+        <a href="#founder">Founder</a>
         <a href="./about.html">About</a>
         <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a>
         <span class="runtime-indicator"><span class="hud-dot"></span><span id="fps-label">60 FPS</span></span>
@@ -658,19 +865,110 @@ a:focus-visible {
 
   <main>
     <section class="hero-container">
-      <p class="hero-tag">Agent Research Lab</p>
+      <p class="hero-tag">Independent Research Lab · Autonomous Agents &amp; Recursive Self-Improvement</p>
       <h1 class="hero-headline">
         If it can be verified,<br>it can be looped.
       </h1>
       <p class="hero-manifesto">
-        We build autonomous multi-agent architectures that automate the laboratory itself. 
-        Three parallel, co-evolving engines: <strong>dynamic stigmergic search</strong>, 
-        <strong>offline-first ontologies (Jevwiki)</strong>, and a <strong>self-improving quant hedge fund</strong>. 
-        Each of the three evolves the other two.
+        JW Lab is an independent research laboratory building <strong>autonomous multi-agent systems
+        that automate research itself</strong> — a harness that proposes hypotheses, compiles them to
+        runnable code, grades them against held-out reality, and feeds every outcome back into the next
+        cycle. One problem sits under all of it: how to make a machine's research claims checkable by
+        someone who did not write them.
       </p>
+
+      <dl class="hero-credentials">
+        <div>
+          <dt>Founded</dt>
+          <dd><strong>2026</strong> · Daegu, Republic of Korea · independent</dd>
+        </div>
+        <div>
+          <dt>Founder</dt>
+          <dd><strong>Jiwoong Kim, Ph.D.</strong> — particle physics, Kyungpook National University; former CERN CMS researcher</dd>
+        </div>
+        <div>
+          <dt>Outputs</dt>
+          <dd>
+            <a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a> ·
+            <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">ACAT 2021 publication ↗</a> ·
+            <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a>
+          </dd>
+        </div>
+      </dl>
+
       <div class="orbit-hint">
         <span class="hud-dot"></span> 3D Physarum Manifold · Touch or Drag to Steer
       </div>
+    </section>
+
+    <div class="section-meta" id="evidence">Verified Track Record · Checkable Before Trusted</div>
+    <div class="travelling-divider"></div>
+
+    <p class="method-line">
+      <strong>Method.</strong> A hypothesis compiles to code; the code runs against fixed data; the result is graded
+      blind against outcomes held out of sample. Failures are recorded rather than discarded, because the loop is
+      only worth what survives its own evidence.
+    </p>
+
+    <section class="evidence-grid">
+
+      <article class="evidence-card">
+        <div class="evidence-label">Recursive self-improvement // controlled ablation</div>
+        <div class="evidence-figure">p = 0.004<small>permutation test · chance ≈ 2.5</small></div>
+        <p class="evidence-body">
+          <strong>Agentic Alpha Factory.</strong> The same base model with and without the self-improvement
+          loop, graded blind on realised outcomes: <strong>6.9/10 with the loop against 3.6/10 without it</strong>.
+          The composite alpha it produced held out of sample at IR <strong>1.11</strong> (1.18 including four months
+          of live paper trading) and <strong>28.6%</strong> OOS CAGR against a 15.9% benchmark.
+        </p>
+        <div class="evidence-source">
+          Source: controlled experiment, blind grading, permutation test · summarised in the
+          <a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+      </article>
+
+      <article class="evidence-card">
+        <div class="evidence-label">Peer-reviewed publication // CERN LHC, ACAT 2021</div>
+        <div class="evidence-figure">1.85×<small>signal efficiency · ×1.2 expected significance</small></div>
+        <p class="evidence-body">
+          Multi-jet event classification with <strong>convolutional networks on CMS detector images</strong>,
+          replacing the collaboration's hand-engineered physicist variables — then scaled to distributed training
+          across <strong>1,024 KISTI Nurion HPC nodes</strong>. First author of the ACAT 2021 proceedings paper,
+          <em>J. Phys.: Conf. Ser.</em> 2438 012103.
+        </p>
+        <div class="evidence-source">
+          Source: <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">Read the paper ↗</a> (IOPscience, open access)
+        </div>
+      </article>
+
+      <article class="evidence-card">
+        <div class="evidence-label">Live capital // published fund record</div>
+        <div class="evidence-figure">+17.7 pp<small>+53.1% vs +35.4% benchmark · Sep 2024 – Aug 2026</small></div>
+        <p class="evidence-body">
+          Built and operated his firm's <strong>first ML-based public mutual fund</strong>: a tree-based
+          fundamental model on a concentrated ~30-name S&amp;P 500 universe, long-only and unlevered. Jensen's alpha <strong>+6.9%/yr at 0.77 beta</strong>,
+          top-quartile peer rank. The same research pipeline passed external institutional due diligence and led
+          to a strategy-supply MOU with Daol Asset Management.
+        </p>
+        <div class="evidence-source">
+          Source: published fund fact sheet, Sep 2024 – Aug 2026 · figures as of Aug 2026
+        </div>
+      </article>
+
+      <article class="evidence-card">
+        <div class="evidence-label">Recognition // national academic bodies</div>
+        <div class="evidence-figure">2×<small>best paper awards</small></div>
+        <p class="evidence-body">
+          Best Paper Awards from the <strong>Korean Physical Society</strong> (2020) and the
+          <strong>Korean Society for Computational Science &amp; Engineering</strong> (2021). Ph.D. in particle
+          physics, Kyungpook National University (2024), on signal extraction under extreme noise at the LHC.
+        </p>
+        <div class="evidence-source">
+          Source: award certificates, degree record · details in the
+          <a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+      </article>
+
     </section>
 
     <div class="section-meta" id="tracks">Co-Evolving Parallel Research Pillars</div>
@@ -782,6 +1080,46 @@ a:focus-visible {
       and empirical capital results (<code>Self-Improving Quant Fund</code>) supply verifiable feedback to re-engineer the lab itself.
     </div>
 
+    <!-- ============================================================
+         FOUNDER
+         ============================================================ -->
+    <div class="section-meta" id="founder">Founder</div>
+    <div class="travelling-divider"></div>
+
+    <section class="founder-grid">
+      <div>
+        <div class="founder-name">Jiwoong Kim, Ph.D.</div>
+        <div class="founder-degree">Founder &amp; Principal Researcher<br>JW Lab · Daegu, Republic of Korea</div>
+      </div>
+      <div class="founder-bio">
+        <p>
+          Particle physics first: a Ph.D. at Kyungpook National University working on CERN LHC data,
+          where the job was to pull a signal out of overwhelming noise and be certain it had not been
+          manufactured. Convolutional networks replaced the collaboration's hand-designed variables and
+          improved signal efficiency <strong>1.85×</strong> across a thousand compute nodes — published at
+          ACAT 2021.
+        </p>
+        <p>
+          Then quantitative research with live capital: he built and ran his firm's first ML-based public
+          mutual fund, and automated the pipeline behind it — signal generation, multi-style portfolio
+          construction, and the due diligence that made institutions willing to rely on it.
+        </p>
+        <p>
+          JW Lab is the third step. Once agents could write and run their own experiments, one thing followed:
+          <strong>any research process whose output is verifiable can be turned into a loop.</strong> That is the
+          lab's whole thesis — and the notes below are the part that makes the loop's claims checkable rather
+          than merely plausible.
+        </p>
+        <div class="founder-links">
+          <a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a> ·
+          <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">ACAT 2021 paper ↗</a> ·
+          <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a> ·
+          <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" target="_blank" rel="noopener">LinkedIn ↗</a> ·
+          <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
     <div class="section-meta" id="dispatches">Technical Notes & Empirical Findings</div>
     <div class="travelling-divider"></div>
 
@@ -840,21 +1178,25 @@ a:focus-visible {
       <div>
         <div class="footer-brand">JW Lab</div>
         <p class="footer-desc">
-          Autonomous multi-agent research laboratory. Architecting recursive self-improvement loops, 
-          stigmergic search, and verifiable decision boundaries.
+          Independent research laboratory. Autonomous multi-agent systems, recursive self-improvement loops,
+          and verifiable decision boundaries. Founded 2026 in Daegu, Republic of Korea.
         </p>
       </div>
       <div>
         <div class="footer-col-title">Navigation</div>
         <div class="footer-col-links">
+          <a href="#evidence">Evidence</a>
           <a href="#tracks">Pillars</a>
           <a href="#dispatches">Notes</a>
+          <a href="#founder">Founder</a>
           <a href="./about.html">About JW Lab</a>
         </div>
       </div>
       <div>
         <div class="footer-col-title">Provenance</div>
         <div class="footer-col-links">
+          <a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a>
+          <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">ACAT 2021 Paper ↗</a>
           <a href="https://github.com/ico1036/notes" target="_blank" rel="noopener">GitHub Repository ↗</a>
           <a href="https://github.com/ico1036" target="_blank" rel="noopener">Profile @ico1036 ↗</a>
         </div>
