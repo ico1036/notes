@@ -237,6 +237,9 @@ body {
     gap: 0.85rem;
     font-size: 0.74rem;
   }
+  /* Two links were added to the nav; the HUD readout is the first thing to go
+     so the row stays whole rather than orphaning the pill on its own line. */
+  .runtime-indicator { display: none; }
   .wrap { padding: calc(1.5rem + env(safe-area-inset-top)) 1.15rem calc(5rem + env(safe-area-inset-bottom)); }
 }
 
@@ -865,7 +868,7 @@ a:focus-visible {
 
   <main>
     <section class="hero-container">
-      <p class="hero-tag">Independent Research Lab · Autonomous Agents &amp; Recursive Self-Improvement</p>
+      <p class="hero-tag">Independent Autonomous Agent &amp; Recursive Self-Improvement Research Lab</p>
       <h1 class="hero-headline">
         If it can be verified,<br>it can be looped.
       </h1>
