@@ -9,7 +9,16 @@
 <iframe src="https://ico1036.github.io/notes/about.html?v=m6"></iframe>
 <script>
   const offs = (new URLSearchParams(location.search).get('o') || '0,0,0').split(',').map(Number);
-  document.querySelectorAll('iframe').forEach((f, i) => f.addEventListener('load', () => { try { f.contentWindow.scrollTo(0, offs[i] || 0); } catch (e) {} }));
+  const bust = 'v=' + Date.now();
+  const srcs = [
+    'https://ico1036.github.io/notes/index.html?' + bust,
+    'https://ico1036.github.io/notes/index.html?' + bust + '&two=1',
+    'https://ico1036.github.io/notes/about.html?' + bust
+  ];
+  [...document.querySelectorAll('iframe')].forEach((f, i) => {
+    f.addEventListener('load', () => { try { f.contentWindow.scrollTo(0, offs[i] || 0); } catch (e) {} });
+    f.src = srcs[i];
+  });
 </script>
 </body>
 </html>
