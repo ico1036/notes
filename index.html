@@ -32,6 +32,27 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI 추천 노출 진단 (GEO Audit)",
+  "alternateName": "AI Recommendation Visibility Audit",
+  "serviceType": "Generative engine optimization audit",
+  "url": "https://ico1036.github.io/notes/#geo",
+  "areaServed": { "@type": "Country", "name": "South Korea" },
+  "description": "ChatGPT에 소비자의 구매 질문 12개를 문항마다 새 세션으로 던져, 브랜드가 답변에 몇 번 등장하는지·어떤 페이지가 인용되는지·사이트가 AI에게 어떻게 읽히는지를 실측하는 진단. 답변 원문과 인용 링크를 원본 로그로 보관한다.",
+  "provider": {
+    "@type": "ResearchOrganization",
+    "name": "JW Lab",
+    "alternateName": "제이더블유랩",
+    "url": "https://ico1036.github.io/notes/",
+    "email": "jkimak1124@gmail.com",
+    "taxID": "306-14-53343",
+    "address": { "@type": "PostalAddress", "addressLocality": "Daegu", "addressCountry": "KR" }
+  }
+}
+</script>
 <style>
 /* ============================================================
    JW LAB — NEOLAB BRUTALISM × RESTRAINED EDGE-GLOW ACCENTS
@@ -818,6 +839,256 @@ body {
 }
 
 /* ============================================================
+   PRACTICE // AI RECOMMENDATION AUDIT (GEO)
+   Korean body copy on the sans stack for legibility on black;
+   break at word boundaries (keep-all), never mid-word.
+   Text sanctuary: no canvas, no glow behind type.
+   ============================================================ */
+.hero-service {
+  margin-top: 1.15rem;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  word-break: keep-all;
+}
+.hero-service a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+.hero-service a:hover, .hero-service a:focus-visible {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.geo-block {
+  --font-kr: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+             "Malgun Gothic", "Noto Sans KR", "Source Han Sans KR", system-ui, sans-serif;
+  font-family: var(--font-kr);
+  margin-bottom: 3.8rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.geo-headline {
+  font-family: var(--font-kr);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 1.1rem;
+  max-width: 32rem;
+}
+
+.geo-lede {
+  font-size: 0.98rem;
+  line-height: 1.88;
+  color: var(--ink-2);
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+.geo-lede strong { color: #ffffff; font-weight: 600; }
+
+.geo-figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+
+@media (max-width: 860px) {
+  .geo-figures { grid-template-columns: 1fr; gap: 0.9rem; }
+  .geo-headline { font-size: 1.5rem; }
+}
+
+.geo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.3rem 1.2rem 1.15rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.geo-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.geo-figure {
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.geo-figure small {
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--ink-3);
+  margin-left: 0.1rem;
+}
+
+.geo-card-body {
+  font-size: 0.85rem;
+  line-height: 1.78;
+  color: #94a3b8;
+}
+.geo-card-body strong { color: #e2e8f0; font-weight: 600; }
+
+.geo-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+
+@media (max-width: 860px) {
+  .geo-two-col { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+
+.geo-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.3rem 1.2rem 1.2rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.geo-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.geo-list {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+.geo-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 0.88rem;
+  line-height: 1.78;
+  color: var(--ink-2);
+}
+.geo-list li::before {
+  content: attr(data-n);
+  position: absolute;
+  left: 0;
+  top: 0.18rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+}
+.geo-list strong { color: #ffffff; font-weight: 600; }
+
+.geo-contact {
+  background: rgba(12, 12, 18, 0.75);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.5rem 1.4rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.geo-contact-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.geo-contact-body {
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  max-width: 33rem;
+  margin-bottom: 1rem;
+}
+
+.geo-contact-meta {
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+.geo-contact-meta > div {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+.geo-contact-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.geo-contact-meta a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+.geo-contact-meta a:hover, .geo-contact-meta a:focus-visible {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.geo-cta {
+  font-family: var(--font-kr);
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.06);
+  padding: 0.62rem 1rem;
+  white-space: nowrap;
+  align-self: center;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.geo-cta:hover, .geo-cta:focus-visible {
+  color: #040406;
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+@media (max-width: 680px) {
+  .geo-contact { padding: 1.25rem 1.15rem; gap: 1.2rem; }
+  .geo-contact-meta > div { grid-template-columns: 5.4rem 1fr; }
+  .geo-cta { align-self: flex-start; }
+}
+
+/* ============================================================
    ACCESSIBILITY & PREFERS-REDUCED-MOTION GUARDRAILS
    ============================================================ */
 a:focus-visible {
@@ -882,6 +1153,10 @@ a:focus-visible {
         runnable code, grades them against held-out reality, and feeds every outcome back into the next
         cycle. One problem sits under all of it: how to make a machine's research claims checkable by
         someone who did not write them.
+      </p>
+
+      <p class="hero-service">
+        <a href="#geo">브랜드 대상 — AI 추천 노출 진단(GEO) · ChatGPT 12문항 실측 →</a>
       </p>
 
       <dl class="hero-credentials">
@@ -1159,6 +1434,135 @@ a:focus-visible {
     </div>
 
     <!-- ============================================================
+         PRACTICE // AI RECOMMENDATION AUDIT (GEO)
+         Korean-facing service section. Every figure below is taken from
+         the measured log of 2026-12-10 (12 questions, one fresh session
+         per question) and matches the anonymous sample report exactly.
+         No brand is named: the sampled company stays "A사".
+         ============================================================ -->
+    <div class="section-meta" id="geo">Practice · AI 추천 노출 진단 (GEO Audit)</div>
+    <div class="travelling-divider"></div>
+
+    <section class="geo-block" aria-labelledby="geo-title">
+
+      <h2 class="geo-headline" id="geo-title">AI 추천에 우리 브랜드가 있는지,<br>세어 본 적 있습니까.</h2>
+
+      <p class="geo-lede">
+        고객이 이제 검색창 대신 AI에게 묻습니다. “지성 피부용 백탁 없는 선크림 추천해줘”라고 물으면,
+        AI는 검색으로 찾은 페이지를 근거로 비교표를 만들고 그 표에 들어간 브랜드만 답합니다.
+        JW Lab은 소비자가 실제로 할 법한 구매 질문 <strong>12개</strong>를 문항마다 새 세션에 하나씩 던지고,
+        답변 전문과 인용 링크를 그대로 기록합니다. 기억이나 추정이 아니라 <strong>로그</strong>입니다.
+      </p>
+
+      <div class="geo-figures">
+
+        <article class="geo-card">
+          <div class="geo-card-label">Mentions // 언급된 문항</div>
+          <div class="geo-figure">0<small>/ 12</small></div>
+          <p class="geo-card-body">
+            국내 더마 코스메틱 <strong>A사</strong>(익명 표본)가 12개 구매 질문에서 호명된 횟수.
+            같은 질문·같은 시점에서 1위 브랜드는 4문항(<strong>33%</strong>)에 등장했습니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">Owned citations // 자사몰 인용</div>
+          <div class="geo-figure">0<small>/ 60</small></div>
+          <p class="geo-card-body">
+            AI가 근거로 붙인 링크 60건(중복 포함 · 고유 URL 57건 · 도메인 37종) 중 A사 공식몰 페이지.
+            경쟁 브랜드의 공식몰 제품 페이지는 12문항 중 <strong>10문항(83%)</strong>에서 인용됐습니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">Third-party sources // 제3자 자료</div>
+          <div class="geo-figure">11<small>/ 12</small></div>
+          <p class="geo-card-body">
+            미국피부과학회(AAD) 자료가 인용된 문항 수. AI는 브랜드 페이지보다 권위 자료와
+            쇼핑 플랫폼 랭킹, 비교 매거진 글로 답을 만듭니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">GEO score // 100점 만점</div>
+          <div class="geo-figure">0<small>/ 100</small></div>
+          <p class="geo-card-body">
+            언급률 · Top 3 진입 · 점유율(SoV) · 자사 인용 4개 지표의 가중 합산. 60점 이상이면
+            AI 답변에 안정적으로 호명되는 구간으로 봅니다. A사는 4개 지표 모두 0점이었습니다.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="geo-two-col">
+
+        <div class="geo-panel">
+          <div class="geo-sub">Why absent · 답에 없었던 이유</div>
+          <ol class="geo-list">
+            <li data-n="01">
+              <strong>llms.txt는 있지만 쇼핑몰 플랫폼 기본 템플릿입니다.</strong>
+              파일은 열려 있는데 AI에게 브랜드를 설명하는 문장이 0줄이라, 만들어 둔 것이 일을 하지 못합니다.
+            </li>
+            <li data-n="02">
+              <strong>질문에 답하는 자사 콘텐츠가 0개입니다.</strong>
+              사이트맵 236개 URL 가운데 매거진·블로그성 0개, FAQ·고객지원 페이지는 확인되지 않았습니다.
+            </li>
+            <li data-n="03">
+              <strong>리뷰는 리뷰 앱 안에만 있습니다.</strong>
+              대표 제품 리뷰 81건. 같은 측정에서 AI가 인용한 경쟁사 제품 페이지는 539건·1,566건이었습니다.
+            </li>
+          </ol>
+        </div>
+
+        <div class="geo-panel">
+          <div class="geo-sub">How it runs · 진행 방식</div>
+          <ol class="geo-list">
+            <li data-n="01">
+              <strong>미니 진단 — 3문항, 무상.</strong>
+              지금 상태만 먼저 확인합니다. 2영업일.
+            </li>
+            <li data-n="02">
+              <strong>본 진단 — 12문항, 12쪽 진단서.</strong>
+              문항별 결과, AI가 인용한 출처, 경쟁 40곳 비교, 90일 실행 우선순위. 3영업일.
+            </li>
+            <li data-n="03">
+              <strong>4주 뒤 재측정.</strong>
+              같은 12문항·같은 조건으로 다시 재어 개선 폭을 숫자로 확인합니다.
+            </li>
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="geo-contact">
+        <div>
+          <div class="geo-contact-title">AI 추천 진단서 · 12문항 실측 · 12쪽</div>
+          <p class="geo-contact-body">
+            측정은 2026-12-10, ChatGPT 6 Pro(검색 사용, 1문항 = 1새 세션)에서 했습니다.
+            1회 측정이라 반복하면 ±1~2문항은 달라집니다 — 그래서 한 번의 등장 여부보다
+            어떤 구조가 반복적으로 불리는지를 봅니다. 브랜드명을 가린 익명 표본은 요청하시면 보내드립니다.
+          </p>
+          <dl class="geo-contact-meta">
+            <div>
+              <dt>Company</dt>
+              <dd>제이더블유랩 (JW Lab) · 대표 김지웅</dd>
+            </div>
+            <div>
+              <dt>Business No.</dt>
+              <dd>306-14-53343</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
+        <a class="geo-cta" href="mailto:jkimak1124@gmail.com">진단 문의 →</a>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
          FOUNDER
          ============================================================ -->
     <div class="section-meta" id="founder">Founder</div>
@@ -1267,6 +1671,7 @@ a:focus-visible {
           <a href="#evidence">Evidence</a>
           <a href="#tracks">Pillars</a>
           <a href="#dispatches">Notes</a>
+          <a href="#geo">GEO Audit</a>
           <a href="#founder">Founder</a>
           <a href="./about.html">About JW Lab</a>
         </div>
