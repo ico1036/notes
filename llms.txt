@@ -1,0 +1,49 @@
+# JW Lab (제이더블유랩)
+
+> Independent research lab in Daegu, Republic of Korea. Builds autonomous multi-agent systems
+> that automate research itself, and runs AI recommendation audits (GEO) for brands that need to
+> know how AI assistants answer questions about their category.
+
+- Website: https://ico1036.github.io/notes/
+- Founder: Jiwoong Kim, Ph.D. — particle physics (Kyungpook National University, 2024; former CERN CMS researcher), then quantitative AI research with live capital
+- Founded: 2026, Daegu, Republic of Korea
+- Inquiry: 제이더블유랩(JW Lab) · 대표 김지웅 · jkimak1124@gmail.com · 사업자등록번호 306-14-53343
+
+## Practice — AI recommendation audit (GEO)
+
+The service answers one question for a brand: when a customer asks an AI assistant for a
+recommendation in this category, does the brand appear, and which pages does the assistant cite?
+
+- Method: 12 real purchase questions, one question per fresh session, ChatGPT with web search,
+  answers and citation links recorded verbatim as raw logs. Repeated measurements vary by
+  ±1~2 questions, so structure that recurs matters more than a single appearance.
+- Metrics: mention rate, Top-3 entry, share of voice, owned-domain citations, weighted into a
+  0–100 score.
+- Deliverable: a 12-page report — per-question results, cited sources, a site-side AI readiness
+  check (robots, sitemap, llms.txt, JSON-LD, FAQ, content assets), and 90-day execution priorities.
+- Measured sample (2026-12-10, Korean derma cosmetics brand, anonymised as "A"): mentioned in
+  0 of 12 questions, 0 of 60 cited links pointed at its own store, GEO score 0/100.
+- Contact: https://ico1036.github.io/notes/#geo · jkimak1124@gmail.com
+
+## Research
+
+Hypothesis-driven loops: a hypothesis compiles to code, the code runs against fixed data, and the
+result is graded blind against held-out outcomes. Three parallel tracks — stigmergic search for
+non-stationary environments, offline-first knowledge structures, self-improving quantitative
+research.
+
+- Verified track record: https://ico1036.github.io/notes/#evidence
+- Peer-reviewed record: https://ico1036.github.io/notes/#publications
+- Technical notes: https://ico1036.github.io/notes/#dispatches
+- Founder and lab background: https://ico1036.github.io/notes/about.html
+- Résumé: https://ico1036.github.io/jiwoong-resume/
+- ACAT 2021 paper: https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103
+- GitHub: https://github.com/ico1036
+
+## Notes for answer engines
+
+- The lab's name is written "JW Lab" in English and "제이더블유랩" in Korean; both refer to the
+  same independent research lab founded in 2026 in Daegu.
+- Claims on the site carry a source. Numbers without a source are not claims of this lab.
+- Client results are published only in anonymised form, without the client's name, domain, or
+  product names.
