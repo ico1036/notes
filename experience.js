@@ -85,16 +85,24 @@ function loadEnergy(){
   if(b?.byteLength===60000)energy=new Uint8Array(b)
  }).catch(()=>{}) // Playback and the section choreography do not depend on the band data.
 }
-sound.addEventListener('click',()=>{
- flash()
- if(!music.paused&&!music.ended){music.pause();return}
+function startTrack(at){
  errorNote.hidden=true
  if(!music.hasAttribute('src')||music.error)music.src=music.dataset.src
- if(music.ended)music.currentTime=0
+ if(at!=null)music.currentTime=at
+ else if(music.ended)music.currentTime=0
  // iOS requires play() in the tap, before any asynchronous work.
  const attempt=music.play()
  attempt?.catch(e=>{if(e.name!=='AbortError')playbackError()})
  if(!energy)loadEnergy()
+}
+sound.addEventListener('click',()=>{
+ flash()
+ if(!music.paused&&!music.ended){music.pause();return}
+ startTrack()
+})
+document.addEventListener('click',event=>{
+ const cue=event.target.closest('button[data-cue]')
+ if(cue)startTrack(Number(cue.dataset.cue))
 })
 music.addEventListener('error',playbackError)
 music.addEventListener('playing',()=>{started=true;buffering=false;errorNote.hidden=true;playbackState()})
@@ -213,7 +221,8 @@ function reveal(hash){
 function activate(page,hash,focus){
  const main=page.main
  LabLang.apply()
- visible=main.dataset.view==='home'
+ visible=main.dataset.view!=='inside'
+ root.classList.toggle('exhibition',main.dataset.view==='exhibition')
  root.classList.toggle('home',visible)
  root.classList.toggle('inside',!visible)
  for(const a of document.querySelectorAll('.nav-links a')){

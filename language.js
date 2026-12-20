@@ -9,16 +9,16 @@ window.LabLang=(()=>{
   "JW Lab · 首页"
  ],
  "homeTitle": [
-  "Quant research, offline AI search and brand visibility",
-  "퀀트 연구, 오프라인 AI 검색, 브랜드 노출 진단",
-  "クオンツ研究、オフラインAI検索、ブランド調査",
-  "量化研究、离线 AI 搜索与品牌曝光分析"
+  "Making patterns visible",
+  "보이지 않던 패턴을 찾습니다",
+  "見えなかったパターンを形に",
+  "让隐藏的规律显现"
  ],
  "homeDesc": [
-  "JW Lab builds AI tools to test investment ideas, search notes offline and see which brands AI recommends.",
-  "JW Lab은 AI로 투자 전략을 검증하고, 내 기기에서 자료를 찾는 도구를 만들고, AI가 어떤 브랜드를 추천하는지 조사합니다.",
-  "JW Labは、AIを使って投資戦略を検証し、端末内で資料を探せるツールを開発しています。AIがどのブランドを薦めるかも調査します。",
-  "JW Lab 用 AI 验证投资策略，开发离线笔记搜索工具，并研究 AI 会推荐哪些品牌。"
+  "JW Lab uncovers patterns in markets, personal notes, AI recommendations and music.",
+  "JW Lab은 시장과 메모, AI 추천과 음악 속에 숨어 있는 패턴을 찾습니다.",
+  "JW Labは市場、メモ、AIの推薦、音楽の中に隠れたパターンを見つけます。",
+  "JW Lab 探索市场、个人笔记、AI 推荐和音乐中隐藏的规律。"
  ],
  "work": [
   "What we do",
@@ -721,6 +721,78 @@ window.LabLang=(()=>{
   "날짜마다 정답인 포트폴리오는 모릅니다. 그래도 마지막 60일을 잘라 냈을 때 무엇이 그대로여야 하는지는 말할 수 있습니다.",
   "日々のポートフォリオの正解はわかりません。それでも末尾の60日を削ったとき、何が変わってはいけないかは言えます。",
   "我不知道每天最正确的持仓是什么，但我知道删掉最后 60 天的数据后，哪些结果不应该变。"
+ ],
+ "creative": [
+  "Creative Technology",
+  "크리에이티브 테크",
+  "クリエイティブ技術",
+  "创意科技"
+ ],
+ "creativeSub": [
+  "See music take shape",
+  "소리와 손끝으로 빛을 움직입니다",
+  "音と指先で光を動かす",
+  "用声音和触摸改变光的形态"
+ ],
+ "artLine": [
+  "Play Holdout III. Each beat moves the particles.",
+  "음악을 켜면 비트에 맞춰 빛이 움직여요.",
+  "再生すると、拍に合わせて光が動きます。",
+  "播放音乐，光点随节拍律动。"
+ ],
+ "handLine": [
+  "Tap to send a ripple. Drag to turn the shape.",
+  "톡 누르면 파동이 퍼지고, 드래그하면 회전해요.",
+  "タップで波紋が広がり、ドラッグで回転します。",
+  "轻触泛起涟漪，拖动旋转图形。"
+ ],
+ "artDesc": [
+  "Watch Holdout III take shape in real time. Jump between passages or touch the particles to send a ripple through them.",
+  "Holdout III의 리듬이 실시간으로 빛의 형태를 만듭니다. 구간을 바꿔 보고 화면을 눌러 파동을 더해 보세요.",
+  "Holdout IIIのリズムがリアルタイムで光の形に変わります。曲の場面を選び、タップして波紋を加えてみてください。",
+  "看 Holdout III 的节奏实时化作光影。选择乐段，轻触屏幕，让涟漪在光点间扩散。"
+ ],
+ "artIntro": [
+  "Listen for the pause before the drop. The particles draw together, then scatter as the beat returns.",
+  "드롭 직전의 짧은 정적에 귀를 기울여 보세요. 한곳에 모인 빛이 비트가 돌아오는 순간 흩어집니다.",
+  "ドロップ直前の短い静けさに耳を澄ませてください。集まった光が、ビートの戻る瞬間に弾けます。",
+  "听听节拍落下前那片刻的安静。光点聚拢，在节拍回来的瞬间散开。"
+ ],
+ "artHow": [
+  "We mapped the track’s rhythm and intensity in advance. Your browser draws the particles as the song plays. Touch the light and you change its path.",
+  "곡의 리듬과 강약을 미리 분석해 두었어요. 브라우저가 재생 위치에 맞춰 입자를 그리는 동안 손끝으로 빛의 흐름을 바꿀 수 있습니다.",
+  "あらかじめ解析した曲のリズムと強弱をもとに、ブラウザが再生に合わせて粒子を描きます。光に触れると、その流れが変わります。",
+  "我们提前分析了这首曲子的节奏和强弱。浏览器随播放进度实时绘制粒子，你可以用指尖改变光的走向。"
+ ],
+ "listen": [
+  "Play from",
+  "여기부터 재생",
+  "ここから再生",
+  "从这里播放"
+ ],
+ "ring": [
+  "Ring",
+  "고리",
+  "輪",
+  "光环"
+ ],
+ "burst": [
+  "Drop",
+  "드롭",
+  "ドロップ",
+  "爆发"
+ ],
+ "flower": [
+  "Bloom",
+  "개화",
+  "開花",
+  "绽放"
+ ],
+ "bridge": [
+  "I keep coming back to the same question. What becomes visible when you put observations side by side? In a market, it might be a strategy that only worked for a season. In a notebook, a connection between ideas written months apart. In AI answers, the brands that keep coming up. On this site, you can see a rhythm in the way light moves.",
+  "제가 자주 돌아오는 질문이 있습니다. 따로 보던 것들을 나란히 놓으면 무엇이 보일까? 시장에서는 특정 시기에만 통했던 전략이, 메모에서는 몇 달 간격으로 떠올린 생각의 연결이 보입니다. AI 답변을 모으면 유독 자주 추천되는 브랜드가 보이고, 이 화면에서는 빛의 움직임으로 음악의 리듬이 보입니다.",
+  "一つずつ見ていたものを並べると、何が見えてくるだろう。何度も立ち返る問いです。市場ではある時期にしか通用しなかった戦略が、メモでは数か月を隔てた発想のつながりが浮かびます。AIの回答を並べると繰り返し薦められるブランドが見え、この画面では光の動きに音楽のリズムが見えます。",
+  "我常常回到同一个问题。把一次次观察放在一起，能看到什么？在市场里，可能是一个只在某段时间有效的策略。在笔记里，是相隔几个月的两个想法之间的联系。对照 AI 的回答，会发现哪些品牌总被推荐。在这个页面上，光的运动让你看见音乐的节奏。"
  ]
 }
  const get=key=>words[key]?.[keys.indexOf(lang)]??key

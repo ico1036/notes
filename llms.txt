@@ -1,8 +1,6 @@
 # JW Lab (제이더블유랩)
 
-> Independent research lab in Daegu, Republic of Korea. Builds autonomous multi-agent systems
-> that automate research itself, and runs AI recommendation audits (GEO) for brands that need to
-> know how AI assistants answer questions about their category.
+> Independent research lab in Daegu, Republic of Korea. JW Lab makes patterns visible in market data, personal notes, AI recommendations and music.
 
 - Website: https://ico1036.github.io/notes/
 - Founder: Jiwoong Kim, Ph.D. — particle physics (Kyungpook National University, 2024; former CERN CMS researcher), then quantitative AI research with live capital
@@ -15,6 +13,8 @@
 - Quant Research: https://ico1036.github.io/notes/quant.html
   - AI research engine: https://ico1036.github.io/notes/agents.html
 - Brand GEO Audit: https://ico1036.github.io/notes/geo.html
+- Creative Technology: https://ico1036.github.io/notes/creative.html
+  - Holdout III uses precomputed musical cues and real-time graphics. Touch and drag to alter the particle field.
 
 ## Practice — AI recommendation audit (GEO)
 
