@@ -448,3 +448,23 @@ footer.site a{color:var(--ink-2)}
      ratio, so the value does not drift back under when the body size moves. */
   code{font-size:14px}
 }
+
+@font-face{font-family:CG;src:url(fonts/CormorantGaramond_400Regular.woff) format('woff');font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans_400Regular.woff) format('woff');font-display:swap}
+@media screen{
+:root{--ink:#eceae6;--ink-2:#bec0c7;--ink-3:#a2a6b2;--paper:#090a0d;--rule:#2d2d32;--rule-2:#48484e;--mark:#1c1e22;color-scheme:dark;scroll-padding-top:33px}
+body{background:radial-gradient(ellipse at 92% 0%,#231d1a 0,transparent 62%) 0 0 /100% 46rem no-repeat,var(--paper);font-family:Georgia,"Times New Roman",serif;font-size:1.14rem;line-height:1.79}
+header.site a.site-name,header.site a.hdr-about{font:400 1rem DM,sans-serif;letter-spacing:0;text-transform:none;color:#f2c2a5}
+article h1{font:400 clamp(2.9rem,5.2vw,5.4rem)/.98 CG,serif;letter-spacing:-.045em;margin:16px 0 30px}
+article h2{font:400 clamp(2rem,2.9vw,3rem)/1.1 CG,serif;letter-spacing:-.02em;margin-top:2em}
+article h3,.standfirst,p.standfirst,.post-date,.rail a,.rail-list a,.next,.post-footer{font-family:DM,sans-serif}
+article a:hover,.rail-list a:hover,.rail-list a[aria-current],p.post-date{color:#ffc09a}
+article strong{color:#fff6ec}
+article code,article pre{white-space:pre-wrap;overflow-wrap:anywhere}
+article table{display:block;overflow-x:auto}
+article img{max-width:100%}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:12;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#9bbee8,#f4b287)}
+::selection{color:black;background:#ffbc96}
+@media (max-width:650px){body{font-size:1.0625rem;overflow-wrap:anywhere}.wrap{padding:0 6vw}article h1{font-size:clamp(2.7rem,12vw,4rem)}}
+}
+.rail-list{scrollbar-width:thin;scrollbar-color:#454549 transparent}
