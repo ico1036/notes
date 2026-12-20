@@ -1,9 +1,13 @@
 (()=>{
 'use strict'
-const $=id=>document.getElementById(id),root=document.body,art=$('art'),stage=$('cover')
+const $=id=>document.getElementById(id),root=document.body,art=$('art')
 let field=$('field'),ctx
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse), (max-width: 830px)').matches
-const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),scene=new Manifold(small?150000:337000)
+const limit=(v,a,b)=>Math.max(a,Math.min(b,v))
+let scene
+function startScene(){
+ if(scene)return
+ scene=new Manifold(small?150000:337000)
 function software(){
  const target=field.cloneNode(false)
  field.replaceWith(target);field=target
@@ -13,10 +17,10 @@ function software(){
 try{scene.gpu=createOptics(field,scene)}catch(e){scene.gpu=null}
 if(!scene.gpu)software()
 else field.addEventListener('webglcontextlost',()=>{software();resize()},{once:true})
-let pixels,elapsed=0,anim=!reduce.matches,visible=true,dirty=true,last=0
+}
+let pixels,elapsed=0,anim=!reduce.matches,visible=false,dirty=true,last=0
 let dx=0,dy=0,pan=0,tilt=0,zoom=1,zGoal=1,sx=0,sy=0,cinema=false,full=0,drag,showUntil=0
-let activeMilliseconds=0,countedFrames=0
-let level=1,slow=0,quality=1,scrollOffset=0,phase=0
+let level=1,slow=0,quality=1,phase=0
 const pulses=[],touch=new Map()
 const playPath='M8 5L19 12 8 19Z', pausePath='M9 6v12M15 6v12'
 function button(id,active,action){
@@ -32,15 +36,14 @@ function setMotionIcon(){
 }
 function setMotion(run){
  anim=run;dirty=true;setMotionIcon()
- $('fps-label').textContent=run?'— FPS':'STATIC'
- activeMilliseconds=0;countedFrames=0;last=0
+ last=0
 }
 $('pause').onclick=()=>setMotion(!anim)
 reduce.addEventListener('change',e=>setMotion(!e.matches))
 setMotion(anim)
 function resize(){
  const w=art.clientWidth,h=art.clientHeight
- if(!w||!h)return
+ if(!w||!h||!scene)return
  const d=Math.min(devicePixelRatio||1.1,2,Math.sqrt((scene.gpu?(small?1250000:2450000):(small?790000:1470000))*quality/(w*h)))
  const nextW=Math.round(w*d),nextH=Math.round(h*d)
  if(scene.w===nextW&&scene.h===nextH&&(scene.gpu||pixels))return
@@ -49,14 +52,6 @@ function resize(){
  if(!scene.gpu)pixels=new ImageData(scene.data,field.width,field.height)
  dirty=true
 }
-function menu(open){
-  root.classList.toggle('menu-on',open)
-  $('burger').setAttribute('aria-expanded',String(open))
-}
-$('burger').onclick=()=>menu(!root.classList.contains('menu-on'))
-$('links').onclick=()=>menu(false)
-document.querySelector('.site-title').addEventListener('click',()=>menu(false))
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.site-header'))menu(false)})
 // Stream through the browser's media player. The light score is optional and cannot block playback.
 const music=$('music'),sound=$('sound'),position=$('position'),scrub=position.parentElement
 const errorNote=$('player-error')
@@ -90,7 +85,7 @@ function loadEnergy(){
  }).catch(()=>{}) // Playback and the section choreography do not depend on the band data.
 }
 sound.addEventListener('click',()=>{
- menu(false);flash()
+ flash()
  if(!music.paused&&!music.ended){music.pause();return}
  errorNote.hidden=true
  if(!music.hasAttribute('src')||music.error)music.src=music.dataset.src
@@ -134,12 +129,12 @@ function flash(){
  clearTimeout(showUntil);showUntil=setTimeout(()=>root.classList.remove('show-ui'),2400)
 }
 function expand(on){
- cinema=on;dirty=true;menu(false)
+ cinema=on;dirty=true;
  root.classList.toggle('immersive',on)
  $('expand').setAttribute('aria-pressed',String(on))
  $('expand').title=$('expand').ariaLabel=on?'Exit immersive view':'Immersive view'
  $('expand').querySelector('path').setAttribute('d',on?'M3 8h5V3m8 0v5h5m0 8h-5v5M8 21v-5H3':'M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5')
- $('categories').inert=on;$('paper').inert=on;document.querySelector('footer').inert=on
+ $('content').inert=on
  if(on){
    window.scrollTo({top:0,behavior:'instant'})
    document.documentElement.requestFullscreen?.().catch(()=>{})
@@ -151,7 +146,7 @@ function expand(on){
 $('expand').onclick=()=>expand(!cinema)
 document.addEventListener('fullscreenchange',()=>{if(cinema&&!document.fullscreenElement)expand(false)})
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(root.classList.contains('menu-on'))$('burger').focus();menu(false);if(cinema)expand(false)}
+ if(e.key==='Escape'){if(cinema)expand(false)}
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,button,a'))return
  if(e.key.toLowerCase()==='f'&&visible)expand(!cinema)
  if(e.code==='Space'&&cinema){e.preventDefault();setMotion(!anim)}
@@ -192,58 +187,117 @@ function lift(e){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(event,lift)
 art.addEventListener('pointerleave',()=>{sx=0;sy=0})
 art.addEventListener('dblclick',()=>{dx=dy=sx=sy=0;zGoal=1;dirty=true})
-// One indicator moves between section links, including deep links and browser history.
-const dock=$('categories')
-const tabs=[...dock.querySelectorAll('a')]
-const header=document.querySelector('.site-header')
-const overview=$('links').querySelector('[href="#research"]')
-const anchors=[overview,...tabs].map(link=>[link,$(link.hash.slice(1))])
-let activeLink=null
-function highlight(link){
- if(link===activeLink)return
- activeLink?.removeAttribute('aria-current')
- activeLink=link
- link?.setAttribute('aria-current','location')
- const i=tabs.indexOf(link)
- dock.classList.toggle('selected',i>=0)
- if(i>=0)dock.style.setProperty('--index',i)
+// Pages are usable without this transition. With it the player stays mounted while the URL changes.
+const legacy={geo:'geo.html',founder:'about.html',publications:'about.html#publications',
+ evidence:'quant.html#evidence',dispatches:'notes.html',research:'about.html#research',tracks:'./',cover:'./'}
+const cache=new Map(),homePath=new URL('./',location.href).pathname
+function cachePage(doc,path){
+ const main=doc.querySelector('main[data-view]')
+ if(!main)throw new Error('Incomplete document')
+ const meta=[...doc.head.querySelectorAll('[name="description"],[property^="og:"],link[rel="canonical"],script[type="application/ld+json"]')]
+ const page={main,meta,title:doc.title,lang:doc.documentElement.lang}
+ cache.set(path,page)
+ if(main.dataset.view==='home'){cache.set(homePath,page);cache.set(homePath+'index.html',page)}
+ return page
 }
-function scroll(){
- const h=stage.clientHeight
- const offset=limit(scrollY/h,0,1)
- visible=scrollY<h+60;scrollOffset=anim?offset:0
- root.classList.toggle('scrolled',scrollY>50)
- let current=null
- const trigger=Math.max(header.offsetHeight+32,Math.min(innerHeight*.36,230))
- for(const [link,el] of anchors){
-   if(el.getBoundingClientRect().top>trigger)break
-   current=link
+const first=cachePage(document,location.pathname)
+let request=0,controller,stopChart
+function reveal(hash){
+ const target=$(hash.slice(1))
+ if(target?.matches('details')){
+  target.open=true
+  target.scrollIntoView({block:'start'})
+ }else window.scrollTo(0,0)
+}
+function activate(page,hash,focus){
+ const main=page.main
+ visible=main.dataset.view==='home'
+ root.classList.toggle('home',visible)
+ root.classList.toggle('inside',!visible)
+ for(const a of document.querySelectorAll('.nav-links a')){
+  if(a.pathname===location.pathname)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
  }
- highlight(current)
+ if(focus)main.focus({preventScroll:true})
+ reveal(hash)
+ stopChart?.()
+ stopChart=window.runBlueprint?.(main.querySelector('.blueprint-canvas'))
+ if(visible){
+  startScene()
+  dirty=true;last=0
+  resize()
+ }
 }
-dock.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||reduce.matches)return
- const r=dock.getBoundingClientRect()
- dock.style.setProperty('--shine',((e.clientX-r.left)/r.width)*100+'%')
+async function visit(href,push=true){
+ const url=new URL(href,location.href)
+ const id=++request
+ controller?.abort()
+ controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),6000)
+ try{
+  let page=cache.get(url.pathname)
+  if(!page){
+   const response=await fetch(url.pathname,{signal:controller.signal})
+   if(!response.ok)throw new Error('Page unavailable')
+   const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+   if(id!==request)return
+   page=cachePage(doc,url.pathname)
+  }
+  if(id!==request)return
+  if(cinema)expand(false)
+  if(push&&location.href!==url.href)history.pushState(null,'',url)
+  if($('content')!==page.main){
+   $('content').replaceWith(page.main)
+   document.title=page.title
+   document.documentElement.lang=page.lang
+   document.head.querySelectorAll('[name="description"],[property^="og:"],link[rel="canonical"],script[type="application/ld+json"]').forEach(el=>el.remove())
+   for(const el of page.meta)document.head.append(el.cloneNode(true))
+  }
+  activate(page,url.hash,true)
+ }catch(e){
+  if(id===request)location.assign(url.href)
+ }finally{clearTimeout(timer)}
+}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const link=e.target.closest('a[href]')
+ if(!link||link.target||link.origin!==location.origin)return
+ if(link.matches('[data-page]')){
+  e.preventDefault()
+  visit(link.href)
+ }else if(!music.paused&&link.pathname.startsWith(homePath+'posts/')){
+  // A full-length article has its own reading layout. Keep the listening tab alive.
+  e.preventDefault()
+  window.open(link.href,'_blank','noopener')
+ }
 })
-dock.addEventListener('pointerleave',()=>dock.style.removeProperty('--shine'))
-dock.addEventListener('click',()=>menu(false))
-document.addEventListener('focusin',e=>{if(!e.target.closest('.site-header'))menu(false)})
-window.addEventListener('pageshow',scroll)
-window.addEventListener('scroll',scroll,{passive:true})
-window.addEventListener('resize',()=>{scroll();resize()})
+function resolveAddress(){
+ const key=location.hash.slice(1)
+ if((location.pathname===homePath||location.pathname===homePath+'index.html')&&Object.hasOwn(legacy,key)){
+  history.replaceState(null,'',legacy[key])
+ }
+ return location.href
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+window.addEventListener('popstate',()=>visit(resolveAddress(),false))
+window.addEventListener('hashchange',()=>{
+ if(root.classList.contains('home')&&Object.hasOwn(legacy,location.hash.slice(1)))visit(resolveAddress(),false)
+})
+window.addEventListener('resize',()=>{if(visible)resize()})
+document.addEventListener('pointermove',e=>{
+ const link=e.target.closest('.pillar')
+ if(!link||reduce.matches||e.pointerType!=='mouse')return
+ const r=link.getBoundingClientRect()
+ link.style.setProperty('--glint',((e.clientX-r.left)/r.width)*100+'%')
+},{passive:true})
+
 function frame(now){
  requestAnimationFrame(frame)
- if(!visible||document.hidden||(!anim&&!dirty))return
+ if(!visible||!scene||document.hidden||(!anim&&!dirty))return
  if(!dirty&&now-last<1000/(small?30:60)-2)return
  const delta=last?now-last:0
  const begin=performance.now(),dt=limit(delta/1000,0,.22)
  last=now
- if(delta>0&&delta<350&&anim){activeMilliseconds+=delta;countedFrames++}
- if(activeMilliseconds>=950){
-    $('fps-label').textContent=Math.round(countedFrames*1000/activeMilliseconds)+' FPS'
-    activeMilliseconds=0;countedFrames=0
- }
  const blend=anim?1-Math.exp(-dt*9):1
  pan+=(dx+sx-pan)*blend;tilt+=(dy+sy-tilt)*blend
  full+=((cinema?1:0)-full)*blend;zoom+=(zGoal-zoom)*blend
@@ -267,7 +321,7 @@ function frame(now){
     if(u>1){pulses.splice(i,1);continue}
     if(anim)events.push({x:q.x*scene.w,y:q.y*scene.h,r:u*4.7,amp:1.08*(1-u)})
  }
- scene.frame({t:elapsed,seconds:phase,swell,drift,air,pulse,pan,tilt,spin:scrollOffset*.82,zoom:zoom*(1+scrollOffset*.24),full,events,detail:level})
+ scene.frame({t:elapsed,seconds:phase,swell,drift,air,pulse,pan,tilt,spin:0,zoom,full,events,detail:level})
  if(!scene.gpu)ctx.putImageData(pixels,0,0)
  if(!field.className)field.className='painted'
  dirty=false
@@ -277,5 +331,8 @@ function frame(now){
    quality*=.79;level=Math.max(.34,level*.79);slow=0;resize()
  }
 }
-scroll();resize();requestAnimationFrame(frame)
+const entry=location.href
+if(resolveAddress()!==entry)visit(location.href,false)
+else activate(first,location.hash,false)
+requestAnimationFrame(frame)
 })()

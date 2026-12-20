@@ -46,8 +46,8 @@ frame(input={}){
  const knot=step(230,243,s)-step(257,266,s),bloom=step(257,266,s)-step(280,292,s)
  const dust=step(279.36,289,s)-step(292,297,s),close=step(289,293,s)-step(293,300,s)
  const vertical=w<h*.91
- const cx=w*(vertical?.5:.747-.247*full),cy=h*(vertical?.648-.148*full:.488)
- const size=(vertical?min(w*.362,h*.188):min(h*.337,w*.212)*(1+full*.065))*zoom
+ const cx=w*(vertical?.5:.747-.247*full),cy=h*(vertical?.281+.219*full:.492)
+ const size=(vertical?min(w*(.405+.035*full),h*(.177+.13*full)):min(h*.337,w*.212)*(1+full*.065))*zoom
  const xs=cos(pan),xz=sin(pan),ys=cos(tilt),yz=sin(tilt)
  const spinAngle=-.51+spin+.085*sin(.32*t)+.2*fold+1.82*tide,ca=cos(spinAngle),sa=sin(spinAngle)
  const squeeze=1+.046*swell+.07*pulse-.31*chase-.45*still-.12*knot+.08*burst

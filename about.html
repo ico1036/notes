@@ -1,127 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Founder &amp; About — JW Lab</title>
-<meta name="description" content="JW Lab is an independent research lab for autonomous agents and recursive self-improvement. Founder: Jiwoong Kim, Ph.D. — particle physics at CERN LHC, then quantitative AI with live capital, now verifiable research loops.">
-<link rel="stylesheet" href="./style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Founder — Jiwoong Kim · JW Lab</title>
+<meta name="description" content="Jiwoong Kim, founder of JW Lab. Particle physics at CMS, quantitative research and autonomous agents. Selected publications and software.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Founder — Jiwoong Kim · JW Lab">
+<meta property="og:description" content="Jiwoong Kim, founder of JW Lab. Particle physics at CMS, quantitative research and autonomous agents. Selected publications and software.">
+<meta property="og:url" content="https://ico1036.github.io/notes/about.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/about.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "JW Lab",
+  "alternateName": "제이더블유랩",
+  "url": "https://ico1036.github.io/notes/",
+  "description": "Independent research lab for autonomous multi-agent systems and recursive self-improvement, focused on research whose output is verifiable.",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "name": "Jiwoong Kim",
+    "honorificSuffix": "Ph.D.",
+    "jobTitle": "Founder & Principal Researcher",
+    "sameAs": [
+      "https://ico1036.github.io/jiwoong-resume/",
+      "https://github.com/ico1036",
+      "https://www.linkedin.com/in/jiwoong-kim-b9934417a"
+    ]
+  }
+}
+</script>
 
-<link rel="icon" href="loop.svg"><meta name="theme-color" content="#090a0d"></head>
-<body><div class="progress" aria-hidden="true"></div>
-
-<div class="wrap">
-
-<header class="site">
-  <a class="site-name" href="./index.html">← JW Lab</a>
-  <a class="hdr-about" href="./index.html#evidence">Evidence</a>
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="loop.svg">
+<link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="lab.css?v=p4">
+</head>
+<body class="inside">
+<header class="site-header" lang="en">
+  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="Lab" class="nav-links">
+    <a href="notes.html" data-page>Notes</a>
+    <a href="about.html" data-page aria-current="page">Founder</a>
+  </nav>
+    <div id="score">
+      <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
+      <button id="sound" type="button" aria-label="Play Holdout III" title="Play Holdout III">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12 8 19Z" fill="currentColor"/></svg>
+        <span id="track-title">Holdout III</span>
+        <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <label class="scrub" hidden>
+        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <span id="at">0:00</span>
+      </label>
+      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+    </div>
 </header>
-
-<article>
-
-  <h1>Jiwoong Kim, Ph.D.</h1>
-
-  <p class="standfirst">
+<div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
+<div class="art-controls" lang="en">
+      <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
+      <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+</div>
+<main id="content" tabindex="-1" data-view="inside">
+<nav class="crumb" aria-label="Page" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a></nav>
+<section class="founder">
+ <p class="eyebrow">Founder</p>
+ <h1>Jiwoong Kim, Ph.D.</h1>
+ <p class="standfirst">
     Founder and principal researcher of JW Lab — an independent research laboratory for autonomous
     multi-agent systems and recursive self-improvement. Particle physics before that, then quantitative
     AI research with live capital.
   </p>
-
-  <h2>The lab</h2>
-
-  <p>
-    JW Lab works on one problem: how to make a machine's research claims checkable by someone who did
-    not write them. A hypothesis compiles to code, the code runs against fixed data, the result is
-    graded blind against outcomes held out of sample, and every outcome — including the failures — is
-    written back into the next cycle. Three parallel tracks feed that loop: stigmergic search for
-    dynamic environments, offline-first knowledge structures, and self-improving quantitative research.
-    The <a href="./index.html">lab's front page</a> carries the verified numbers and their sources.
-  </p>
-
-  <h2>Before</h2>
-
-  <p>
+ <div class="profiles"><a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a> <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="mailto:jkimak1124@gmail.com">Email ↗</a></div>
+ <details id="background"><summary>Career, education &amp; awards</summary><div class="fold"><p>
     Ph.D. in particle physics, Kyungpook National University (conferred 23 February 2024, BK21-supported),
     working on CERN LHC data and the
     CMS detector. The job was to pull a signal out of data that is overwhelmingly noise, and to be
-    certain you had not manufactured it. I argued for convolutional networks on a classification
-    problem the collaboration had always solved with hand-designed variables: 1.85&times; signal
-    efficiency and &times;1.2 expected significance, trained across 1,024 compute nodes at KISTI.
-    First author of the ACAT 2021 proceedings paper,
-    <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" rel="noopener">J. Phys.: Conf. Ser. 2438 012103</a>,
-    and recipient of a presentation award from the Korean Physical Society (2020) and a poster award
-    from the Korean Society for Computational Science &amp; Engineering (2021).
-  </p>
-
-  <h2>Then</h2>
-
-  <p>
-    Quantitative research with real money. I built and ran my firm's first ML-based public mutual
-    fund — a tree-based fundamental model on a concentrated S&amp;P 500 universe, long-only and
-    unlevered — and the record is public: +53.1% cumulative against a +35.4% benchmark from September
-    2024 to August 2026, Jensen's alpha +6.9% per year at 0.77 beta, top-quartile peer rank. The problem
-    turned out to be the same one as before — small effects, mostly noise, and a failure mode that is
-    believing in one that was never there.
-  </p>
-
-  <p>
-    Then I automated the research itself: a multi-agent system that generates strategy hypotheses,
-    compiles them to code, backtests them, and evolves the composite signal — roughly a thousand ideas
-    a day. The interesting part was proving the loop actually helped. A blind controlled ablation
-    against the same base model without the loop moved the score from 3.6 to 6.9 out of 10
-    (permutation test, p = 0.004), and the resulting composite held out of sample at an information
-    ratio of 1.11.
-  </p>
-
-  <h2>Next</h2>
-
-  <p>
-    Once agents could write and run their own experiments, one thing followed:
-    <strong>any research process whose output is verifiable can be turned into a
-    loop.</strong> Alpha search qualifies. A hypothesis compiles to code, the code runs against fixed
-    history, and a number falls out that two people can reproduce — so there is something for a script
-    to check, which is the only precondition that matters.
-  </p>
-
-  <p>
-    So that is what JW Lab is: agentic research loops, unsupervised, with most of the engineering going
-    into making the loop's claims checkable rather than into the loop. The
-    <a href="./index.html#dispatches">notes here</a> are that second part.
-  </p>
-
-  <h2>Verified outputs</h2>
-
-  <p class="mono">
-    <a href="https://ico1036.github.io/jiwoong-resume/" rel="noopener">Résumé ↗</a><br>
-    <a href="https://doi.org/10.1103/cm24-665b" rel="noopener">Physical Review D 112, 012009 (2025) &mdash; Observation of WZ&gamma; production ↗</a><br>
-    <a href="https://doi.org/10.1038/s41586-026-10168-5" rel="noopener">Nature 652, 321–327 (2026) &mdash; CMS W boson mass ↗</a><br>
-    <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2438/1/012103" rel="noopener">ACAT 2021 &mdash; Multi-Jet Event Classification with CNN at Large Scale ↗</a><br>
-    <a href="https://doi.org/10.15302/frontphys.2025.035301" rel="noopener">Frontiers of Physics 20(3), 035301 (2025) &mdash; independent review citing the results above ↗</a><br>
-    <a href="https://github.com/ico1036/ServiceWork" rel="noopener">ServiceWork &mdash; CMS reconstruction CPU/memory monitoring in Python ↗</a><br>
-    <a href="./index.html#evidence">JW Lab &mdash; verified track record, with sources</a><br>
-    <a href="https://github.com/ico1036" rel="noopener">GitHub ↗</a>
-  </p>
-
-  <p class="post-nav">
-    <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a> ·
-    <a href="https://github.com/ico1036" rel="noopener">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" rel="noopener">LinkedIn</a> ·
-    <a href="https://ico1036.github.io/jiwoong-resume/" rel="noopener">Résumé</a>
-  </p>
-
-</article>
-
-<footer class="site">
-  <div>
-    JW Lab · Daegu, Republic of Korea ·
-    <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a> ·
-    <a href="https://github.com/ico1036" rel="noopener">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" rel="noopener">LinkedIn</a>
-  </div>
-</footer>
-
-</div>
-
-<script src="reading.js"></script></body>
+    certain you had not manufactured it. The work led to my first-author ACAT paper.</p>
+<p>I later built the stock-selection model used by a Korean public equity fund. My work covered signal generation, portfolio construction, execution support and model monitoring. At AlphaBridge, I led quantitative research and helped automate the testing of new strategies.</p>
+<p>I received a Korean Physical Society presentation award in 2020 and a Korean Society for Computational Science and Engineering poster award in 2021.</p></div></details>
+ <details id="publications"><summary>Selected publications</summary><div class="fold"><ul class="record">
+<li><small>First author · ACAT 2021 proceedings · J. Phys. Conf. Ser. 2438, 012103 (2023)</small>
+<a href="https://doi.org/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">Multi-Jet Event classification with Convolutional neural network at Large Scale ↗</a>
+<p>On simulated events, the CNN achieved 1.85 times the signal efficiency and 1.2 times the expected significance of the cut-based method. Training scaled to 1,024 KISTI nodes.</p></li>
+<li><small>CMS Collaboration · Co-author · Phys. Rev. D 112, 012009 (2025)</small>
+<a href="https://doi.org/10.1103/cm24-665b" target="_blank" rel="noopener">Observation of WZγ production and constraints on new physics scenarios in proton-proton collisions at √s = 13 TeV ↗</a>
+<p>I contributed to the analysis with Peking University collaborators. CMS observed a signal of 5.4 standard deviations, with 3.8 expected.</p></li>
+<li><small>CMS Collaboration · Co-author · Nature 652, 321–327 (2026)</small>
+<a href="https://doi.org/10.1038/s41586-026-10168-5" target="_blank" rel="noopener">High-precision measurement of the W boson mass with the CMS experiment ↗</a></li>
+</ul></div></details>
+ <details id="sources"><summary>External review &amp; software</summary><div class="fold"><ul class="record">
+<li><small>External review · Kheddar et al. · Frontiers of Physics (2025)</small>
+<a href="https://doi.org/10.15302/frontphys.2025.035301" target="_blank" rel="noopener">Image and point-cloud classification for jet analysis in high-energy physics: A survey ↗</a>
+<p>The authors discuss the ACAT paper’s efficiency comparison and its scaling to 1,024 nodes.</p></li>
+<li><small>Research software · CMS</small>
+<a href="https://github.com/ico1036/ServiceWork" target="_blank" rel="noopener">ServiceWork · Reconstruction monitoring tools ↗</a></li></ul></div></details>
+ <details id="research"><summary>About JW Lab</summary><div class="fold"><p class="hero-manifesto">
+        JW Lab is an independent research laboratory building <strong>autonomous multi-agent systems
+        that automate research itself</strong> — a harness that proposes hypotheses, compiles them to
+        runnable code, grades them against held-out reality, and feeds every outcome back into the next
+        cycle. One problem sits under all of it: how to make a machine's research claims checkable by
+        someone who did not write them.
+      </p><p>Founded in 2026 in Daegu, Republic of Korea, JW Lab brings this approach to agent search, on-device knowledge, quantitative research and AI recommendation audits for brands.</p><a data-page href="./" >Explore the four pillars →</a></div></details>
+</section>
+</main>
+<script src="manifold.js?v=p4"></script>
+<script src="optics.js"></script>
+<script src="figures.js?v=p4"></script>
+<script src="experience.js?v=p4"></script>
+</body>
 </html>
-

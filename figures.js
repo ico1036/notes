@@ -1,5 +1,9 @@
-
-(function() {
+window.runBlueprint=function(canvas){
+  if(!canvas)return
+  let next=0,shown=true,dead=false
+  function tick(fn){
+    if(!dead&&shown)next=requestAnimationFrame(fn)
+  }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   // Motion preference tracking (WCAG / Issue #2)
@@ -10,7 +14,7 @@
   let isFig1Visible = false, isFig2Visible = false, isFig3Visible = false;
   let fig1Running = false, fig2Running = false, fig3Running = false;
   const c1 = document.getElementById('canvas-fig1');
-  const ctx1 = c1.getContext('2d');
+  const ctx1 = c1?.getContext('2d');
   const trails = [];
   let agentX = 20, agentY = 60, agentAngle = 0.2;
 
@@ -42,7 +46,8 @@
     ctx1.setLineDash([]);
 
     if (!prefersReducedMotion && !staticOnly) {
-      if (trails.length < 70) trails.push({ x: agentX, y: agentY, alpha: 1.0 });
+      if (trails.length >= 70) trails.shift();
+      trails.push({ x: agentX, y: agentY, alpha: 1.0 });
       for (let i = trails.length - 1; i >= 0; i--) {
         const t = trails[i];
         t.alpha *= 0.955;
@@ -64,9 +69,9 @@
 
       agentX += Math.cos(agentAngle) * 1.5;
       agentY += Math.sin(agentAngle) * 1.5;
-      if (agentX > cssW + 10) agentX = -10;
+      if (agentX > cssW + 10) {agentX = -10; trails.length = 0;}
       const targetY = cssH * 0.42 + Math.sin(agentX * 0.04 + nowTime * 0.003) * 22;
-      agentAngle += (targetY - agentY) * 0.006;
+      agentAngle += (Math.atan2(targetY - agentY, 18) - agentAngle) * 0.12;
     } else {
       // Static representative path
       ctx1.beginPath();
@@ -99,7 +104,7 @@
 
     ctx1.restore();
     if (!prefersReducedMotion && !staticOnly && isFig1Visible) {
-      requestAnimationFrame(renderFig1);
+      tick(renderFig1);
     } else {
       fig1Running = false;
     }
@@ -109,14 +114,14 @@
   // 3. BLUEPRINT 2: JEVWIKI AIR-GAPPED GRAPH (for Decision AI)
   // ------------------------------------------------------------
   const c2 = document.getElementById('canvas-fig2');
-  const ctx2 = c2.getContext('2d');
+  const ctx2 = c2?.getContext('2d');
   const graphNodes = [
     { name: "Jevwiki Core", x: 0.5, y: 0.5, r: 8, color: "#dfac89" },
-    { name: "Local SLM", x: 0.22, y: 0.35, r: 5, color: "#ffffff" },
-    { name: "Ontology", x: 0.78, y: 0.35, r: 5, color: "#ffffff" },
-    { name: "Decision Gate", x: 0.8, y: 0.75, r: 5, color: "#a5b4fc" },
-    { name: "Fat Skill", x: 0.22, y: 0.75, r: 5, color: "#a5b4fc" },
-    { name: "AirGap 0$", x: 0.5, y: 0.82, r: 4, color: "#dfac89" }
+    { name: "Local AI", x: 0.22, y: 0.35, r: 5, color: "#ffffff" },
+    { name: "Concepts", x: 0.78, y: 0.35, r: 5, color: "#ffffff" },
+    { name: "Decision", x: 0.8, y: 0.75, r: 5, color: "#a5b4fc" },
+    { name: "Procedure", x: 0.22, y: 0.75, r: 5, color: "#a5b4fc" },
+    { name: "On device", x: 0.5, y: 0.82, r: 4, color: "#dfac89" }
   ];
 
   function renderFig2(time, staticOnly) {
@@ -181,7 +186,7 @@
 
     ctx2.restore();
     if (!prefersReducedMotion && !staticOnly && isFig2Visible) {
-      requestAnimationFrame(renderFig2);
+      tick(renderFig2);
     } else {
       fig2Running = false;
     }
@@ -191,7 +196,7 @@
   // 4. BLUEPRINT 3: QUANT SELF-IMPROVING ENGINE (for Quant)
   // ------------------------------------------------------------
   const c3 = document.getElementById('canvas-fig3');
-  const ctx3 = c3.getContext('2d');
+  const ctx3 = c3?.getContext('2d');
 
   function renderFig3(time, staticOnly) {
     if (!fig3Running && !prefersReducedMotion && !staticOnly) return;
@@ -220,17 +225,17 @@
     ctx3.font = '9px monospace';
     ctx3.fillStyle = '#f8fafc';
     ctx3.textAlign = 'center';
-    ctx3.fillText("Alpha Hyp", startX, gateY + 3);
+    ctx3.fillText("Idea", startX, gateY + 3);
 
     ctx3.strokeStyle = '#dfac89';
     ctx3.strokeRect(midX - 28, gateY - 14, 56, 28);
     ctx3.fillStyle = '#dfac89';
-    ctx3.fillText("Meta-Gate", midX, gateY + 3);
+    ctx3.fillText("Backtest", midX, gateY + 3);
 
     ctx3.strokeStyle = '#f1f5f9';
     ctx3.strokeRect(endX - 24, gateY - 14, 48, 28);
     ctx3.fillStyle = '#ffffff';
-    ctx3.fillText("Live Fund", endX, gateY + 3);
+    ctx3.fillText("Review", endX, gateY + 3);
 
     ctx3.strokeStyle = '#6e6e78';
     ctx3.beginPath();
@@ -270,96 +275,37 @@
 
     ctx3.font = '8.5px monospace';
     ctx3.fillStyle = '#cbd5e1'; /* high contrast & readable font size */
-    ctx3.fillText("Recursive Feedback Loop: Sharpe Re-Calibration", cssW * 0.5, cssH * 0.94);
+    ctx3.fillText("Revise the strategy", cssW * 0.5, cssH * 0.94);
 
     ctx3.restore();
     if (!prefersReducedMotion && !staticOnly && isFig3Visible) {
-      requestAnimationFrame(renderFig3);
+      tick(renderFig3);
     } else {
       fig3Running = false;
     }
   }
 
   // ------------------------------------------------------------
-  // 5. OBSERVER & ACCESSIBILITY ORCHESTRATION
-  // ------------------------------------------------------------
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.target === c1) {
-          isFig1Visible = entry.isIntersecting;
-          if (isFig1Visible && !fig1Running && !prefersReducedMotion) {
-            fig1Running = true;
-            requestAnimationFrame(renderFig1);
-          } else if (!isFig1Visible) {
-            fig1Running = false;
-          }
-        } else if (entry.target === c2) {
-          isFig2Visible = entry.isIntersecting;
-          if (isFig2Visible && !fig2Running && !prefersReducedMotion) {
-            fig2Running = true;
-            requestAnimationFrame(renderFig2);
-          } else if (!isFig2Visible) {
-            fig2Running = false;
-          }
-        } else if (entry.target === c3) {
-          isFig3Visible = entry.isIntersecting;
-          if (isFig3Visible && !fig3Running && !prefersReducedMotion) {
-            fig3Running = true;
-            requestAnimationFrame(renderFig3);
-          } else if (!isFig3Visible) {
-            fig3Running = false;
-          }
-        }
-      });
-    }, { rootMargin: '80px' });
-    if (c1) observer.observe(c1);
-    if (c2) observer.observe(c2);
-    if (c3) observer.observe(c3);
-  } else {
-    isFig1Visible = true; isFig2Visible = true; isFig3Visible = true;
-  }
 
-  function handleMotionChange(e) {
-    prefersReducedMotion = e.matches;
-    if (prefersReducedMotion) {
-      fig1Running = false;
-      fig2Running = false;
-      fig3Running = false;
-      renderFig1(0, true);
-      renderFig2(0, true);
-      renderFig3(0, true);
-    } else {
-
-      if (isFig1Visible && !fig1Running) {
-        fig1Running = true;
-        requestAnimationFrame(renderFig1);
-      }
-      if (isFig2Visible && !fig2Running) {
-        fig2Running = true;
-        requestAnimationFrame(renderFig2);
-      }
-      if (isFig3Visible && !fig3Running) {
-        fig3Running = true;
-        requestAnimationFrame(renderFig3);
-      }
-    }
+  const render=canvas===c1?renderFig1:canvas===c2?renderFig2:renderFig3
+  function start(){
+    cancelAnimationFrame(next)
+    if(dead||!shown)return
+    prefersReducedMotion=motionQuery.matches
+    isFig1Visible=fig1Running=canvas===c1
+    isFig2Visible=fig2Running=canvas===c2
+    isFig3Visible=fig3Running=canvas===c3
+    render(performance.now(),prefersReducedMotion)
   }
-
-  if (motionQuery.addEventListener) {
-    motionQuery.addEventListener('change', handleMotionChange);
-  } else if (motionQuery.addListener) {
-    motionQuery.addListener(handleMotionChange);
+  const observer=new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;start()})
+  observer.observe(canvas)
+  motionQuery.addEventListener('change',start)
+  window.addEventListener('resize',start)
+  return ()=>{
+    dead=true
+    observer.disconnect()
+    cancelAnimationFrame(next)
+    motionQuery.removeEventListener('change',start)
+    window.removeEventListener('resize',start)
   }
-
-  // Initial Boot
-  if (prefersReducedMotion) {
-    renderFig1(0, true);
-    renderFig2(0, true);
-    renderFig3(0, true);
-  } else {
-    if (isFig1Visible) { fig1Running = true; requestAnimationFrame(renderFig1); }
-    if (isFig2Visible) { fig2Running = true; requestAnimationFrame(renderFig2); }
-    if (isFig3Visible) { fig3Running = true; requestAnimationFrame(renderFig3); }
-  }
-})();
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brand GEO Audit · JW Lab</title>
+<meta name="description" content="구매 질문 12개로 ChatGPT의 브랜드 언급과 인용 출처를 확인합니다. 익명 진단 사례와 진행 절차를 볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brand GEO Audit · JW Lab">
+<meta property="og:description" content="구매 질문 12개로 ChatGPT의 브랜드 언급과 인용 출처를 확인합니다. 익명 진단 사례와 진행 절차를 볼 수 있습니다.">
+<meta property="og:url" content="https://ico1036.github.io/notes/geo.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/geo.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "JW Lab",
+  "alternateName": "제이더블유랩",
+  "url": "https://ico1036.github.io/notes/",
+  "description": "Independent research lab for autonomous multi-agent systems and recursive self-improvement, focused on research whose output is verifiable.",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "name": "Jiwoong Kim",
+    "honorificSuffix": "Ph.D.",
+    "jobTitle": "Founder & Principal Researcher",
+    "sameAs": [
+      "https://ico1036.github.io/jiwoong-resume/",
+      "https://github.com/ico1036",
+      "https://www.linkedin.com/in/jiwoong-kim-b9934417a"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI 추천 노출 진단 (GEO Audit)",
+  "alternateName": "AI Recommendation Visibility Audit",
+  "serviceType": "Generative engine optimization audit",
+  "url": "https://ico1036.github.io/notes/geo.html",
+  "areaServed": { "@type": "Country", "name": "South Korea" },
+  "description": "ChatGPT에 소비자의 구매 질문 12개를 문항마다 새 세션으로 던져, 브랜드가 답변에 몇 번 등장하는지·어떤 페이지가 인용되는지·사이트가 AI에게 어떻게 읽히는지를 실측하는 진단. 답변 원문과 인용 링크를 원본 로그로 보관한다.",
+  "provider": {
+    "@type": "ResearchOrganization",
+    "name": "JW Lab",
+    "alternateName": "제이더블유랩",
+    "url": "https://ico1036.github.io/notes/",
+    "email": "jkimak1124@gmail.com"
+  }
+}
+</script>
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="loop.svg">
+<link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="lab.css?v=p4">
+</head>
+<body class="inside">
+<header class="site-header" lang="en">
+  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="Lab" class="nav-links">
+    <a href="notes.html" data-page>Notes</a>
+    <a href="about.html" data-page>Founder</a>
+  </nav>
+    <div id="score">
+      <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
+      <button id="sound" type="button" aria-label="Play Holdout III" title="Play Holdout III">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12 8 19Z" fill="currentColor"/></svg>
+        <span id="track-title">Holdout III</span>
+        <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <label class="scrub" hidden>
+        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <span id="at">0:00</span>
+      </label>
+      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+    </div>
+</header>
+<div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
+<div class="art-controls" lang="en">
+      <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
+      <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+</div>
+<main id="content" tabindex="-1" data-view="inside">
+<nav class="crumb" aria-label="Pillars" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a> <a data-page href="agents.html">AI Research Agents →</a></nav>
+ <section class="geo-block p4" aria-labelledby="geo-title">
+ <div class="split">
+  <div class="copy"><p class="eyebrow" lang="en">Brand GEO Audit</p><h1 class="geo-headline" id="geo-title">AI가 우리 브랜드를 추천하는지 확인합니다</h1>
+  <a class="geo-cta" href="mailto:jkimak1124@gmail.com">진단 문의 →</a></div>
+  <p class="geo-lede">“지성 피부에 잘 맞고 백탁 없는 선크림 추천해 줘.” 이런 구매 질문에 ChatGPT가 어떤 브랜드를 추천하고 어느 페이지를 인용하는지 조사합니다. 경쟁사와 비교해 우리 브랜드가 빠지는 질문을 찾고, 공식몰에서 먼저 보완할 내용을 제안합니다.</p>
+ </div>
+ <details><summary>화장품 브랜드의 AI 추천 노출 사례</summary><div class="fold"><div class="geo-figures">
+
+        <article class="geo-card">
+          <div class="geo-card-label">Mentions // 언급된 문항</div>
+          <div class="geo-figure">0<small>/ 12</small></div>
+          <p class="geo-card-body">
+            국내 더마 코스메틱 <strong>A사</strong>(익명 표본)가 12개 구매 질문에서 호명된 횟수.
+            같은 질문·같은 시점에서 1위 브랜드는 4문항(<strong>33%</strong>)에 등장했습니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">Owned citations // 자사몰 인용</div>
+          <div class="geo-figure">0<small>/ 60</small></div>
+          <p class="geo-card-body">
+            AI가 근거로 붙인 링크 60건(중복 포함 · 고유 URL 57건 · 도메인 37종) 중 A사 공식몰 페이지.
+            경쟁 브랜드의 공식몰 제품 페이지는 12문항 중 <strong>10문항(83%)</strong>에서 인용됐습니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">Third-party sources // 제3자 자료</div>
+          <div class="geo-figure">11<small>/ 12</small></div>
+          <p class="geo-card-body">
+            미국피부과학회(AAD) 자료가 인용된 문항 수. AI는 브랜드 페이지보다 권위 자료와
+            쇼핑 플랫폼 랭킹, 비교 매거진 글로 답을 만듭니다.
+          </p>
+        </article>
+
+        <article class="geo-card">
+          <div class="geo-card-label">GEO score // 100점 만점</div>
+          <div class="geo-figure">0<small>/ 100</small></div>
+          <p class="geo-card-body">
+            언급률 · Top 3 진입 · 점유율(SoV) · 자사 인용 4개 지표의 가중 합산. 60점 이상이면
+            AI 답변에 안정적으로 호명되는 구간으로 봅니다. A사는 4개 지표 모두 0점이었습니다.
+          </p>
+        </article>
+
+      </div></div></details>
+ <details><summary>공식몰에서 발견한 문제</summary><div class="fold"><ol class="geo-list">
+            <li data-n="01">
+              <strong>llms.txt는 있지만 쇼핑몰 플랫폼 기본 템플릿입니다.</strong>
+              파일은 있는데 AI에게 브랜드를 설명하는 문장이 0줄이라, 만들어 둔 것이 일을 하지 못합니다.
+            </li>
+            <li data-n="02">
+              <strong>질문에 답하는 자사 콘텐츠가 0개입니다.</strong>
+              사이트맵 236개 URL 가운데 매거진·블로그성 0개, FAQ·고객지원 페이지는 확인되지 않았습니다.
+            </li>
+            <li data-n="03">
+              <strong>리뷰는 리뷰 앱 안에만 있습니다.</strong>
+              대표 제품 리뷰 81건. 같은 측정에서 AI가 인용한 경쟁사 제품 페이지는 539건·1,566건이었습니다.
+            </li>
+          </ol></div></details>
+ <details><summary>진단 진행 방식과 일정</summary><div class="fold"><ol class="geo-list">
+            <li data-n="01">
+              <strong>미니 진단 — 3문항, 무상.</strong>
+              지금 상태만 먼저 확인합니다. 2영업일.
+            </li>
+            <li data-n="02">
+              <strong>본 진단 — 12문항, 12쪽 진단서.</strong>
+              문항별 결과, AI가 인용한 출처, 경쟁 40곳 비교, 90일 실행 우선순위. 3영업일.
+            </li>
+            <li data-n="03">
+              <strong>4주 뒤 재측정.</strong>
+              같은 12문항·같은 조건으로 다시 재어 개선 폭을 숫자로 확인합니다.
+            </li>
+          </ol></div></details>
+ <details><summary>측정 조건과 연락처</summary><div class="fold"><div class="geo-contact">
+        <div>
+          <div class="geo-contact-title">AI 추천 진단서</div>
+          <p class="geo-contact-body">
+            구매 질문 12개를 각각 새 세션에서 묻고, 답변 전문과 인용 링크를 기록했습니다. 측정은 2026-12-10, ChatGPT 6 Pro(검색 사용, 1문항 = 1새 세션)에서 했습니다.
+            1회 측정이라 반복하면 ±1~2문항은 달라집니다 — 그래서 한 번의 등장 여부보다
+            어떤 구조가 반복적으로 불리는지를 봅니다. 브랜드명을 가린 익명 표본은 요청하시면 보내드립니다.
+          </p>
+          <dl class="geo-contact-meta">
+            <div>
+              <dt>Company</dt>
+              <dd>제이더블유랩 (JW Lab) · 대표 김지웅</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div></div></div></details>
+ </section>
+</main>
+<script src="manifold.js?v=p4"></script>
+<script src="optics.js"></script>
+<script src="figures.js?v=p4"></script>
+<script src="experience.js?v=p4"></script>
+</body>
+</html>
