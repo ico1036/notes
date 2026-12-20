@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Founder — Jiwoong Kim · JW Lab</title>
-<meta name="description" content="Jiwoong Kim, founder of JW Lab. Particle physics at CMS, quantitative research and autonomous agents. Selected publications and software.">
+<title>Jiwoong Kim, Ph.D. · JW Lab</title>
+<meta name="description" content="At CERN I worked on finding rare events in particle collisions. Later I built models to select stocks. The question that followed me into JW Lab was simple. How do I know I haven’t found a pattern just because I went looking for one?">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Founder — Jiwoong Kim · JW Lab">
-<meta property="og:description" content="Jiwoong Kim, founder of JW Lab. Particle physics at CMS, quantitative research and autonomous agents. Selected publications and software.">
+<meta property="og:title" content="Jiwoong Kim, Ph.D. · JW Lab">
+<meta property="og:description" content="At CERN I worked on finding rare events in particle collisions. Later I built models to select stocks. The question that followed me into JW Lab was simple. How do I know I haven’t found a pattern just because I went looking for one?">
 <meta property="og:url" content="https://ico1036.github.io/notes/about.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/about.html">
 <script type="application/ld+json">
@@ -36,14 +36,25 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=p4">
+<link rel="stylesheet" href="lab.css?v=world1">
 </head>
 <body class="inside">
-<header class="site-header" lang="en">
-  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-  <nav aria-label="Lab" class="nav-links">
-    <a href="notes.html" data-page>Notes</a>
-    <a href="about.html" data-page aria-current="page">Founder</a>
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="notes.html" data-page data-i="notes">Notes</a>
+    <a href="about.html" data-page aria-current="page" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
     <div id="score">
       <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
@@ -53,63 +64,33 @@
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <label class="scrub" hidden>
-        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <input id="position" data-aria="seek" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
         <span id="at">0:00</span>
       </label>
-      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+      <span id="player-error" data-i="error" role="status" hidden>Couldn’t load the track. Tap play to try again.</span>
     </div>
 </header>
 <div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
-<div class="art-controls" lang="en">
+<div class="art-controls">
       <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
 </div>
-<main id="content" tabindex="-1" data-view="inside">
-<nav class="crumb" aria-label="Page" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a></nav>
-<section class="founder">
- <p class="eyebrow">Founder</p>
- <h1>Jiwoong Kim, Ph.D.</h1>
- <p class="standfirst">
-    Founder and principal researcher of JW Lab — an independent research laboratory for autonomous
-    multi-agent systems and recursive self-improvement. Particle physics before that, then quantitative
-    AI research with live capital.
-  </p>
- <div class="profiles"><a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener">Résumé ↗</a> <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="mailto:jkimak1124@gmail.com">Email ↗</a></div>
- <details id="background"><summary>Career, education &amp; awards</summary><div class="fold"><p>
-    Ph.D. in particle physics, Kyungpook National University (conferred 23 February 2024, BK21-supported),
-    working on CERN LHC data and the
-    CMS detector. The job was to pull a signal out of data that is overwhelmingly noise, and to be
-    certain you had not manufactured it. The work led to my first-author ACAT paper.</p>
-<p>I later built the stock-selection model used by a Korean public equity fund. My work covered signal generation, portfolio construction, execution support and model monitoring. At AlphaBridge, I led quantitative research and helped automate the testing of new strategies.</p>
-<p>I received a Korean Physical Society presentation award in 2020 and a Korean Society for Computational Science and Engineering poster award in 2021.</p></div></details>
- <details id="publications"><summary>Selected publications</summary><div class="fold"><ul class="record">
-<li><small>First author · ACAT 2021 proceedings · J. Phys. Conf. Ser. 2438, 012103 (2023)</small>
-<a href="https://doi.org/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">Multi-Jet Event classification with Convolutional neural network at Large Scale ↗</a>
-<p>On simulated events, the CNN achieved 1.85 times the signal efficiency and 1.2 times the expected significance of the cut-based method. Training scaled to 1,024 KISTI nodes.</p></li>
-<li><small>CMS Collaboration · Co-author · Phys. Rev. D 112, 012009 (2025)</small>
-<a href="https://doi.org/10.1103/cm24-665b" target="_blank" rel="noopener">Observation of WZγ production and constraints on new physics scenarios in proton-proton collisions at √s = 13 TeV ↗</a>
-<p>I contributed to the analysis with Peking University collaborators. CMS observed a signal of 5.4 standard deviations, with 3.8 expected.</p></li>
-<li><small>CMS Collaboration · Co-author · Nature 652, 321–327 (2026)</small>
-<a href="https://doi.org/10.1038/s41586-026-10168-5" target="_blank" rel="noopener">High-precision measurement of the W boson mass with the CMS experiment ↗</a></li>
+<main id="content" tabindex="-1" data-head="person" data-desc="intro" data-view="inside">
+<nav class="crumb" data-aria="nav" aria-label="Explore"><a href="./" data-page class="back">← <span data-i="back">Home</span></a></nav>
+<section class="founder"><p data-i="about" class="eyebrow">Founder</p><h1 data-i="person">Jiwoong Kim, Ph.D.</h1><p data-i="intro" class="standfirst">At CERN I worked on finding rare events in particle collisions. Later I built models to select stocks. The question that followed me into JW Lab was simple. How do I know I haven’t found a pattern just because I went looking for one?</p><div class="profiles"><a href="https://ico1036.github.io/jiwoong-resume/" target="_blank" rel="noopener"><span data-i="resumeLink">Résumé</span> ↗</a> <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.linkedin.com/in/jiwoong-kim-b9934417a" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="mailto:jkimak1124@gmail.com"><span data-i="email">Email</span> ↗</a></div>
+ <details id="background"><summary data-i="career">Career, education and awards</summary><div class="fold"><p data-i="education">I earned my Ph.D. in particle physics at Kyungpook National University on February 23, 2024, with support from BK21. I studied data from the CMS detector at CERN’s Large Hadron Collider.</p><p data-i="job">At AlphaBridge I led quant research and built a stock selection model used by a Korean public equity fund. I worked on signals, portfolio construction, execution support and monitoring, and helped automate strategy tests.</p><p data-i="award">I received a presentation award from the Korean Physical Society in 2020 and a poster award from the Korean Society for Computational Science and Engineering in 2021.</p></div></details>
+<details id="publications"><summary data-i="papers">Selected publications</summary><div class="fold"><ul class="record"><li><small><span data-i="first">First author</span> · ACAT 2021 · J. Phys. Conf. Ser. 2438, 012103 (2023)</small><a lang="en" href="https://doi.org/10.1088/1742-6596/2438/1/012103" target="_blank" rel="noopener">Multi-Jet Event classification with Convolutional neural network at Large Scale ↗</a><p data-i="cnn">In simulations the neural network achieved 1.85 times the signal efficiency and 1.2 times the expected significance of the cut-based method. We scaled training to 1,024 nodes at KISTI.</p></li>
+<li><small><span data-i="co">Co-author</span> · CMS · Phys. Rev. D 112, 012009 (2025)</small><a lang="en" href="https://doi.org/10.1103/cm24-665b" target="_blank" rel="noopener">Observation of WZγ production and constraints on new physics scenarios in proton-proton collisions at √s = 13 TeV ↗</a><p data-i="cms">I worked on this analysis with colleagues at Peking University. CMS observed a significance of 5.4σ, compared with an expected 3.8σ.</p></li>
+<li><small><span data-i="co">Co-author</span> · CMS · Nature 652, 321–327 (2026)</small><a lang="en" href="https://doi.org/10.1038/s41586-026-10168-5" target="_blank" rel="noopener">High-precision measurement of the W boson mass with the CMS experiment ↗</a></li>
 </ul></div></details>
- <details id="sources"><summary>External review &amp; software</summary><div class="fold"><ul class="record">
-<li><small>External review · Kheddar et al. · Frontiers of Physics (2025)</small>
-<a href="https://doi.org/10.15302/frontphys.2025.035301" target="_blank" rel="noopener">Image and point-cloud classification for jet analysis in high-energy physics: A survey ↗</a>
-<p>The authors discuss the ACAT paper’s efficiency comparison and its scaling to 1,024 nodes.</p></li>
-<li><small>Research software · CMS</small>
-<a href="https://github.com/ico1036/ServiceWork" target="_blank" rel="noopener">ServiceWork · Reconstruction monitoring tools ↗</a></li></ul></div></details>
- <details id="research"><summary>About JW Lab</summary><div class="fold"><p class="hero-manifesto">
-        JW Lab is an independent research laboratory building <strong>autonomous multi-agent systems
-        that automate research itself</strong> — a harness that proposes hypotheses, compiles them to
-        runnable code, grades them against held-out reality, and feeds every outcome back into the next
-        cycle. One problem sits under all of it: how to make a machine's research claims checkable by
-        someone who did not write them.
-      </p><p>Founded in 2026 in Daegu, Republic of Korea, JW Lab brings this approach to agent search, on-device knowledge, quantitative research and AI recommendation audits for brands.</p><a data-page href="./" >Explore the four pillars →</a></div></details>
+<details id="sources"><summary data-i="references">External review and software</summary><div class="fold"><ul class="record"><li><small>Kheddar et al. · Frontiers of Physics (2025)</small><a lang="en" href="https://doi.org/10.15302/frontphys.2025.035301" target="_blank" rel="noopener">Image and point-cloud classification for jet analysis in high-energy physics: A survey ↗</a><p data-i="survey">This survey discusses our ACAT results on signal efficiency and training across 1,024 nodes.</p></li><li><a href="https://github.com/ico1036/ServiceWork" target="_blank" rel="noopener"><span data-i="software">ServiceWork · CMS reconstruction monitoring</span> ↗</a></li></ul></div></details>
+<details id="research"><summary data-i="aboutLab">About JW Lab</summary><div class="fold"><p data-i="purpose">I founded JW Lab in Daegu, South Korea, in 2026. I want someone who never wrote a line of our code to be able to check how an AI agent arrived at a result. That’s why we keep a record of the ideas that failed, too.</p><a href="./" data-page><span data-i="work">What we do</span> →</a></div></details>
 </section>
 </main>
-<script src="manifold.js?v=p4"></script>
+<script src="language.js?v=world1"></script>
+<script src="manifold.js?v=world1"></script>
 <script src="optics.js"></script>
-<script src="figures.js?v=p4"></script>
-<script src="experience.js?v=p4"></script>
+<script src="figures.js?v=world1"></script>
+<script src="experience.js?v=world1"></script>
 </body>
 </html>

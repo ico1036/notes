@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quant Backtesting · JW Lab</title>
-<meta name="description" content="We turn investment ideas into code and test them on historical market data. We then check whether each strategy still works on data the agents never saw during development.">
+<title>Quant Research · JW Lab</title>
+<meta name="description" content="An idea like “buy after a sharp drop” leaves a lot open. How big a drop? When do you buy? Our AI research engine turns a hypothesis into trading rules, then tests them against market history. We set aside a stretch of that history to see how the strategy holds up on data the model hasn’t seen.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quant Backtesting · JW Lab">
-<meta property="og:description" content="We turn investment ideas into code and test them on historical market data. We then check whether each strategy still works on data the agents never saw during development.">
+<meta property="og:title" content="Quant Research · JW Lab">
+<meta property="og:description" content="An idea like “buy after a sharp drop” leaves a lot open. How big a drop? When do you buy? Our AI research engine turns a hypothesis into trading rules, then tests them against market history. We set aside a stretch of that history to see how the strategy holds up on data the model hasn’t seen.">
 <meta property="og:url" content="https://ico1036.github.io/notes/quant.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/quant.html">
 <script type="application/ld+json">
@@ -36,14 +36,25 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=p4">
+<link rel="stylesheet" href="lab.css?v=world1">
 </head>
 <body class="inside">
-<header class="site-header" lang="en">
-  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-  <nav aria-label="Lab" class="nav-links">
-    <a href="notes.html" data-page>Notes</a>
-    <a href="about.html" data-page>Founder</a>
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="notes.html" data-page data-i="notes">Notes</a>
+    <a href="about.html" data-page data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
     <div id="score">
       <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
@@ -53,38 +64,45 @@
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <label class="scrub" hidden>
-        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <input id="position" data-aria="seek" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
         <span id="at">0:00</span>
       </label>
-      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+      <span id="player-error" data-i="error" role="status" hidden>Couldn’t load the track. Tap play to try again.</span>
     </div>
 </header>
 <div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
-<div class="art-controls" lang="en">
+<div class="art-controls">
       <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
 </div>
-<main id="content" tabindex="-1" data-view="inside">
-<nav class="crumb" aria-label="Pillars" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a> <a data-page href="geo.html">Brand GEO Audit →</a></nav>
- <section class="split p3">
-   <div class="copy"><p class="eyebrow">Quant Backtesting</p>
-    <h1>Testing investment strategies</h1>
-    <p class="track-desc">We turn investment ideas into code and test them on historical market data. We then check whether each strategy still works on data the agents never saw during development.</p>
-   </div>
-   <div class="blueprint-container">
-          <div class="blueprint-header">Strategy testing</div>
-          <canvas id="canvas-fig3" class="blueprint-canvas" aria-hidden="true"></canvas>
-          <div class="blueprint-footer">The results guide the next experiment.</div>
-        </div>
- </section>
- <details><summary>How we check a backtest</summary><div class="fold"><p>We change future prices and rerun the test. If an earlier trade changes, the code may have used information that was unavailable at the time. We investigate that result before comparing strategies.</p></div></details><details id="evidence"><summary>Does a research log improve strategy selection?</summary><div class="fold"><p>The model chose ten strategies from forty candidates. With a plan and a record of rejected ideas, it picked an average of <strong>2.4 more passing strategies out of ten</strong> than the same model with no documents. A paired sign-flip test across nine historical checkpoints gave <strong>p = 0.004</strong>.</p>
-<p>The two settings differed. The mean rose from 5.5 to 7.3 in the first and from 3.6 to 6.9 in the second. The nine checkpoints form a small sample. The three reported comparisons have no multiple-testing adjustment.</p>
-<a class="source" href="posts/fat-skill-thin-agents.html#does-the-resident-procedure-actually-do-anything">Read the experiment and its limits →</a></div></details>
- <section class="further"><h2>Related notes</h2><ul><li class="note"><div><a class="dispatch-title" href="./posts/deterministic-and-probabilistic.html">Deterministic and Probabilistic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/lookahead-and-path-dependency.html">Look-Ahead Bias and Path Dependency</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/overfit-and-dynamic.html">Overfit and Dynamic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li></ul></section>
+<main id="content" tabindex="-1" data-head="quant" data-desc="qLead" data-view="inside">
+<nav class="crumb" data-aria="nav" aria-label="Explore"><a href="./" data-page class="back">← <span data-i="back">Home</span></a><a href="decision-ai.html" data-page><span data-i="decision">Offline AI Search</span> →</a></nav>
+<section class="split p3">
+ <div class="copy">
+  <p data-i="quant" class="eyebrow">Quant Research</p>
+  <h1 data-i="qHead">Would this strategy have worked?</h1>
+  <p data-i="qLead">An idea like “buy after a sharp drop” leaves a lot open. How big a drop? When do you buy? Our AI research engine turns a hypothesis into trading rules, then tests them against market history. We set aside a stretch of that history to see how the strategy holds up on data the model hasn’t seen.</p>
+ </div>
+ <div class="blueprint-container">
+   <div class="blueprint-header"><span data-i="engine">AI research engine</span></div>
+   <canvas id="canvas-fig3" class="blueprint-canvas" aria-hidden="true"></canvas>
+   <div data-i="qCaption" class="blueprint-footer">Each backtest gives the agents a question to pursue next.</div>
+ </div>
+</section>
+<details id="engine"><summary data-i="qHow">How does the engine choose the next idea?</summary><div class="fold"><p data-i="qMethod">Agents share a record of what worked and what failed. A promising idea gets more attention for a while. If later tests stop supporting it, its influence fades. That leaves room to try something else.</p><a href="agents.html" data-page><span data-i="engineLink">See how the agents explore</span> →</a></div></details>
+<details><summary data-i="qChecks">Could the backtest see the future?</summary><div class="fold"><p data-i="qCheckText">We cut the last 60 trading days from the data and run the same code again. If the strategy now picks different stocks on an earlier date, we have to find out why before trusting the result.</p></div></details>
+<details id="evidence"><summary data-i="qLog">Did a record of failures help?</summary><div class="fold"><p data-i="qEvidence">We gave the same model 40 candidate strategies and asked it to pick 10. With a research plan and a log of rejected ideas, it picked an average of <strong>2.4 more strategies that passed</strong> than it did with no documents. The experiment measured how well the model chose strategies. It didn’t measure investment returns.</p><p data-i="qLimit">In one setting the average rose from 5.5 to 7.3, in the other from 3.6 to 6.9. The combined result comes from a paired sign-flip test across nine dates (p = 0.004). That’s a small sample. We reported three comparisons without adjusting for multiple tests.</p><a href="posts/fat-skill-thin-agents.html#does-the-resident-procedure-actually-do-anything"><span data-i="experiment">Read the experiment</span> →</a></div></details>
+<section class="further"><h2 data-i="related">Related notes</h2><ul>
+<li class="note"><div><a href="posts/fat-skill-thin-agents.html" class="dispatch-title" data-i="n2">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/lookahead-and-path-dependency.html" class="dispatch-title" data-i="n3">Look-Ahead Bias and Path Dependency</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/overfit-and-dynamic.html" class="dispatch-title" data-i="n4">Overfit and Dynamic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/deterministic-and-probabilistic.html" class="dispatch-title" data-i="n1">Deterministic and Probabilistic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+</ul></section>
 </main>
-<script src="manifold.js?v=p4"></script>
+<script src="language.js?v=world1"></script>
+<script src="manifold.js?v=world1"></script>
 <script src="optics.js"></script>
-<script src="figures.js?v=p4"></script>
-<script src="experience.js?v=p4"></script>
+<script src="figures.js?v=world1"></script>
+<script src="experience.js?v=world1"></script>
 </body>
 </html>

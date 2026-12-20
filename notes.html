@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research notes · JW Lab</title>
-<meta name="description" content="Five notes on agent design, decision systems and quantitative research.">
+<meta name="description" content="Five notes on building an AI system to test investment ideas.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research notes · JW Lab">
-<meta property="og:description" content="Five notes on agent design, decision systems and quantitative research.">
+<meta property="og:description" content="Five notes on building an AI system to test investment ideas.">
 <meta property="og:url" content="https://ico1036.github.io/notes/notes.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/notes.html">
 <script type="application/ld+json">
@@ -36,14 +36,25 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=p4">
+<link rel="stylesheet" href="lab.css?v=world1">
 </head>
 <body class="inside">
-<header class="site-header" lang="en">
-  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-  <nav aria-label="Lab" class="nav-links">
-    <a href="notes.html" data-page aria-current="page">Notes</a>
-    <a href="about.html" data-page>Founder</a>
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="notes.html" data-page aria-current="page" data-i="notes">Notes</a>
+    <a href="about.html" data-page data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
     <div id="score">
       <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
@@ -53,33 +64,31 @@
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <label class="scrub" hidden>
-        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <input id="position" data-aria="seek" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
         <span id="at">0:00</span>
       </label>
-      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+      <span id="player-error" data-i="error" role="status" hidden>Couldn’t load the track. Tap play to try again.</span>
     </div>
 </header>
 <div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
-<div class="art-controls" lang="en">
+<div class="art-controls">
       <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
 </div>
-<main id="content" tabindex="-1" data-view="inside">
-<nav class="crumb" aria-label="Page" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a></nav><section class="writing"><h1>Research notes</h1><ul><li class="note"><div><a class="dispatch-title" href="./posts/overfit-and-dynamic.html">Overfit and Dynamic</a><p class="dispatch-standfirst">
-          A search loop with a fixed score will fit a moving market given enough attempts. The defence I borrowed is stigmergy — a trail that evaporates. It works, and it contains the flaw the analogy itself predicts: the maze never changes shape.
-        </p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/fat-skill-thin-agents.html">Fat Skill, Thin Multi-Agents</a><p class="dispatch-standfirst">
-          Two thousand lines of resident procedure against eighty-five lines of orchestration, and an ablation showing the procedure is worth +2.4 on a ten-point judgment task.
-        </p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/abstraction-but-think-first.html">Abstraction Layer, but Think First</a><p class="dispatch-standfirst">
-          A search that records what failed learns nothing that transfers; it has to record why a kind of thing fails. Four tests that break a bad ontology — and what happens when you enforce them.
-        </p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/deterministic-and-probabilistic.html">Deterministic and Probabilistic</a><p class="dispatch-standfirst">
-          Which of a system's decisions are allowed to be a sample from a distribution? Zero of fifty-eight pipeline files call a model. What that leaves is a verifiable failure boundary.
-        </p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/lookahead-and-path-dependency.html">Look-Ahead Bias and Path Dependency</a><p class="dispatch-standfirst">
-          How do you test a program when you cannot state what its output should be? Asserting relations between runs rather than values from one: metamorphic testing against cheat programs.
-        </p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li></ul></section>
+<main id="content" tabindex="-1" data-head="researchNotes" data-desc="notesDesc" data-view="inside">
+<nav class="crumb" data-aria="nav" aria-label="Explore"><a href="./" data-page class="back">← <span data-i="back">Home</span></a></nav>
+<section class="writing"><h1 data-i="researchNotes">Research notes</h1><ul>
+<li class="note"><div><a href="posts/deterministic-and-probabilistic.html" class="dispatch-title" data-i="n1">Deterministic and Probabilistic</a><p data-i="s1" class="dispatch-standfirst">The model can come up with a new idea every time. I want the test to give me the same answer twice. A one-digit change showed me where that boundary broke down.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/fat-skill-thin-agents.html" class="dispatch-title" data-i="n2">Fat Skill, Thin Multi-Agents</a><p data-i="s2" class="dispatch-standfirst">I gave the same model the same 40 strategies, with and without a plan and a record of past failures. Which ten would it test?</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/overfit-and-dynamic.html" class="dispatch-title" data-i="n4">Overfit and Dynamic</a><p data-i="s4" class="dispatch-standfirst">A strategy can fit yesterday’s market a little too well. I borrowed an idea from slime moulds to help the search move on.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/abstraction-but-think-first.html" class="dispatch-title" data-i="n0">Abstraction Layer, but Think First</a><p data-i="s0" class="dispatch-standfirst">A model can always explain a failure after the fact. I asked it to predict what would happen in a case it hadn’t seen.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/lookahead-and-path-dependency.html" class="dispatch-title" data-i="n3">Look-Ahead Bias and Path Dependency</a><p data-i="s3" class="dispatch-standfirst">I can’t tell you the right portfolio for every date. I can tell you what should stay the same if I remove the last 60 days of data.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+</ul></section>
 </main>
-<script src="manifold.js?v=p4"></script>
+<script src="language.js?v=world1"></script>
+<script src="manifold.js?v=world1"></script>
 <script src="optics.js"></script>
-<script src="figures.js?v=p4"></script>
-<script src="experience.js?v=p4"></script>
+<script src="figures.js?v=world1"></script>
+<script src="experience.js?v=world1"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deterministic and Probabilistic</title>
 <meta name="description" content="Everything that can be a script should be a script. Zero of the fifty-eight files that run this research pipeline call a model — and the one gate that claims a judgment it does not make is the most instructive thing in the codebase.">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=world1">
 
 <link rel="icon" href="../loop.svg"><meta name="theme-color" content="#090a0d"></head>
 <body><div class="progress" aria-hidden="true"></div>
@@ -14,12 +14,22 @@
 
 <header class="site">
   <a class="site-name" href="../index.html">← JW Lab</a>
-  <a class="hdr-about" href="../about.html">About</a>
+  <a class="hdr-about" href="../about.html" data-i="about">Founder</a><label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
 </header>
 
-<article>
+<article data-paper="1" data-head="n1" data-desc="s1">
 
-  <nav class="rail" aria-label="contents"></nav>
+  <nav class="rail" data-aria="contents" aria-label="contents"></nav>
 
   <p class="post-date">2026-08-10 · Loop for Quant Research · 1</p>
   <h1>Deterministic and Probabilistic</h1>
@@ -431,7 +441,7 @@
 </article>
 
 <footer class="site">
-  <div><a href="../notes.html">← all notes</a></div>
+  <div><a href="../notes.html">← <span data-i="all">All notes</span></a></div>
   <div>
     <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a> ·
     <a href="https://github.com/ico1036" rel="noopener">GitHub</a> ·
@@ -441,7 +451,284 @@
 
 </div>
 
-<script src="../toc.js" defer></script>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 퀀트 연구 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>AI에게 맡길 일과 코드로 정할 일</h1><p class="standfirst">가설은 매번 달라도 괜찮지만 같은 실험의 판정은 같아야 합니다. 숫자 하나를 바꿔 보니 그 경계에 숨어 있던 문제가 드러났습니다.</p>
+<h2 id="the-loop">한 번의 실험에서 일어나는 일</h2>
+<p>주가에 대한 가설을 말로 쓰고 코드로 옮긴다. 과거 16년을 다시 돌려 점수를 매긴 뒤, 결과를 남길지 정하고 배운 점을 적는다. 자리를 지키고 있을 필요는 없었다. 한 번의 연구에서 이 과정을 1,203번 반복했다.</p>
+<p>앞 14년은 개선에 쓰고 마지막 2년은 따로 둔다. 두 기간 모두 벤치마크 대비 초과수익을 그 변동성으로 나눈 정보비율(IR)을 구한다. 두 숫자를 보고 합격 여부를 정하는 건 코드다.</p>
+<h2 id="what-nondeterminism-costs-and-where">매번 달라져도 좋은 결정</h2>
+<p>제안자, 개발자, 검토자, 심사위원을 모두 에이전트로 만들면 시연은 멋지다. 그런데 실패를 재현하려 하면 전부 다른 답을 낸다. 한 군데만 바꿔도 나머지가 함께 움직이니 어디서 틀렸는지 알 길이 없다.</p>
+<blockquote>기준값, 재시도 횟수, 실행 순서, 형식 검사는 코드로 정한다. 가설과 구현, 해석과 직관은 모델에 맡긴다.</blockquote>
+<p>규칙을 쓸 수 있다면 이미 결정을 내린 셈이다. 반대 방향으로도 선을 넘을 수 있다. 판단이 필요한 곳까지 규칙으로 채우면 탐색이 굳어 버린다. 내가 직접 겪은 문제는 이쪽이었다.</p>
+<h2 id="where-the-model-is-exactly">모델이 끼어드는 세 지점</h2>
+<p>모델은 가설을 쓰고 전략 코드를 짜고 실험이 끝나면 왜 이런 결과가 나왔는지 설명한다. 실행과 연결을 맡은 디렉터리 두 곳에서 모델 호출, SDK, 하위 프로세스를 찾았다. 유일한 검색 결과는 설명문에 있었다.</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 438" role="img" aria-label="왼쪽은 모델, 오른쪽은 코드가 결정하는 일이다. 합격과 탈락은 모두 오른쪽에서 결정한다.">
+      <text x="197" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">표본 추출</text>
+      <text x="197" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">모델의 판단</text>
+      <text x="459" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">계산</text>
+      <text x="459" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">스크립트의 판정</text>
+      <rect x="74" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="336" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="86" y="74" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="92" font-size="14" fill="currentColor" text-anchor="middle">가설 제안</text>
+      <rect x="86" y="108" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="126" font-size="14" fill="currentColor" text-anchor="middle">전략 코드 작성</text>
+      <line x1="197" y1="100" x2="197" y2="108" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="142" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="160" font-size="14" fill="currentColor" text-anchor="middle">정적 검사</text>
+      <path d="M197 134 L197 138 L459 138 L459 142" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="176" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="194" font-size="14" fill="currentColor" text-anchor="middle">중복 검사</text>
+      <line x1="459" y1="168" x2="459" y2="176" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="210" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="228" font-size="14" fill="currentColor" text-anchor="middle">실행</text>
+      <line x1="459" y1="202" x2="459" y2="210" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="244" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="262" font-size="14" fill="currentColor" text-anchor="middle">통과 판정</text>
+      <line x1="459" y1="236" x2="459" y2="244" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="278" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="296" font-size="14" fill="currentColor" text-anchor="middle">무결성 검사</text>
+      <line x1="459" y1="270" x2="459" y2="278" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="312" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="330" font-size="14" fill="currentColor" text-anchor="middle">분석</text>
+      <line x1="459" y1="304" x2="459" y2="312" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="86" y="346" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="364" font-size="14" fill="currentColor" text-anchor="middle">결과의 원인 해석</text>
+      <path d="M459 338 L459 342 L197 342 L197 346" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <path d="M197 372 L197 398 L34 398 L34 87 L84 87" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55" stroke-dasharray="5 4"/>
+      <path d="M84 87 l-7 -4 l0 8 z" fill="currentColor" opacity=".55"/>
+      <text x="116" y="418" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">다음 실험</text>
+      </svg>
+    </div>
+    <figcaption>왼쪽은 모델, 오른쪽은 코드가 결정하는 일이다. 합격과 탈락은 모두 오른쪽에서 결정한다.</figcaption>
+  </figure>
+<div class="measured"><p>파이썬 파일 58개 중 모델을 부르는 파일은 0개였다. 모든 판정은 구문 트리와 집합의 겹침, 숫자 비교로 이뤄졌다.</p></div>
+<table>
+    <thead>
+      <tr><th>단계</th><th>판단할 질문</th><th>기준</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>정적 검사</td><td>코드 형식에 맞나? 미래를 참조하나?</td><td>구문 트리 검사와 9개 태그</td></tr>
+      <tr>
+        <td>중복 검사</td><td>이미 시도했나?</td><td>열 자카드 지수 ≥ 0.8이고 signal() 구문 트리가 동일</td></tr>
+      <tr>
+        <td>실행</td><td>실행되는가? 점수는?</td><td>하위 프로세스 상태</td></tr>
+      <tr>
+        <td>판정</td><td>보관할 만한가?</td><td>표본 내 IR &gt; 0.5 및 유보 구간 IR &gt; 0</td></tr>
+      <tr>
+        <td>무결성</td><td>정보가 새어 들어왔나?</td><td>다시 실행해 값 대조</td></tr>
+      <tr>
+        <td>분석</td><td>—</td>
+        <td>사실만 추출하고 판정은 보류</td></tr>
+    </tbody>
+  </table>
+<p>마지막 단계가 중요하다. 연도별 수익률과 요인 회귀, 보유 종목 통계, 기존 전략과의 상관을 계산한 뒤 멈춘다. 그 숫자에 의미를 부여하는 일은 모델에 남겨 뒀다.</p>
+<h2 id="the-agent-does-not-count">횟수는 누가 셀까?</h2>
+<p>실행 오류나 중복이면 세 번까지 시도한다. 횟수가 늘 때마다 디스크에 JSON으로 남긴다. 프로세스가 죽어도 횟수는 남는다. 세 번째 실패 뒤에는 별도 스크립트가 회고 자리에 표시를 남기고 실험을 포기한다.</p>
+<p>진행 여부도 모델의 보고 대신 일지에 새 줄이 생겼는지로 본다. 세 번 연속 그대로면 중단한다. 초기에는 정리 작업의 주기를 셸 변수로 셌는데 재시작할 때마다 0으로 돌아갔다. 279번 실험하는 동안 정리는 딱 두 번 돌았다. 오래된 기록을 읽어도 오류는 뜨지 않았다.</p>
+<h2 id="the-firewall">모델이 볼 수 있는 것</h2>
+<p>검증 구간 점수를 알려 주면 모델은 그 점수가 오르는 패턴을 배운다. 그래서 정해 둔 키와 이름이 _os로 끝나는 필드를 지워 표본 내 수치와 통과 여부만 건넨다.</p>
+<div class="caveat"><p>단, 원본은 디스크에 남는다. 열지 말라는 지시만 있고 파일 권한으로 막지는 않았다. 위반을 본 적도, 확인할 방법도 없다.</p></div>
+<h2 id="the-gate-that-lies">중복 검사에 속았다</h2>
+<p>입력 열이 80% 이상 겹치고 점수 함수의 구문 트리가 같으면 중복이다. 문서 세 곳에는 이 규칙이 매개변수만 바꾼 실험을 막는다고 적혀 있었다. 그런데 126일을 252일로 바꾸자 새 전략으로 통과했다. 구문 트리에 숫자 자체가 들어간다. 지역 변수 이름만 바꿔도 마찬가지였다.</p>
+<p>이 검사를 믿고 가설의 계보를 추적하는 분류기와 개선이 멎었을 때 개입하는 규칙까지 없앴다. 채택된 391건에서 분류기가 한 번도 작동하지 않았으니 실제 피해는 작았을 수 있다. 그래도 삭제의 근거는 틀렸다. 모델의 행동이 바뀌면 누가 알아챌까?</p>
+<h2 id="two-smaller-ones-for-calibration">작은 허점 두 가지</h2>
+<p>재시도 횟수는 파일 번호에 묶였다. 수정본을 새 번호로 쓰면 다시 첫 시도가 된다. 결국 일지가 늘지 않을 때 멈추는 장치만 남았다. 또 음수를 찾는 정규식은 평범한 .clip(-0.9, 0.9)도 공매도 신호로 오인했다. 이 사례에서 배운 교훈을 새 검사에만 적용하고 정작 옛 코드는 그대로 뒀다.</p>
+<h2 id="what-the-discipline-actually-buys">규칙을 쓴 뒤에 남는 일</h2>
+<p>“적당히 좋으면”을 코드에 쓰려면 숫자부터 정해야 한다. 기준이 분명하면 오류도 빨리 좁힐 수 있다. 그렇다고 같은 설명을 세 번 읽은 게 테스트는 아니다. 숫자 하나만 다른 파일 두 개를 돌려 보는 데 1분도 안 걸렸다. 아무도 해 보지 않았을 뿐이다.</p>
+<div class="post-nav">다음 글 · <a href="./fat-skill-thin-agents.html">에이전트를 늘리기 전에 남겨야 할 기록 →</a></div>
+</template>
+<template id="edition-ja">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · クオンツ研究 · 日本語編集版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>AIに任せること、コードで決めること</h1><p class="standfirst">仮説は毎回違ってもいい。でも同じ実験なら判定は同じであってほしい。数字を一つ変えたら、思わぬ落とし穴が見えました。</p>
+<h2 id="the-loop">一回の実験で何をするか</h2>
+<p>株価について仮説を言葉にし、コードに落とす。過去16年を再生し、採点して、残すかどうかを決め、学んだことを書く。人が立ち会わずに、ある研究ではこれを1,203回繰り返した。</p>
+<p>最初の14年で改良し、最後の2年は取っておく。どちらもベンチマークに対する超過収益をその変動率で割った情報比率（IR）を計算する。この二つの数値で合否を決めるのはコードだ。</p>
+<h2 id="what-nondeterminism-costs-and-where">毎回答えが変わっていい判断</h2>
+<p>提案も実装もレビューも審査もエージェントに任せると、デモは映える。ところが失敗を再現しようとすると、全員が違う答えを出す。一か所だけ直しても周りまで動くから、原因がわからない。</p>
+<blockquote>閾値、再試行の上限、実行順、形式の検査はコードに書く。仮説、実装、解釈、直感はモデルに任せる。</blockquote>
+<p>規則を書けるなら、判断はもう済んでいる。逆に、判断が要るところまで規則で埋めると探索が硬直する。私が実際につまずいたのはこちらだった。</p>
+<h2 id="where-the-model-is-exactly">モデルの出番は三か所</h2>
+<p>モデルは仮説と戦略コードを書き、最後に結果の理由を考える。実行を管理する二つのディレクトリでモデルの呼び出し、SDK、子プロセスを検索した。唯一のヒットは説明文の中だった。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 438" role="img" aria-label="左がモデル、右がスクリプトの担当。合否はすべて右側で決まる。">
+      <text x="197" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">サンプリング</text>
+      <text x="197" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">モデルが判断</text>
+      <text x="459" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">計算</text>
+      <text x="459" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">スクリプトが判定</text>
+      <rect x="74" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="336" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="86" y="74" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="92" font-size="14" fill="currentColor" text-anchor="middle">仮説を立てる</text>
+      <rect x="86" y="108" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="126" font-size="14" fill="currentColor" text-anchor="middle">戦略のコードを書く</text>
+      <line x1="197" y1="100" x2="197" y2="108" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="142" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="160" font-size="14" fill="currentColor" text-anchor="middle">静的検査</text>
+      <path d="M197 134 L197 138 L459 138 L459 142" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="176" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="194" font-size="14" fill="currentColor" text-anchor="middle">重複検査</text>
+      <line x1="459" y1="168" x2="459" y2="176" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="210" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="228" font-size="14" fill="currentColor" text-anchor="middle">実行</text>
+      <line x1="459" y1="202" x2="459" y2="210" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="244" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="262" font-size="14" fill="currentColor" text-anchor="middle">合否判定</text>
+      <line x1="459" y1="236" x2="459" y2="244" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="278" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="296" font-size="14" fill="currentColor" text-anchor="middle">整合性検査</text>
+      <line x1="459" y1="270" x2="459" y2="278" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="312" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="330" font-size="14" fill="currentColor" text-anchor="middle">分析</text>
+      <line x1="459" y1="304" x2="459" y2="312" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="86" y="346" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="364" font-size="14" fill="currentColor" text-anchor="middle">結果を解釈する</text>
+      <path d="M459 338 L459 342 L197 342 L197 346" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <path d="M197 372 L197 398 L34 398 L34 87 L84 87" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55" stroke-dasharray="5 4"/>
+      <path d="M84 87 l-7 -4 l0 8 z" fill="currentColor" opacity=".55"/>
+      <text x="116" y="418" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">次の試行</text>
+      </svg>
+    </div>
+    <figcaption>左がモデル、右がスクリプトの担当。合否はすべて右側で決まる。</figcaption>
+  </figure>
+<div class="measured"><p>Pythonファイル58本のうち、モデルを呼ぶものは0本。判定には構文木、集合の重なり、数値比較を使った。</p></div>
+<table>
+    <thead>
+      <tr><th>工程</th><th>問い</th><th>基準</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>静的検査</td><td>仕様に合うか。先読みしていないか</td><td>構文木と9種のタグ</td></tr>
+      <tr>
+        <td>重複</td><td>既に試したか</td><td>列のJaccard係数 ≥ 0.8 かつ signal() の構文木が一致</td></tr>
+      <tr>
+        <td>実行</td><td>動くか。得点はどうか</td><td>子プロセスの状態</td></tr>
+      <tr>
+        <td>合否</td><td>残す価値はあるか</td><td>標本内IR &gt; 0.5 かつ保留期間IR &gt; 0</td></tr>
+      <tr>
+        <td>整合性</td><td>情報漏洩はないか</td><td>再実行して値を照合</td></tr>
+      <tr>
+        <td>分析</td><td>—</td>
+        <td>事実を抽出し合否は決めない</td></tr>
+    </tbody>
+  </table>
+<p>最後が大事だ。年次収益、ファクター回帰、保有銘柄の統計、既存戦略との相関を計算したら止まる。その意味を考えるのはモデルの仕事だ。</p>
+<h2 id="the-agent-does-not-count">回数を数えるのは誰か</h2>
+<p>異常終了や重複なら上限は3回。回数が増えるたびにJSONでディスクに残す。プロセスが落ちても消えない。3回目の失敗後は別のスクリプトが記録に印を付けて次へ進む。</p>
+<p>進捗はログに行が増えたかで見る。3回連続で増えなければ止める。初期版では記録を整理する周期をシェル変数で数え、再起動のたびにゼロに戻った。279回の実験で整理されたのはたった2回。古い記録を読んでもエラーは出なかった。</p>
+<h2 id="the-firewall">モデルに見せる情報</h2>
+<p>保留期間の点数を見せれば、モデルはそれが上がる条件を学ぶ。そこで指定したキーと末尾が _os の項目を除き、標本内の数字と合否だけを渡す。</p>
+<div class="caveat"><p>ただし全記録はディスクにある。開かないよう指示しているだけで、権限では防いでいない。違反は把握していないし、検知する手段もない。</p></div>
+<h2 id="the-gate-that-lies">重複検査の見落とし</h2>
+<p>入力列が80%以上重なり、採点関数の構文木も同じなら重複だ。資料の三か所に、これでパラメータだけの変更を防げるとあった。ところが126日を252日に変えると新しい戦略として通った。構文木には数値そのものが入る。ローカル変数名を変えても同じだった。</p>
+<p>この検査を信じて、仮説の系譜を追う分類器と改良が頭打ちになったときの介入規則を削除した。採用391件で分類器が一度も働かなかったので、実害は小さかったかもしれない。それでも削除の根拠は誤りだ。モデルの振る舞いが変わったら誰が気づくのか。</p>
+<h2 id="two-smaller-ones-for-calibration">小さな穴がもう二つ</h2>
+<p>再試行回数のキーはファイル番号。改訂版に新しい番号を振れば1回目に戻る。頼れるのはログの停滞を検知する仕組みだけだった。また負数を拾う正規表現が .clip(-0.9, 0.9) まで空売りと誤認した。教訓は新しい検査に生かしたのに、古いコードはそのままだった。</p>
+<h2 id="what-the-discipline-actually-buys">規則を書いた後にすること</h2>
+<p>「そこそこ良い」をコードにするには数字を決める必要がある。基準が明確なら不具合も絞りやすい。だが同じ説明を三度読んでもテストにはならない。数字だけ違う二つのファイルを試すのに1分もかからなかった。誰も試していなかっただけだ。</p>
+<div class="post-nav">次のノート · <a href="./fat-skill-thin-agents.html">エージェントを増やす前に残すべき記録 →</a></div>
+</template>
+<template id="edition-zh">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 量化研究 · 中文编译版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>哪些交给 AI，哪些写进代码</h1><p class="standfirst">模型每次都可以提出新想法，但同一个实验应该得到相同的判定。改了一个数字，我就发现了这条边界上的漏洞。</p>
+<h2 id="the-loop">一次实验是怎样完成的</h2>
+<p>先用日常语言提出一个关于股价的假设，写成代码，回放 16 年的行情，打分，决定是否保留，再写下学到了什么。有一轮研究无人值守，整套流程跑了 1,203 次。</p>
+<p>前 14 年用于优化，最后 2 年留作检验。两个区间都计算信息比率（IR），也就是相对基准的超额收益除以超额收益的波动率。代码根据这两个数决定是否通过。</p>
+<h2 id="what-nondeterminism-costs-and-where">哪些判断可以每次都不同</h2>
+<p>提案、编程、复核、裁决都交给智能体，演示起来很漂亮。可一旦出了错，重跑时每一步都可能变。即便只改一处，也没法隔离问题。</p>
+<blockquote>阈值、重试次数、执行顺序和格式校验写进脚本。提出假设、编写策略和解释结果，留给模型。</blockquote>
+<p>能写清规则，就已经做出了决定。反过来，需要判断的地方也塞满规则，探索就会僵化。我自己栽在了后面这一种。</p>
+<h2 id="where-the-model-is-exactly">模型只在三处出场</h2>
+<p>模型写假设、写策略代码，最后解释结果。我在调度和适配两个目录里搜了模型调用、SDK 和子进程，唯一命中的是一段说明文字。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 438" role="img" aria-label="左边由模型判断，右边由脚本计算。所有通过或淘汰的决定都在右边。">
+      <text x="197" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">采样</text>
+      <text x="197" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">模型判断</text>
+      <text x="459" y="34" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">计算</text>
+      <text x="459" y="54" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">脚本判定</text>
+      <rect x="74" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="336" y="66" width="246" height="312" fill="currentColor" opacity=".05"/>
+      <rect x="86" y="74" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="92" font-size="14" fill="currentColor" text-anchor="middle">提出假设</text>
+      <rect x="86" y="108" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="126" font-size="14" fill="currentColor" text-anchor="middle">编写策略代码</text>
+      <line x1="197" y1="100" x2="197" y2="108" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="142" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="160" font-size="14" fill="currentColor" text-anchor="middle">静态检查</text>
+      <path d="M197 134 L197 138 L459 138 L459 142" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="176" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="194" font-size="14" fill="currentColor" text-anchor="middle">查重</text>
+      <line x1="459" y1="168" x2="459" y2="176" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="210" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="228" font-size="14" fill="currentColor" text-anchor="middle">执行</text>
+      <line x1="459" y1="202" x2="459" y2="210" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="244" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="262" font-size="14" fill="currentColor" text-anchor="middle">判定</text>
+      <line x1="459" y1="236" x2="459" y2="244" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="278" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="296" font-size="14" fill="currentColor" text-anchor="middle">完整性检查</text>
+      <line x1="459" y1="270" x2="459" y2="278" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="348" y="312" width="222" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="459" y="330" font-size="14" fill="currentColor" text-anchor="middle">分析</text>
+      <line x1="459" y1="304" x2="459" y2="312" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <rect x="86" y="346" width="222" height="26" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.4"/>
+      <text x="197" y="364" font-size="14" fill="currentColor" text-anchor="middle">解释结果</text>
+      <path d="M459 338 L459 342 L197 342 L197 346" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <path d="M197 372 L197 398 L34 398 L34 87 L84 87" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55" stroke-dasharray="5 4"/>
+      <path d="M84 87 l-7 -4 l0 8 z" fill="currentColor" opacity=".55"/>
+      <text x="116" y="418" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">下一轮</text>
+      </svg>
+    </div>
+    <figcaption>左边由模型判断，右边由脚本计算。所有通过或淘汰的决定都在右边。</figcaption>
+  </figure>
+<div class="measured"><p>58 个 Python 文件中，调用模型的有 0 个。判定只用语法树、集合重合度和数值比较。</p></div>
+<table>
+    <thead>
+      <tr><th>阶段</th><th>问题</th><th>依据</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>静态检查</td><td>符合约定吗？有没有用到未来信息？</td><td>语法树和九种标签</td></tr>
+      <tr>
+        <td>查重</td><td>做过了吗？</td><td>列的 Jaccard 系数 ≥ 0.8 且 signal() 的语法树相同</td></tr>
+      <tr>
+        <td>执行</td><td>能运行吗？得分如何？</td><td>子进程状态</td></tr>
+      <tr>
+        <td>判定</td><td>值得保留吗？</td><td>样本内 IR &gt; 0.5 且留出期 IR &gt; 0</td></tr>
+      <tr>
+        <td>完整性</td><td>有信息泄漏吗？</td><td>重跑后逐值比较</td></tr>
+      <tr>
+        <td>分析</td><td>—</td>
+        <td>只提取事实，不作判定</td></tr>
+    </tbody>
+  </table>
+<p>最后一行很关键。脚本算出年度收益、因子回归、持仓统计和与已有策略的相关性，就停下。数字意味着什么，留给模型解释。</p>
+<h2 id="the-agent-does-not-count">谁负责计数</h2>
+<p>崩溃或重复时，最多尝试三次。每次计数都写入磁盘上的 JSON 文件，进程中断也不会丢。第三次失败，另一个脚本补上占位记录，放弃这次实验。</p>
+<p>进度看日志有没有新增一行，连续三轮没有就停。早期我用 shell 变量记录整理周期，一重启便归零。跑了 279 次实验，只整理了两次。模型一直读着过期的记录，系统却没报错。</p>
+<h2 id="the-firewall">模型能看到什么</h2>
+<p>模型看得到留出期分数，就会学着提高它。我们删除预先指定的字段和所有以 _os 结尾的键，只给模型样本内数据和是否通过的标记。</p>
+<div class="caveat"><p>但完整记录仍在磁盘上。约束靠指令，没用文件权限隔离。我没发现违规，也没有检测违规的手段。</p></div>
+<h2 id="the-gate-that-lies">查重规则骗过了我</h2>
+<p>输入列重合至少 80%，且打分函数的语法树相同，就判重复。三处文档都说这能拦住只调参数的试验。可我把 126 天改成 252 天，它竟当作新策略放行了。语法树里包含数字本身，改一个局部变量名也能过关。</p>
+<p>因为相信它，我们删掉了追踪假设来源的分类器和改进停滞时的干预规则。391 次被接受的实验中分类器一次也没触发，实际损失或许很小。不过删除的依据错了。哪天模型换了做法，谁会发现？</p>
+<h2 id="two-smaller-ones-for-calibration">还有两个小漏洞</h2>
+<p>重试次数按文件编号算，修改后另存新编号就又是第一次。最后只能靠日志停滞检查兜底。另一个正则表达式把普通的 .clip(-0.9, 0.9) 也当成了做空。我们把教训写进新检查，却没回头修旧代码。</p>
+<h2 id="what-the-discipline-actually-buys">写完规则还要做什么</h2>
+<p>把“足够好”写进代码，先要定下一个数。标准清楚，出错也好定位。不过看三遍相同的说明也算不上测试。跑两个只差一个数字的文件，连一分钟都不用。只是此前没人试过。</p>
+<div class="post-nav">下一篇 · <a href="./fat-skill-thin-agents.html">增加智能体之前，先想好要留下什么记录 →</a></div>
+</template>
+<script src="../language.js?v=world1"></script>
+<script src="../toc.js?v=world1" defer></script>
 <script src="../reading.js"></script></body>
 </html>
 

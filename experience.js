@@ -1,5 +1,6 @@
 (()=>{
 'use strict'
+const tr=LabLang.get
 const $=id=>document.getElementById(id),root=document.body,art=$('art')
 let field=$('field'),ctx
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse), (max-width: 830px)').matches
@@ -25,7 +26,7 @@ const pulses=[],touch=new Map()
 const playPath='M8 5L19 12 8 19Z', pausePath='M9 6v12M15 6v12'
 function button(id,active,action){
  const item=$(id),path=item.querySelector('path')
- item.ariaLabel=(active?'Pause ':'Resume ')+action
+ item.ariaLabel=tr(id==='pause'?(active?'motionOff':'motionOn'):(active?'pause':'resume'))
  item.title=item.ariaLabel
  path.setAttribute('d',active?pausePath:playPath)
  path.setAttribute('fill',active?'none':'currentColor')
@@ -60,16 +61,16 @@ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function showPosition(t){
  $('at').textContent=clock(t)
  position.style.setProperty('--played',limit(t/3,0,100)+'%')
- position.setAttribute('aria-valuetext',clock(t)+' of 5:00')
+ position.setAttribute('aria-valuetext',clock(t)+' / 5:00')
  if(!scrubbing)position.value=t
 }
 function playbackState(){
  const on=!music.paused&&!music.ended
  button('sound',on,'Holdout III')
- if(!on&&!started)sound.title=sound.ariaLabel='Play Holdout III'
- if(music.ended)sound.title=sound.ariaLabel='Replay Holdout III'
+ if(!on&&!started)sound.title=sound.ariaLabel=tr('play')
+ if(music.ended)sound.title=sound.ariaLabel=tr('replay')
  $('score').classList.toggle('listening',on&&!buffering)
- $('track-title').textContent=buffering&&on?'Loading…':'Holdout III'
+ $('track-title').textContent=buffering&&on?tr('loading'):'Holdout III'
  scrub.hidden=!started||music.ended||!!music.error
  if(!scrubbing)showPosition(music.currentTime)
 }
@@ -132,7 +133,7 @@ function expand(on){
  cinema=on;dirty=true;
  root.classList.toggle('immersive',on)
  $('expand').setAttribute('aria-pressed',String(on))
- $('expand').title=$('expand').ariaLabel=on?'Exit immersive view':'Immersive view'
+ $('expand').title=$('expand').ariaLabel=tr(on?'exit':'full')
  $('expand').querySelector('path').setAttribute('d',on?'M3 8h5V3m8 0v5h5m0 8h-5v5M8 21v-5H3':'M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5')
  $('content').inert=on
  if(on){
@@ -147,7 +148,7 @@ $('expand').onclick=()=>expand(!cinema)
 document.addEventListener('fullscreenchange',()=>{if(cinema&&!document.fullscreenElement)expand(false)})
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(cinema)expand(false)}
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,button,a'))return
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,button,a,select'))return
  if(e.key.toLowerCase()==='f'&&visible)expand(!cinema)
  if(e.code==='Space'&&cinema){e.preventDefault();setMotion(!anim)}
 })
@@ -211,6 +212,7 @@ function reveal(hash){
 }
 function activate(page,hash,focus){
  const main=page.main
+ LabLang.apply()
  visible=main.dataset.view==='home'
  root.classList.toggle('home',visible)
  root.classList.toggle('inside',!visible)
@@ -229,7 +231,7 @@ function activate(page,hash,focus){
  }
 }
 async function visit(href,push=true){
- const url=new URL(href,location.href)
+ const url=new URL(LabLang.point(href),location.href)
  const id=++request
  controller?.abort()
  controller=new AbortController()
@@ -274,12 +276,16 @@ document.addEventListener('click',e=>{
 function resolveAddress(){
  const key=location.hash.slice(1)
  if((location.pathname===homePath||location.pathname===homePath+'index.html')&&Object.hasOwn(legacy,key)){
-  history.replaceState(null,'',legacy[key])
+  history.replaceState(null,'',LabLang.point(legacy[key]))
  }
  return location.href
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
-window.addEventListener('popstate',()=>visit(resolveAddress(),false))
+window.addEventListener('popstate',()=>{
+ const target=LabLang.point(resolveAddress())
+ history.replaceState(history.state,'',target)
+ visit(target,false)
+})
 window.addEventListener('hashchange',()=>{
  if(root.classList.contains('home')&&Object.hasOwn(legacy,location.hash.slice(1)))visit(resolveAddress(),false)
 })
@@ -331,6 +337,14 @@ function frame(now){
    quality*=.79;level=Math.max(.34,level*.79);slow=0;resize()
  }
 }
+document.addEventListener('lab-language',()=>{
+ setMotionIcon()
+ playbackState()
+ $('expand').title=$('expand').ariaLabel=tr(cinema?'exit':'full')
+ stopChart?.()
+ stopChart=window.runBlueprint?.(document.querySelector('.blueprint-canvas'))
+})
+$('expand').title=$('expand').ariaLabel=tr('full')
 const entry=location.href
 if(resolveAddress()!==entry)visit(location.href,false)
 else activate(first,location.hash,false)

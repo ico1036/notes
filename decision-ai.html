@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Offline AI Search · JW Lab</title>
-<meta name="description" content="Jevwiki links related notes on your device. When you revisit a decision, you can find the ideas and earlier findings behind it, even when you’re offline.">
+<meta name="description" content="You remember the decision, but the reasoning is scattered across old notes. Jevwiki connects those notes on your device so you can retrace your thinking, even offline.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Offline AI Search · JW Lab">
-<meta property="og:description" content="Jevwiki links related notes on your device. When you revisit a decision, you can find the ideas and earlier findings behind it, even when you’re offline.">
+<meta property="og:description" content="You remember the decision, but the reasoning is scattered across old notes. Jevwiki connects those notes on your device so you can retrace your thinking, even offline.">
 <meta property="og:url" content="https://ico1036.github.io/notes/decision-ai.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/decision-ai.html">
 <script type="application/ld+json">
@@ -36,14 +36,25 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=p4">
+<link rel="stylesheet" href="lab.css?v=world1">
 </head>
 <body class="inside">
-<header class="site-header" lang="en">
-  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-  <nav aria-label="Lab" class="nav-links">
-    <a href="notes.html" data-page>Notes</a>
-    <a href="about.html" data-page>Founder</a>
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="notes.html" data-page data-i="notes">Notes</a>
+    <a href="about.html" data-page data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
     <div id="score">
       <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
@@ -53,36 +64,41 @@
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <label class="scrub" hidden>
-        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <input id="position" data-aria="seek" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
         <span id="at">0:00</span>
       </label>
-      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+      <span id="player-error" data-i="error" role="status" hidden>Couldn’t load the track. Tap play to try again.</span>
     </div>
 </header>
 <div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
-<div class="art-controls" lang="en">
+<div class="art-controls">
       <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
 </div>
-<main id="content" tabindex="-1" data-view="inside">
-<nav class="crumb" aria-label="Pillars" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a> <a data-page href="quant.html">Quant Backtesting →</a></nav>
- <section class="split p2">
-   <div class="copy"><p class="eyebrow">Offline AI Search</p>
-    <h1>Finding connections in your notes</h1>
-    <p class="track-desc">Jevwiki links related notes on your device. When you revisit a decision, you can find the ideas and earlier findings behind it, even when you’re offline.</p>
-   </div>
-   <div class="blueprint-container">
-          <div class="blueprint-header">Jevwiki</div>
-          <canvas id="canvas-fig2" class="blueprint-canvas" aria-hidden="true"></canvas>
-          <div class="blueprint-footer">A local model connects notes through shared concepts.</div>
-        </div>
- </section>
- <details><summary>How Jevwiki connects your notes</summary><div class="fold"><p>A local language model identifies related concepts across your notes and connects them in a knowledge graph. The graph changes with your material. Processing stays on your device.</p></div></details>
- <section class="further"><h2>Related notes</h2><ul><li class="note"><div><a class="dispatch-title" href="./posts/abstraction-but-think-first.html">Abstraction Layer, but Think First</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/fat-skill-thin-agents.html">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li></ul></section>
+<main id="content" tabindex="-1" data-head="decision" data-desc="dLead" data-view="inside">
+<nav class="crumb" data-aria="nav" aria-label="Explore"><a href="./" data-page class="back">← <span data-i="back">Home</span></a><a href="geo.html" data-page><span data-i="geo">Brand GEO Audit</span> →</a></nav>
+<section class="split p2">
+ <div class="copy">
+  <p data-i="decision" class="eyebrow">Offline AI Search</p>
+  <h1 data-i="dHead">Why did I decide that?</h1>
+  <p data-i="dLead">You remember the decision, but the reasoning is scattered across old notes. Jevwiki connects those notes on your device so you can retrace your thinking, even offline.</p>
+ </div>
+ <div class="blueprint-container">
+   <div class="blueprint-header">Jevwiki</div>
+   <canvas id="canvas-fig2" class="blueprint-canvas" aria-hidden="true"></canvas>
+   <div data-i="dCaption" class="blueprint-footer">A shared idea can connect notes written months apart.</div>
+ </div>
+</section>
+<details><summary data-i="dHow">Where do my notes go?</summary><div class="fold"><p data-i="dText">A language model on your device looks for ideas that appear across different notes. It links them in a knowledge graph that changes as you write. The search works without sending your notes to a cloud API.</p></div></details>
+<section class="further"><h2 data-i="related">Related notes</h2><ul>
+<li class="note"><div><a href="posts/abstraction-but-think-first.html" class="dispatch-title" data-i="n0">Abstraction Layer, but Think First</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/fat-skill-thin-agents.html" class="dispatch-title" data-i="n2">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+</ul></section>
 </main>
-<script src="manifold.js?v=p4"></script>
+<script src="language.js?v=world1"></script>
+<script src="manifold.js?v=world1"></script>
 <script src="optics.js"></script>
-<script src="figures.js?v=p4"></script>
-<script src="experience.js?v=p4"></script>
+<script src="figures.js?v=world1"></script>
+<script src="experience.js?v=world1"></script>
 </body>
 </html>

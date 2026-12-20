@@ -116,12 +116,12 @@ window.runBlueprint=function(canvas){
   const c2 = document.getElementById('canvas-fig2');
   const ctx2 = c2?.getContext('2d');
   const graphNodes = [
-    { name: "Jevwiki Core", x: 0.5, y: 0.5, r: 8, color: "#dfac89" },
-    { name: "Local AI", x: 0.22, y: 0.35, r: 5, color: "#ffffff" },
-    { name: "Concepts", x: 0.78, y: 0.35, r: 5, color: "#ffffff" },
-    { name: "Decision", x: 0.8, y: 0.75, r: 5, color: "#a5b4fc" },
-    { name: "Procedure", x: 0.22, y: 0.75, r: 5, color: "#a5b4fc" },
-    { name: "On device", x: 0.5, y: 0.82, r: 4, color: "#dfac89" }
+    { name: "Jevwiki", x: 0.5, y: 0.5, r: 8, color: "#dfac89" },
+    { name: LabLang.get("local"), x: 0.22, y: 0.35, r: 5, color: "#ffffff" },
+    { name: LabLang.get("concept"), x: 0.78, y: 0.35, r: 5, color: "#ffffff" },
+    { name: LabLang.get("decide"), x: 0.8, y: 0.75, r: 5, color: "#a5b4fc" },
+    { name: LabLang.get("memo"), x: 0.22, y: 0.75, r: 5, color: "#a5b4fc" },
+    { name: LabLang.get("device"), x: 0.5, y: 0.82, r: 4, color: "#dfac89" }
   ];
 
   function renderFig2(time, staticOnly) {
@@ -225,17 +225,17 @@ window.runBlueprint=function(canvas){
     ctx3.font = '9px monospace';
     ctx3.fillStyle = '#f8fafc';
     ctx3.textAlign = 'center';
-    ctx3.fillText("Idea", startX, gateY + 3);
+    ctx3.fillText(LabLang.get("idea"), startX, gateY + 3);
 
     ctx3.strokeStyle = '#dfac89';
     ctx3.strokeRect(midX - 28, gateY - 14, 56, 28);
     ctx3.fillStyle = '#dfac89';
-    ctx3.fillText("Backtest", midX, gateY + 3);
+    ctx3.fillText(LabLang.get("test"), midX, gateY + 3);
 
     ctx3.strokeStyle = '#f1f5f9';
     ctx3.strokeRect(endX - 24, gateY - 14, 48, 28);
     ctx3.fillStyle = '#ffffff';
-    ctx3.fillText("Review", endX, gateY + 3);
+    ctx3.fillText(LabLang.get("review"), endX, gateY + 3);
 
     ctx3.strokeStyle = '#6e6e78';
     ctx3.beginPath();
@@ -275,7 +275,7 @@ window.runBlueprint=function(canvas){
 
     ctx3.font = '8.5px monospace';
     ctx3.fillStyle = '#cbd5e1'; /* high contrast & readable font size */
-    ctx3.fillText("Revise the strategy", cssW * 0.5, cssH * 0.94);
+    ctx3.fillText(LabLang.get("revise"), cssW * 0.5, cssH * 0.94);
 
     ctx3.restore();
     if (!prefersReducedMotion && !staticOnly && isFig3Visible) {

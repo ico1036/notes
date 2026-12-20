@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Look-Ahead Bias and Path Dependency</title>
 <meta name="description" content="A backtest leaks the future through channels no amount of care inside the strategy can close. You close them from outside, by running the same code over shifted windows and demanding the weights be identical. The first version of that check passed a strategy that was cheating.">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=world1">
 
 <link rel="icon" href="../loop.svg"><meta name="theme-color" content="#090a0d"></head>
 <body><div class="progress" aria-hidden="true"></div>
@@ -14,12 +14,22 @@
 
 <header class="site">
   <a class="site-name" href="../index.html">← JW Lab</a>
-  <a class="hdr-about" href="../about.html">About</a>
+  <a class="hdr-about" href="../about.html" data-i="about">Founder</a><label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
 </header>
 
-<article>
+<article data-paper="3" data-head="n3" data-desc="s3">
 
-  <nav class="rail" aria-label="contents"></nav>
+  <nav class="rail" data-aria="contents" aria-label="contents"></nav>
 
   <p class="post-date">2026-08-10 · Loop for Quant Research · 5</p>
   <h1>Look-Ahead Bias and Path Dependency</h1>
@@ -571,13 +581,13 @@
   </p>
 
   <div class="post-nav">
-    <a href="../notes.html">← all notes</a>
+    <a href="../notes.html">← <span data-i="all">All notes</span></a>
   </div>
 
 </article>
 
 <footer class="site">
-  <div><a href="../notes.html">← all notes</a></div>
+  <div><a href="../notes.html">← <span data-i="all">All notes</span></a></div>
   <div>
     <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a> ·
     <a href="https://github.com/ico1036" rel="noopener">GitHub</a> ·
@@ -587,7 +597,260 @@
 
 </div>
 
-<script src="../toc.js" defer></script>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 퀀트 연구 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>백테스트는 미래를 엿봤을까?</h1><p class="standfirst">날짜마다 정답인 포트폴리오는 모릅니다. 그래도 마지막 60일을 잘라 냈을 때 무엇이 그대로여야 하는지는 말할 수 있습니다.</p>
+<h2 id="the-loop-and-the-thing-it-cannot-check">시뮬레이터가 대답할 수 없는 질문</h2>
+<p>시뮬레이터에 전략을 넣으면 16년 동안 날마다 어떤 종목을 얼마나 보유했을지 계산한다. 그 점수로 다음에 살릴 전략을 고른다. 그런데 시뮬레이터가 틀렸다면 누가 알아챌까?</p>
+<h2 id="you-cannot-state-the-expected-output">정답을 적을 수 없을 때</h2>
+<p>2014년 어느 화요일의 올바른 비중을 따로 알고 있는 사람이 있을까? 프로그램에 물어야만 얻을 수 있는 답을 프로그램의 채점표에 쓸 수는 없다. 과학 시뮬레이션이나 검색 엔진에서도 만나는 오라클 문제다.</p>
+<h2 id="so-state-a-relation-instead-of-a-value">두 결과 사이의 관계를 검사한다</h2>
+<p>입력을 한 군데만 바꾸고 다시 돌린다. 미래를 지워도 그 전에 산 종목은 같아야 한다. 또 정해진 길이의 과거만 보는 전략이라면 시작일이 달라도 충분한 시간이 지나면 결과가 비슷해져야 한다. 이런 방법을 메타모픽 테스트라고 한다.</p>
+<h2 id="three-runs-of-the-same-strategy">같은 전략을 세 번 돌렸다</h2>
+<p>기준 B는 전 기간, A는 마지막 60거래일을 뺀 기간, D는 250거래일 늦게 시작한 기간이다. B와 A는 겹치는 구간의 최대 차이를 본다. 부동소수점 오차만 허용하려고 1e-10으로 정했다. B와 D는 D의 첫 60일을 제외하고 비중 차이 절댓값의 평균을 본다. 허용치는 0.01이다.</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 348" role="img" aria-label="끝을 잘라 미래 참조를, 시작을 옮겨 경로 의존성을 확인한다.">
+      <line x1="92" y1="56" x2="636" y2="56" stroke="currentColor" stroke-width="1" opacity=".3"/>
+      <text x="92" y="46" font-size="14" fill="currentColor" opacity=".6">데이터 시작</text>
+      <text x="636" y="46" font-size="14" fill="currentColor" opacity=".6" text-anchor="end">데이터 끝</text>
+      <rect x="92" y="82" width="544" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="82" width="544" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="99" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">B</text>
+      <text x="102" y="99" font-size="14" fill="currentColor" opacity=".72">전체 기간</text>
+      <rect x="92" y="132" width="448" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="132" width="448" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="149" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">A</text>
+      <text x="102" y="149" font-size="14" fill="currentColor" opacity=".72">끝에서 60거래일 제거</text>
+      <rect x="224" y="244" width="412" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="224" y="244" width="412" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="261" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">D</text>
+      <text x="298" y="261" font-size="14" fill="currentColor" opacity=".72">시작일을 250거래일 늦춤</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="92" y1="178" x2="540" y2="178"/><line x1="92" y1="173" x2="92" y2="183"/><line x1="540" y1="173" x2="540" y2="183"/></g>
+      <text x="316" y="198" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">B와 A의 비중이 같아야 하는 구간</text>
+      <text x="316" y="216" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">미래 참조 · 최대 차이 허용치 1e-10</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="286" y1="292" x2="636" y2="292"/><line x1="286" y1="287" x2="286" y2="297"/><line x1="636" y1="287" x2="636" y2="297"/></g>
+      <text x="461" y="312" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">B와 D가 수렴해야 하는 구간</text>
+      <text x="461" y="330" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">경로 의존성 · 평균 차이 허용치 0.01</text>
+      <rect x="224" y="244" width="62" height="24" fill="currentColor" opacity=".30"/>
+      <text x="255" y="236" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">준비 기간</text>
+      </svg>
+    </div>
+    <figcaption>끝을 잘라 미래 참조를, 시작을 옮겨 경로 의존성을 확인한다.</figcaption>
+  </figure>
+<h2 id="the-comparison-grid-and-the-bug-in-it">잘못된 전략이 통과한 이유</h2>
+<p>처음에는 양쪽이 모두 리밸런싱한 날짜만 비교했다. 한쪽 신호가 전부 결측치라 날짜가 사라진 경우, 바로 그 증거까지 지워 버렸다. 일부러 20일 뒤를 엿보게 만든 테스트 전략도 통과했다.</p>
+<p>이제는 날짜와 종목의 합집합 위에 직전 보유 비중을 이어 붙여 실제 보유분을 비교한다. 세 행 중 한쪽의 가운데 행을 지운 회귀 검사에서 예전에는 두 행과 차이 0이 나왔다. 이제는 세 행과 최대 차이 1.0을 확인한다.</p>
+<h2 id="the-measurement">실제로 측정한 값</h2>
+<p>7,237개 종목을 비교했다. B·A·D는 각각 4,085일, 4,025일, 3,834일이며 리밸런싱은 196회, 193회, 184회였다. 경로 비교 181행 중 12행은 이전 방식이었다면 빠졌을 것이다.</p>
+<table class="wide">
+      <thead>
+        <tr>
+          <th>검사</th><th>통계량</th><th>측정값</th><th>허용치</th><th>행 수</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>미래 참조</td><td>비중 차이 절댓값의 최댓값</td><td class="num"><strong>0.0</strong></td>
+          <td class="num">1e-10</td>
+          <td class="num">192</td>
+        </tr>
+        <tr>
+          <td>경로 의존성</td><td>비중 차이 절댓값의 평균</td><td class="num"><strong>4.04e-07</strong></td>
+          <td class="num">0.01</td>
+          <td class="num">181</td>
+        </tr>
+      </tbody>
+    </table>
+<div class="caveat"><p>약 140만 칸의 최댓값이 0이라는 말과 약 130만 칸의 평균이 작다는 말은 다르다. 평균에는 실제 불일치가 몇 개 있어도 묻힐 수 있다.</p></div>
+<h2 id="why-the-path-tolerance-is-not-zero">경로 차이는 왜 0이 아닐까?</h2>
+<p>이 엔진에서 종목을 빼려면 비중을 0으로 명시해야 한다. 아무 말이 없으면 직전 보유를 이어 간다. 늦게 시작한 D에는 B의 초기 보유분도, 그로 인한 강제 청산도 없다. 전략은 체결가나 현금 잔액, 청산 통지를 볼 수 없어 바깥에서 검사해야 한다.</p>
+<h2 id="the-static-half-and-the-form-neither-half-catches">코드 검사도 놓치는 것</h2>
+<p>정적 검사는 음수 기간을 쓴 변화량, 가운데 정렬한 이동 창, 뒤의 값으로 채우기와 보간 등을 막는다. 엔진이 이미 한 칸 늦게 체결하므로 수동 이동도 금지한다. 전 기간 통계처럼 넓게 퍼진 누출은 재실행으로 찾는다.</p>
+<div class="caveat"><p>배열을 직접 잘라 미래를 참조하면 끝부분이 결측치가 될 수 있다. 옛 문서는 교집합에서 그 행이 빠지므로 놓친다고 했다. 합집합으로 고친 지금도 놓치는지는 아직 시험하지 않았다.</p></div>
+<h2 id="the-other-channels-briefly">다른 경로로 들어오는 정보</h2>
+<p>재무제표는 회계 기준일에서 4개월 뒤 공개된다고 가정한다. 매매는 다음 봉 종가로 처리하고 평가 기간은 고정한다. 데이터 마지막 날 이후의 날짜를 고치는 장치가 검증 구간까지 보호해 주지는 않는다.</p>
+<h2 id="a-check-that-detected-the-wrong-thing">엉뚱한 범인을 찾은 날</h2>
+<p>실행마다 데이터를 새로 만들자 공급사의 과거 수치 정정이 한쪽에만 반영됐다. 손익계산서 두 열의 세 칸이 문제였다. 세 번 모두 같은 스냅샷을 쓰니 오탐은 사라졌다. 그 대신 정정 자체는 이 검사로 발견할 수 없게 됐다.</p>
+<h2 id="publishing-what-you-did-not-check">확인하지 못한 것도 공개한다</h2>
+<p>세 번 다 똑같이 틀리는 오염과 공급사의 소급 정정은 판정 옆에 미검증으로 남긴다. 이 목록이 사라지지 않는지도 회귀 검사로 확인한다.</p>
+<h2 id="one-more-leak-and-it-is-not-about-time">거래할 수 없는 종목이 순위를 바꾼다</h2>
+<p>거래 가능한 종목이 3천 개인데 4천 개 전체에서 순위를 매기면 상위 10%의 기준부터 다르다. 나중에 제외해도 이미 계산한 점수는 돌아오지 않는다.</p>
+<div class="measured"><p>537개 중 243개(45.3%)에 경고가 나왔고 294개는 통과했다. 검사 범위에 필터 참조가 있는지만 본 결과다. 실제 오류가 243건 확인됐다는 뜻은 아니다.</p></div>
+<h2 id="close">통과라는 말의 범위</h2>
+<p>전략 작성자가 볼 수 없는 데이터 적재와 체결, 보유 규칙까지 통째로 시험해야 한다. 그리고 통과라는 말 옆에, 그 말이 어디까지 유효한지 남겨야 한다.</p>
+<div class="post-nav"><a href="../notes.html">← 전체 글</a></div>
+</template>
+<template id="edition-ja">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · クオンツ研究 · 日本語編集版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>バックテストは未来を見ていないか</h1><p class="standfirst">日々のポートフォリオの正解はわかりません。それでも末尾の60日を削ったとき、何が変わってはいけないかは言えます。</p>
+<h2 id="the-loop-and-the-thing-it-cannot-check">シミュレーターが答えられない問い</h2>
+<p>戦略を渡すとシミュレーターは16年分の日々の保有銘柄と比率を計算する。その成績で残す戦略が決まる。では、シミュレーターの間違いには誰が気づくだろう。</p>
+<h2 id="you-cannot-state-the-expected-output">正解を書けないとき</h2>
+<p>2014年のある火曜日の正しい保有比率を、誰かが別に知っているだろうか。プログラムに聞いて初めて出る答えを採点表には書けない。科学計算や検索エンジンでも出会うオラクル問題だ。</p>
+<h2 id="so-state-a-relation-instead-of-a-value">二つの結果の関係を確かめる</h2>
+<p>入力の一部を変えてもう一度走らせる。未来を削っても、それ以前の購入は変わらないはずだ。一定期間しか見ない戦略なら開始日を変えてもやがて近づく。これをメタモルフィックテストと呼ぶ。</p>
+<h2 id="three-runs-of-the-same-strategy">同じ戦略を三度走らせる</h2>
+<p>基準Bは全期間、Aは末尾60取引日を除外、Dは250取引日遅く開始する。BとAは重なる部分の最大差を見て、丸め誤差しか許さないように1e-10とした。BとDはDの最初の60日を除き、保有比率の絶対差の平均を見る。許容値は0.01だ。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 348" role="img" aria-label="末尾を切って先読みを、始点をずらして経路依存を調べる。">
+      <line x1="92" y1="56" x2="636" y2="56" stroke="currentColor" stroke-width="1" opacity=".3"/>
+      <text x="92" y="46" font-size="14" fill="currentColor" opacity=".6">データ始点</text>
+      <text x="636" y="46" font-size="14" fill="currentColor" opacity=".6" text-anchor="end">データ終点</text>
+      <rect x="92" y="82" width="544" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="82" width="544" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="99" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">B</text>
+      <text x="102" y="99" font-size="14" fill="currentColor" opacity=".72">全期間</text>
+      <rect x="92" y="132" width="448" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="132" width="448" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="149" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">A</text>
+      <text x="102" y="149" font-size="14" fill="currentColor" opacity=".72">末尾の60取引日を除外</text>
+      <rect x="224" y="244" width="412" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="224" y="244" width="412" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="261" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">D</text>
+      <text x="298" y="261" font-size="14" fill="currentColor" opacity=".72">開始を250取引日遅らせる</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="92" y1="178" x2="540" y2="178"/><line x1="92" y1="173" x2="92" y2="183"/><line x1="540" y1="173" x2="540" y2="183"/></g>
+      <text x="316" y="198" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">BとAが一致する区間</text>
+      <text x="316" y="216" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">先読み・最大差の許容値 1e-10</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="286" y1="292" x2="636" y2="292"/><line x1="286" y1="287" x2="286" y2="297"/><line x1="636" y1="287" x2="636" y2="297"/></g>
+      <text x="461" y="312" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">BとDが収束する区間</text>
+      <text x="461" y="330" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">経路依存・平均差の許容値 0.01</text>
+      <rect x="224" y="244" width="62" height="24" fill="currentColor" opacity=".30"/>
+      <text x="255" y="236" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">助走期間</text>
+      </svg>
+    </div>
+    <figcaption>末尾を切って先読みを、始点をずらして経路依存を調べる。</figcaption>
+  </figure>
+<h2 id="the-comparison-grid-and-the-bug-in-it">不正な戦略が通った理由</h2>
+<p>最初は両方が組み替えた日だけ比べた。片方のシグナルがすべて欠損して日付が落ちると、証拠もろとも消えていた。わざと20日先を読むテスト戦略まで通った。</p>
+<p>今は日付と銘柄の和集合に直前の保有を引き継いで比べる。3行の片方から真ん中を消す回帰テストでは、以前は2行、差はゼロだった。今は3行、最大差1.0になることを確認する。</p>
+<h2 id="the-measurement">実際の測定値</h2>
+<p>7,237銘柄を比較した。B・A・Dはそれぞれ4,085日、4,025日、3,834日。組み替えは196回、193回、184回。経路比較の181行中12行は旧方式なら消えていた。</p>
+<table class="wide">
+      <thead>
+        <tr>
+          <th>検査</th><th>統計量</th><th>実測値</th><th>許容値</th><th>行数</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>先読み</td><td>ウェイトの絶対差の最大値</td><td class="num"><strong>0.0</strong></td>
+          <td class="num">1e-10</td>
+          <td class="num">192</td>
+        </tr>
+        <tr>
+          <td>経路依存</td><td>ウェイトの絶対差の平均</td><td class="num"><strong>4.04e-07</strong></td>
+          <td class="num">0.01</td>
+          <td class="num">181</td>
+        </tr>
+      </tbody>
+    </table>
+<div class="caveat"><p>約140万セルの最大差がゼロという主張と、約130万セルの平均差が小さいという主張は違う。平均なら少数の食い違いが埋もれる。</p></div>
+<h2 id="why-the-path-tolerance-is-not-zero">なぜ経路の差はゼロにならないのか</h2>
+<p>このエンジンでは比率を明示的にゼロとしない限り保有を引き継ぐ。遅れて始めたDにはBの初期保有も、それに伴う強制決済もない。戦略は約定値、現金残高、決済通知を見られないので外側から調べる。</p>
+<h2 id="the-static-half-and-the-form-neither-half-catches">静的検査の死角</h2>
+<p>静的検査は負の期間を使う差分、中央寄せの移動窓、後方の値による補完や補間を拒む。エンジンが既に一つ遅らせて約定するため手動シフトも禁止する。全期間の統計のように広く及ぶ漏洩は再実行で探す。</p>
+<div class="caveat"><p>配列を手で切って未来を参照すると末尾が欠損し得る。旧資料には共通行だけを取ると見逃すとある。和集合に直した現在も見逃すかは未検証だ。</p></div>
+<h2 id="the-other-channels-briefly">別の経路から入る情報</h2>
+<p>財務情報は決算日から4か月後に見えると仮定する。約定は次の足の終値、評価期間は固定だ。データの末日を越す日付を修正する処理では、保留期間の参照は防げない。</p>
+<h2 id="a-check-that-detected-the-wrong-thing">犯人を取り違えた日</h2>
+<p>毎回データを組み直すと、提供元の遡及修正が片方にだけ入った。損益計算書の2列、3セルだった。三回とも同じスナップショットに固定して誤検知は消えた。代わりに修正自体は検出できなくなった。</p>
+<h2 id="publishing-what-you-did-not-check">確かめられなかったことも出す</h2>
+<p>三回に共通する汚染と提供元の遡及修正は未検証として合否の横に出す。リストが消えないことも回帰テストで確認する。</p>
+<h2 id="one-more-leak-and-it-is-not-about-time">売買できない銘柄が順位を変える</h2>
+<p>売買可能なのは3千銘柄なのに4千銘柄で順位を付けると、上位10%の基準が変わる。後から除いても計算した点数は戻らない。</p>
+<div class="measured"><p>537件のうち243件（45.3%）に警告、294件は通過。周辺コードに絞り込みの参照があるか調べただけで、243件の誤りを確認したわけではない。</p></div>
+<h2 id="close">合格と言える範囲</h2>
+<p>戦略の作者には見えないデータ読み込み、約定、保有規則まで含めて試す。合格と書くなら、その言葉がどこまで有効かも添えたい。</p>
+<div class="post-nav"><a href="../notes.html">← ノート一覧</a></div>
+</template>
+<template id="edition-zh">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 量化研究 · 中文编译版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>回测有没有偷看未来？</h1><p class="standfirst">我不知道每天最正确的持仓是什么，但我知道删掉最后 60 天的数据后，哪些结果不应该变。</p>
+<h2 id="the-loop-and-the-thing-it-cannot-check">模拟器回答不了的问题</h2>
+<p>把策略交给模拟器，它就会算出 16 年间每天持有什么、持有多少。分数决定策略的去留。可如果错的是模拟器，谁能发现？</p>
+<h2 id="you-cannot-state-the-expected-output">写不出标准答案时</h2>
+<p>谁能事先知道 2014 年某个星期二的正确仓位？如果答案只能靠程序本身算出来，就没法提前填进标准答案表。这是科学模拟和搜索引擎也会遇到的测试预言机问题。</p>
+<h2 id="so-state-a-relation-instead-of-a-value">检查两次结果的关系</h2>
+<p>只改一处输入再跑一次。删去未来，不应改变之前的持仓。只依赖有限历史的策略，即使起点不同，过一段时间也应趋同。这就是蜕变测试。</p>
+<h2 id="three-runs-of-the-same-strategy">同一个策略运行三次</h2>
+<p>基准 B 覆盖全程，A 去掉末尾 60 个交易日，D 晚 250 个交易日开始。B 和 A 比较重叠期的最大差，容限 1e-10，只放过浮点误差。B 和 D 跳过 D 的前 60 天，比较权重绝对差的均值，容限为 0.01。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 348" role="img" aria-label="截去末尾检查前视偏差，移动起点检查路径依赖。">
+      <line x1="92" y1="56" x2="636" y2="56" stroke="currentColor" stroke-width="1" opacity=".3"/>
+      <text x="92" y="46" font-size="14" fill="currentColor" opacity=".6">数据起点</text>
+      <text x="636" y="46" font-size="14" fill="currentColor" opacity=".6" text-anchor="end">数据终点</text>
+      <rect x="92" y="82" width="544" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="82" width="544" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="99" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">B</text>
+      <text x="102" y="99" font-size="14" fill="currentColor" opacity=".72">完整区间</text>
+      <rect x="92" y="132" width="448" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="92" y="132" width="448" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="149" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">A</text>
+      <text x="102" y="149" font-size="14" fill="currentColor" opacity=".72">去掉最后 60 个交易日</text>
+      <rect x="224" y="244" width="412" height="24" fill="currentColor" opacity=".14"/>
+      <rect x="224" y="244" width="412" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="78" y="261" font-size="14" font-weight="700" fill="currentColor" text-anchor="end">D</text>
+      <text x="298" y="261" font-size="14" fill="currentColor" opacity=".72">推迟 250 个交易日开始</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="92" y1="178" x2="540" y2="178"/><line x1="92" y1="173" x2="92" y2="183"/><line x1="540" y1="173" x2="540" y2="183"/></g>
+      <text x="316" y="198" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">B 和 A 应完全相同</text>
+      <text x="316" y="216" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">前视偏差 · 最大差容限 1e-10</text>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".85"><line x1="286" y1="292" x2="636" y2="292"/><line x1="286" y1="287" x2="286" y2="297"/><line x1="636" y1="287" x2="636" y2="297"/></g>
+      <text x="461" y="312" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">B 和 D 应趋于一致</text>
+      <text x="461" y="330" font-size="14" fill="currentColor" opacity=".65" text-anchor="middle">路径依赖 · 平均差容限 0.01</text>
+      <rect x="224" y="244" width="62" height="24" fill="currentColor" opacity=".30"/>
+      <text x="255" y="236" font-size="14" fill="currentColor" opacity=".6" text-anchor="middle">预热期</text>
+      </svg>
+    </div>
+    <figcaption>截去末尾检查前视偏差，移动起点检查路径依赖。</figcaption>
+  </figure>
+<h2 id="the-comparison-grid-and-the-bug-in-it">错误策略为什么通过了</h2>
+<p>最初只比较双方都调仓的日期。一边信号全为空值时，整行会消失，证据也一起被抹掉了。故意偷看 20 天后数据的测试策略居然通过。</p>
+<p>现在取日期和证券的并集，用前次持仓向前填充，比较实际持有的头寸。回归测试在三行数据的一份副本中删去中间行。过去只比两行，差为零。现在要求比三行，最大差为 1.0。</p>
+<h2 id="the-measurement">实测结果</h2>
+<p>共比较 7,237 只证券。B、A、D 分别覆盖 4,085、4,025、3,834 天，调仓 196、193、184 次。路径比较的 181 行里有 12 行在旧方法中会消失。</p>
+<table class="wide">
+      <thead>
+        <tr>
+          <th>检查</th><th>统计量</th><th>实测值</th><th>容限</th><th>行数</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>前视偏差</td><td>权重绝对差最大值</td><td class="num"><strong>0.0</strong></td>
+          <td class="num">1e-10</td>
+          <td class="num">192</td>
+        </tr>
+        <tr>
+          <td>路径依赖</td><td>权重绝对差平均值</td><td class="num"><strong>4.04e-07</strong></td>
+          <td class="num">0.01</td>
+          <td class="num">181</td>
+        </tr>
+      </tbody>
+    </table>
+<div class="caveat"><p>约 140 万个单元格最大差为零，与约 130 万个单元格平均差很小，分量不同。均值能掩盖少量真实差异。</p></div>
+<h2 id="why-the-path-tolerance-is-not-zero">为何允许路径差异</h2>
+<p>在这个引擎里，权重必须明确写成零才会清仓，否则延续之前的持仓。晚启动的 D 没有 B 的早期头寸，也不会触发相应的强平。策略看不到成交价、现金余额和强平通知，所以要从外部检查。</p>
+<h2 id="the-static-half-and-the-form-neither-half-catches">静态检查的盲区</h2>
+<p>静态检查会拦截周期为负的差分、居中滚动窗口、用后值回填和插值等操作。引擎已有一档成交延迟，禁止手动移位。全段统计等影响广泛的泄漏由重跑检查。</p>
+<div class="caveat"><p>手写数组切片读取未来，可能导致末端缺失。旧文档认为取交集会漏掉这些行。换成并集后是否仍会漏检，我还没验证。</p></div>
+<h2 id="the-other-channels-briefly">其他信息通道</h2>
+<p>财报按会计日期滞后 4 个月可见。交易按下一根行情柱的收盘价成交，评估区间固定。改写超过数据终点的日期，并不能保护留出区间。</p>
+<h2 id="a-check-that-detected-the-wrong-thing">有一次，检查找错了原因</h2>
+<p>每次重建数据时，供应商对历史数据的修订只进入了其中一次。差异来自利润表两列中的三个单元格。三次共用同一快照后误报消失了，代价是检查也看不到修订本身了。</p>
+<h2 id="publishing-what-you-did-not-check">列出没有检查的部分</h2>
+<p>三次运行共有的污染和供应商的历史修订，都在判定旁标明未验证。还有专门的回归测试确保这份清单不会消失。</p>
+<h2 id="one-more-leak-and-it-is-not-about-time">不能交易的证券也会改变排名</h2>
+<p>只有三千只可以交易，却在四千只里排名，前 10% 的分母就错了。事后筛掉不能交易的证券，已经算出的分数也不会自动恢复。</p>
+<div class="measured"><p>扫描 537 个策略，243 个（45.3%）被标记，294 个通过。这里只检查作用域内有没有引用筛选掩码，不能据此认定 243 个策略都有错。</p></div>
+<h2 id="close">通过究竟意味着什么</h2>
+<p>把策略作者看不见的数据加载、成交和持仓规则一起测。写下“通过”时，还得说清这个判断到哪里为止。</p>
+<div class="post-nav"><a href="../notes.html">← 全部笔记</a></div>
+</template>
+<script src="../language.js?v=world1"></script>
+<script src="../toc.js?v=world1" defer></script>
 <script src="../reading.js"></script></body>
 </html>
 

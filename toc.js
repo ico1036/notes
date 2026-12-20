@@ -53,7 +53,7 @@
 
   var label = document.createElement("span");
   label.className = "rail-lbl";
-  label.textContent = "Contents";
+  label.textContent = LabLang.get("contents");
   rail.appendChild(label);
   rail.appendChild(list);
 
@@ -61,13 +61,13 @@
   // the footer where nobody scrolls to find it.
   var footLbl = document.createElement("span");
   footLbl.className = "rail-lbl rail-lbl-2";
-  footLbl.textContent = "Author";
+  footLbl.textContent = LabLang.get("author");
   var foot = document.createElement("ol");
   foot.className = "rail-list rail-foot";
   var fli = document.createElement("li");
   var fa = document.createElement("a");
-  fa.href = "../about.html";
-  fa.textContent = "About";
+  fa.href = LabLang.point("../about.html");
+  fa.textContent = LabLang.get("about");
   fli.appendChild(fa);
   foot.appendChild(fli);
   rail.appendChild(footLbl);

@@ -468,3 +468,34 @@ article img{max-width:100%}
 @media (max-width:650px){body{font-size:1.0625rem;overflow-wrap:anywhere}.wrap{padding:0 6vw}article h1{font-size:clamp(2.7rem,12vw,4rem)}}
 }
 .rail-list{scrollbar-width:thin;scrollbar-color:#454549 transparent}
+
+.language{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;color:#f4f2ee;font:400 .875rem/1 DM,sans-serif;letter-spacing:.015em;border-radius:22px}
+.language svg{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.language svg:last-of-type{width:11px;height:9px}
+.language select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:pointer;appearance:none;color-scheme:dark}
+.language:focus-within{outline:2px solid #ffc399;outline-offset:2px}
+.language:hover{color:#ffc399}
+html:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja),html:lang(zh){line-break:strict}
+html:not(:lang(en)) body{font-family:DM,system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+@media(max-width:680px){.language{gap:4px}.language svg:first-child{display:none}}
+header.site{display:flex;align-items:center;gap:18px}
+header.site a.site-name{margin-right:auto}
+header.site a.hdr-about{margin:0}
+header.site a{display:inline-flex;align-items:center;min-height:44px}
+.edition-link{font-size:.88rem;letter-spacing:0;text-transform:none;display:inline-block}
+html:not(:lang(en)) article h1,html:not(:lang(en)) article h2,html:not(:lang(en)) article h3{font-family:DM,system-ui,sans-serif;line-height:1.32;letter-spacing:-.04em;font-weight:500}
+html:not(:lang(en)) article h1{font-size:clamp(2.03rem,6.6vw,3.3rem)}
+html:not(:lang(en)) article h2{font-size:clamp(1.45rem,4.8vw,2rem)}
+html:not(:lang(en)) article p{line-height:1.9;letter-spacing:-.01em}
+html:not(:lang(en)) article h2,html:not(:lang(en)) article h3{text-wrap:balance}
+html:not(:lang(en)) .rail-list a{line-height:1.5}
+html:not(:lang(en)) .post-date{letter-spacing:0}
+html:not(:lang(en)) .table-wrap{overflow-x:auto}
+html:not(:lang(en)) table{font-size:.9rem;word-break:normal}
+html:not(:lang(en)) table.wide th,html:not(:lang(en)) table.wide td{white-space:nowrap}
+html:not(:lang(en)) article figcaption{line-height:1.6}
+html:not(:lang(en)) figure svg text{font-family:DM,system-ui,sans-serif}
+html:not(:lang(en)) .measured,html:not(:lang(en)) .caveat{line-height:1.8}
+html:not(:lang(en)) .caveat p,html:not(:lang(en)) .measured p{margin:.5rem 0}
+@media (max-width:485px){header.site{gap:10px}header.site a.site-name,header.site a.hdr-about{font-size:.88rem}}

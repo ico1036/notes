@@ -11,9 +11,9 @@
 
 ## Business pillars
 
-- AI Research Agents: https://ico1036.github.io/notes/agents.html
 - Offline AI Search: https://ico1036.github.io/notes/decision-ai.html
-- Quant Backtesting: https://ico1036.github.io/notes/quant.html
+- Quant Research: https://ico1036.github.io/notes/quant.html
+  - AI research engine: https://ico1036.github.io/notes/agents.html
 - Brand GEO Audit: https://ico1036.github.io/notes/geo.html
 
 ## Practice — AI recommendation audit (GEO)
@@ -35,9 +35,7 @@ recommendation in this category, does the brand appear, and which pages does the
 ## Research
 
 Hypothesis-driven loops: a hypothesis compiles to code, the code runs against fixed data, and the
-result is graded blind against held-out outcomes. Three parallel tracks — stigmergic search for
-non-stationary environments, offline-first knowledge structures, self-improving quantitative
-research.
+result is graded blind against held-out outcomes. The research engine guides the search for new investment strategies.
 
 - Strategy selection experiment: https://ico1036.github.io/notes/quant.html#evidence
 - Founder publications: https://ico1036.github.io/notes/about.html#publications

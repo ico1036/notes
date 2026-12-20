@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fat Skill, Thin Multi-Agents</title>
 <meta name="description" content="Two thousand lines of resident procedure against eighty-five lines of fan-out orchestration. The rule that fell out of it: fan out for information hiding, never for throughput.">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=world1">
 
 <link rel="icon" href="../loop.svg"><meta name="theme-color" content="#090a0d"></head>
 <body><div class="progress" aria-hidden="true"></div>
@@ -14,12 +14,22 @@
 
 <header class="site">
   <a class="site-name" href="../index.html">← JW Lab</a>
-  <a class="hdr-about" href="../about.html">About</a>
+  <a class="hdr-about" href="../about.html" data-i="about">Founder</a><label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
 </header>
 
-<article>
+<article data-paper="2" data-head="n2" data-desc="s2">
 
-  <nav class="rail" aria-label="contents"></nav>
+  <nav class="rail" data-aria="contents" aria-label="contents"></nav>
 
   <p class="post-date">2026-08-10 · Loop for Quant Research · 2</p>
   <h1>Fat Skill, Thin Multi-Agents</h1>
@@ -640,7 +650,7 @@
 </article>
 
 <footer class="site">
-  <div><a href="../notes.html">← all notes</a></div>
+  <div><a href="../notes.html">← <span data-i="all">All notes</span></a></div>
   <div>
     <a href="mailto:jkimak1124@gmail.com">jkimak1124@gmail.com</a> ·
     <a href="https://github.com/ico1036" rel="noopener">GitHub</a> ·
@@ -650,7 +660,371 @@
 
 </div>
 
-<script src="../toc.js" defer></script>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 퀀트 연구 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>에이전트를 늘리기 전에 남겨야 할 기록</h1><p class="standfirst">같은 모델 앞에 전략 40개를 놓았습니다. 계획서와 실패 기록을 읽으면 시험해 볼 10개를 더 잘 고를 수 있을까요?</p>
+<h2 id="the-loop-and-the-question-about-it">왜 에이전트를 더 쓰는가</h2>
+<p>주식 전략을 찾는 연구에서 실험 백 번 중 남는 건 네 번쯤이다. 한 번에 무엇을 배웠는지가 중요했다. 나도 처음에는 일을 나누면 빨라질 거라고 생각했다. 하지만 더 빨리 실패하는 게 전부라면 어떨까?</p>
+<h2 id="the-proportions">한 해 동안 줄이고 늘린 것</h2>
+<div class="measured"><p>가설을 세우고 코드를 짜는 지침 532줄, 해석 지침 353줄. 실행 절차와 API 문서까지 한 에이전트가 매번 읽는 분량은 2,009줄이었다. 병렬 작업을 나누는 지침은 85줄. 의도한 적 없는 24 대 1이었다.</p></div>
+<h2 id="what-fat-means-here">매번 다시 판단하지 않아도 될 일</h2>
+<p>어떤 파일부터 열지 매번 모델에 맡기면 출발점부터 달라진다. 읽을 자료를 명령어로 고정했다. 반증된 가설은 중단하고, 구현이 잘못됐다면 가설을 남긴다. 이유를 설명할 수 없는 결과는 더 다듬지 않는다.</p>
+<p>카운터는 파일에서 읽는다. 과거에 어떤 실패 때문에 절차가 생겼는지도 썼다. 73줄 템플릿에는 마음대로 바꿀 부분과 지켜야 할 부분을 갈랐다. 예시를 선택지로 착각하지 말라는 문구는 세 번이나 넣었다. 언제 개선을 멈출지는 여전히 판단에 맡겼다.</p>
+<h2 id="the-analysis-skill-and-the-moment-it-protects">가장 아까운 순간</h2>
+<p>샤프 비율을 먼저 보면 숫자에 딱 맞는 이야기가 금세 나온다. 예상과 관측이 엇갈릴 때가 더 재미있다. 잡음이라며 넘기거나 기존 연구를 버리기 전에 둘 다 맞을 조건을 찾는다. 내 설명을 틀렸다고 판정할 문장도 적는다. 자신감에 점수를 붙이면 그 점수마저 최적화하게 된다.</p>
+<h2 id="free-prose-five-hard-fields">회고는 자유롭게, 기록은 정확하게</h2>
+<p>회고를 저장할 때 스크립트가 아래 항목을 검사한다. 형식이 틀리면 저장을 거부한다. 다음 실험에서 데이터 종류를 바꿀지는 참과 거짓 한 비트로 전달한다.</p>
+<table>
+    <thead>
+      <tr><th>항목</th><th>요건</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>가설 식별자</td><td>빈 문자열 불가</td></tr>
+      <tr><td>말로 표현한 주장</td><td>새 가설일 때 필수</td></tr>
+      <tr><td>회고 요약</td><td>빈칸 불가</td></tr>
+      <tr><td>다음 실험 제약 여부</td><td>참 또는 거짓</td></tr>
+      <tr><td>관측한 실패 유형</td><td>문자열 목록</td></tr>
+    </tbody>
+  </table>
+<h2 id="does-the-resident-procedure-actually-do-anything">기록을 읽으니 더 잘 골랐을까?</h2>
+<p>실제 연구의 한 시점으로 돌아가 당시의 정보만 줬다. 이후에 시험한 전략 40개의 코드에서 주석을 지우고, 10개만 돌릴 수 있다면 무엇을 고를지 물었다. 같은 모델(claude-fable-5)에 제공한 문서만 바꿨다. 채점 기준은 실제 검증을 통과한 개수다.</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 530" role="img" aria-label="막대는 평균, 오차선은 표준편차 1개, 점선은 무작위 선택이다. 코드만으로 판단하기 어려운 B에서 자료의 효과가 컸다.">
+      <g transform="translate(0,0)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">환경 A · 코드 자체에 단서가 많을 때</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="156.8" x2="560" y2="156.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="153.8" font-size="14" fill="currentColor" opacity=".7">무작위</text>
+      <text x="569" y="170.8" font-size="14" fill="currentColor" opacity=".7">2.9</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="116.2" width="92" height="85.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="80.3" x2="133.3" y2="152.1"/><line x1="125.3" y1="80.3" x2="141.3" y2="80.3"/><line x1="125.3" y1="152.1" x2="141.3" y2="152.1"/></g>
+      <text x="133.3" y="70.3" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.5</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">모델만</text>
+      <rect x="258.0" y="99.0" width="92" height="103.0" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="67.8" x2="304.0" y2="130.2"/><line x1="296.0" y1="67.8" x2="312.0" y2="67.8"/><line x1="296.0" y1="130.2" x2="312.0" y2="130.2"/></g>
+      <text x="304.0" y="57.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">계획서 추가</text>
+      <rect x="428.7" y="88.1" width="92" height="113.9" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="60.0" x2="474.7" y2="116.2"/><line x1="466.7" y1="60.0" x2="482.7" y2="60.0"/><line x1="466.7" y1="116.2" x2="482.7" y2="116.2"/></g>
+      <text x="474.7" y="50.0" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">7.3</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">탈락 기록 추가</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10개 중 통과한 수 · 조건별 55회</text>
+      </g>
+      <g transform="translate(0,278)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">환경 B · 코드에서 얻을 단서가 적을 때</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="163.0" x2="560" y2="163.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="160.0" font-size="14" fill="currentColor" opacity=".7">무작위</text>
+      <text x="569" y="177.0" font-size="14" fill="currentColor" opacity=".7">2.5</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="145.8" width="92" height="56.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="117.8" x2="133.3" y2="173.9"/><line x1="125.3" y1="117.8" x2="141.3" y2="117.8"/><line x1="125.3" y1="173.9" x2="141.3" y2="173.9"/></g>
+      <text x="133.3" y="107.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">3.6</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">모델만</text>
+      <rect x="258.0" y="114.6" width="92" height="87.4" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="72.5" x2="304.0" y2="156.8"/><line x1="296.0" y1="72.5" x2="312.0" y2="72.5"/><line x1="296.0" y1="156.8" x2="312.0" y2="156.8"/></g>
+      <text x="304.0" y="62.5" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">계획서 추가</text>
+      <rect x="428.7" y="94.4" width="92" height="107.6" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="50.7" x2="474.7" y2="138.0"/><line x1="466.7" y1="50.7" x2="482.7" y2="50.7"/><line x1="466.7" y1="138.0" x2="482.7" y2="138.0"/></g>
+      <text x="474.7" y="40.7" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.9</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">탈락 기록 추가</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10개 중 통과한 수 · 조건별 44회</text>
+      </g>
+      </svg>
+    </div>
+    <figcaption>막대는 평균, 오차선은 표준편차 1개, 점선은 무작위 선택이다. 코드만으로 판단하기 어려운 B에서 자료의 효과가 컸다.</figcaption>
+  </figure>
+<div class="measured"><p>계획서로 1.4개(p = 0.012), 탈락 기록으로 추가 1.0개(p = 0.016), 합쳐서 2.4개(p = 0.004)가 늘었다. A의 5시점과 B의 4시점에서 조건별로 11번씩, 총 297회 채점했다. 부호 반전 검정의 단위는 9개 시점이다.</p></div>
+<p>가능한 부호 조합은 512개뿐이고 세 비교에 다중검정 보정도 하지 않았다. 비용 때문에 한 번만 실행했다. 반복 가능한 검사를 만들려고 채점용 로컬 모델도 검토하고 있다.</p>
+<div class="caveat"><p>후보를 직접 만드는 일은 더 어렵다. 실패할 줄 알면서 시도하는 탐색의 가치도 이 점수에는 잡히지 않는다.</p></div>
+<h2 id="the-one-place-it-fans-out">병렬로 나눈 건 초안뿐이다</h2>
+<p>한 가설을 보통 열 가지 각도로 나눠 각자 다른 초안을 보지 못하게 했다. 두 JSON 규격으로 형식을 제한했다. 실행은 순서대로 하고, 회고도 등록도 한 번이다. 우승작 하나만 뒤쫓으면 한 아이디어를 열 번 뽑아 과적합하기 쉽다.</p>
+<h2 id="and-its-central-guarantee-does-not-hold">다른 코드가 같은 투자를 할 때</h2>
+<p>중복 검사가 점수 함수만 봐서 포트폴리오 구성만 달리한 9개 중 5개가 실행 전에 사라졌다. 집중 동일가중과 분산 시가총액가중도 같은 것으로 봤다. 반대로 중앙값과 순위, 로그 표준화 등을 쓴 네 코드는 같은 투자를 했다. 다른 묶음의 다섯 초안은 기존 전략과 잔차 상관이 0.986에서 0.997 사이이었다.</p>
+<h2 id="where-subagents-earn-their-keep">다른 눈이 필요할 때</h2>
+<p>검토자에게는 내가 쓴 근거를 가리고, 반박자에게는 새 문맥에서 가장 강한 반례를 찾게 한다. 같은 모델의 선입견을 벗어나려면 서로 다른 질문으로 외부 자료를 찾는다. 셋 모두 내가 본 것에 묶이지 않을 독자가 필요했다.</p>
+<h2 id="where-the-fat-skill-is-straining">긴 지침에도 생기는 틈</h2>
+<p>약 100회 전에 한 실험을 처음이라며 또 했다. 잔차 상관은 1.0이었다. 전담 검토자라면 사전에 걸렀을지도 모른다. 탐색 지도는 마지막 결과만 읽어 묶음 작업을 놓쳤고, 짧은 병렬 지침에는 낡은 API 설명이 몇 달이나 남았다. 한 곳에 모아도 그 한 곳이 틀리면 확인해 줄 사본이 없다.</p>
+<h2 id="the-rule-restated">다시 생각해 본 분업의 기준</h2>
+<p>1,203번 실험해 전략 48개를 남겼다. 한 사람이 한 분야에서 만든 한 시스템의 경험이다. 같은 예산으로 다른 병렬 설계와 대조하지는 않았다. 그래도 다음에 열 명을 부르기 전엔 묻고 싶다. 각각 무엇을 모르게 할 것인가? 모두 같은 걸 읽으면 같은 의견에 열 번 돈을 낼 수도 있다.</p>
+<div class="post-nav">다음 글 · <a href="./overfit-and-dynamic.html">시장이 변하면 성공도 잊어야 할까? →</a></div>
+</template>
+<template id="edition-ja">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · クオンツ研究 · 日本語編集版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>エージェントを増やす前に残すべき記録</h1><p class="standfirst">同じモデルに40の戦略を渡しました。計画と失敗の記録を読んだ後なら、試すべき10件をうまく選べるでしょうか。</p>
+<h2 id="the-loop-and-the-question-about-it">なぜ人数を増やすのか</h2>
+<p>株式戦略の探索では、100回試して残るのは4件ほど。大事なのは一回で何を学ぶかだ。私もまず分業を試した。だが失敗のペースが上がるだけなら、何のための分業だろう。</p>
+<h2 id="the-proportions">一年かけて削ったもの、足したもの</h2>
+<div class="measured"><p>仮説と実装の手順が532行、解釈が353行。実行手順とAPI資料を含めて毎回一人が読むのは2,009行。並列化の指示は85行。狙ったわけでもないのに約24対1に落ち着いた。</p></div>
+<h2 id="what-fat-means-here">毎回考え直さなくていいこと</h2>
+<p>読み始める資料をモデルに選ばせると出発点から変わる。そこで読み込むコマンドを固定した。反証された仮説は止め、実装に問題があれば仮説は残す。理由がわからない結果は磨き込まない。</p>
+<p>回数はファイルから読む。手順が生まれたきっかけの失敗も記した。73行のひな型では変更可能な範囲を明記し、例を選択肢と思わないよう三度も書いた。いつ改良をやめるかは判断に残した。</p>
+<h2 id="the-analysis-skill-and-the-moment-it-protects">見逃したくない瞬間</h2>
+<p>先にシャープレシオを見れば、もっともらしい話はいくらでも作れる。面白いのは予想と観測が食い違うときだ。ノイズと片づけたり先行研究を捨てたりする前に、両方が成り立つ条件を探す。何が起きたら説明が崩れるかも書く。自信に点を付けると、その点まで最適化されてしまう。</p>
+<h2 id="free-prose-five-hard-fields">自由に書き、五つだけ確かめる</h2>
+<p>振り返りを保存するとき、スクリプトが次の項目を検査する。形式が違えば保存しない。次に別の種類のデータを使わせるかは、真偽値一つで渡す。</p>
+<table>
+    <thead>
+      <tr><th>項目</th><th>条件</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>仮説の識別子</td><td>空でない文字列</td></tr>
+      <tr><td>自然言語での主張</td><td>新しい仮説なら必須</td></tr>
+      <tr><td>振り返りの要約</td><td>空欄不可</td></tr>
+      <tr><td>次の試行を制限するか</td><td>真偽値</td></tr>
+      <tr><td>観察した失敗の種類</td><td>文字列のリスト</td></tr>
+    </tbody>
+  </table>
+<h2 id="does-the-resident-procedure-actually-do-anything">記録を読むと選び方は変わるか</h2>
+<p>研究の途中に戻り、その時点の情報だけを渡した。その後試した40件のコードからコメントを消し、10件だけ試すならどれかと尋ねた。モデルはすべて同じ claude-fable-5。資料だけを替え、実際に基準を通過した数で採点した。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 530" role="img" aria-label="棒は平均、ひげは標準偏差一つ分、破線は無作為選択。コードだけでは判断しづらいBで資料の効果が大きかった。">
+      <g transform="translate(0,0)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">環境A・コード自体に手掛かりが多い場合</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="156.8" x2="560" y2="156.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="153.8" font-size="14" fill="currentColor" opacity=".7">無作為</text>
+      <text x="569" y="170.8" font-size="14" fill="currentColor" opacity=".7">2.9</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="116.2" width="92" height="85.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="80.3" x2="133.3" y2="152.1"/><line x1="125.3" y1="80.3" x2="141.3" y2="80.3"/><line x1="125.3" y1="152.1" x2="141.3" y2="152.1"/></g>
+      <text x="133.3" y="70.3" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.5</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">モデルのみ</text>
+      <rect x="258.0" y="99.0" width="92" height="103.0" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="67.8" x2="304.0" y2="130.2"/><line x1="296.0" y1="67.8" x2="312.0" y2="67.8"/><line x1="296.0" y1="130.2" x2="312.0" y2="130.2"/></g>
+      <text x="304.0" y="57.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">計画を追加</text>
+      <rect x="428.7" y="88.1" width="92" height="113.9" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="60.0" x2="474.7" y2="116.2"/><line x1="466.7" y1="60.0" x2="482.7" y2="60.0"/><line x1="466.7" y1="116.2" x2="482.7" y2="116.2"/></g>
+      <text x="474.7" y="50.0" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">7.3</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">却下記録を追加</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10件中の通過数・各条件55回</text>
+      </g>
+      <g transform="translate(0,278)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">環境B・コードの手掛かりが少ない場合</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="163.0" x2="560" y2="163.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="160.0" font-size="14" fill="currentColor" opacity=".7">無作為</text>
+      <text x="569" y="177.0" font-size="14" fill="currentColor" opacity=".7">2.5</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="145.8" width="92" height="56.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="117.8" x2="133.3" y2="173.9"/><line x1="125.3" y1="117.8" x2="141.3" y2="117.8"/><line x1="125.3" y1="173.9" x2="141.3" y2="173.9"/></g>
+      <text x="133.3" y="107.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">3.6</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">モデルのみ</text>
+      <rect x="258.0" y="114.6" width="92" height="87.4" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="72.5" x2="304.0" y2="156.8"/><line x1="296.0" y1="72.5" x2="312.0" y2="72.5"/><line x1="296.0" y1="156.8" x2="312.0" y2="156.8"/></g>
+      <text x="304.0" y="62.5" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">計画を追加</text>
+      <rect x="428.7" y="94.4" width="92" height="107.6" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="50.7" x2="474.7" y2="138.0"/><line x1="466.7" y1="50.7" x2="482.7" y2="50.7"/><line x1="466.7" y1="138.0" x2="482.7" y2="138.0"/></g>
+      <text x="474.7" y="40.7" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.9</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">却下記録を追加</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10件中の通過数・各条件44回</text>
+      </g>
+      </svg>
+    </div>
+    <figcaption>棒は平均、ひげは標準偏差一つ分、破線は無作為選択。コードだけでは判断しづらいBで資料の効果が大きかった。</figcaption>
+  </figure>
+<div class="measured"><p>計画で1.4件（p = 0.012）、却下記録でさらに1.0件（p = 0.016）、合わせて2.4件（p = 0.004）増えた。Aの5時点とBの4時点で各条件11回ずつ、計297回採点した。符号反転検定の単位は9時点だ。</p></div>
+<p>符号の組み合わせは512通りしかなく、3比較の多重性も補正していない。費用のため実施は一度きりだ。繰り返せる検査にするため、採点用のローカルモデルも検討している。</p>
+<div class="caveat"><p>自分で候補を生む方が難しい。失敗を承知で試す探索の価値もこの点数には表れない。</p></div>
+<h2 id="the-one-place-it-fans-out">並列にしたのは草案だけ</h2>
+<p>仮説を通常10の切り口に分け、互いの案を見せずに書かせた。形式は二つのJSONスキーマで制約する。実行は順番に、考察と登録は一度だけ。首位を追いかけると、一つの発想を10回試して過剰適合させてしまう。</p>
+<h2 id="and-its-central-guarantee-does-not-hold">別のコードで同じ投資をする</h2>
+<p>重複検査は採点関数しか見ない。組み方だけ違う案は9件中5件が実行前に落ちた。集中等金額と分散時価総額加重まで同じ扱いだ。逆に中央値や順位、対数標準化などを使った四つのコードが同じ投資をした。別の5案は既存戦略との残差相関が0.986〜0.997だった。</p>
+<h2 id="where-subagents-earn-their-keep">別の目が必要なとき</h2>
+<p>検証役には私の根拠を伏せ、反論役には白紙の状態で最も強い反例を探してもらう。モデル共通の先入観を抜けるには別々の問いで外部資料を調べる。どれも私が見たものに縛られない読み手が必要だった。</p>
+<h2 id="where-the-fat-skill-is-straining">長い手順書にも穴がある</h2>
+<p>約100回前と同じ実験を初めてだと言って繰り返した。残差相関は1.0。専任の確認役がいれば事前に気づけたかもしれない。探索地図は最後の結果しか読まず、一括処理を見落とした。短い並列手順には古いAPI説明が何か月も残った。一本化すれば、今度は照合先がなくなる。</p>
+<h2 id="the-rule-restated">もう一度、分業の基準を考える</h2>
+<p>1,203回の実験で残ったのは48件。一人が一分野で作った一つの仕組みの経験で、同予算の別設計と比較したわけではない。それでも次に10人呼ぶ前にはこう聞きたい。それぞれに何を見せないのか。同じものを読ませれば、一つの意見に10回払うことになりかねない。</p>
+<div class="post-nav">次のノート · <a href="./overfit-and-dynamic.html">市場が変わったら、成功も忘れるべきか →</a></div>
+</template>
+<template id="edition-zh">
+<nav class="rail" data-aria="contents"></nav>
+<p class="post-date">2026-08-10 · 量化研究 · 中文编译版 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>增加智能体之前，先想好要留下什么记录</h1><p class="standfirst">给同一个模型 40 个策略。看过计划和失败记录之后，它能更好地挑出值得回测的 10 个吗？</p>
+<h2 id="the-loop-and-the-question-about-it">为什么要多用几个智能体</h2>
+<p>寻找股票策略时，每试 100 次，大约只有 4 次会留下来。我起初也想靠分工提速。可要是只加快了失败的速度呢？真正要紧的是每次能学到什么。</p>
+<h2 id="the-proportions">一年里删了什么，又加了什么</h2>
+<div class="measured"><p>提案和编程指引 532 行，分析指引 353 行。加上操作流程和接口文档，一个智能体每轮要读 2,009 行，分派并行任务只用 85 行。约 24 比 1，这个比例并非预先设计的。</p></div>
+<h2 id="what-fat-means-here">哪些事不必每次重新判断</h2>
+<p>让模型临时决定读哪些文件，连起点都会变。我把读取命令固定下来。假设已被证伪就停，若只是实现有误就保留假设。解释不了的结果不继续调优。</p>
+<p>次数从文件读，步骤背后的教训也记上。73 行的模板标清哪些地方可以改。“例子并非选项清单”写了三遍。何时停止改进，仍留给模型判断。</p>
+<h2 id="the-analysis-skill-and-the-moment-it-protects">最不该错过的时刻</h2>
+<p>先看夏普比率，很容易编出一个吻合的故事。最有价值的是预期与观察冲突的瞬间。先别把数据当噪声，也别急着推翻文献，找找两者都成立的条件。再写清什么现象会推翻自己的解释。给信心打分，只会多出一个可供优化的目标。</p>
+<h2 id="free-prose-five-hard-fields">复盘可以自由写，五项必须填对</h2>
+<p>提交复盘时，脚本校验下列字段，不合格就拒收。下一轮是否强制更换数据类别，只靠一个布尔值传递。</p>
+<table>
+    <thead>
+      <tr><th>字段</th><th>要求</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>假设标识</td><td>非空字符串</td></tr>
+      <tr><td>用自然语言描述假设</td><td>新假设必填</td></tr>
+      <tr><td>复盘摘要</td><td>不能为空</td></tr>
+      <tr><td>是否限制下一轮</td><td>布尔值</td></tr>
+      <tr><td>观察到的失败类型</td><td>字符串列表</td></tr>
+    </tbody>
+  </table>
+<h2 id="does-the-resident-procedure-actually-do-anything">读过记录后，选得更好吗？</h2>
+<p>把实验倒回历史上的某个时点，只提供当时已有的资料。拿出随后真实测试的 40 个策略，删掉代码注释，问只能回测 10 个会选谁。统一使用 claude-fable-5，只换资料，按真实通过数评分。</p>
+<figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 656 530" role="img" aria-label="柱高为均值，误差线表示一个标准差，虚线为随机选择。代码线索较少的 B 组更受益于资料。">
+      <g transform="translate(0,0)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">环境 A · 代码本身提供较多线索</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="156.8" x2="560" y2="156.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="153.8" font-size="14" fill="currentColor" opacity=".7">随机</text>
+      <text x="569" y="170.8" font-size="14" fill="currentColor" opacity=".7">2.9</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="116.2" width="92" height="85.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="80.3" x2="133.3" y2="152.1"/><line x1="125.3" y1="80.3" x2="141.3" y2="80.3"/><line x1="125.3" y1="152.1" x2="141.3" y2="152.1"/></g>
+      <text x="133.3" y="70.3" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.5</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">仅模型</text>
+      <rect x="258.0" y="99.0" width="92" height="103.0" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="67.8" x2="304.0" y2="130.2"/><line x1="296.0" y1="67.8" x2="312.0" y2="67.8"/><line x1="296.0" y1="130.2" x2="312.0" y2="130.2"/></g>
+      <text x="304.0" y="57.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">增加计划</text>
+      <rect x="428.7" y="88.1" width="92" height="113.9" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="60.0" x2="474.7" y2="116.2"/><line x1="466.7" y1="60.0" x2="482.7" y2="60.0"/><line x1="466.7" y1="116.2" x2="482.7" y2="116.2"/></g>
+      <text x="474.7" y="50.0" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">7.3</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">再加淘汰记录</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10 个入选策略中的通过数 · 每组 55 次</text>
+      </g>
+      <g transform="translate(0,278)">
+      <text x="0" y="20" font-size="14" font-weight="600" fill="currentColor">环境 B · 代码本身提供较少线索</text>
+      <g stroke="currentColor" stroke-width="1" opacity=".18">
+      <line x1="48" y1="170.8" x2="560" y2="170.8"/>
+      <line x1="48" y1="139.6" x2="560" y2="139.6"/>
+      <line x1="48" y1="108.4" x2="560" y2="108.4"/>
+      <line x1="48" y1="77.2" x2="560" y2="77.2"/>
+      <line x1="48" y1="46.0" x2="560" y2="46.0"/>
+      </g>
+      <g font-size="14" fill="currentColor" opacity=".55" text-anchor="end">
+      <text x="40" y="207.0">0</text>
+      <text x="40" y="175.8">2</text>
+      <text x="40" y="144.6">4</text>
+      <text x="40" y="113.4">6</text>
+      <text x="40" y="82.2">8</text>
+      <text x="40" y="51.0">10</text>
+      </g>
+      <line x1="48" y1="163.0" x2="560" y2="163.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>
+      <text x="569" y="160.0" font-size="14" fill="currentColor" opacity=".7">随机</text>
+      <text x="569" y="177.0" font-size="14" fill="currentColor" opacity=".7">2.5</text>
+      <line x1="48" y1="202" x2="560" y2="202" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="87.3" y="145.8" width="92" height="56.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="133.3" y1="117.8" x2="133.3" y2="173.9"/><line x1="125.3" y1="117.8" x2="141.3" y2="117.8"/><line x1="125.3" y1="173.9" x2="141.3" y2="173.9"/></g>
+      <text x="133.3" y="107.8" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">3.6</text>
+      <text x="133.3" y="225" font-size="14" fill="currentColor" text-anchor="middle">仅模型</text>
+      <rect x="258.0" y="114.6" width="92" height="87.4" fill="currentColor" opacity=".28"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="304.0" y1="72.5" x2="304.0" y2="156.8"/><line x1="296.0" y1="72.5" x2="312.0" y2="72.5"/><line x1="296.0" y1="156.8" x2="312.0" y2="156.8"/></g>
+      <text x="304.0" y="62.5" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5.6</text>
+      <text x="304.0" y="225" font-size="14" fill="currentColor" text-anchor="middle">增加计划</text>
+      <rect x="428.7" y="94.4" width="92" height="107.6" fill="currentColor" opacity=".80"/>
+      <g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="474.7" y1="50.7" x2="474.7" y2="138.0"/><line x1="466.7" y1="50.7" x2="482.7" y2="50.7"/><line x1="466.7" y1="138.0" x2="482.7" y2="138.0"/></g>
+      <text x="474.7" y="40.7" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">6.9</text>
+      <text x="474.7" y="225" font-size="14" fill="currentColor" text-anchor="middle">再加淘汰记录</text>
+      <text x="48" y="250" font-size="14" fill="currentColor" opacity=".55">10 个入选策略中的通过数 · 每组 44 次</text>
+      </g>
+      </svg>
+    </div>
+    <figcaption>柱高为均值，误差线表示一个标准差，虚线为随机选择。代码线索较少的 B 组更受益于资料。</figcaption>
+  </figure>
+<div class="measured"><p>计划使通过数增加 1.4 个（p = 0.012），淘汰记录再增加 1.0 个（p = 0.016），合计 2.4 个（p = 0.004）。A 组 5 个时点、B 组 4 个时点，每种条件各重复 11 次，共评分 297 次。符号翻转检验按 9 个时点配对。</p></div>
+<p>符号组合只有 512 种，三次比较也未做多重检验校正。成本很高，整套实验只做了一次。为了能反复检查，我也在评估用本地模型打分。</p>
+<div class="caveat"><p>自己生成候选更难。明知可能失败仍要探索的价值，这个分数也看不到。</p></div>
+<h2 id="the-one-place-it-fans-out">只有起草环节并行</h2>
+<p>通常把一个假设拆成十个角度，起草者互相看不到对方的方案，格式用两套 JSON 规范约束。执行仍然串行，只综合复盘和登记一次。只追第一名，容易把同一个想法过拟合十次。</p>
+<h2 id="and-its-central-guarantee-does-not-hold">代码不同，押注相同</h2>
+<p>查重只看打分函数。一次 9 个方案里有 5 个仅持仓构建不同，运行前就被删了。集中等权和分散市值加权也被判成相同。反过来，中位数、排名、对数标准化等四种写法却押了相同的注。另一批 5 个方案与已有策略的残差相关系数达到 0.986 至 0.997。</p>
+<h2 id="where-subagents-earn-their-keep">什么时候值得请第二双眼睛</h2>
+<p>复核者看不到我的理由，反驳者从空白上下文出发找最有力的反例。要跳出模型共有的先入之见，就从不同角度查外部资料。三种情况都需要不受我所见影响的读者。</p>
+<h2 id="where-the-fat-skill-is-straining">长指引也有盲点</h2>
+<p>约 100 轮前做过的实验又被当成新问题，残差相关系数为 1.0。专门的复核者也许能提前发现。覆盖图只读最后一次提交，漏掉了批量结果。简短的并行指引还保留了几个月的过期 API 说明。合并到一处，又失去了交叉检查的依据。</p>
+<h2 id="the-rule-restated">再想想分工的标准</h2>
+<p>1,203 次试验留下了 48 个策略。这只是一个作者、一个领域、一套系统的经验，没和同等预算下的其他并行设计对照过。不过下次叫来十个智能体之前，我会先问，每个智能体看不到什么？如果答案都一样，也许只是为同一种意见付了十次钱。</p>
+<div class="post-nav">下一篇 · <a href="./overfit-and-dynamic.html">市场变了，过去的成功还值得记住吗？ →</a></div>
+</template>
+<script src="../language.js?v=world1"></script>
+<script src="../toc.js?v=world1" defer></script>
 <script src="../reading.js"></script></body>
 </html>
 

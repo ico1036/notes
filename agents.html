@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Research Agents · JW Lab</title>
-<meta name="description" content="We build AI agents that propose hypotheses, run experiments and use the results to decide which idea to test next. Older results gradually lose influence so the agents can explore new approaches.">
+<title>AI research engine · JW Lab</title>
+<meta name="description" content="Yesterday’s best idea can keep winning backtests long after the market has changed. We want an agent to remember a good lead without spending the rest of its time on small variations of it.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI Research Agents · JW Lab">
-<meta property="og:description" content="We build AI agents that propose hypotheses, run experiments and use the results to decide which idea to test next. Older results gradually lose influence so the agents can explore new approaches.">
+<meta property="og:title" content="AI research engine · JW Lab">
+<meta property="og:description" content="Yesterday’s best idea can keep winning backtests long after the market has changed. We want an agent to remember a good lead without spending the rest of its time on small variations of it.">
 <meta property="og:url" content="https://ico1036.github.io/notes/agents.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/agents.html">
 <script type="application/ld+json">
@@ -36,14 +36,25 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=p4">
+<link rel="stylesheet" href="lab.css?v=world1">
 </head>
 <body class="inside">
-<header class="site-header" lang="en">
-  <a class="site-title" aria-label="JW Lab · All pillars" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-  <nav aria-label="Lab" class="nav-links">
-    <a href="notes.html" data-page>Notes</a>
-    <a href="about.html" data-page>Founder</a>
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="./" data-page><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="notes.html" data-page data-i="notes">Notes</a>
+    <a href="about.html" data-page data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
     <div id="score">
       <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
@@ -53,36 +64,41 @@
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <label class="scrub" hidden>
-        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <input id="position" data-aria="seek" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
         <span id="at">0:00</span>
       </label>
-      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+      <span id="player-error" data-i="error" role="status" hidden>Couldn’t load the track. Tap play to try again.</span>
     </div>
 </header>
 <div id="art" class="art"><canvas id="field" aria-hidden="true"></canvas><div class="veil"></div></div>
-<div class="art-controls" lang="en">
+<div class="art-controls">
       <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
 </div>
-<main id="content" tabindex="-1" data-view="inside">
-<nav class="crumb" aria-label="Pillars" lang="en"><a data-page href="./" class="back"><span aria-hidden="true">←</span> All pillars</a> <a data-page href="decision-ai.html">Offline AI Search →</a></nav>
- <section class="split p1">
-   <div class="copy"><p class="eyebrow">AI Research Agents</p>
-    <h1>Choosing what to test next</h1>
-    <p class="track-desc">We build AI agents that propose hypotheses, run experiments and use the results to decide which idea to test next. Older results gradually lose influence so the agents can explore new approaches.</p>
-   </div>
-   <div class="blueprint-container">
-          <div class="blueprint-header">Physarum search</div>
-          <canvas id="canvas-fig1" class="blueprint-canvas" aria-hidden="true"></canvas>
-          <div class="blueprint-footer">A fading trail shows where the agent has been.</div>
-        </div>
- </section>
- <details><summary>How agents learn from earlier experiments</summary><div class="fold"><p>Our search method takes its cue from the way Physarum, a slime mould, leaves trails as it explores. Agents leave a shared record of promising paths. When a result stops repeating, its trail fades and other paths become easier to explore.</p></div></details>
- <section class="further"><h2>Related notes</h2><ul><li class="note"><div><a class="dispatch-title" href="./posts/overfit-and-dynamic.html">Overfit and Dynamic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li><li class="note"><div><a class="dispatch-title" href="./posts/fat-skill-thin-agents.html">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li></ul></section>
+<main id="content" tabindex="-1" data-head="engine" data-desc="aLead" data-view="inside">
+<nav class="crumb" data-aria="nav" aria-label="Explore"><a href="quant.html#engine" data-page class="back">← <span data-i="quant">Quant Research</span></a><a href="decision-ai.html" data-page><span data-i="decision">Offline AI Search</span> →</a></nav>
+<section class="split p1">
+ <div class="copy">
+  <p data-i="engine" class="eyebrow">AI research engine</p>
+  <h1 data-i="aHead">When should an agent move on?</h1>
+  <p data-i="aLead">Yesterday’s best idea can keep winning backtests long after the market has changed. We want an agent to remember a good lead without spending the rest of its time on small variations of it.</p>
+ </div>
+ <div class="blueprint-container">
+   <div class="blueprint-header"><span data-i="aChart">How a trail fades</span></div>
+   <canvas id="canvas-fig1" class="blueprint-canvas" aria-hidden="true"></canvas>
+   <div data-i="aCaption" class="blueprint-footer">The bright point is the agent. Its older steps fade behind it.</div>
+ </div>
+</section>
+<details><summary data-i="aHow">What a slime mould taught us</summary><div class="fold"><p data-i="aText">Physarum leaves a trace as it moves. We borrowed that idea for a shared map of experiments. Each completed trial reduces the weight of older clues by 5%. Fresh evidence can strengthen a trail again. The map suggests where to look, but it never rules a path out.</p></div></details>
+<section class="further"><h2 data-i="related">Related notes</h2><ul>
+<li class="note"><div><a href="posts/overfit-and-dynamic.html" class="dispatch-title" data-i="n4">Overfit and Dynamic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/fat-skill-thin-agents.html" class="dispatch-title" data-i="n2">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+</ul></section>
 </main>
-<script src="manifold.js?v=p4"></script>
+<script src="language.js?v=world1"></script>
+<script src="manifold.js?v=world1"></script>
 <script src="optics.js"></script>
-<script src="figures.js?v=p4"></script>
-<script src="experience.js?v=p4"></script>
+<script src="figures.js?v=world1"></script>
+<script src="experience.js?v=world1"></script>
 </body>
 </html>
