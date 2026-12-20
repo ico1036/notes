@@ -2,8 +2,8 @@
 'use strict'
 const $=id=>document.getElementById(id),root=document.body,art=$('art'),stage=$('cover')
 let field=$('field'),ctx
-const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse)').matches
-const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),scene=new Manifold(small?174000:337000)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse), (max-width: 830px)').matches
+const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),scene=new Manifold(small?150000:337000)
 function software(){
  const target=field.cloneNode(false)
  field.replaceWith(target);field=target
@@ -40,8 +40,11 @@ reduce.addEventListener('change',e=>setMotion(!e.matches))
 setMotion(anim)
 function resize(){
  const w=art.clientWidth,h=art.clientHeight
+ if(!w||!h)return
  const d=Math.min(devicePixelRatio||1.1,2,Math.sqrt((scene.gpu?(small?1250000:2450000):(small?790000:1470000))*quality/(w*h)))
- field.width=Math.round(w*d);field.height=Math.round(h*d)
+ const nextW=Math.round(w*d),nextH=Math.round(h*d)
+ if(scene.w===nextW&&scene.h===nextH&&(scene.gpu||pixels))return
+ field.width=nextW;field.height=nextH
  try{scene.size(field.width,field.height)}catch(e){software();scene.size(field.width,field.height)}
  if(!scene.gpu)pixels=new ImageData(scene.data,field.width,field.height)
  dirty=true
@@ -52,7 +55,79 @@ function menu(open){
 }
 $('burger').onclick=()=>menu(!root.classList.contains('menu-on'))
 $('links').onclick=()=>menu(false)
+document.querySelector('.site-title').addEventListener('click',()=>menu(false))
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.site-header'))menu(false)})
+// Stream through the browser's media player. The light score is optional and cannot block playback.
+const music=$('music'),sound=$('sound'),position=$('position'),scrub=position.parentElement
+const errorNote=$('player-error')
+let energy,started=false,buffering=false,scrubbing=false
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function showPosition(t){
+ $('at').textContent=clock(t)
+ position.style.setProperty('--played',limit(t/3,0,100)+'%')
+ position.setAttribute('aria-valuetext',clock(t)+' of 5:00')
+ if(!scrubbing)position.value=t
+}
+function playbackState(){
+ const on=!music.paused&&!music.ended
+ button('sound',on,'Holdout III')
+ if(!on&&!started)sound.title=sound.ariaLabel='Play Holdout III'
+ if(music.ended)sound.title=sound.ariaLabel='Replay Holdout III'
+ $('score').classList.toggle('listening',on&&!buffering)
+ $('track-title').textContent=buffering&&on?'Loading…':'Holdout III'
+ scrub.hidden=!started||music.ended||!!music.error
+ if(!scrubbing)showPosition(music.currentTime)
+}
+function playbackError(){
+ buffering=false
+ errorNote.hidden=false
+ music.pause()
+ playbackState()
+}
+function loadEnergy(){
+ fetch('holdout-iii.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{
+  if(b?.byteLength===60000)energy=new Uint8Array(b)
+ }).catch(()=>{}) // Playback and the section choreography do not depend on the band data.
+}
+sound.addEventListener('click',()=>{
+ menu(false);flash()
+ if(!music.paused&&!music.ended){music.pause();return}
+ errorNote.hidden=true
+ if(!music.hasAttribute('src')||music.error)music.src=music.dataset.src
+ if(music.ended)music.currentTime=0
+ // iOS requires play() in the tap, before any asynchronous work.
+ const attempt=music.play()
+ attempt?.catch(e=>{if(e.name!=='AbortError')playbackError()})
+ if(!energy)loadEnergy()
+})
+music.addEventListener('error',playbackError)
+music.addEventListener('playing',()=>{started=true;buffering=false;errorNote.hidden=true;playbackState()})
+music.addEventListener('waiting',()=>{buffering=true;playbackState()})
+for(const key of ['play','pause','ended','seeked'])music.addEventListener(key,playbackState)
+music.addEventListener('timeupdate',()=>{if(!scrubbing)showPosition(music.currentTime)})
+position.oninput=()=>{scrubbing=true;showPosition(+position.value)}
+position.onchange=()=>{scrubbing=false;music.currentTime=+position.value;showPosition(music.currentTime)}
+position.onpointercancel=position.onblur=()=>{scrubbing=false;showPosition(music.currentTime)}
+window.addEventListener('pageshow',playbackState)
+
+// The same four-note motif returns as a ring, a folded surface and a radial bloom.
+// Map 136 BPM bar positions to the continuous shape timeline used by the silent cover.
+const cues=[[0,0],[16,20],[40,76],[44,96],[47.96,111],[48.18,121],[56,140],
+ [64,151],[65,154],[80,171],[84,176],[104,185],[120,190],[124,192],
+ [127,194],[128,194],[128.23,200],[136,209],[140,215],[144,228],[150,250],
+ [151.9,257],[152.4,266],[160,281],[166,290],[170,300]]
+function chapter(time){
+ const bar=time*136/240
+ let i=1
+ while(i<cues.length-1&&bar>cues[i][0])i++
+ const [a,x]=cues[i-1],[b,y]=cues[i]
+ return x+(y-x)*limit((bar-a)/(b-a),0,1)
+}
+function energyAt(time,band){
+ const f=limit(time*50,0,14999),i=Math.floor(f),a=energy[i*4+band],b=energy[Math.min(14999,i+1)*4+band]
+ return (a+(b-a)*(f-i))/255
+}
+
 function flash(){
  if(!cinema)return
  root.classList.add('show-ui')
@@ -64,7 +139,7 @@ function expand(on){
  $('expand').setAttribute('aria-pressed',String(on))
  $('expand').title=$('expand').ariaLabel=on?'Exit immersive view':'Immersive view'
  $('expand').querySelector('path').setAttribute('d',on?'M3 8h5V3m8 0v5h5m0 8h-5v5M8 21v-5H3':'M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5')
- $('paper').inert=on;document.querySelector('footer').inert=on
+ $('categories').inert=on;$('paper').inert=on;document.querySelector('footer').inert=on
  if(on){
    window.scrollTo({top:0,behavior:'instant'})
    document.documentElement.requestFullscreen?.().catch(()=>{})
@@ -76,7 +151,7 @@ function expand(on){
 $('expand').onclick=()=>expand(!cinema)
 document.addEventListener('fullscreenchange',()=>{if(cinema&&!document.fullscreenElement)expand(false)})
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){menu(false);if(cinema)expand(false)}
+ if(e.key==='Escape'){if(root.classList.contains('menu-on'))$('burger').focus();menu(false);if(cinema)expand(false)}
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,button,a'))return
  if(e.key.toLowerCase()==='f'&&visible)expand(!cinema)
  if(e.code==='Space'&&cinema){e.preventDefault();setMotion(!anim)}
@@ -117,20 +192,50 @@ function lift(e){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(event,lift)
 art.addEventListener('pointerleave',()=>{sx=0;sy=0})
 art.addEventListener('dblclick',()=>{dx=dy=sx=sy=0;zGoal=1;dirty=true})
-const anchors=[...document.querySelectorAll('#links a[href^="#"]')].map(a=>[a,document.querySelector(a.hash)])
+// One indicator moves between section links, including deep links and browser history.
+const dock=$('categories')
+const tabs=[...dock.querySelectorAll('a')]
+const header=document.querySelector('.site-header')
+const overview=$('links').querySelector('[href="#research"]')
+const anchors=[overview,...tabs].map(link=>[link,$(link.hash.slice(1))])
+let activeLink=null
+function highlight(link){
+ if(link===activeLink)return
+ activeLink?.removeAttribute('aria-current')
+ activeLink=link
+ link?.setAttribute('aria-current','location')
+ const i=tabs.indexOf(link)
+ dock.classList.toggle('selected',i>=0)
+ if(i>=0)dock.style.setProperty('--index',i)
+}
 function scroll(){
  const h=stage.clientHeight
- visible=scrollY<h+60;scrollOffset=limit(scrollY/h,0,1)
+ const offset=limit(scrollY/h,0,1)
+ visible=scrollY<h+60;scrollOffset=anim?offset:0
  root.classList.toggle('scrolled',scrollY>50)
- const current=anchors.filter(([,el])=>el.getBoundingClientRect().top<innerHeight*.4).sort((a,b)=>b[1].offsetTop-a[1].offsetTop)[0]
- anchors.forEach(([a])=>{if(a===current?.[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+ let current=null
+ const trigger=Math.max(header.offsetHeight+32,Math.min(innerHeight*.36,230))
+ for(const [link,el] of anchors){
+   if(el.getBoundingClientRect().top>trigger)break
+   current=link
+ }
+ highlight(current)
 }
+dock.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduce.matches)return
+ const r=dock.getBoundingClientRect()
+ dock.style.setProperty('--shine',((e.clientX-r.left)/r.width)*100+'%')
+})
+dock.addEventListener('pointerleave',()=>dock.style.removeProperty('--shine'))
+dock.addEventListener('click',()=>menu(false))
+document.addEventListener('focusin',e=>{if(!e.target.closest('.site-header'))menu(false)})
+window.addEventListener('pageshow',scroll)
 window.addEventListener('scroll',scroll,{passive:true})
 window.addEventListener('resize',()=>{scroll();resize()})
 function frame(now){
  requestAnimationFrame(frame)
  if(!visible||document.hidden||(!anim&&!dirty))return
- if(!dirty&&now-last<1000/(small?36:60)-2)return
+ if(!dirty&&now-last<1000/(small?30:60)-2)return
  const delta=last?now-last:0
  const begin=performance.now(),dt=limit(delta/1000,0,.22)
  last=now
@@ -142,15 +247,20 @@ function frame(now){
  const blend=anim?1-Math.exp(-dt*9):1
  pan+=(dx+sx-pan)*blend;tilt+=(dy+sy-tilt)*blend
  full+=((cinema?1:0)-full)*blend;zoom+=(zGoal-zoom)*blend
- // The long morph and the shorter ripples move independently.
- if(anim){
-   elapsed+=dt*(.44+.065*Math.sin(phase*.081)+.19*full)
-   phase=(phase+dt*(2.7+.8*full))%300
+ const scored=anim&&started&&!music.paused&&!music.ended
+ const t=music.currentTime
+ if(anim)phase=scored?chapter(t):(phase+dt*(2.7+.8*full))%300
+ let swell=.26+.18*Math.sin(elapsed*.74)+.065*Math.sin(elapsed*1.89)
+ let drift=.29+.16*Math.sin(elapsed*.31)+.08*Math.sin(elapsed*1.1)
+ let air=.15+.115*Math.sin(elapsed*.86)
+ let pulse=.13*(.5+.5*Math.cos(elapsed*2.16))**3
+ if(scored&&energy){
+   swell=.08+.92*energyAt(t,0)
+   drift=.13+.84*energyAt(t,1)
+   air=.07+.86*energyAt(t,2)
+   pulse=.92*energyAt(t,3)
  }
- const swell=.26+.18*Math.sin(elapsed*.74)+.065*Math.sin(elapsed*1.89)
- const drift=.29+.16*Math.sin(elapsed*.31)+.08*Math.sin(elapsed*1.1)
- const air=.15+.115*Math.sin(elapsed*.86)
- const pulse=.13*(.5+.5*Math.cos(elapsed*2.16))**3
+ if(anim)elapsed+=dt*(.44+.065*Math.sin(phase*.081)+.19*full+(scored ? .46*swell+.31*air : 0))
  const events=[]
  for(let i=pulses.length-1;i>=0;i--){
     const q=pulses[i],u=Math.max(0,(now-q.at)/1520)

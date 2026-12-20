@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
 <title>JW Lab — Autonomous Agent &amp; Recursive Self-Improvement Research Lab</title>
 <meta name="description" content="JW Lab is an independent research lab for autonomous agents and recursive self-improvement, founded by Jiwoong Kim, Ph.D. (Kyungpook National University; former CERN CMS researcher). Verified results, publications, and technical notes.">
 <meta property="og:type" content="website">
@@ -54,24 +55,43 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=field2">
+<link rel="stylesheet" href="lab.css?v=glass1">
 </head>
 <body>
 
 <div class="wrap">
 <header class="site-header">
   <div class="top-bar">
-    <a class="site-title" href="./index.html"><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
-    <nav id="links" class="nav-links" aria-label="Main Navigation">
-        <a href="#evidence">Evidence</a>
-        <a href="#tracks">Pillars</a>
-        <a href="#dispatches">Notes</a>
-        <a href="#founder">Founder</a>
+    <a class="site-title" href="#cover" aria-label="JW Lab · Back to top"><img src="loop.svg" alt="" width="40" height="40">JW Lab</a>
+    <nav id="links" class="nav-links" aria-label="Lab">
+        <a href="#research">Overview</a>
         <a href="./about.html">About</a>
-        <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a></nav>
+        <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div id="score">
+      <audio id="music" preload="none" playsinline data-src="Holdout-III.mp3"></audio>
+      <button id="sound" type="button" aria-label="Play Holdout III" title="Play Holdout III">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12 8 19Z" fill="currentColor"/></svg>
+        <span id="track-title">Holdout III</span>
+        <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <label class="scrub" hidden>
+        <input id="position" aria-label="Holdout III playback position" type="range" min="0" max="300" value="0" step="0.1">
+        <span id="at">0:00</span>
+      </label>
+      <span id="player-error" role="status" hidden>Audio unavailable. Tap play to retry.</span>
+    </div>
     <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </div>
 </header>
+<nav id="categories" class="dock" aria-label="Research categories">
+  <a href="#evidence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5.5 15.5v-4m6 4v-8m6 8V4"/><path d="M5.5 11.5v4m6-8v8m6-11.5v11.5" stroke-width="3.2"/></svg>Evidence</a>
+  <a href="#publications" aria-label="Papers · Publications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h9.5L21 7.5V18H7zM16 3v5h5M10 11h7m-7 3h4M3 6.5V21h14.5"/></svg>Papers</a>
+  <a href="#tracks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Pillars</a>
+  <a href="#geo" aria-label="GEO Audit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>GEO</a>
+  <a href="#founder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.3" r="4.2"/><path d="M3.8 20.5c.6-4.4 3.3-6.5 8.2-6.5s7.6 2.1 8.2 6.5z"/></svg>Founder</a>
+  <a href="#dispatches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13v5.5c0 1.4-1.1 2.5-2.5 2.5h-12A2.5 2.5 0 0 1 3 18.5v-12C3 5.1 4.1 4 5.5 4H11"/><path d="m17.9 3.1 3 3L12 15l-4 1 1-4zM16 5l3 3"/></svg>Notes</a>
+</nav>
 <main>
 <section id="cover" class="hero-container">
   <div class="art" id="art">
@@ -89,7 +109,7 @@
   <div class="film-tools">
     <a id="scroll" href="#research" aria-label="Scroll to research"><svg viewBox="0 0 24 24"><path d="M12 3v17m-6.5-6.5L12 20l6.5-6.5"/></svg></a>
     <div class="orbit-hint">
-        <span class="hud-dot"></span> 3D Physarum Manifold · Touch or Drag to Steer
+        <span class="hud-dot"></span><span><span class="orbit-name">3D Physarum Manifold</span><span class="orbit-action"> · Touch or Drag to Steer</span></span>
       </div>
     
     <div class="art-controls">
@@ -101,7 +121,7 @@
   </div>
 </section>
 <div id="paper">
-<section id="research" class="intro">
+<section tabindex="-1" id="research" class="intro">
   <p class="hero-manifesto">
         JW Lab is an independent research laboratory building <strong>autonomous multi-agent systems
         that automate research itself</strong> — a harness that proposes hypotheses, compiles them to
@@ -135,7 +155,7 @@
 
       
 </section>
-<div class="section-meta" id="evidence">Verified Track Record · Checkable Before Trusted</div>
+<div class="section-meta" tabindex="-1" id="evidence">Verified Track Record · Checkable Before Trusted</div>
     <div class="travelling-divider"></div>
 
     <p class="method-line">
@@ -207,7 +227,7 @@
 
     </section>
 
-    <div class="section-meta" id="publications">Peer-Reviewed Record · Primary Sources</div>
+    <div class="section-meta" tabindex="-1" id="publications">Peer-Reviewed Record · Primary Sources</div>
     <div class="travelling-divider"></div>
 
     <ul class="dispatches publications">
@@ -276,7 +296,7 @@
 
     </ul>
 
-    <div class="section-meta" id="tracks">Co-Evolving Parallel Research Pillars</div>
+    <div class="section-meta" tabindex="-1" id="tracks">Co-Evolving Parallel Research Pillars</div>
     <div class="travelling-divider"></div>
 
     <section class="parallel-grid">
@@ -392,7 +412,7 @@
          per question) and matches the anonymous sample report exactly.
          No brand is named: the sampled company stays "A사".
          ============================================================ -->
-    <div class="section-meta" id="geo">Practice · AI 추천 노출 진단 (GEO Audit)</div>
+    <div class="section-meta" tabindex="-1" id="geo">Practice · AI 추천 노출 진단 (GEO Audit)</div>
     <div class="travelling-divider"></div>
 
     <section class="geo-block" aria-labelledby="geo-title">
@@ -513,7 +533,7 @@
     <!-- ============================================================
          FOUNDER
          ============================================================ -->
-    <div class="section-meta" id="founder">Founder</div>
+    <div class="section-meta" tabindex="-1" id="founder">Founder</div>
     <div class="travelling-divider"></div>
 
     <section class="founder-grid">
@@ -551,7 +571,7 @@
       </div>
     </section>
 
-    <div class="section-meta" id="dispatches">Technical Notes & Empirical Findings</div>
+    <div class="section-meta" tabindex="-1" id="dispatches">Technical Notes & Empirical Findings</div>
     <div class="travelling-divider"></div>
 
     <ul class="dispatches">
@@ -617,6 +637,7 @@
         <div class="footer-col-title">Navigation</div>
         <div class="footer-col-links">
           <a href="#evidence">Evidence</a>
+          <a href="#publications">Papers</a>
           <a href="#tracks">Pillars</a>
           <a href="#dispatches">Notes</a>
           <a href="#geo">GEO Audit</a>
@@ -643,8 +664,8 @@
 </div>
 
 
-<script src="manifold.js?v=field2"></script>
+<script src="manifold.js?v=glass1"></script>
 <script src="optics.js"></script>
-<script src="experience.js?v=field2"></script>
+<script src="experience.js?v=glass1"></script>
 <script src="figures.js"></script>
 </body></html>
