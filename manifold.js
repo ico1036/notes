@@ -38,19 +38,19 @@ size(w,h){
 }
 frame(input={}){
  const {w,h,buf,grid,cloud,pixels,lut,haze}=this
- const {t=0,seconds=0,bass=.07,voice=.1,air=.04,beat=0,pan=0,tilt=0,spin=0,zoom=1,full=0,events=[],detail=1}=input
- const s=seconds,sub=step(12,50,s)-step(74,88,s),chase=step(83,105,s)-step(119.6,120.1,s)
- const gate=step(119.75,120.16,s)-step(150,154,s),fold=step(151,154,s)-step(170,176,s)
- const wings=step(168,176,s)-step(189,194,s),still=step(188,194,s)-step(195.97,196.47,s)
- const burst=step(195.97,196.27,s)-step(209,215,s),tide=step(208,215,s)-step(225,228,s)
- const knot=step(230,243,s)-step(263.94,264.44,s),bloom=step(263.94,264.48,s)-step(280,292,s)
- const dust=step(279.36,289,s)-step(292,297,s),close=step(292,295,s)
+ const {t=0,seconds=0,swell=.07,drift=.1,air=.04,pulse=0,pan=0,tilt=0,spin=0,zoom=1,full=0,events=[],detail=1}=input
+ const s=seconds,sub=step(12,50,s)-step(74,88,s),chase=step(83,105,s)-step(110,121,s)
+ const gate=step(110,121,s)-step(150,154,s),fold=step(151,154,s)-step(170,176,s)
+ const wings=step(168,176,s)-step(189,194,s),still=step(188,194,s)-step(194,200,s)
+ const burst=step(194,200,s)-step(209,215,s),tide=step(208,215,s)-step(225,228,s)
+ const knot=step(230,243,s)-step(257,266,s),bloom=step(257,266,s)-step(280,292,s)
+ const dust=step(279.36,289,s)-step(292,297,s),close=step(289,293,s)-step(293,300,s)
  const vertical=w<h*.91
  const cx=w*(vertical?.5:.747-.247*full),cy=h*(vertical?.648-.148*full:.488)
  const size=(vertical?min(w*.362,h*.188):min(h*.337,w*.212)*(1+full*.065))*zoom
  const xs=cos(pan),xz=sin(pan),ys=cos(tilt),yz=sin(tilt)
  const spinAngle=-.51+spin+.085*sin(.32*t)+.2*fold+1.82*tide,ca=cos(spinAngle),sa=sin(spinAngle)
- const squeeze=1+.046*bass+.07*beat-.31*chase-.45*still-.12*knot+.08*burst
+ const squeeze=1+.046*swell+.07*pulse-.31*chase-.45*still-.12*knot+.08*burst
  // An open stream carries loose particles to both edges. The remaining layers close into a loop.
  for(let k=0;k<K;k++){
    const f=k*2.094
@@ -68,23 +68,23 @@ frame(input={}){
        const lace=sin(10*v+7*a+f-.57*t)+.44*sin(17*v-11*a+.38*t)
        const flare=sin(v*2+twist)
        let r=.789+.098*pleat+.082*deep+.064*mol+.03*twist2
-       r+=v*(.245+.099*cos(twist))+.109*wisp+.043*lace+(.16+.064*sub)*flare+.049*voice*twist2+.065*beat
+       r+=v*(.245+.099*cos(twist))+.109*wisp+.043*lace+(.16+.064*sub)*flare+.049*drift*twist2+.065*pulse
        let theta=A+.14*v+.15*mol+.071*flare+.04*lace+.11*sin(twist)
        let z=.33*sin(a*2+f+.24*t)+.15*deep+.22*flare+.22*v*cos(twist)+.18*wisp
        let x,y
        const shape=gate+fold+wings+burst+tide+knot+bloom
        if(shape>0){
-         const R=gate*(.78+.083*twist2+.2*v+.09*flare+.049*lace+.1*beat)
+         const R=gate*(.78+.083*twist2+.2*v+.09*flare+.049*lace+.1*pulse)
            +fold*(.59+.26*sin(5*a+f+t*.65)+.14*v+.18*wisp+.028*lace)
            +wings*(.52+.51*abs(c)+.21*v+.11*flare)
-           +burst*(.31+.68*(1+v)*.5+.24*twist2+.2*petals+.135*wisp+.12*beat)
+           +burst*(.31+.68*(1+v)*.5+.24*twist2+.2*petals+.135*wisp+.12*pulse)
            +tide*(.58+.27*v+.2*flare+.16*mol+.058*lace)
-           +knot*(.62+.27*deep+.28*v+.097*flare+.12*voice*twist2)
-           +bloom*(.085+(.5+.5*v)*(.99+.2*petals+.11*wisp+.065*lace+.13*beat))
+           +knot*(.62+.27*deep+.28*v+.097*flare+.12*drift*twist2)
+           +bloom*(.085+(.5+.5*v)*(.99+.2*petals+.11*wisp+.065*lace+.13*pulse))
          r=r*(1-shape)+R
-         theta=theta*(1-shape)+shape*A+gate*(v*.43+.26*deep+t*.51)+fold*(.5*flare+v*.19)+wings*.22*wisp
-             +burst*(.15*v+.1*flare+t*.18)+tide*(f*.71+v+.39*wisp+(k-1)*.36*t)
-             +knot*(.52*deep+v*.22)+bloom*(v*.71+f*.32+.091*flare+.074*t)
+         theta=theta*(1-shape)+shape*A+gate*(v*.43+.26*deep+1.2*sin(t*.43))+fold*(.5*flare+v*.19)+wings*.22*wisp
+             +burst*(.15*v+.1*flare+.72*sin(t*.24))+tide*(f*.71+v+.39*wisp+(k-1)*.84*sin(t*.4))
+             +knot*(.52*deep+v*.22)+bloom*(v*.71+f*.32+.091*flare+.66*sin(.21*t))
        }
        x=r*cos(theta)*(1.085-.16*knot+.25*wings);y=r*sin(theta)*(.917-.44*wings+.16*knot)
        x+=z*(.19+.14*sub)+.07*flare;y+=.14*z+.041*lace+.17*chase*mol
@@ -112,15 +112,15 @@ frame(input={}){
        }
        let warmth=clamp(.42+.58*sin(a-.38+.15*t+f*.23)+.27*v+.18*wisp+.14*deep-.28*gate+.36*bloom+.15*air)
        let glow=(.5+.67*alpha+.25*wisp)*(.46+.54*sheen)*(.59+.61*edge)*max(.18,.95+.65*Z)*(.82+.16*lace)
-       if(k===3){warmth=.71+.24*wisp;glow=(.162+.259*(1+flare))*(.68+.32*mol)*(.34+.64*edge)*(.89+.3*voice)}
+       if(k===3){warmth=.71+.24*wisp;glow=(.162+.259*(1+flare))*(.68+.32*mol)*(.34+.64*edge)*(.89+.3*drift)}
        const id=4*(k*L+i*W+j)
        grid[id]=px;grid[id+1]=py;grid[id+2]=glow;grid[id+3]=warmth
      }
    }
  }
  const count=floor(this.n*detail),stride=W*4
- const dose=pow(size/283,1.48)*(318000/count)**.79*(.58+.36*voice+.56*beat+.08*bass)*(1-.59*chase-.69*still-.29*knot)*(1-.75*close)
- const scatter=.93+air*.82+beat*.66+1.4*burst
+ const dose=pow(size/283,1.48)*(318000/count)**.79*(.58+.36*drift+.56*pulse+.08*swell)*(1-.59*chase-.69*still-.29*knot)*(1-.23*close)
+ const scatter=.93+air*.82+pulse*.66+1.4*burst
  if(this.gpu){this.gpu.draw(w,h,cx,cy,size,t,air,dust,dose,scatter,count);return}
  buf.fill(0)
  this.paint(w,h,buf,grid,cloud,pixels,lut,haze,cx,cy,size,t,air,dust,dose,scatter,count,stride)

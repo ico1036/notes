@@ -54,7 +54,7 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=field2">
 </head>
 <body>
 
@@ -69,10 +69,7 @@
         <a href="#founder">Founder</a>
         <a href="./about.html">About</a>
         <a href="https://github.com/ico1036" target="_blank" rel="noopener">GitHub ↗</a></nav>
-    <div class="actions">
-      <button id="sound" aria-pressed="false" title="Phase Drift · JW Lab"><span class="equalizer" aria-hidden="true"><i style="--i:0;--s:0.27"></i><i style="--i:1;--s:0.68"></i><i style="--i:2;--s:0.99"></i><i style="--i:3;--s:0.48"></i><i style="--i:4;--s:0.82"></i><i style="--i:5;--s:0.55"></i><i style="--i:6;--s:0.27"></i></span><span id="sound-text">Sound off</span></button>
-      <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
-    </div>
+    <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </div>
 </header>
 <main>
@@ -102,15 +99,6 @@
       <button id="expand" aria-label="Immersive view" aria-pressed="false" title="Immersive view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
     </div>
   </div>
-  <div id="transport" hidden>
-    <button id="music-play" aria-label="Pause music"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg></button>
-    <div class="track-name">PHASE DRIFT <span>JW LAB</span></div>
-    <time id="at">0:00</time>
-    <div class="seek"><canvas id="meter"></canvas><input id="position" type="range" min="0" max="300" step="0.05" value="0" aria-label="Song position"></div>
-    <time>5:00</time>
-  </div>
-  <audio id="music" src="phase-drift.mp3" preload="metadata" playsinline></audio>
-  <div id="message" role="status" hidden></div>
 </section>
 <div id="paper">
 <section id="research" class="intro">
@@ -655,8 +643,8 @@
 </div>
 
 
-<script src="manifold.js"></script>
+<script src="manifold.js?v=field2"></script>
 <script src="optics.js"></script>
-<script src="experience.js"></script>
+<script src="experience.js?v=field2"></script>
 <script src="figures.js"></script>
 </body></html>

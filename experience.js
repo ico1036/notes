@@ -1,9 +1,8 @@
 (()=>{
 'use strict'
-const $=id=>document.getElementById(id),root=document.body,art=$('art'),stage=$('cover'),controller=$('sound')
+const $=id=>document.getElementById(id),root=document.body,art=$('art'),stage=$('cover')
 let field=$('field'),ctx
-const meter=$('meter'),gfx=meter.getContext('2d')
-const music=$('music'),position=$('position'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse)').matches
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(pointer:coarse)').matches
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),scene=new Manifold(small?174000:337000)
 function software(){
  const target=field.cloneNode(false)
@@ -17,8 +16,7 @@ else field.addEventListener('webglcontextlost',()=>{software();resize()},{once:t
 let pixels,elapsed=0,anim=!reduce.matches,visible=true,dirty=true,last=0
 let dx=0,dy=0,pan=0,tilt=0,zoom=1,zGoal=1,sx=0,sy=0,cinema=false,full=0,drag,showUntil=0
 let activeMilliseconds=0,countedFrames=0
-let envelope,peaks,level=1,slow=0,quality=1,transport=false,frozenAt=-1,prevTime=0,notifyTimer
-let bass=.08,voice=.22,air=.08,beat=.04,scrollOffset=0
+let level=1,slow=0,quality=1,scrollOffset=0,phase=0
 const pulses=[],touch=new Map()
 const playPath='M8 5L19 12 8 19Z', pausePath='M9 6v12M15 6v12'
 function button(id,active,action){
@@ -31,11 +29,6 @@ function button(id,active,action){
 }
 function setMotionIcon(){
  button('pause',anim,'motion')
- if(transport&&anim){
-   const freeze=$('pause').querySelector('path')
-   freeze.setAttribute('d','M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4 10.5l3.6-1-.9-3.4M20 13.5l-3.6 1 .9 3.4M4 13.5l3.6 1-.9 3.4M20 10.5l-3.6-1 .9-3.4')
-   freeze.setAttribute('stroke-width','1.4')
- }
 }
 function setMotion(run){
  anim=run;dirty=true;setMotionIcon()
@@ -51,73 +44,8 @@ function resize(){
  field.width=Math.round(w*d);field.height=Math.round(h*d)
  try{scene.size(field.width,field.height)}catch(e){software();scene.size(field.width,field.height)}
  if(!scene.gpu)pixels=new ImageData(scene.data,field.width,field.height)
- dirty=true;drawTrack()
+ dirty=true
 }
-function trackTime(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
-function drawTrack(){
- if(!transport)return
- const width=meter.clientWidth*2,height=meter.clientHeight*2
- if(!width)return
- if(width!==meter.width||height!==meter.height){meter.width=width;meter.height=height}
- const stamp=music.currentTime,t=stamp/300
- $('at').textContent=trackTime(stamp);position.value=stamp
- position.setAttribute('aria-valuetext',trackTime(stamp))
- gfx.clearRect(0,0,width,height)
- const n=Math.floor(width/6)
- for(let i=0;i<n;i++){
-    const a=peaks?.[Math.floor(i*600/n)]||.06
-    const len=4+Math.min(1,a)*height*.72
-    gfx.fillStyle=i/n<t?'#ffc19b':'#858890'
-    gfx.fillRect(i*6+1,(height-len)/2,2.9,len)
- }
- gfx.fillStyle='#ffe4ca';gfx.fillRect(t*(width-3),7,3,height-14)
-}
-fetch('phase.bin').then(res=>res.arrayBuffer()).then(b=>{
- if(b.byteLength!==150000)return
- envelope=new Uint8Array(b)
- peaks=Array.from({length:600},(_,i)=>{
-   let a=0
-   for(let n=0;n<25;n++)a+=envelope[(i*25+n)*10+9]
-   return (a/6375)**1.55
- });drawTrack()
-}).catch(()=>{})
-function soundState(){
- const on=!music.paused
- root.classList.toggle('playing',on)
- root.classList.toggle('has-song',transport)
- $('transport').hidden=!transport
- $('sound-text').textContent=on?'Sound on':'Sound off'
- controller.setAttribute('aria-pressed',String(on))
- setMotionIcon()
- button('music-play',on,'music')
- drawTrack();dirty=true
-}
-async function start(){
- transport=true
- if(music.ended)music.currentTime=0
- try{
-   const p=music.play()
-   soundState()
-   await p
- }catch(e){
-   if(e.name==='AbortError')return
-   const box=$('message')
-   box.textContent='Playback paused. Tap Sound to retry.'
-   box.hidden=false
-   clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>box.hidden=true,3300)
- }
- soundState()
-}
-function toggleSound(){
- if(music.paused)start()
- else music.pause()
-}
-controller.onclick=toggleSound
-$('music-play').onclick=toggleSound
-for(const ev of ['play','pause','ended','playing','loadedmetadata','seeked'])music.addEventListener(ev,soundState)
-music.addEventListener('timeupdate',drawTrack)
-position.oninput=()=>{music.currentTime=Number(position.value);dirty=true;drawTrack()}
-addEventListener('pagehide',()=>music.pause())
 function menu(open){
   root.classList.toggle('menu-on',open)
   $('burger').setAttribute('aria-expanded',String(open))
@@ -151,8 +79,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'){menu(false);if(cinema)expand(false)}
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,button,a'))return
  if(e.key.toLowerCase()==='f'&&visible)expand(!cinema)
- if(e.key.toLowerCase()==='m')toggleSound()
- if(e.code==='Space'&&cinema){e.preventDefault();toggleSound()}
+ if(e.code==='Space'&&cinema){e.preventDefault();setMotion(!anim)}
 })
 const dist=()=>{const [a,b]=[...touch.values()];return Math.max(6,Math.hypot(a.x-b.x,a.y-b.y))}
 let pinch
@@ -200,21 +127,14 @@ function scroll(){
 }
 window.addEventListener('scroll',scroll,{passive:true})
 window.addEventListener('resize',()=>{scroll();resize()})
-const band=(c,t)=>envelope?envelope[(Math.min(14999,Math.max(0,Math.floor(t*50))))*10+c]/255:0
-let stamp=-1
 function frame(now){
  requestAnimationFrame(frame)
  if(!visible||document.hidden||(!anim&&!dirty))return
  if(!dirty&&now-last<1000/(small?36:60)-2)return
  const delta=last?now-last:0
- const begin=performance.now(),dt=limit(delta/1000,0,.22),s=music.currentTime
+ const begin=performance.now(),dt=limit(delta/1000,0,.22)
  last=now
- const active=!music.paused&&transport
- const freeze=s>=194.06&&s<195.97&&active
- if(freeze&&frozenAt>0&&!dirty)return
- if(!freeze)frozenAt=-1;else frozenAt=now
- // Tab suspension and intentional still frames are not frame samples.
- if(delta>0&&delta<350&&anim&&!freeze){activeMilliseconds+=delta;countedFrames++}
+ if(delta>0&&delta<350&&anim){activeMilliseconds+=delta;countedFrames++}
  if(activeMilliseconds>=950){
     $('fps-label').textContent=Math.round(countedFrames*1000/activeMilliseconds)+' FPS'
     activeMilliseconds=0;countedFrames=0
@@ -222,25 +142,24 @@ function frame(now){
  const blend=anim?1-Math.exp(-dt*9):1
  pan+=(dx+sx-pan)*blend;tilt+=(dy+sy-tilt)*blend
  full+=((cinema?1:0)-full)*blend;zoom+=(zGoal-zoom)*blend
- const follow=(from,to,k)=>from+(to-from)*(1-Math.exp(-dt*k))
- bass=follow(bass,active?band(0,s):.08,16)
- voice=follow(voice,active?band(2,s):.16,8)
- air=follow(air,active?band(4,s):.055,25)
- beat=active?Math.max(band(5,s),band(5,s-.03),band(5,s-.06),beat*Math.exp(-dt*10)):beat*Math.exp(-dt*5)
- if(!freeze&&anim){
-    if(active)elapsed=prevTime+s*.69
-    else{elapsed+=dt*.30;prevTime=elapsed-s*.69}
+ // The long morph and the shorter ripples move independently.
+ if(anim){
+   elapsed+=dt*(.44+.065*Math.sin(phase*.081)+.19*full)
+   phase=(phase+dt*(2.7+.8*full))%300
  }
+ const swell=.26+.18*Math.sin(elapsed*.74)+.065*Math.sin(elapsed*1.89)
+ const drift=.29+.16*Math.sin(elapsed*.31)+.08*Math.sin(elapsed*1.1)
+ const air=.15+.115*Math.sin(elapsed*.86)
+ const pulse=.13*(.5+.5*Math.cos(elapsed*2.16))**3
  const events=[]
  for(let i=pulses.length-1;i>=0;i--){
     const q=pulses[i],u=Math.max(0,(now-q.at)/1520)
     if(u>1){pulses.splice(i,1);continue}
     if(anim)events.push({x:q.x*scene.w,y:q.y*scene.h,r:u*4.7,amp:1.08*(1-u)})
  }
- scene.frame({t:elapsed,seconds:s,bass,voice,air,beat,pan,tilt,spin:scrollOffset*.82,zoom:zoom*(1+scrollOffset*.24),full,events,detail:level})
+ scene.frame({t:elapsed,seconds:phase,swell,drift,air,pulse,pan,tilt,spin:scrollOffset*.82,zoom:zoom*(1+scrollOffset*.24),full,events,detail:level})
  if(!scene.gpu)ctx.putImageData(pixels,0,0)
  if(!field.className)field.className='painted'
- if(transport&&stamp!==Math.floor(s*20)){stamp=Math.floor(s*20);drawTrack()}
  dirty=false
  const ms=performance.now()-begin
  if(ms>90||(delta>82&&delta<350))slow+=3;else if(ms>37||(delta>59&&delta<350))slow++;else slow=Math.max(0,slow-.2)
