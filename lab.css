@@ -491,3 +491,34 @@ html:lang(ko) .inside .geo-block{word-break:keep-all}
  .directory .eyebrow:before{display:none}
  .home:not(.exhibition) .directory .eyebrow{letter-spacing:.015em}
 }
+
+/* Shared research question and routes into the four projects */
+.thesis{pointer-events:auto;display:inline-flex;align-items:center;gap:.65em;min-height:40px;color:var(--peach)}
+.thesis:hover,.eyebrow a:hover{color:white}
+.thesis span:last-child{font:1.1rem DM}
+.home:not(.exhibition) .directory h1.eyebrow{letter-spacing:.025em;text-transform:none;font-family:DM,system-ui,sans-serif;font-size:clamp(.9rem,1.18vw,1.32rem)}
+.philosophy{align-items:center;gap:6%}
+.branches a{display:block;padding:1rem 0;border-top:1px solid var(--rule)}
+.branches h2{color:var(--tone);font:400 1.25rem/1.36 DM,system-ui,sans-serif;margin-bottom:.4rem}
+.branches a:hover h2{color:white}
+.inside .branches a p:not(.eyebrow){font-size:1rem;line-height:1.55}
+:lang(ko) .philosophy{word-break:keep-all}
+@media(max-width:960px){.philosophy{display:block}.branches{margin-top:1.6rem}}
+@media(max-aspect-ratio:91/100){
+ .directory .eyebrow:before{display:none}
+ .home:not(.exhibition) .directory h1.eyebrow{font-size:clamp(.76rem,3.62vw,1.05rem);letter-spacing:-.015em}
+ .thesis{gap:6px}
+ .description small{font-size:clamp(.73rem,3.22vw,1rem)}
+}
+@media(max-width:360px){.home:not(.exhibition) .directory h1.eyebrow{font-size:.75rem}.thesis span:last-child{font-size:.8rem}}
+@media(min-aspect-ratio:91/100) and (max-height:650px){
+ .directory .eyebrow:before{display:none}
+ .directory .thesis{min-height:28px}
+}
+@media(min-aspect-ratio:91/100) and (max-height:455px) and (min-width:531px){
+ .home:not(.exhibition) .directory h1.eyebrow{display:flex;position:absolute;right:var(--x);top:var(--lane);margin:0;font-size:clamp(.69rem,1.7vw,.92rem);width:34vw}
+}
+@media(max-width:410px){
+ .philosophy .eyebrow{letter-spacing:.04em;font-family:DM,system-ui,sans-serif;text-transform:none}
+ .directory .thesis span:first-child{text-wrap:balance}
+}

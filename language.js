@@ -9,16 +9,16 @@ window.LabLang=(()=>{
   "JW Lab · 首页"
  ],
  "homeTitle": [
-  "Making patterns visible",
-  "보이지 않던 패턴을 찾습니다",
-  "見えなかったパターンを形に",
-  "让隐藏的规律显现"
+  "RSI · Recursive Self‑Improvement",
+  "RSI · 재귀적 자기 개선",
+  "RSI · 再帰的自己改善",
+  "RSI · 递归式自我改进"
  ],
  "homeDesc": [
-  "JW Lab uncovers patterns in markets, personal notes, AI recommendations and music.",
-  "JW Lab은 시장과 메모, AI 추천과 음악 속에 숨어 있는 패턴을 찾습니다.",
-  "JW Labは市場、メモ、AIの推薦、音楽の中に隠れたパターンを見つけます。",
-  "JW Lab 探索市场、个人笔记、AI 推荐和音乐中隐藏的规律。"
+  "At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search, AI recommendations and generative art.",
+  "JW Lab은 지난 결과를 바탕으로 탐색 방식까지 스스로 개선하는 시스템을 연구합니다. 시장과 로컬 검색, AI 추천과 생성 예술이 그 무대입니다.",
+  "JW Labでは、市場、ローカル検索、AIによる推薦、生成芸術を通して、過去の結果から探索の仕方そのものを改善するシステムを研究しています。",
+  "JW Lab 研究系统如何根据以往的结果改进自身的探索方式，涵盖金融市场、本地检索、AI 推荐和生成艺术。"
  ],
  "work": [
   "What we do",
@@ -69,10 +69,10 @@ window.LabLang=(()=>{
   "选择语言"
  ],
  "motto": [
-  "If it can be verified, it can be <i>looped.</i>",
-  "검증할 수 있다면, <i>다시 실험할 수 있다.</i>",
-  "確かめられるなら、<i>もう一度試せる。</i>",
-  "能验证，<i>就能反复试验。</i>"
+  "What changes on the <i>next attempt?</i>",
+  "다음 시도에서는 <i>무엇이 달라질까?</i>",
+  "次の試みで、<i>何が変わるのか。</i>",
+  "下一次尝试，<i>会有什么不同？</i>"
  ],
  "play": [
   "Play Holdout III",
@@ -147,10 +147,10 @@ window.LabLang=(()=>{
   "量化研究"
  ],
  "quantSub": [
-  "AI tests investment strategies",
-  "AI가 투자 전략을 세우고 검증합니다",
-  "AIで投資の仮説を検証",
-  "用 AI 回测投资策略"
+  "Adapt to shifting markets",
+  "시장 변화에 맞춰 탐색 방식을 바꿉니다",
+  "市場の変化に合わせて探索を変える",
+  "随市场变化调整探索方式"
  ],
  "decision": [
   "Offline AI Search",
@@ -159,10 +159,10 @@ window.LabLang=(()=>{
   "离线 AI 搜索"
  ],
  "decisionSub": [
-  "Find related notes on your device",
-  "내 기기에서 관련 메모를 찾습니다",
-  "端末の中で関連するメモを検索",
-  "在本机查找相关笔记"
+  "Find notes with fewer tokens",
+  "적은 토큰으로 필요한 기록을 찾습니다",
+  "少ないトークンで必要な記録を探す",
+  "用更少的词元找回所需记录"
  ],
  "geo": [
   "Brand GEO Audit",
@@ -171,10 +171,10 @@ window.LabLang=(()=>{
   "品牌 GEO 诊断"
  ],
  "geoSub": [
-  "Does AI recommend your brand?",
-  "AI는 우리 브랜드를 추천할까요?",
-  "AIは自社の商品を薦める？",
-  "AI 会推荐你的品牌吗？"
+  "Track AI mentions and citations",
+  "AI의 추천과 인용 변화를 추적합니다",
+  "AIの推薦と引用の変化を追う",
+  "追踪 AI 推荐和引用的变化"
  ],
  "engine": [
   "AI research engine",
@@ -183,16 +183,16 @@ window.LabLang=(()=>{
   "AI 研究引擎"
  ],
  "qHead": [
-  "Would this strategy have worked?",
-  "이 아이디어로 투자했다면 어땠을까?",
-  "このアイデアで売買したら？",
-  "如果按这个想法交易，结果会怎样？"
+  "When markets change, where do we look next?",
+  "시장이 바뀌면 다음엔 어디를 살펴볼까?",
+  "市場が変わったら、次はどこを探るか。",
+  "市场变了，下一步往哪里探索？"
  ],
  "qLead": [
-  "An idea like “buy after a sharp drop” leaves a lot open. How big a drop? When do you buy? Our AI research engine turns a hypothesis into trading rules, then tests them against market history. We set aside a stretch of that history to see how the strategy holds up on data the model hasn’t seen.",
-  "“많이 떨어진 주식을 사자”는 생각만으로는 실험할 수 없습니다. 얼마나 떨어졌을 때, 언제 살지부터 정해야 하죠. AI 리서치 엔진이 가설을 매매 규칙으로 옮기고 과거 시장에서 시험합니다. 그중 일부 기간은 모델에 보여 주지 않고 따로 남겨 두었다가, 새로운 데이터에서도 전략이 통하는지 확인합니다.",
-  "「急落した株を買う」といっても、どれくらい下がったら、いつ買うのでしょうか。AIリサーチエンジンは仮説を売買ルールに落とし込み、過去の市場で試します。データの一部はモデルに見せずに取っておき、初めて見る期間でも通用するかを確かめます。",
-  "“大跌后买入”听起来很简单。跌多少算大跌？什么时候买？AI 研究引擎把假设写成交易规则，再用历史行情回测。我们会预留一段模型没见过的数据，看看策略在这段时间表现如何。"
+  "A strategy can fit the past long after it stops working. Our research engine borrows an idea from slime mould. Agents follow promising trails, let old clues fade and try new routes. We test their ideas on market data kept out of the search.",
+  "이미 통하지 않는 전략도 과거 데이터에는 잘 맞을 수 있습니다. 점균의 탐색 방식에서 착안한 연구 엔진은 유망한 경로를 따라가되 오래된 단서의 비중을 낮춰 새 길을 열어 둡니다. 이렇게 찾은 가설은 탐색에 쓰지 않은 시장 데이터로 검증합니다.",
+  "すでに通用しない戦略でも、過去のデータにはよく当てはまることがあります。粘菌の動きに学んだ研究エンジンは、有望な経路をたどりつつ、古い手掛かりの重みを下げて別の道も探ります。仮説の検証には探索に使わなかった市場データを使います。",
+  "已经失效的策略也可能很好地拟合历史数据。受黏菌探索方式的启发，我们的研究引擎沿着有潜力的路径前进，同时降低旧线索的权重，为新路径留出空间。最后用探索阶段未接触的市场数据检验假设。"
  ],
  "qCaption": [
   "Each backtest gives the agents a question to pursue next.",
@@ -315,16 +315,16 @@ window.LabLang=(()=>{
   "黏菌移动时会留下痕迹。受此启发，我们让智能体共享一张实验地图。每完成一次实验，旧线索的权重就降低 5%。新的证据会让痕迹再次加深。地图只提示方向，其他路依然可以走。"
  ],
  "dHead": [
-  "Why did I decide that?",
-  "그때 왜 그렇게 결정했지?",
-  "あのとき、なぜそう決めた？",
-  "当时为什么这样决定？"
+  "How much of the past do we need to recall?",
+  "쌓인 기록 중 지금 필요한 건 뭘까?",
+  "今、どの記録を読み返せばいい？",
+  "此刻需要找回哪些记录？"
  ],
  "dLead": [
-  "You remember the decision, but the reasoning is scattered across old notes. Jevwiki connects those notes on your device so you can retrace your thinking, even offline.",
-  "결정은 기억나는데 이유는 여기저기 적어 둔 메모에 흩어져 있죠. Jevwiki는 기기 안에서 관련 메모를 연결합니다. 인터넷이 없는 곳에서도 그때의 생각을 따라갈 수 있습니다.",
-  "決めたことは覚えていても、理由はあちこちのメモに散らばっている。Jevwikiは端末の中で関連するメモをつなぎます。オフラインでも、当時の考えをたどれます。",
-  "决定还记得，理由却散落在过去的笔记里。Jevwiki 在你的设备上串起相关记录，断网时也能回顾当时的思路。"
+  "You remember a decision, but why did you make it? Jevwiki links notes on your device. You can retrieve the passages behind that decision offline and give a model just those excerpts, saving tokens as your archive grows.",
+  "결정은 기억나는데 이유가 떠오르지 않을 때가 있죠. Jevwiki는 기기 안에서 메모를 연결해 그때의 근거를 오프라인에서도 찾아줍니다. 기록이 쌓여도 필요한 대목만 모델에 건네면 입력 토큰을 아낄 수 있습니다.",
+  "決めたことは覚えていても、理由が思い出せない。Jevwikiは端末上でメモをつなぎ、オフラインでも当時の判断の根拠をたどれるようにします。記録が増えても必要な箇所だけをモデルに渡せば、入力トークンを節約できます。",
+  "还记得当初的决定，却想不起原因？Jevwiki 在设备上关联笔记，离线也能找到当时的依据。即使记录越来越多，只把相关段落交给模型也能节省输入词元。"
  ],
  "dCaption": [
   "A shared idea can connect notes written months apart.",
@@ -381,10 +381,10 @@ window.LabLang=(()=>{
   "AI 会推荐你的品牌吗？"
  ],
  "gLead": [
-  "“Which sunscreen won’t leave a white cast on oily skin?” We ask ChatGPT questions like this, then check which brands it names and which pages it cites. You’ll see where competitors show up without you and what to improve on your site first.",
-  "“지성 피부에 잘 맞고 백탁 없는 선크림 추천해 줘.” 고객이 이렇게 물으면 ChatGPT는 어떤 브랜드를 추천할까요? 답변과 인용한 페이지를 살펴보고, 경쟁사만 등장한 질문과 우리 사이트에서 먼저 손볼 부분을 짚어 드립니다.",
-  "「脂性肌に合う、白浮きしない日焼け止めは？」お客様が尋ねそうな質問をChatGPTに投げかけ、回答に登場するブランドと引用元を調べます。競合だけが挙がった質問を洗い出し、自社サイトで優先して改善したい点をお伝えします。",
-  "“油皮适合用哪款不泛白的防晒霜？”我们把顾客可能会问的问题交给 ChatGPT，记录它推荐的品牌和引用的网页。你能看到哪些问题只提到了竞品，以及自己的网站可以先从哪里改起。"
+  "“Which sunscreen won’t leave a white cast on oily skin?” We record the brands and pages ChatGPT recommends, then suggest changes to your site. Four weeks later we ask the same questions again. The differences guide the next test.",
+  "“지성 피부에 백탁 없는 선크림은?” 같은 질문에 ChatGPT가 추천한 브랜드와 인용한 페이지를 기록하고 사이트에서 먼저 바꿀 부분을 제안합니다. 4주 뒤 같은 질문으로 다시 측정해 다음에 무엇을 시험할지 정합니다.",
+  "「脂性肌でも白浮きしない日焼け止めは？」といった質問に対して、ChatGPTが勧めたブランドと引用したページを記録し、サイトの改善案をお伝えします。4週間後に同じ質問で測り直し、次に試すことを決めます。",
+  "“油性皮肤用什么防晒霜不泛白？”我们记录 ChatGPT 推荐的品牌和引用的网页，提出网站修改建议。四周后再问同样的问题，根据变化决定下一步测试什么。"
  ],
  "inquire": [
   "Ask about an audit",
@@ -729,10 +729,10 @@ window.LabLang=(()=>{
   "创意科技"
  ],
  "creativeSub": [
-  "See music take shape",
-  "소리와 손끝으로 빛을 움직입니다",
-  "音と指先で光を動かす",
-  "用声音和触摸改变光的形态"
+  "One rhythm, many forms",
+  "하나의 리듬에서 여러 형태가 피어납니다",
+  "ひとつのリズムから形が枝分かれする",
+  "让同一段节奏生长出多种形态"
  ],
  "artLine": [
   "Play Holdout III. Each beat moves the particles.",
@@ -753,16 +753,16 @@ window.LabLang=(()=>{
   "看 Holdout III 的节奏实时化作光影。选择乐段，轻触屏幕，让涟漪在光点间扩散。"
  ],
  "artIntro": [
-  "Listen for the pause before the drop. The particles draw together, then scatter as the beat returns.",
-  "드롭 직전의 짧은 정적에 귀를 기울여 보세요. 한곳에 모인 빛이 비트가 돌아오는 순간 흩어집니다.",
-  "ドロップ直前の短い静けさに耳を澄ませてください。集まった光が、ビートの戻る瞬間に弾けます。",
-  "听听节拍落下前那片刻的安静。光点聚拢，在节拍回来的瞬间散开。"
+  "Can a system discover rhythm and harmony on its own, then let one shape branch into many?",
+  "시스템이 스스로 리듬과 화음을 발견하고, 하나의 형태에서 수많은 갈래를 피워 낼 수 있을까요?",
+  "システムが自らリズムと和声を見いだし、一つの形からいくつもの形を生み出せるでしょうか。",
+  "系统能否自己发现节奏与和声，让一个形态演化出无数分支？"
  ],
  "artHow": [
-  "We mapped the track’s rhythm and intensity in advance. Your browser draws the particles as the song plays. Touch the light and you change its path.",
-  "곡의 리듬과 강약을 미리 분석해 두었어요. 브라우저가 재생 위치에 맞춰 입자를 그리는 동안 손끝으로 빛의 흐름을 바꿀 수 있습니다.",
-  "あらかじめ解析した曲のリズムと強弱をもとに、ブラウザが再生に合わせて粒子を描きます。光に触れると、その流れが変わります。",
-  "我们提前分析了这首曲子的节奏和强弱。浏览器随播放进度实时绘制粒子，你可以用指尖改变光的走向。"
+  "In Holdout III we mapped the beats and shifts in intensity in advance. Your browser draws the particles live. Watch them gather just before the drop.",
+  "Holdout III에서는 미리 분석한 박자와 강약에 맞춰 브라우저가 빛의 입자를 실시간으로 그립니다. 드롭 직전, 빛이 한곳에 모이는 순간을 보세요.",
+  "Holdout IIIでは、あらかじめ解析した拍と強弱に合わせてブラウザが光の粒を描きます。ドロップ直前に光が集まる瞬間に注目してください。",
+  "在 Holdout III 中，浏览器根据预先分析的节拍和强弱实时绘制光点。留意节拍落下前，光点聚拢的瞬间。"
  ],
  "listen": [
   "Play from",
@@ -789,10 +789,46 @@ window.LabLang=(()=>{
   "绽放"
  ],
  "bridge": [
-  "I keep coming back to the same question. What becomes visible when you put observations side by side? In a market, it might be a strategy that only worked for a season. In a notebook, a connection between ideas written months apart. In AI answers, the brands that keep coming up. On this site, you can see a rhythm in the way light moves.",
-  "제가 자주 돌아오는 질문이 있습니다. 따로 보던 것들을 나란히 놓으면 무엇이 보일까? 시장에서는 특정 시기에만 통했던 전략이, 메모에서는 몇 달 간격으로 떠올린 생각의 연결이 보입니다. AI 답변을 모으면 유독 자주 추천되는 브랜드가 보이고, 이 화면에서는 빛의 움직임으로 음악의 리듬이 보입니다.",
-  "一つずつ見ていたものを並べると、何が見えてくるだろう。何度も立ち返る問いです。市場ではある時期にしか通用しなかった戦略が、メモでは数か月を隔てた発想のつながりが浮かびます。AIの回答を並べると繰り返し薦められるブランドが見え、この画面では光の動きに音楽のリズムが見えます。",
-  "我常常回到同一个问题。把一次次观察放在一起，能看到什么？在市场里，可能是一个只在某段时间有效的策略。在笔记里，是相隔几个月的两个想法之间的联系。对照 AI 的回答，会发现哪些品牌总被推荐。在这个页面上，光的运动让你看见音乐的节奏。"
+  "I started with a question about markets. When a strategy fails, can the system change how it searches for the next one? That question grew into JW Lab’s pursuit of recursive self-improvement. Today it shapes how we think about memory, how we test changes in AI recommendations and how we explore music through light.",
+  "처음엔 시장에 관한 질문이었습니다. 전략이 실패했을 때, 시스템이 다음 전략을 찾는 방식까지 스스로 바꿀 수 있을까? 이 질문이 JW Lab의 재귀적 자기 개선(RSI) 연구로 이어졌습니다. 지금은 무엇을 기억할지, AI 추천의 변화를 어떻게 검증할지, 음악에서 어떤 빛의 형태를 발견할지 고민할 때도 이 질문에서 출발합니다.",
+  "最初の問いは市場に関するものでした。戦略が失敗したとき、システムは次の戦略の探し方まで自ら変えられるだろうか。この問いがJW Labの再帰的自己改善（RSI）の研究につながりました。何を記憶し、AIの推薦の変化をどう確かめ、音楽からどんな光の形を生み出すかを考えるときも、ここが出発点です。",
+  "起初，我关心的是市场。策略失效时，系统能否自己改变寻找下一个策略的方法？这个问题引出了 JW Lab 对递归式自我改进（RSI）的研究。如今，无论是思考该记住什么、如何检验 AI 推荐的变化，还是探索音乐能生长出怎样的光影，我都会回到这个问题。"
+ ],
+ "rsiHead": [
+  "Can a system learn to explore better?",
+  "시스템은 탐색하는 법도 스스로 배울 수 있을까?",
+  "システムは探し方そのものを学べるか。",
+  "系统能自己学会如何更好地探索吗？"
+ ],
+ "rsiLead": [
+  "A failed experiment can save us from trying the same idea twice. Can it also teach a system to design a better experiment? That’s our goal at JW Lab. We call it recursive self-improvement, or RSI.",
+  "실패를 기록하면 같은 실수를 피할 수 있습니다. 한 걸음 더 나아가, 시스템이 그 실패에서 배워 다음 실험을 설계하는 방법까지 바꿀 수 있을까요? JW Lab이 추구하는 재귀적 자기 개선(RSI)은 여기서 시작합니다.",
+  "失敗を記録すれば、同じ試みを繰り返さずに済みます。さらに、その失敗を手がかりに、システム自身が次の実験の組み立て方まで変えられるでしょうか。これがJW Labの目指す再帰的自己改善（RSI）です。",
+  "记下失败，可以避免重蹈覆辙。系统能否再进一步，从失败中学会怎样设计下一次实验？这就是 JW Lab 追求的递归式自我改进（RSI）。"
+ ],
+ "rQuant": [
+  "Our starting point was a market that kept changing. Inspired by slime mould, we let evidence strengthen some paths and let old signals fade so agents can explore others.",
+  "출발점은 끊임없이 변하는 시장이었습니다. 점균에서 힌트를 얻어 새 근거가 쌓인 경로는 강화하고 오래된 단서는 흐려지게 했습니다. 그래야 에이전트가 다른 길도 탐색할 수 있으니까요.",
+  "出発点は、変化し続ける市場です。粘菌にヒントを得て、新しい裏付けのある経路を強め、古い手掛かりは薄れるようにしました。別の道を探る余地が生まれます。",
+  "研究始于不断变化的市场。受黏菌启发，我们让新证据强化有潜力的路径，让旧线索逐渐淡化，给智能体留下探索其他路径的空间。"
+ ],
+ "rDecision": [
+  "Exploration needs memory. Jevwiki links notes on your device so the next question can draw on a few relevant passages without using tokens on the entire archive.",
+  "탐색을 이어 가려면 기억이 필요합니다. Jevwiki는 기기 안에서 메모를 연결합니다. 다음 질문이 생기면 전체 기록에 토큰을 쓰지 않고 관련 대목만 꺼내 쓸 수 있습니다.",
+  "探索を続けるには記憶が必要です。Jevwikiは端末上でメモをつなぎます。次の問いには必要な箇所だけを取り出せるので、全記録を読み込む分のトークンを節約できます。",
+  "持续探索需要记忆。Jevwiki 在本地关联笔记，遇到新问题时只需调取相关片段，省去每次读入全部记录的词元开销。"
+ ],
+ "rGeo": [
+  "How do we tell if a change helped? We compare AI recommendations and citations before and after a site update, then use the differences to choose what to test next.",
+  "바꾼 내용이 도움이 됐는지 어떻게 알 수 있을까요? 사이트를 고치기 전후에 같은 질문을 던지고, AI의 추천과 인용이 어떻게 달라졌는지 살펴 다음 실험을 정합니다.",
+  "変更が役立ったか、どう確かめるのか。サイトの更新前後に同じ質問を投げかけ、AIの推薦や引用の違いから次に試すことを決めます。",
+  "怎样判断一次修改是否有用？在网站更新前后提出相同的问题，比较 AI 推荐的品牌和引用的来源，再决定下一步测试什么。"
+ ],
+ "rCreative": [
+  "In music, a discovery can open several paths at once. We want a system to find rhythm and harmony for itself, then let each visual form give rise to others.",
+  "음악에서는 하나의 발견이 여러 갈래로 뻗어 나갑니다. 시스템이 리듬과 화음을 스스로 찾아내고, 하나의 형태에서 또 다른 형태들이 자라나는 진화적 발산을 연구합니다.",
+  "音楽では、一つの発見からいくつもの道が開けます。システムが自らリズムや和声を見いだし、一つの形から次々に新たな形が生まれる表現を目指しています。",
+  "在音乐中，一次发现可以开辟多条路径。我们希望系统自己发现节奏与和声，让每一种视觉形态都能衍生出新的形态。"
  ]
 }
  const get=key=>words[key]?.[keys.indexOf(lang)]??key

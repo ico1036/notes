@@ -1,19 +1,29 @@
 # JW Lab (제이더블유랩)
 
-> Independent research lab in Daegu, Republic of Korea. JW Lab makes patterns visible in market data, personal notes, AI recommendations and music.
+> Independent research lab in Daegu, Republic of Korea. At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search, AI recommendations and generative art.
 
 - Website: https://ico1036.github.io/notes/
 - Founder: Jiwoong Kim, Ph.D. — particle physics (Kyungpook National University, 2024; former CERN CMS researcher), then quantitative AI research with live capital
 - Founded: 2026, Daegu, Republic of Korea
 - Inquiry: 제이더블유랩(JW Lab) · 대표 김지웅 · jkimak1124@gmail.com · 사업자등록번호 306-14-53343
 
+## Recursive self-improvement (RSI)
+
+https://ico1036.github.io/notes/rsi.html
+
+A failed experiment can save us from trying the same idea twice. Can it also teach a system to design a better experiment? That’s our goal at JW Lab. We call it recursive self-improvement, or RSI.
+
 ## Business pillars
 
 - Offline AI Search: https://ico1036.github.io/notes/decision-ai.html
+  Exploration needs memory. Jevwiki links notes on your device so the next question can draw on a few relevant passages without using tokens on the entire archive.
 - Quant Research: https://ico1036.github.io/notes/quant.html
+  Our starting point was a market that kept changing. Inspired by slime mould, we let evidence strengthen some paths and let old signals fade so agents can explore others.
   - AI research engine: https://ico1036.github.io/notes/agents.html
 - Brand GEO Audit: https://ico1036.github.io/notes/geo.html
+  How do we tell if a change helped? We compare AI recommendations and citations before and after a site update, then use the differences to choose what to test next.
 - Creative Technology: https://ico1036.github.io/notes/creative.html
+  In music, a discovery can open several paths at once. We want a system to find rhythm and harmony for itself, then let each visual form give rise to others.
   - Holdout III uses precomputed musical cues and real-time graphics. Touch and drag to alter the particle field.
 
 ## Practice — AI recommendation audit (GEO)
