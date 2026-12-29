@@ -197,7 +197,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])art.addEve
 art.addEventListener('pointerleave',()=>{sx=0;sy=0})
 art.addEventListener('dblclick',()=>{dx=dy=sx=sy=0;zGoal=1;dirty=true})
 // Pages are usable without this transition. With it the player stays mounted while the URL changes.
-const legacy={geo:'geo.html',founder:'about.html',publications:'about.html#publications',
+const legacy={founder:'about.html',publications:'about.html#publications',
  evidence:'quant.html#evidence',dispatches:'notes.html',research:'about.html#research',tracks:'./',cover:'./'}
 const cache=new Map(),homePath=new URL('./',location.href).pathname
 function cachePage(doc,path){

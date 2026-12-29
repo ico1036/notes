@@ -76,7 +76,6 @@ main:focus{outline:0}
 .p1{--tone:#ffc4a0;--rgb:255,166,112}
 .p2{--tone:#acd9fd;--rgb:121,181,255}
 .p3{--tone:#b9ebde;--rgb:123,227,204}
-.p4{--tone:#dac1fa;--rgb:195,156,255}
 .pillar{
  pointer-events:auto;position:relative;isolation:isolate;display:flex;align-items:center;
  height:clamp(75px,12.3svh,154px);gap:clamp(18px,2vw,38px);padding-inline:clamp(24px,2.25vw,42px);
@@ -157,18 +156,6 @@ details[open] summary:after{content:'−'}
 .record li+li{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
 .record small{display:block;color:var(--dim);margin-bottom:5px}
 .record p{margin-top:6px}
-.geo-block{word-break:keep-all}
-.geo-block .geo-headline{font:500 clamp(1.8rem,2.78vw,3rem)/1.3 DM,-apple-system,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.055em;margin:20px 0 26px}
-.geo-cta{display:inline-flex;padding:12px 24px;color:#16141a;border-radius:50px;background:var(--tone)}
-.geo-cta:hover{background:white;color:#211728}
-.geo-block .fold{max-width:none}
-.geo-figures{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:16px 0}
-.geo-card-label,.geo-contact-title,.geo-contact-meta dt{font-size:.95rem;color:var(--tone)}
-.geo-figure{color:var(--text);font:400 3.5rem/1.25 var(--serif)}
-.geo-figure small{font:400 1rem var(--mono);color:var(--sub)}
-.geo-list{padding-left:1.3rem}
-.geo-list li+li,.geo-contact-meta>div,.geo-contact-body{margin-top:14px}
-.geo-contact-body{max-width:70ch}
 @media(max-width:1000px){
  :root{--x:max(4.5vw,env(safe-area-inset-left),env(safe-area-inset-right));--head:72px}
  .directory{width:48vw;margin-left:0}
@@ -193,8 +180,6 @@ details[open] summary:after{content:'−'}
  .blueprint-header,.blueprint-footer{font-size:.69rem}
  .note{gap:13px}
  .profiles{gap:2px 16px}
- .geo-figures{grid-template-columns:1fr}
- .inside .geo-headline{font-size:clamp(1.49rem,6.15vw,2rem)}
  #track-title{display:none}
  #sound{padding:0 12px 0 8px;gap:1px}
  #score:has(.scrub:not([hidden])) #sound{padding:0}
@@ -217,7 +202,7 @@ details[open] summary:after{content:'−'}
  .dispatch-title{font-size:1.6rem}
 }
 @media(max-aspect-ratio:91/100){
- :root{--floor:max(14px,var(--bottom));--bh:clamp(62px,10svh,110px);--space:clamp(8px,1.24svh,15px);--cap:calc(var(--floor) + 4 * var(--bh) + 3 * var(--space))}
+ :root{--floor:max(14px,var(--bottom));--bh:clamp(62px,10svh,110px);--space:clamp(8px,1.24svh,15px);--cap:calc(var(--floor) + 3 * var(--bh) + 2 * var(--space))}
  .directory{width:min(100%,590px);margin:0 auto}
  .home main{align-items:flex-end;padding-bottom:var(--floor)}
  .directory .eyebrow{display:flex;align-items:center;min-height:44px;margin:0 0 6px 4px;font-size:.73rem;letter-spacing:.12em}
@@ -322,9 +307,6 @@ html:not(:lang(en)) body{font-family:DM,system-ui,-apple-system,BlinkMacSystemFo
 :root:not(:lang(en)) .dispatch-title{font-size:clamp(1.27rem,1.9vw,2rem)}
 :root:not(:lang(en)) .inside p:not(.eyebrow),:root:not(:lang(en)) .fold{line-height:1.82;letter-spacing:-.016em}
 :root:not(:lang(en)) .eyebrow{letter-spacing:.04em}
-.inside .geo-block{word-break:normal}
-html:lang(ko) .inside .geo-block{word-break:keep-all}
-.geo-lede{max-width:54ch}
 .p3{--tone:#ffc4a0;--rgb:255,166,112}
 .blueprint-header,.blueprint-footer{font-family:DM,system-ui,sans-serif}
 @media(min-height:651px) and (min-aspect-ratio:91/100){
@@ -332,7 +314,7 @@ html:lang(ko) .inside .geo-block{word-break:keep-all}
  .pillars{gap:clamp(10px,1.7svh,23px)}
 }
 @media(max-aspect-ratio:91/100){
- :root{--bh:clamp(60px,9.65svh,111px);--space:clamp(8px,1.15svh,15px);--cap:calc(var(--floor) + 4 * var(--bh) + 3 * var(--space))}
+ :root{--bh:clamp(60px,9.65svh,111px);--space:clamp(8px,1.15svh,15px);--cap:calc(var(--floor) + 3 * var(--bh) + 2 * var(--space))}
  .pillar{border-radius:calc(var(--bh)*.365)}
  .description{gap:4px}
  .description small{font-size:clamp(.81rem,3.42vw,1rem)}
@@ -492,7 +474,7 @@ html:lang(ko) .inside .geo-block{word-break:keep-all}
  .home:not(.exhibition) .directory .eyebrow{letter-spacing:.015em}
 }
 
-/* Shared research question and routes into the four projects */
+/* Shared research question and routes into the three projects */
 .thesis{pointer-events:auto;display:inline-flex;align-items:center;gap:.65em;min-height:40px;color:var(--peach)}
 .thesis:hover,.eyebrow a:hover{color:white}
 .thesis span:last-child{font:1.1rem DM}

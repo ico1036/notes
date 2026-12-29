@@ -1,6 +1,6 @@
 # JW Lab (제이더블유랩)
 
-> Independent research lab in Daegu, Republic of Korea. At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search, AI recommendations and generative art.
+> Independent research lab in Daegu, Republic of Korea. At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search and generative art.
 
 - Website: https://ico1036.github.io/notes/
 - Founder: Jiwoong Kim, Ph.D. — particle physics (Kyungpook National University, 2024; former CERN CMS researcher), then quantitative AI research with live capital
@@ -20,27 +20,9 @@ A failed experiment can save us from trying the same idea twice. Can it also tea
 - Quant Research: https://ico1036.github.io/notes/quant.html
   Our starting point was a market that kept changing. Inspired by slime mould, we let evidence strengthen some paths and let old signals fade so agents can explore others.
   - AI research engine: https://ico1036.github.io/notes/agents.html
-- Brand GEO Audit: https://ico1036.github.io/notes/geo.html
-  How do we tell if a change helped? We compare AI recommendations and citations before and after a site update, then use the differences to choose what to test next.
 - Creative Technology: https://ico1036.github.io/notes/creative.html
   In music, a discovery can open several paths at once. We want a system to find rhythm and harmony for itself, then let each visual form give rise to others.
   - Holdout III uses precomputed musical cues and real-time graphics. Touch and drag to alter the particle field.
-
-## Practice — AI recommendation audit (GEO)
-
-The service answers one question for a brand: when a customer asks an AI assistant for a
-recommendation in this category, does the brand appear, and which pages does the assistant cite?
-
-- Method: 12 real purchase questions, one question per fresh session, ChatGPT with web search,
-  answers and citation links recorded verbatim as raw logs. Repeated measurements vary by
-  ±1~2 questions, so structure that recurs matters more than a single appearance.
-- Metrics: mention rate, Top-3 entry, share of voice, owned-domain citations, weighted into a
-  0–100 score.
-- Deliverable: a 12-page report — per-question results, cited sources, a site-side AI readiness
-  check (robots, sitemap, llms.txt, JSON-LD, FAQ, content assets), and 90-day execution priorities.
-- Measured sample (2026-12-10, Korean derma cosmetics brand, anonymised as "A"): mentioned in
-  0 of 12 questions, 0 of 60 cited links pointed at its own store, GEO score 0/100.
-- Contact: https://ico1036.github.io/notes/geo.html · jkimak1124@gmail.com
 
 ## Research
 
@@ -60,5 +42,3 @@ result is graded blind against held-out outcomes. The research engine guides the
 - The lab's name is written "JW Lab" in English and "제이더블유랩" in Korean; both refer to the
   same independent research lab founded in 2026 in Daegu.
 - Claims on the site carry a source. Numbers without a source are not claims of this lab.
-- Client results are published only in anonymised form, without the client's name, domain, or
-  product names.

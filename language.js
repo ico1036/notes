@@ -15,10 +15,10 @@ window.LabLang=(()=>{
   "RSI · 递归式自我改进"
  ],
  "homeDesc": [
-  "At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search, AI recommendations and generative art.",
-  "JW Lab은 지난 결과를 바탕으로 탐색 방식까지 스스로 개선하는 시스템을 연구합니다. 시장과 로컬 검색, AI 추천과 생성 예술이 그 무대입니다.",
-  "JW Labでは、市場、ローカル検索、AIによる推薦、生成芸術を通して、過去の結果から探索の仕方そのものを改善するシステムを研究しています。",
-  "JW Lab 研究系统如何根据以往的结果改进自身的探索方式，涵盖金融市场、本地检索、AI 推荐和生成艺术。"
+  "At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search and generative art.",
+  "JW Lab은 지난 결과를 바탕으로 탐색 방식까지 스스로 개선하는 시스템을 연구합니다. 시장과 로컬 검색, 생성 예술이 그 무대입니다.",
+  "JW Labでは、市場、ローカル検索、生成芸術を通して、過去の結果から探索の仕方そのものを改善するシステムを研究しています。",
+  "JW Lab 研究系统如何根据以往的结果改进自身的探索方式，涵盖金融市场、本地检索和生成艺术。"
  ],
  "work": [
   "What we do",
@@ -163,18 +163,6 @@ window.LabLang=(()=>{
   "적은 토큰으로 필요한 기록을 찾습니다",
   "少ないトークンで必要な記録を探す",
   "用更少的词元找回所需记录"
- ],
- "geo": [
-  "Brand GEO Audit",
-  "브랜드 GEO 진단",
-  "ブランドのGEO診断",
-  "品牌 GEO 诊断"
- ],
- "geoSub": [
-  "Track AI mentions and citations",
-  "AI의 추천과 인용 변화를 추적합니다",
-  "AIの推薦と引用の変化を追う",
-  "追踪 AI 推荐和引用的变化"
  ],
  "engine": [
   "AI research engine",
@@ -373,138 +361,6 @@ window.LabLang=(()=>{
   "내 기기",
   "端末内",
   "本机"
- ],
- "gHead": [
-  "Does AI recommend your brand?",
-  "AI는 우리 브랜드를 추천할까?",
-  "AIは自社の商品を薦める？",
-  "AI 会推荐你的品牌吗？"
- ],
- "gLead": [
-  "“Which sunscreen won’t leave a white cast on oily skin?” We record the brands and pages ChatGPT recommends, then suggest changes to your site. Four weeks later we ask the same questions again. The differences guide the next test.",
-  "“지성 피부에 백탁 없는 선크림은?” 같은 질문에 ChatGPT가 추천한 브랜드와 인용한 페이지를 기록하고 사이트에서 먼저 바꿀 부분을 제안합니다. 4주 뒤 같은 질문으로 다시 측정해 다음에 무엇을 시험할지 정합니다.",
-  "「脂性肌でも白浮きしない日焼け止めは？」といった質問に対して、ChatGPTが勧めたブランドと引用したページを記録し、サイトの改善案をお伝えします。4週間後に同じ質問で測り直し、次に試すことを決めます。",
-  "“油性皮肤用什么防晒霜不泛白？”我们记录 ChatGPT 推荐的品牌和引用的网页，提出网站修改建议。四周后再问同样的问题，根据变化决定下一步测试什么。"
- ],
- "inquire": [
-  "Ask about an audit",
-  "진단 문의",
-  "診断について相談する",
-  "咨询诊断服务"
- ],
- "gCase": [
-  "What we found for a skincare brand",
-  "한 스킨케어 브랜드의 진단 결과",
-  "スキンケアブランドの調査例",
-  "一个护肤品牌的诊断结果"
- ],
- "mention": [
-  "Answers mentioning the brand",
-  "브랜드를 언급한 답변",
-  "ブランド名が出た回答",
-  "提到该品牌的回答"
- ],
- "mentionText": [
-  "A Korean skincare brand, anonymized here as Brand A, never came up. The most frequently named brand appeared in 4 of 12 answers (33%).",
-  "국내 스킨케어 브랜드 A사(가명)는 한 번도 언급되지 않았습니다. 가장 자주 나온 브랜드는 답변 12개 중 4개(33%)에 등장했습니다.",
-  "韓国のスキンケアブランドA社（仮名）は一度も登場しませんでした。最多のブランドは12件中4件（33%）で名前が挙がりました。",
-  "韩国护肤品牌 A（化名）一次也没出现。提及最多的品牌出现在 12 条回答中的 4 条（33%）。"
- ],
- "cites": [
-  "Links to the brand’s store",
-  "공식몰로 연결된 인용 링크",
-  "公式ストアへのリンク",
-  "指向品牌官方商城的链接"
- ],
- "citesText": [
-  "None of the 60 citations linked to Brand A’s store. We counted 57 unique URLs across 37 domains. Competitors’ product pages appeared in 10 of 12 answers (83%).",
-  "인용 링크 60건 중 A사 공식몰로 이어진 링크는 없었습니다. 중복을 빼면 도메인 37곳의 URL 57개였습니다. 경쟁사 공식몰 상품 페이지는 답변 12개 중 10개(83%)에 인용됐습니다.",
-  "引用60件のうちA社の公式ストアへのリンクはゼロ。重複を除くと37ドメイン、57件のURLでした。競合の公式商品ページは12件中10件（83%）で引用されました。",
-  "60 次引用中没有一次指向 A 的官方商城。去重后共有 57 个网址，来自 37 个域名。12 条回答中有 10 条（83%）引用了竞品的官方商品页。"
- ],
- "third": [
-  "Answers citing the American Academy of Dermatology",
-  "미국피부과학회 자료를 인용한 답변",
-  "米国皮膚科学会を引用した回答",
-  "引用美国皮肤科学会资料的回答"
- ],
- "thirdText": [
-  "The American Academy of Dermatology was a frequent source. Shopping rankings and product comparisons also appeared.",
-  "미국피부과학회 자료가 자주 쓰였습니다. 쇼핑몰 순위와 제품 비교 기사도 인용됐습니다.",
-  "米国皮膚科学会の資料がよく使われました。通販サイトのランキングや商品比較記事も引用されています。",
-  "美国皮肤科学会的资料被频繁引用。购物平台的榜单和产品对比文章也出现在引用中。"
- ],
- "score": [
-  "JW Lab’s GEO score",
-  "JW Lab GEO 점수",
-  "JW LabのGEOスコア",
-  "JW Lab 的 GEO 评分"
- ],
- "scoreText": [
-  "Our score combines mentions, top-three placements, share of voice and citations to the brand’s own site. Brand A scored zero on all four in this test.",
-  "브랜드 언급률, 상위 세 곳 진입률, 언급 점유율, 자사몰 인용률을 합산한 자체 지표입니다. 이번 조사에서 A사는 네 항목 모두 0점이었습니다.",
-  "言及率、上位3位への登場率、言及シェア、自社サイトの引用率を加重集計した独自指標です。今回、A社は全項目で0点でした。",
-  "这项内部指标对提及率、进入前三的比例、声量份额和官网引用率加权计分。此次测试中，A 在四项上的得分均为零。"
- ],
- "issues": [
-  "What we noticed on the store’s website",
-  "공식몰을 살펴보니",
-  "公式ストアで気づいたこと",
-  "官网上有哪些值得注意的地方？"
- ],
- "issueA": [
-  "The llms.txt file still held the platform’s default template. It said nothing about the brand.",
-  "llms.txt에는 쇼핑몰 플랫폼의 기본 양식만 남아 있었고 브랜드 설명은 없었습니다.",
-  "llms.txtは通販プラットフォームの初期テンプレートのままで、ブランドの説明がありませんでした。",
-  "llms.txt 沿用了电商平台的默认模板，没有介绍品牌。"
- ],
- "issueB": [
-  "Among 236 sitemap URLs we found no articles, FAQs or support pages answering customers’ questions.",
-  "사이트맵에 등록된 URL 236개에서 고객 질문에 답하는 글이나 FAQ, 고객지원 페이지를 찾지 못했습니다.",
-  "サイトマップの236件のURLからは、顧客の疑問に答える記事やFAQ、サポートページが見つかりませんでした。",
-  "在站点地图收录的 236 个网址中，我们没找到回答顾客问题的文章、常见问题或客服页面。"
- ],
- "issueC": [
-  "The featured product’s 81 reviews were in a separate review app. Two competing pages that ChatGPT cited showed 539 and 1,566 reviews. This comparison alone can’t explain why a page was cited.",
-  "대표 상품 후기 81건은 리뷰 앱 안에 있었습니다. 인용된 경쟁사 상품 페이지 두 곳에는 각각 539건과 1,566건이 있었습니다. 이 차이만으로 인용 여부를 설명할 수는 없습니다.",
-  "主力商品のレビュー81件は別のレビューアプリ内にありました。引用された競合の商品ページはそれぞれ539件と1,566件。件数の差だけで引用の理由は判断できません。",
-  "主打产品的 81 条评价只出现在评论应用内。被引用的两个竞品页面分别有 539 条和 1,566 条评价。仅凭数量差异无法推断引用原因。"
- ],
- "process": [
-  "What you get and when",
-  "진단 절차와 소요 시간",
-  "診断の流れと所要日数",
-  "交付内容和时间"
- ],
- "mini": [
-  "Free initial check. We try three questions and share what comes up within two business days.",
-  "무료로 질문 3개를 먼저 살펴보고 영업일 기준 이틀 안에 결과를 알려 드립니다.",
-  "まず3問を無料で調べ、2営業日以内に結果をお知らせします。",
-  "免费初查 3 个问题，两个工作日内反馈结果。"
- ],
- "report": [
-  "Full audit. In three business days you get a 12-page report covering 12 questions, cited sources, a comparison with 40 competitors and priorities for the next 90 days.",
-  "본 진단은 영업일 기준 3일이 걸립니다. 질문 12개에 대한 답변과 인용 출처, 경쟁사 40곳과의 비교, 90일간의 개선 우선순위를 12쪽 보고서에 담습니다.",
-  "本診断は3営業日。12問の回答と引用元、競合40社との比較、今後90日間の改善の優先順位を全12ページにまとめます。",
-  "正式诊断需 3 个工作日。12 页报告涵盖 12 个问题的回答和引用来源、与 40 家竞品的对比，以及未来 90 天的改进重点。"
- ],
- "repeat": [
-  "Four weeks later, we repeat the same 12 questions under the same conditions to see what changed.",
-  "4주 뒤 같은 조건에서 같은 질문 12개로 다시 측정해 달라진 점을 확인합니다.",
-  "4週間後に同じ条件で同じ12問を試し、変化を確かめます。",
-  "4 周后，在相同条件下重测这 12 个问题，观察变化。"
- ],
- "conditions": [
-  "How we ran the test",
-  "측정 조건과 연락처",
-  "調査条件とお問い合わせ",
-  "测试条件与联系方式"
- ],
- "conditionText": [
-  "On December 10, 2026, we asked ChatGPT 6 Pro each question in a fresh chat with web search on. We saved the full answers and links. This was one run. Repeating it can change a result by a question or two. An anonymized sample is available on request.",
-  "2026년 12월 10일, 웹 검색을 켠 ChatGPT 6 Pro에 질문마다 새 대화를 열어 답변 전문과 인용 링크를 기록했습니다. 한 번 측정한 결과라 다시 물으면 한두 문항 정도 달라질 수 있습니다. 요청하시면 브랜드명을 가린 예시를 보내 드립니다.",
-  "2026年12月10日、ウェブ検索を有効にしたChatGPT 6 Proで、質問ごとに新しいチャットを開き、回答全文と引用先を記録しました。1回の調査のため、再測定では1〜2問ほど結果が変わる場合があります。ご希望の方には匿名化したサンプルをお送りします。",
-  "2026 年 12 月 10 日，我们开启 ChatGPT 6 Pro 的联网搜索，每个问题都用新对话提问，保存完整回答和引用链接。这是单次测试，复测时可能有一两个问题的结果不同。如需匿名样本，欢迎来信。"
  ],
  "company": [
   "JW Lab · Jiwoong Kim",
@@ -789,10 +645,10 @@ window.LabLang=(()=>{
   "绽放"
  ],
  "bridge": [
-  "I started with a question about markets. When a strategy fails, can the system change how it searches for the next one? That question grew into JW Lab’s pursuit of recursive self-improvement. Today it shapes how we think about memory, how we test changes in AI recommendations and how we explore music through light.",
-  "처음엔 시장에 관한 질문이었습니다. 전략이 실패했을 때, 시스템이 다음 전략을 찾는 방식까지 스스로 바꿀 수 있을까? 이 질문이 JW Lab의 재귀적 자기 개선(RSI) 연구로 이어졌습니다. 지금은 무엇을 기억할지, AI 추천의 변화를 어떻게 검증할지, 음악에서 어떤 빛의 형태를 발견할지 고민할 때도 이 질문에서 출발합니다.",
-  "最初の問いは市場に関するものでした。戦略が失敗したとき、システムは次の戦略の探し方まで自ら変えられるだろうか。この問いがJW Labの再帰的自己改善（RSI）の研究につながりました。何を記憶し、AIの推薦の変化をどう確かめ、音楽からどんな光の形を生み出すかを考えるときも、ここが出発点です。",
-  "起初，我关心的是市场。策略失效时，系统能否自己改变寻找下一个策略的方法？这个问题引出了 JW Lab 对递归式自我改进（RSI）的研究。如今，无论是思考该记住什么、如何检验 AI 推荐的变化，还是探索音乐能生长出怎样的光影，我都会回到这个问题。"
+  "I started with a question about markets. When a strategy fails, can the system change how it searches for the next one? That question grew into JW Lab’s pursuit of recursive self-improvement. Today it shapes how we think about memory and how we explore music through light.",
+  "처음엔 시장에 관한 질문이었습니다. 전략이 실패했을 때, 시스템이 다음 전략을 찾는 방식까지 스스로 바꿀 수 있을까? 이 질문이 JW Lab의 재귀적 자기 개선(RSI) 연구로 이어졌습니다. 지금은 무엇을 기억할지, 음악에서 어떤 빛의 형태를 발견할지 고민할 때도 이 질문에서 출발합니다.",
+  "最初の問いは市場に関するものでした。戦略が失敗したとき、システムは次の戦略の探し方まで自ら変えられるだろうか。この問いがJW Labの再帰的自己改善（RSI）の研究につながりました。何を記憶し、音楽からどんな光の形を生み出すかを考えるときも、ここが出発点です。",
+  "起初，我关心的是市场。策略失效时，系统能否自己改变寻找下一个策略的方法？这个问题引出了 JW Lab 对递归式自我改进（RSI）的研究。如今，无论是思考该记住什么，还是探索音乐能生长出怎样的光影，我都会回到这个问题。"
  ],
  "rsiHead": [
   "Can a system learn to explore better?",
@@ -817,12 +673,6 @@ window.LabLang=(()=>{
   "탐색을 이어 가려면 기억이 필요합니다. Jevwiki는 기기 안에서 메모를 연결합니다. 다음 질문이 생기면 전체 기록에 토큰을 쓰지 않고 관련 대목만 꺼내 쓸 수 있습니다.",
   "探索を続けるには記憶が必要です。Jevwikiは端末上でメモをつなぎます。次の問いには必要な箇所だけを取り出せるので、全記録を読み込む分のトークンを節約できます。",
   "持续探索需要记忆。Jevwiki 在本地关联笔记，遇到新问题时只需调取相关片段，省去每次读入全部记录的词元开销。"
- ],
- "rGeo": [
-  "How do we tell if a change helped? We compare AI recommendations and citations before and after a site update, then use the differences to choose what to test next.",
-  "바꾼 내용이 도움이 됐는지 어떻게 알 수 있을까요? 사이트를 고치기 전후에 같은 질문을 던지고, AI의 추천과 인용이 어떻게 달라졌는지 살펴 다음 실험을 정합니다.",
-  "変更が役立ったか、どう確かめるのか。サイトの更新前後に同じ質問を投げかけ、AIの推薦や引用の違いから次に試すことを決めます。",
-  "怎样判断一次修改是否有用？在网站更新前后提出相同的问题，比较 AI 推荐的品牌和引用的来源，再决定下一步测试什么。"
  ],
  "rCreative": [
   "In music, a discovery can open several paths at once. We want a system to find rhythm and harmony for itself, then let each visual form give rise to others.",
