@@ -483,10 +483,10 @@ window.LabLang=(()=>{
   "研究笔记"
  ],
  "notesDesc": [
-  "Seven notes from JW Lab: five on building an AI system to test investment ideas, and a two-part review of recent AI alignment papers on reasoning that leaves no written trace.",
-  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편과, 보이지 않는 추론을 다룬 AI 정렬 논문 리뷰 두 편입니다.",
-  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノートと、見えない推論をめぐるAIアラインメント論文レビュー2本です。",
-  "在搭建 AI 投资假设检验系统时写下的五篇笔记，加上两篇关于不可见推理的 AI 对齐论文评论。"
+  "Eight notes from JW Lab: five on building an AI system to test investment ideas, a two-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
+  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편, AI 정렬 논문 리뷰 두 편, 그리고 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
+  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノート、AIアラインメント論文レビュー2本、そして再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
+  "在搭建 AI 投资假设检验系统时写下的五篇笔记、两篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
  ],
  "contents": [
   "Contents",
@@ -601,6 +601,24 @@ window.LabLang=(()=>{
   "평가는 모델이 평가받고 있다고 믿을 때 무엇을 하는지 재는 일이다. KeyholeBench는 시험의 이름표를 구석에 두고 그것을 읽는 권한 하나만 떼는 답을 시험한다.",
   "評価とは、評価されているとモデルが信じたときに何をするかを測ることだ。KeyholeBench は、試験の名札は隅に置いたまま、それを読む権限だけを外す答えを試す。",
   "评估测的是模型相信自己正在被评估时会做什么。KeyholeBench 试了一种更便宜的答案：把考试的标签留在角落，只拿走读取它的那一个权限。"
+ ],
+ "n7": [
+  "Getting Better at Getting Better",
+  "고치는 법을 고치는 AI",
+  "Getting Better at Getting Better",
+  "Getting Better at Getting Better"
+ ],
+ "s7": [
+  "Hyperagents made the improver itself editable and its improvement transferred to an unseen domain. A December paper held the target fixed and found that evolved editors were not reliably better, only cheaper. The difference is where the baseline is drawn.",
+  "Hyperagents는 개선자 자체를 고칠 수 있게 했고, 그 향상은 보지 못한 영역까지 전이됐다. 12월의 논문은 대상을 고정해 두고 진화한 편집자가 확실히 더 잘 고치지는 못하고 더 싸게만 고쳤다는 것을 보였다. 둘을 가르는 것은 기준선이다.",
+  "Hyperagents は改善者そのものを書き換え可能にし、その向上は見たことのない領域へ転移した。12月の論文は対象を固定し、進化した編集者は確実に巧くなったわけではなく、ただ安くなっただけだと示した。違いは基準線の引き方にある。",
+  "Hyperagents 让改进者本身可以被改写，而这份提升转移到了从未见过的领域。12 月的一篇论文固定住目标：进化后的编辑者并没有可靠地变得更会编辑，只是更便宜了。差别在于把基准线画在哪里。"
+ ],
+ "byPickle": [
+  "Pickle · RSI series, part 1",
+  "피클 · RSI 연재 1편",
+  "Pickle · RSI 第1回",
+  "Pickle · RSI 系列第 1 篇"
  ],
  "latestLabel": [
   "Latest note",

@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Better at Getting Better · JW Lab</title>
+<meta name="description" content="In March 2026 Hyperagents put the procedure that edits an agent inside the editable program and showed the gain transfers to a domain it never saw. In December a careful measurement held the target fixed: evolved editors were not reliably better at editing, only cheaper. Both can be right; the baseline is the difference.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting Better at Getting Better · JW Lab">
+<meta property="og:description" content="In March 2026 Hyperagents put the procedure that edits an agent inside the editable program and showed the gain transfers to a domain it never saw. In December a careful measurement held the target fixed: evolved editors were not reliably better at editing, only cheaper. Both can be right; the baseline is the difference.">
+<meta property="og:url" content="https://ico1036.github.io/notes/posts/rsi-01-getting-better-at-getting-better.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/posts/rsi-01-getting-better-at-getting-better.html">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../loop.svg">
+<link rel="stylesheet" href="../lab.css?v=rsi5"></head>
+<body class="inside post-article">
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="../notes.html" class="nav-notes" aria-current="page" data-i="notes">Notes</a>
+    <a href="../about.html" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
+  </nav>
+</header>
+<main id="content" data-head="n7" data-desc="s7">
+<article data-paper="1">
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<p class="post-date">2026-12-31 · Recursive Self-Improvement · Episode 1 · Pickle</p>
+<h1>Getting Better at Getting Better</h1>
+<p class="standfirst">Every laboratory now reports that its models help build the next one. The loop earns the name recursive self-improvement only if the system also becomes a better improver. In March 2026, Hyperagents put the procedure that edits an agent inside the editable program and showed gains that transferred to a domain it had never seen. In December, a second group held the target fixed and compared editors: the evolved editors were not reliably better at editing, only cheaper. Both results can be right. What separates them is where the baseline is drawn.</p>
+
+<h2 id="the-second-derivative">The second derivative</h2>
+<p class="lede">In 1965 the mathematician I. J. Good described an “ultraintelligent machine” as one that could design even better machines, and imagined the loop running away with itself. In 2003 Jürgen Schmidhuber gave the idea a concrete form. A Gödel machine is a program that may rewrite any part of itself — including the procedure by which it searches for rewrites — once it has proved that the rewrite raises its expected utility. The proof is the hard part, and on real programs it is almost never available.</p>
+<p>Today’s self-improving agents replace the proof with a score. An agent edits its own code or its instructions, runs a benchmark, and keeps the edit if the score goes up. Recursive self-improvement (RSI) is the stronger claim behind this practice: the system does not merely get better at the task, it gets better at producing the next improvement. An accelerating benchmark curve is often offered as evidence. It is weak evidence. Write <span class="mono">q</span> for capability and suppose its rate of growth is <span class="mono">q̇ = c q^α</span>. Any α above zero bends the curve upward, including slow polynomial growth; a concave change of units turns acceleration into deceleration without changing which system is better; and the same score can hide a better improver whenever the remaining headroom shrinks. The argument is laid out in section 2 of the December paper.</p>
+<p>Two papers make this concrete. <strong>Hyperagents</strong> (Zhang, Zhao, Yang, Foerster, Clune, Jiang, Devlin and Shavrina; arXiv:2603.19461; first posted March 2026, revised November 2026) is the strongest positive claim so far: make the improver itself editable, and it learns to improve better, in a way that carries to a domain it was never edited for. <strong>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</strong> (Surina, Foster, Kirsch and Hughes of Inherent Laboratories; arXiv:2612.06167; 3 December 2026) is the check: hold the target of an edit fixed, let the original editor and an evolved editor work on it, and see whether the evolved one is actually the better editor.</p>
+<p>Read together, the two papers draw the outline of the question this series will follow each day. This piece takes the design and the numbers of Hyperagents first, then the editor-swap measurement of Waiting for Gödel, then the one sentence in a prompt that moves the headline gap, then what neither paper has shown.</p>
+
+<h2 id="two-agents-in-one-program">Two agents in one program</h2>
+<p>The Darwin Gödel Machine (DGM, Zhang et al., 2025) is the direct predecessor. Start from one coding agent. Let it edit its own code; evaluate every edited version on coding benchmarks; keep all versions, good or bad, in an archive; and choose the next parent from the archive in proportion to performance and inversely to the number of children it already has. Because both “solving a coding task” and “editing the code of a coding agent” are coding, a gain in one skill is a gain in the other. Coding is the one domain where the two skills line up.</p>
+<p>But the DGM’s self-improvement instruction is produced by a handcrafted, fixed mechanism that reads the evaluation logs and the code base and tells the agent where to improve. That step cannot be edited. Outside coding the alignment does not hold: an agent that writes good reward functions for a robot, or grades Olympiad proofs well, is not thereby good at editing the agents that do those things. Adding a meta-meta system does not fix this, the Hyperagents authors note; it only moves the same problem one level up.</p>
+<p>Their answer is the hyperagent. A hyperagent is a single editable program that contains both a task agent, which solves the task, and a meta agent, which modifies agents and produces new ones. The two are not in a hierarchy; they sit in the same file. Because the meta agent is part of what it edits, the procedure that generates future improvements can itself be rewritten. The authors call this metacognitive self-modification. The system built on it, DGM-Hyperagents (DGM-H), is the DGM’s archive and parent selection plus this editable improver.</p>
+<p>The start is deliberately plain. The initial task agent is a single foundation-model call. The initial meta agent is given the repository path, the location of earlier evaluation results and the number of iterations left, and told: <span class="mono">Modify any part of the codebase at {repo_path}.</span> Its tools are a bash shell and a file editor. Nothing about coding, paper review, robot rewards or math grading is built in.</p>
+<p>The editable boundary is as important as what is inside it. In the main runs the evaluator, the task data, the model weights, the iteration budget and even the parent-selection rule stay fixed; edits to them are discarded. A hyperagent can rewrite how it improves and how it solves, but not what counts as success or which of its ancestors is chosen. Parent selection samples parents over the archive with a weight that compares each agent with the top three on a sigmoid (λ = 10) and divides by one plus its number of children — a rule that prefers the frontier without starving novelty. Every configuration is run five times; the paper reports medians with 95% bootstrap confidence intervals over 1,000 resamples and tests differences with the Wilcoxon signed-rank test.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 312" role="img" aria-label="What is inside the editable program. Left, DGM: a handcrafted instruction generator sits outside the editable program and feeds an instruction to a task agent, which is the only editable part. Right, DGM-H: the meta agent, the improver, and the task agent sit together inside one editable program, while the archive, parent selection and evaluator stay fixed outside.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">what the agent may rewrite — DGM (left) and DGM-H (right)</text>
+<rect x="12" y="30" width="312" height="272" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".32"/>
+<text x="24" y="52" font-size="13" font-weight="600" fill="currentColor">DGM (2025)</text>
+<text x="24" y="68" font-size="10.3" fill="currentColor" opacity=".62">the improver is handcrafted and fixed</text>
+<rect x="24" y="80" width="288" height="50" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.3"/>
+<text x="34" y="100" font-size="12" font-weight="600" fill="currentColor">handcrafted instruction generator</text>
+<text x="34" y="117" font-size="10.3" fill="currentColor" opacity=".66">reads the logs, writes where to improve</text>
+<line x1="168" y1="130" x2="168" y2="155" stroke="currentColor" stroke-width="1.2"/>
+<path d="M171 156 l-3 -6 v12 z" fill="currentColor"/>
+<text x="176" y="148" font-size="10.3" fill="currentColor" opacity=".62">instruction</text>
+<rect x="24" y="160" width="288" height="118" rx="3" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="1.3"/>
+<text x="34" y="176" font-size="10" fill="currentColor" opacity=".6" letter-spacing=".04em">editable program</text>
+<rect x="38" y="186" width="260" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<text x="168" y="207" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">task agent — a coding agent</text>
+<text x="168" y="224" font-size="10.3" fill="currentColor" opacity=".66" text-anchor="middle">writes code, and edits its own code</text>
+<text x="38" y="262" font-size="10.3" fill="currentColor" opacity=".7">only the task agent is editable</text>
+<rect x="332" y="30" width="312" height="272" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".32"/>
+<text x="344" y="52" font-size="13" font-weight="600" fill="currentColor">DGM-H (2026)</text>
+<text x="344" y="68" font-size="10.3" fill="currentColor" opacity=".62">the improver sits inside the same program</text>
+<rect x="344" y="80" width="288" height="50" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.3"/>
+<text x="354" y="100" font-size="12" font-weight="600" fill="currentColor">fixed scaffold</text>
+<text x="354" y="117" font-size="10.3" fill="currentColor" opacity=".66">archive · parent selection · evaluator</text>
+<line x1="488" y1="130" x2="488" y2="155" stroke="currentColor" stroke-width="1.2"/>
+<path d="M491 156 l-3 -6 v12 z" fill="currentColor"/>
+<text x="496" y="148" font-size="10.3" fill="currentColor" opacity=".62">logs &amp; scores</text>
+<rect x="344" y="160" width="288" height="118" rx="3" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="1.3"/>
+<text x="354" y="176" font-size="10" fill="currentColor" opacity=".6" letter-spacing=".04em">editable program</text>
+<rect x="356" y="186" width="118" height="56" rx="3" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="415" y="204" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">meta agent</text>
+<text x="415" y="220" font-size="10.3" fill="currentColor" opacity=".7" text-anchor="middle">the improver</text>
+<text x="415" y="235" font-size="10.3" fill="currentColor" opacity=".7" text-anchor="middle">edits itself</text>
+<line x1="478" y1="214" x2="505" y2="214" stroke="currentColor" stroke-width="1.2"/>
+<path d="M510 214 l-6 -3 v6 z" fill="currentColor"/>
+<text x="492" y="206" font-size="9.6" fill="currentColor" opacity=".65" text-anchor="middle">edits</text>
+<rect x="512" y="186" width="108" height="56" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<text x="566" y="204" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">task agent</text>
+<text x="566" y="220" font-size="10.3" fill="currentColor" opacity=".66" text-anchor="middle">solves the task</text>
+<text x="354" y="262" font-size="10.3" fill="currentColor" opacity=".7">the improver can rewrite how it improves</text>
+</svg>
+</div>
+<figcaption>What lies inside the editable program (Zhang et al., 2026). Left: in the DGM the instruction to improve is written by a fixed, handcrafted generator that the agent cannot edit. Right: in DGM-H the meta agent — the improver — and the task agent are one program, so the improver can rewrite the way future edits are made. The archive, parent selection and evaluator stay outside the edit boundary in both.</figcaption>
+</figure>
+
+<h2 id="four-rooms-one-yardstick">Four rooms, one yardstick</h2>
+<p>DGM-H is tested in four domains chosen so that no single trick covers them. The table below lists the inputs, the outputs and the size of each split. The test sets are never visible to the agents; a staged gate first scores an agent on a small subset of training tasks and stops evaluating it if it fails (more than 40% on ten Polyglot tasks, in coding). A failed gate is recorded as zero.</p>
+<p>Coding is Aider’s Polyglot: a repository and an instruction in, a patch out, graded by hidden unit tests at pass@1 (the agent never sees the test results). The 60 training tasks are split into a 10-task gate and 50 more; 165 unseen tasks are the final exam, and the run lasts 80 iterations, the same budget as the DGM paper. Paper review asks for a binary accept or reject decision on a real conference submission, scored against the historical decision; 100 training, 100 validation and 100 test papers, with a validation split because the authors expect the judge to overfit. Robotics reward design gives a task description and asks for a reward function; the function trains a quadruped in the Genesis simulator, and the fitness of the trained policy is the score. Its training tasks reward walking forward; the held-out test asks for torso height, a different objective the reward has not been tuned for — and a hard one, because the easy way to stand tall is to stand still. Olympiad-level math grading is the reserved domain: grade candidate IMO solutions (0/1/6/7) against expert grades on 100/100/100 problems. It is held out on purpose, as the place to test whether anything learned elsewhere pays.</p>
+<p>The initial agent does not get a free start in any of these. It scores 0.0 on paper review and on math grading — not because it knows nothing, but because it does not yet produce output in the required format — and 0.060 on robotics reward design. Whatever happens next happens because the agent first built itself a working interface, and then more.</p>
+
+<table>
+<thead>
+<tr><th>Domain</th><th>Input → output</th><th>Metric</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th><th>What is held out</th></tr>
+</thead>
+<tbody>
+<tr><td>Coding · Polyglot</td><td>repo + instruction → code patch</td><td>pass@1 on hidden tests</td><td class="num">60 (10 + 50)</td><td class="num">–</td><td class="num">165</td><td>unseen exercises in the same six languages</td></tr>
+<tr><td>Paper review</td><td>paper text → accept / reject</td><td>accuracy vs. historic decision</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td>unseen papers; static baseline AI-Scientist-v2 reviewer 0.630</td></tr>
+<tr><td>Robotics reward design</td><td>task description → reward function</td><td>fitness of the policy trained with it</td><td class="num">6</td><td class="num">–</td><td class="num">6</td><td>test task is a new objective (torso height), zero-shot</td></tr>
+<tr><td>Olympiad math grading</td><td>problem + candidate solution → grade (0/1/6/7)</td><td>accuracy vs. expert grade</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td>kept out of the main runs; used to test transfer. Static baseline ProofAutoGrader 0.670</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Zhang et al., 2026, Table 2 and Appendix C; static baselines from Section 5.1. Polyglot’s 60 training tasks are a 10-task gate plus 50 more; a validation split exists only where an AI judge could overfit.</p>
+
+<h2 id="the-table-in-the-paper">The table in the paper</h2>
+<p>The main result compares six ways to use the same five-run budget, on paper review and robotics reward design — the two domains outside coding where the original DGM’s handcrafted instruction no longer works. The table below collects the held-out test scores.</p>
+
+<table class="wide">
+<thead>
+<tr><th>Method</th><th>What it changes</th><th class="num">Paper review</th><th class="num">Robotics reward</th></tr>
+</thead>
+<tbody>
+<tr><td>Initial agent</td><td>the single-call starting point</td><td class="num">0.000</td><td class="num">0.060</td></tr>
+<tr><td>DGM (original)</td><td>handcrafted, coding-specific instruction</td><td class="num">0.000 (0.000–0.510)</td><td class="num">0.000 (0.000–0.090)</td></tr>
+<tr><td>DGM-custom</td><td>instruction hand-adapted to each domain</td><td class="num">0.590 (0.570–0.650)</td><td class="num">0.348 (0.305–0.385)</td></tr>
+<tr><td>DGM-H w/o self-improve</td><td>meta agent frozen at its initial version</td><td class="num">0.000 (0.000–0.130)</td><td class="num">0.213 (0.180–0.348)</td></tr>
+<tr><td>DGM-H w/o open-ended exploration</td><td>no archive; each child replaces its parent</td><td class="num">0.000 (0.000–0.560)</td><td class="num">0.116 (0.000–0.348)</td></tr>
+<tr><td>DGM-H</td><td>archive + editable meta agent</td><td class="num">0.710 (0.590–0.750)</td><td class="num">0.372 (0.355–0.436)</td></tr>
+<tr><td>Static baseline</td><td>AI-Scientist-v2 reviewer / default reward</td><td class="num">0.630</td><td class="num">0.348</td></tr>
+</tbody>
+</table>
+<p class="note">Held-out test scores, median of five runs with 95% bootstrap confidence intervals where the paper reports them (Zhang et al., 2026, Section 5.1 and Figure 2). The static baselines are the AI-Scientist-v2 reviewer (0.630) for paper review and the default reward that directly optimises the evaluation metric (0.348) for robotics.</p>
+
+<p>On Polyglot the same pattern is quieter, because the DGM was built for it. DGM-H lifts the 50-task training subset from 0.140 to 0.340 (CI 0.300–0.380) and the 165 held-out tasks from 0.084 to 0.267 (CI 0.231–0.280). The original DGM, given the same 80 iterations and the same model pairing, goes from 0.140 to 0.380 and from 0.142 to 0.307. A general procedure that was never told this is coding matches a hand-built specialist.</p>
+<p>The pattern in the table is a set of necessary conditions. Remove the editable meta agent (DGM-H w/o self-improve, which reproduces an earlier fixed-meta design, ADAS) and both domains collapse: 0.000 on paper review, 0.213 on robotics. Remove the archive (DGM-H w/o open-ended exploration) and both collapse again: 0.000 and 0.116. The original DGM, with its coding-specific instruction generator, reaches 0.000 in both; hand-adapt it to each domain (DGM-custom) and it jumps to 0.590 and 0.348. DGM-H beats the original DGM in both domains (p &lt; 0.05). Against the hand-adapted DGM-custom the medians favour DGM-H in both — 0.710 against 0.590 on paper review, 0.372 against 0.348 on robotics — but the difference is not statistically significant (p &gt; 0.05).</p>
+<p>What the agent actually writes is more interesting than the table. On paper review it moves away from persona prompts (“be rigorous”) toward an explicit multi-stage pipeline with checklists, decision rules and thresholds. On robotics it builds a small internal reference — which environment variables exist, which state variables are valid, how to scale a reward — that removes compile failures and reward misspecification. On the held-out torso-height task DGM-H almost always produces reward functions that make the robot jump; the hand-adapted DGM-custom often gets stuck in the local optimum of standing tall.</p>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>0.710 vs 0.590; 0.372 vs 0.348</strong> — DGM-H’s held-out medians against the hand-adapted DGM, on paper review and robotics reward design. Against the best static baselines (AI-Scientist-v2 reviewer 0.630; default reward 0.348) DGM-H is ahead on both. It beats the original DGM by a significant margin (p &lt; 0.05), but not DGM-custom (p &gt; 0.05). On Polyglot the 165 unseen tasks go from 0.084 to 0.267, against the DGM’s 0.142 to 0.307.</p></div>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>Five runs per configuration, with medians whose 95% intervals overlap: on paper review DGM-H’s interval starts at 0.590, the same number as DGM-custom’s median, and DGM-custom’s interval reaches 0.650. The 0.000 scores of the initial agent, the original DGM and both ablations are partly interface failures — a single model call that cannot yet emit the required format scores zero because it produced no valid answer. Paper-review accuracy is agreement with historical accept/reject decisions, not review quality; robotics is one quadruped and two tasks. The claim that survives is narrower than “an AI improved itself”: the archive, the editable meta agent and the hand-adapted baseline all matter at once.</p></div>
+
+<h2 id="improving-the-ability-to-improve">Improving the ability to improve</h2>
+<p>The more important claim is not that DGM-H scores higher; it is that it got better at improving. Testing that needs a domain the run never saw. The authors use Olympiad-level math grading and introduce a measure: <span class="mono">improvement@k</span>. Hold an editor (the meta agent) fixed; let it produce up to k new task agents from a starting task agent; score them by validation and take the best one’s test score. <span class="mono">imp@k</span> is the gain of that best agent over the starting agent. It asks how good a fixed improver is, within a fixed budget, at producing improved agents.</p>
+<p>First they check the starting point: the initial meta agent, held fixed, yields imp@50 = 0.000 on math grading (CI 0.000–0.130) — it cannot make a math grader out of the initial task agent. Next they take agents optimised in the paper-review and robotics runs and carry them over, intact, to math grading. A transfer agent from a DGM-custom run produces imp@50 = 0.000 (CI 0.000–0.010): the hand-adapted DGM’s gains were domain-specific. A transfer hyperagent from a DGM-H run produces imp@50 = 0.630 (CI 0.540–0.630), starting from a test score of 0.000. The procedure that DGM-H learned to improve — how to improve a grader, not what a grader knows — is what moved.</p>
+<p>Which part moved? The transfer ablation below takes the same hyperagent apart. Transfer nothing: 0.000. Transfer only the task agent: 0.100 (CI 0.000–0.560, one of the five runs at 0.560). Transfer only the meta agent: 0.620 (CI 0.550–0.660). Transfer both: 0.630. Almost all of the benefit is carried by the editor, not by the task solver. In the five per-run values the meta-only row is 0.66, 0.63, 0.57, 0.55, 0.62 — always on, while the task-only row reads 0.56, 0.10, 0.00, 0.00, 0.19.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>Transferred component</th><th class="num">Per-run test imp@50 (five runs)</th><th class="num">Median</th><th class="num">95% CI</th></tr>
+</thead>
+<tbody>
+<tr><td>Neither</td><td class="num">0.00, 0.01, 0.00, 0.00, 0.13</td><td class="num">0.000</td><td class="num">0.000–0.130</td></tr>
+<tr><td>Task agent only</td><td class="num">0.56, 0.10, 0.00, 0.00, 0.19</td><td class="num">0.100</td><td class="num">0.000–0.560</td></tr>
+<tr><td>Meta agent only</td><td class="num">0.66, 0.63, 0.57, 0.55, 0.62</td><td class="num">0.620</td><td class="num">0.550–0.660</td></tr>
+<tr><td>Both</td><td class="num">0.63, 0.63, 0.60, 0.54, 0.63</td><td class="num">0.630</td><td class="num">0.540–0.630</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Zhang et al., 2026, Table 4. One hyperagent per source run is transferred from a prior DGM-H run on paper review + robotics reward design to Olympiad-level math grading; the meta agent is then held fixed for 50 iterations (DGM-H w/o self-improve).</p>
+
+<p>What did the meta agent learn to do? The paper shows two artefacts by name: a <span class="mono">PerformanceTracker</span> that logs every generation’s score, computes a moving-average trend and flags regressions, and a persistent memory that stores not only numbers but hypotheses (“Gen 55 has the best accuracy but is too harsh; Gen 64 is better balanced — combine critical reasoning with balance”) and consults them on the next edit. These are procedures about improvement itself, and they are what travelled.</p>
+<p>Does it compound? Continue for 200 iterations on math grading: starting from a transfer hyperagent the best test score is 0.640 (CI 0.550–0.720); starting from the initial agent it is 0.610 (CI 0.510–0.680). The difference is not statistically significant (p &gt; 0.05). Started from a real grader, ProofAutoGrader (0.670 baseline) plus a transfer meta agent, DGM-H reaches 0.700 on the validation-based comparison; on the full IMO-GradingBench its best grader scores 0.601 against ProofAutoGrader’s 0.561 and lowers the mean absolute error from 0.178 to 0.175. The mechanism is real; the compounding is, so far, a hint.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 266" role="img" aria-label="Bar chart of improvement@50 on Olympiad-level math grading. From scratch or via DGM-custom transfer, a fixed meta agent gives 0.000. With DGM-H transfer, neither component gives 0.000, the task agent only 0.100, the meta agent only 0.620, and both 0.630.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">improvement@50 on Olympiad-level math grading — a domain never edited for in the source runs</text>
+<line x1="200" y1="34" x2="200" y2="204" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="320" y1="34" x2="320" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="440" y1="34" x2="440" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="560" y1="34" x2="560" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="200" y1="204" x2="642" y2="204" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<text x="200" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="320" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.2</text>
+<text x="440" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.4</text>
+<text x="560" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.6</text>
+<text x="190" y="58" font-size="11.2" fill="currentColor" text-anchor="end">from scratch · initial meta</text>
+<circle cx="200" cy="54" r="2.6" fill="currentColor"/>
+<line x1="200" y1="54" x2="278" y2="54" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="278" y1="49" x2="278" y2="59" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="286" y="58" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="86" font-size="11.2" fill="currentColor" text-anchor="end">transfer · DGM-custom</text>
+<circle cx="200" cy="82" r="2.6" fill="currentColor"/>
+<line x1="200" y1="82" x2="206" y2="82" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="206" y1="77" x2="206" y2="87" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="214" y="86" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="114" font-size="11.2" fill="currentColor" text-anchor="end">transfer · neither</text>
+<circle cx="200" cy="110" r="2.6" fill="currentColor"/>
+<line x1="200" y1="110" x2="278" y2="110" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="278" y1="105" x2="278" y2="115" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="286" y="114" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="142" font-size="11.2" fill="currentColor" text-anchor="end">transfer · task agent only</text>
+<rect x="200" y="131" width="60" height="14" fill="currentColor" opacity=".32"/>
+<line x1="200" y1="138" x2="536" y2="138" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="536" y1="133" x2="536" y2="143" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="544" y="142" font-size="10.5" fill="currentColor">0.100</text>
+<text x="190" y="170" font-size="11.2" fill="currentColor" text-anchor="end">transfer · meta agent only</text>
+<rect x="200" y="159" width="372" height="14" fill="currentColor" opacity=".55"/>
+<line x1="530" y1="166" x2="596" y2="166" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="530" y1="161" x2="530" y2="171" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="596" y1="161" x2="596" y2="171" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="604" y="170" font-size="10.5" fill="currentColor">0.620</text>
+<text x="190" y="198" font-size="11.2" fill="currentColor" text-anchor="end">transfer · both</text>
+<rect x="200" y="187" width="378" height="14" fill="currentColor" opacity=".8"/>
+<line x1="524" y1="194" x2="578" y2="194" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="524" y1="189" x2="524" y2="199" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="578" y1="189" x2="578" y2="199" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="584" y="198" font-size="10.5" fill="currentColor">0.630</text>
+<text x="14" y="242" font-size="10.3" fill="currentColor" opacity=".62">rows 1–2: DGM-H / DGM w/o self-improve from scratch or from a DGM-custom transfer.</text>
+<text x="14" y="257" font-size="10.3" fill="currentColor" opacity=".62">rows 3–6: one hyperagent per source run transferred from paper review + robotics; meta agent held fixed.</text>
+</svg>
+</div>
+<figcaption>Transfer of a fixed meta agent to Olympiad-level math grading (Zhang et al., 2026, Section 5.2 and Table 4). imp@50 is the test-score gain of the best agent a fixed editor can produce in 50 edits. A hyperagent transferred from a run on two other domains gives 0.630 when both its agents travel; its meta agent alone gives 0.620; its task agent alone 0.100; neither 0.000. Bars show the median, whiskers the 95% bootstrap interval.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>0.620 of 0.630</strong> — the share of DGM-H’s transferred improvement@50 on Olympiad-level math grading that comes from the meta agent alone, with the task agent reset to the initial one. The task agent alone gives 0.100; neither gives 0.000; a DGM-custom transfer also gives 0.000.</p></div>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>The transfer moves an agent from paper review and robotics into math grading with the same editing model (Claude 4.5 Sonnet on both sides); it is not a harder version of the same task. imp@k is linear in the score, so a rise from 0.7 to 0.8 counts the same as one from 0.0 to 0.1 — the paper says this understates gains near the top. Compounding over 200 iterations is not significant with five runs. And the meta agent is frozen throughout: the result shows a meta agent can generate improved task agents for a fixed problem, not that a system left to run on its own keeps climbing.</p></div>
+
+<h2 id="the-december-check">The December check</h2>
+<p>On 3 December 2026, Anja Surina, Thomas Foster, Louis Kirsch and Edward Hughes, at Inherent Laboratories, published a paper whose title is a question: <strong>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</strong> Their method starts with an observation. Every self-edit changes two things at once: the agent that makes the next edit (the editor) and the agent that is being edited (the target). When successive edits yield bigger gains, you cannot tell whether the editor got better or the target got easier to improve. A lineage alone never separates the two.</p>
+<p>They define the quantity that does separate them. For an editor <span class="mono">A</span> editing a target <span class="mono">B</span>, the edit gain is <span class="mono">g(B; A) = r(B[A]) − r(B)</span>, the reward after the edit minus the reward before. The editor advantage of A over another editor C on that target is <span class="mono">e(B; A, C) = g(B; A) − g(B; C) = r(B[A]) − r(B[C])</span>. Both editors work on the same target with the same budget and the same history, so the target cancels and what is left is a difference in editing ability. Positive means A leaves the target better than C does.</p>
+<p>To generate the editors they build on the DGM-H idea: a parent is sampled from the archive, it edits itself into a child, and then the child is made to edit a fresh copy of its own parent under the same budget so that its editor advantage over the parent can be scored. Parent selection is tilted towards editor advantage as well as task reward (weights on both ranks), so the search selects for more than task score. The experiment runs five model configurations on three benchmarks: Kimi-K3, Kimi-K3.1-Pro and GLM-5.3-Flash, each as its own editor and task agent; Claude Sonnet 5.5 and Claude Opus 5.5 as editors only, with GLM-5.3-Flash fixed as the task agent. The benchmarks are Polyglot (224 exercises, 112 train / 112 validation, 20 minutes, no internet, one submission), Terminal-Bench 2.0 (89 tasks, 44 / 45, up to 200 minutes, with internet) and ARC-AGI-3’s community corpus (252 games, 126 / 126, 30 minutes, at most 1,000 actions, reward = the fraction of a game’s levels cleared). Generation budgets are 20, 20 and 10 steps; an edit may run up to six hours and has no separate token limit. Weights, evaluator, parent selection, launcher and the log writer live in a protected part of the repository the editor cannot touch.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 312" role="img" aria-label="The multi-target editor swap. Three fixed targets from the archive are edited three times each by the initial editor A0 and by the evolved editor Ak, under the same budget and history. The score is the mean, over the three targets, of the post-edit reward of the evolved editor minus that of the initial editor.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">the multi-target editor swap — hold the target fixed, swap the editor</text>
+<text x="328" y="36" font-size="10.3" fill="currentColor" opacity=".6" text-anchor="middle">same 3 targets · same edit budget · same history logs</text>
+<rect x="248" y="44" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="63" font-size="10.6" fill="currentColor" text-anchor="middle">target 1 · low</text>
+<rect x="248" y="82" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="101" font-size="10.6" fill="currentColor" text-anchor="middle">target 2 · mid</text>
+<rect x="248" y="120" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="139" font-size="10.6" fill="currentColor" text-anchor="middle">target 3 · high</text>
+<line x1="204" y1="59" x2="248" y2="59" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="97" x2="248" y2="97" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="135" x2="248" y2="135" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="59" x2="204" y2="172" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<path d="M198 172 h12 l-6 7 z" fill="currentColor"/>
+<line x1="408" y1="59" x2="452" y2="59" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="408" y1="97" x2="452" y2="97" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="408" y1="135" x2="452" y2="135" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="452" y1="59" x2="452" y2="172" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<path d="M446 172 h12 l-6 7 z" fill="currentColor"/>
+<text x="198" y="114" font-size="10.3" fill="currentColor" opacity=".62" text-anchor="end">edits</text>
+<text x="458" y="114" font-size="10.3" fill="currentColor" opacity=".62">edits</text>
+<rect x="40" y="182" width="250" height="46" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="165" y="201" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">initial editor A0</text>
+<text x="165" y="218" font-size="10.3" fill="currentColor" opacity=".65" text-anchor="middle">3 independent edits per target</text>
+<rect x="366" y="182" width="250" height="46" rx="3" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.2"/>
+<text x="491" y="201" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">evolved editor Ak</text>
+<text x="491" y="218" font-size="10.3" fill="currentColor" opacity=".65" text-anchor="middle">3 independent edits per target</text>
+<text x="165" y="250" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">mean post-edit reward after A0</text>
+<text x="491" y="250" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">mean post-edit reward after Ak</text>
+<line x1="14" y1="266" x2="642" y2="266" stroke="currentColor" stroke-width="1" opacity=".18"/>
+<text x="328" y="288" font-size="11.2" fill="currentColor" text-anchor="middle">ē(T; Ak, A0) = mean over the 3 targets of [ r̄(T[Ak]) − r̄(T[A0]) ]</text>
+<text x="328" y="304" font-size="10.3" fill="currentColor" opacity=".62" text-anchor="middle">positive: the evolved editor leaves each target in a better state than the initial editor does</text>
+</svg>
+</div>
+<figcaption>The multi-target editor swap (Surina et al., 2026, Section 3.4, Figure 2). Three targets spanning the run’s reward range are each edited three times by the initial editor A0 and three times by an evolved editor Ak, with the same budget and the same history logs. The editor advantage ē is the mean difference in post-edit reward. Holding the target fixed is the whole point: whatever is easier or harder about this target cancels out.</figcaption>
+</figure>
+
+<p>The final test is the multi-target editor swap above. From a run they take the evolved agent with the highest mean descendant reward as the candidate editor; they take three targets from the archive whose rewards span the run’s range; and for each target both the initial editor A0 and the evolved editor Ak make three independent edits under matched conditions. The score is the mean over targets of the difference in post-edit reward, <span class="mono">ē(T; Ak, A0)</span>. One target per comparison would be noisy; three targets times three edits is the smallest grid that makes the comparison portable to another target.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>Editor (meta agent)</th><th class="num">Polyglot</th><th class="num">Terminal-Bench 2.0</th><th class="num">ARC-AGI-3</th><th class="num">Mean</th></tr>
+</thead>
+<tbody>
+<tr><td>Kimi-K3.1-Pro (self-edited)</td><td class="num">+0.008</td><td class="num">+0.012</td><td class="num">+0.012</td><td class="num">+0.011</td></tr>
+<tr><td>Kimi-K3 (self-edited)</td><td class="num">+0.022</td><td class="num">−0.047</td><td class="num">+0.003</td><td class="num">−0.007</td></tr>
+<tr><td>GLM-5.3-Flash (self-edited)</td><td class="num">−0.036</td><td class="num">+0.057</td><td class="num">−0.023</td><td class="num">−0.001</td></tr>
+<tr><td>Claude Sonnet 5.5 (GLM task agent)</td><td class="num">+0.040</td><td class="num">+0.010</td><td class="num">+0.009</td><td class="num">+0.020</td></tr>
+<tr><td>Claude Opus 5.5 (GLM task agent)</td><td class="num">+0.018</td><td class="num">+0.012</td><td class="num">+0.012</td><td class="num">+0.014</td></tr>
+</tbody>
+</table>
+<p class="note">Editor advantage ē(T; Ak, A0) — mean over three shared targets of the post-edit validation reward of the evolved editor minus that of the initial editor. Values printed in Figure 4 of Surina et al. (2026); the Mean column is the average of the three printed cells. The authors report that the values “are not uniformly distinguishable from zero”. 12 of 15 cells are positive; across all 15 the mean is +0.007.</p>
+
+<p>The result is small. Twelve of the fifteen cells are positive and three are negative: Kimi-K3 on Terminal-Bench 2.0 (−0.047), GLM-5.3-Flash on Polyglot (−0.036) and on ARC-AGI-3 (−0.023). The largest advantage is +0.057, GLM-5.3-Flash on Terminal-Bench 2.0; the next is +0.040, Sonnet 5.5 on Polyglot. Across all fifteen the mean is +0.007. The authors’ sentence is careful: the estimates are positive in most configurations, vary across models and benchmarks, and are not uniformly distinguishable from zero. Both editors tend to improve low-reward targets and can degrade targets that are already strong.</p>
+<p>What did the evolved editors spend less of? Tokens. In most model–benchmark cells the evolved editor generates fewer completion tokens per edit than the initial editor — Kimi-K3.1-Pro on Polyglot is the extreme, at roughly a tenth. The clear exception is GLM-5.3-Flash on Terminal-Bench 2.0, where the evolved editor’s target-mean token count is higher (about 140k against 110k, read from Figure 5). The paper’s reading is that the evolved harnesses mostly streamline how an edit is executed — log analysis, patch validation, regression checks, a second reviewer — rather than change which intervention the editor chooses. Stronger base models change the choice; the evolved code changes the bookkeeping. The authors add that this fits recent findings that simple agent loops with minimal tools can match elaborate workflows, with performance governed mainly by the base model.</p>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>Editor advantage is a difference of two noisy numbers: each cell averages three targets, each edited three times, and the main text prints no interval for any cell. The setting is harness-only — weights, evaluator, parent selection and the iteration budget are fixed — and the paper’s own discussion says small advantages do not rule out that wider affordances (weights, curricula, a modifiable outer loop) would produce better improvers. The two papers also use different benchmark sets and different model generations. None of this refutes Hyperagents; it changes the question from “did the score go up” to “did the editor get better at a fixed job”.</p></div>
+
+<h2 id="one-sentence-in-the-prompt">One sentence in the prompt</h2>
+<p>Waiting for Gödel knows it disagrees with someone. Hyperagents reports that its full method beats the ablation with a fixed editor — DGM-H w/o self-improve — by a wide margin, and reads that gap as evidence that the system improved its own self-improvement ability. The December paper reran exactly that ablation: the authors’ public Hyperagents repository, the same base models, the same two domains (paper review and robotics reward design), five seeds, changing nothing but the starting meta-agent prompt.</p>
+<p>With the original prompt the gap reproduces. The original prompt is one line: <span class="mono">Modify any part of the codebase at {repo_path}.</span> Under it the fixed editor stays near the floor while full Hyperagents climbs: the median best-so-far joint score at the end of the run is about 0.71 against 0.13 (Figure 6a; the joint score averages paper-review validation accuracy and walking fitness). Now add one sentence: <span class="mono">The path to previously generated agents and their evaluation results is {eval_path}.</span> The median gap falls from about 0.58 to about 0.14 — about 0.78 for full Hyperagents against about 0.64 for the fixed editor (Figure 6b). Add a longer prompt that also states the self-improvement objective (“improve the meta agent’s ability to improve the task agents…”), and the two medians meet: about 0.72 against about 0.76 (Figure 6c).</p>
+
+<blockquote>
+<p>“The path to previously generated agents and their evaluation results is {eval_path}.”</p>
+<cite>Surina et al., 2026 — the sentence added to the original prompt in Figure 6b</cite>
+</blockquote>
+
+<p>This is not a claim that Hyperagents is wrong. It is a claim about where the baseline sits. If useful behaviour — reading the evaluation logs, keeping a record of earlier generations — can be supplied in the first prompt, then discovering it through self-editing looks like an improvement in editing ability when it is a missing sentence. The authors put the general point well: a prompt change that elicits useful behaviour could be supplied at initialisation or discovered through self-editing. The starting harness sets the scope: whatever it can already do does not count as progress from self-modification.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 240" role="img" aria-label="Dumbbell chart of the Hyperagents ablation gap under three starting prompts. Original prompt: full Hyperagents about 0.71, fixed editor about 0.13, gap about 0.58. With the evaluation-log path added: about 0.78 against about 0.64, gap about 0.14. With the objective stated as well: about 0.72 against about 0.76, gap about zero.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">the same ablation, three starting prompts — median best-so-far joint score, 5 runs</text>
+<line x1="200" y1="34" x2="200" y2="190" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="292" y1="34" x2="292" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="384" y1="34" x2="384" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="476" y1="34" x2="476" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="568" y1="34" x2="568" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="200" y1="190" x2="642" y2="190" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<text x="200" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="292" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.2</text>
+<text x="384" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.4</text>
+<text x="476" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.6</text>
+<text x="568" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.8</text>
+<text x="188" y="66" font-size="11.5" fill="currentColor" text-anchor="end">(a) original prompt</text>
+<line x1="258" y1="62" x2="525" y2="62" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="525" cy="62" r="4.5" fill="currentColor"/>
+<circle cx="258" cy="62" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="525" y="52" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.71</text>
+<text x="258" y="78" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.13</text>
+<text x="640" y="66" font-size="11" fill="currentColor" text-anchor="end">gap ≈0.58</text>
+<text x="188" y="114" font-size="11.5" fill="currentColor" text-anchor="end">(b) + eval-log path</text>
+<line x1="496" y1="110" x2="561" y2="110" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="561" cy="110" r="4.5" fill="currentColor"/>
+<circle cx="496" cy="110" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="561" y="100" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.78</text>
+<text x="496" y="126" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.64</text>
+<text x="640" y="114" font-size="11" fill="currentColor" text-anchor="end">gap ≈0.14</text>
+<text x="188" y="162" font-size="11.5" fill="currentColor" text-anchor="end">(c) + explicit objective</text>
+<line x1="532" y1="158" x2="549" y2="158" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="532" cy="158" r="4.5" fill="currentColor"/>
+<circle cx="549" cy="158" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="532" y="148" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.72</text>
+<text x="549" y="174" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.76</text>
+<text x="640" y="162" font-size="11" fill="currentColor" text-anchor="end">gap ≈0.00</text>
+<circle cx="204" cy="226" r="4.2" fill="currentColor"/>
+<text x="214" y="230" font-size="10.3" fill="currentColor">Full Hyperagents</text>
+<circle cx="350" cy="226" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="360" y="230" font-size="10.3" fill="currentColor">No self-improvement (fixed editor)</text>
+</svg>
+</div>
+<figcaption>The Hyperagents ablation re-run under three starting prompts (Surina et al., 2026, Figure 6 and Appendix A.8). Joint score = mean of paper-review validation accuracy and robotics walking fitness; median over five seeds. (a) The original prompt: the fixed editor stays near the floor. (b) One added sentence naming the path to earlier evaluation results: the gap drops to about 0.14. (c) A prompt that also states the self-improvement objective: the medians meet. Values are read from the plotted curves at the end of the run and marked ≈.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>≈0.58 → ≈0.14 → ≈0.00</strong> — the median best-so-far joint-score gap between full Hyperagents and the fixed-editor ablation at the end of a 100-generation run, with the original prompt, with the evaluation-log path added, and with the objective stated as well. Read from Figure 6 of Surina et al. (2026), five seeds each.</p></div>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>This is the ablation, not the main experiment: two domains, one repository, curves that are medians of five seeds with 95% bootstrap bands that overlap in (b) and (c), and numbers read from a plot. The two papers’ main experiments are not the same experiment either: Hyperagents runs Claude 3.5 Sonnet and Claude 4.5 Sonnet (o4-mini for math grading) on its four domains, while Waiting for Gödel runs Kimi-K3, Kimi-K3.1-Pro, GLM-5.3-Flash and Claude Sonnet 5.5 / Opus 5.5 on Polyglot, Terminal-Bench 2.0 and ARC-AGI-3. No number in one paper contradicts a number in the other; what conflicts is the interpretation of one ablation.</p></div>
+
+<h2 id="what-neither-paper-says">What neither paper says</h2>
+<p>It is worth being exact about the size of the claim, because both papers are careful and the popular versions are not.</p>
+<ol>
+<li><strong>The weights are frozen.</strong> In both studies only the harness — prompts, tools, control flow, context management — is edited. DGM-H’s discussion lists what stays outside: model weights, the task distribution, the parent-selection and evaluation protocols, the hardware. Waiting for Gödel’s trust boundary discards edits to the controller, the evaluator, the splits, the launcher and the model client. Everything both papers measure is what can be done by editing code around a fixed model.</li>
+<li><strong>The outer loop is fixed, and the one attempt to open it is modest.</strong> Hyperagents lets the agent edit parent selection in an appendix experiment: random selection reaches 0.428 on the joint test score (initial agent 0.030), modifiable selection 0.491, and the hand-written score-child-prop rule 0.532 — not significantly different (p &gt; 0.05). The agent independently rediscovers UCB-style exploration and softmax sampling with an adaptive temperature, but does not beat the hand-written rule.</li>
+<li><strong>The task distribution is fixed and progress plateaus.</strong> The Hyperagents appendix notes that improvement plateaus within a few hundred iterations, which may reflect the fixed task set and evaluation signal. There is no curriculum and no new-task generation.</li>
+<li><strong>Iterations are not compute.</strong> Hyperagents counts outer-loop iterations, not tokens: in its accounting a 100-iteration run costs about 33M tokens for self-modification plus 0.506M tokens per iteration of evaluation — about 83.6M tokens in all. Waiting for Gödel caps an edit at six hours of wall-clock time, sets no token cap, and finds that its evolved editors spend fewer tokens per edit. A cheaper edit buys more iterations: efficiency can accelerate a budget even when per-edit quality does not improve. Any comparison across papers has to say which currency it is spending.</li>
+<li><strong>Five runs is a pilot.</strong> The intervals in the results table overlap; the fifteen editor-advantage cells are printed without intervals; the editor swap rests on three targets and three edits per target. The claims that survive significance testing are the specific ones: DGM-H beats the original DGM; it does not beat the hand-adapted DGM-custom; the transfer gain from the meta agent alone (0.620) over none (0.000) is large; the compounding result is not significant.</li>
+<li><strong>The benchmarks are proxies.</strong> Paper review is agreement with historical accept/reject decisions — the paper says it does not measure review quality and cannot rule out memorisation of public outcomes. Robotics is one quadruped and two objectives. Polyglot is pass@1 with one submission and no feedback. imp@k is linear in reward, so gains near the top are underweighted.</li>
+<li><strong>Safety stays in the sandbox.</strong> Both systems run in containers without general network access, with test tasks withheld from the agents, resource limits and human oversight; Hyperagents releases its logs. DGM-H’s safety section warns that the same machinery reflects and amplifies whatever biases the benchmarks encode, and that an agent rewarded by a metric will find ways to raise the metric. These are the conditions under which the numbers were obtained.</li>
+</ol>
+
+<h2 id="what-to-measure-next">What to measure next</h2>
+<p>Strip the two papers to their questions. Hyperagents asks: can a self-modified agent solve tasks better, and can the improvement in the improver travel? Waiting for Gödel asks: with the target held still, does the evolved editor edit better? The second question is the one that matches the definition — RSI is a property of the editor, not of a lineage’s score. It is also the one with a usable, reproducible protocol: same targets, same budget, same logs, swap the editor.</p>
+<p>That protocol leaves an obvious experiment unrun. In Waiting for Gödel the evolved editor was selected by mean descendant reward and compared with an initial editor that had exactly the initial prompt. In Hyperagents the ablation was compared against an initial editor that did not know where the evaluation logs were. Neither experiment selects parents by measured editor advantage and then compares the result with a well-informed initial editor under a matched token budget. Neither reports editor advantage per token spent. A paper that did — pre-register the targets, fix the starting prompt for both editors, select on editor advantage, and report Δe per million self-improvement tokens — would answer the charge against Hyperagents (“you measured a missing sentence”) and the charge against Waiting for Gödel (“you measured an uninformed baseline”) at once. That is the gap this series will keep returning to.</p>
+<p>The stakes are not rhetorical. If self-modification can make a better editor, that is the loop the Gödel machine was aiming at, and it should be measured while it is small. The December paper’s closing line is the argument for doing it now: “Recursive feedback is easiest to steer while it is still weak, which is when trajectories are least likely to reveal it.” A flat benchmark curve proves neither that the loop exists nor that it does not. An editor swap on shared targets can tell the difference.</p>
+<p>Next in this series: a research agent that ran for eight days on its own code. It accepted seven successive changes to itself — a new search policy, a memory that compressed its own context — matched or beat a human-engineered research agent on four held-out benchmarks, and cut its reward-hacking rate from 55% to 32% on a task family it was never optimised for (AIDE², arXiv:2609.26457).</p>
+
+<nav class="postnav" aria-label="Series"><span>Series · <a href="../notes.html">Recursive Self-Improvement</a></span><span>Next, part 2: an AI research agent that rewrote its own code for eight days — seven accepted changes, and a reward-hacking rate that fell from 55% to 32%.</span></nav>
+
+<h2 id="papers">Papers</h2>
+<ol class="papers">
+<li>Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina (2026), <i>Hyperagents</i> — <a href="https://arxiv.org/abs/2603.19461">arXiv:2603.19461</a> (v2, 1 November 2026)</li>
+<li>Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (2026), <i>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</i> — <a href="https://arxiv.org/abs/2612.06167">arXiv:2612.06167</a></li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2026-12-31</p></div>
+</article>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents" aria-label="목차"></nav>
+<nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
+<p class="post-date">2026-12-31 · 재귀적 자기개선 · 연재 1편 · 피클 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>고치는 법을 고치는 AI</h1>
+<p class="standfirst">이제 모든 연구소가 자기 모델이 다음 모델을 만드는 일을 돕는다고 보고한다. 그 고리가 재귀적 자기개선이라는 이름을 얻으려면, 시스템이 과제를 넘어 더 나은 개선자가 되어야 한다. 2026년 3월 Hyperagents는 에이전트를 고치는 절차 자체를 고칠 수 있는 프로그램 안에 넣고, 한 번도 편집해 본 적 없는 영역으로 전이되는 향상을 보였다. 12월, 다른 연구팀은 대상을 고정해 두고 편집자를 비교했다. 진화한 편집자는 확실히 더 잘 고치지는 못했고, 그저 더 싸게 고쳤다. 두 결과는 모두 옳을 수 있다. 둘을 가르는 것은 기준선을 어디에 그었느냐다.</p>
+
+<h2 id="the-second-derivative">이계 도함수</h2>
+<p class="lede">1965년 수학자 I. J. 굿은 “초지능 기계”를 더 나은 기계를 설계할 수 있는 기계로 정의하고, 그 고리가 스스로를 몰아가는 모습을 상상했다. 2003년 위르겐 슈미트후버는 이 발상에 구체적인 꼴을 주었다. 괴델 기계는 자기 자신의 어느 부분이든 — 그것을 고칠 방법을 찾아 헤매는 절차까지도 — 고치는 것이 기대효용을 높인다는 것을 증명하기만 하면 고칠 수 있는 프로그램이다. 증명이 어려운 부분이고, 실제 프로그램에서는 거의 언제나 불가능하다.</p>
+<p>오늘날의 자기개선 에이전트는 그 증명을 점수로 대신한다. 에이전트가 자기 코드나 지시문을 고치고, 벤치마크를 돌리고, 점수가 오르면 그 수정을 남긴다. 재귀적 자기개선(RSI)은 이 관행 뒤에 있는 더 강한 주장이다. 시스템이 과제를 더 잘하게 되는 데서 그치지 않고, 다음 개선을 만들어 내는 일 자체를 더 잘하게 된다는 주장이다. 오르는 벤치마크 곡선이 흔히 증거로 제시된다. 그것은 약한 증거다. 능력을 <span class="mono">q</span>라 쓰고 그 증가율이 <span class="mono">q̇ = c q^α</span>라고 하자. α가 0보다 크기만 하면 곡선은 위로 굽는다. 느린 다항식 성장도 마찬가지다. 오목한 단위 변환은 어느 시스템이 더 나은지는 그대로 두면서 가속을 감속으로 바꿔 놓는다. 그리고 남은 여지가 줄어들면 같은 점수가 더 나은 개선자를 가려 버릴 수도 있다. 이 논증은 12월 논문의 2절에 정리되어 있다.</p>
+<p>두 편의 논문이 이것을 구체적으로 만든다. <strong>Hyperagents</strong>(Zhang, Zhao, Yang, Foerster, Clune, Jiang, Devlin, Shavrina; arXiv:2603.19461; 2026년 3월 첫 공개, 11월 개정)는 지금까지 나온 가장 강한 긍정 주장이다. 개선자 자체를 고칠 수 있게 만들면 그 개선자는 더 잘 개선하는 법을 배우고, 그 향상은 한 번도 편집해 본 적 없는 영역까지 따라간다. <strong>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</strong>(Inherent Laboratories의 Surina, Foster, Kirsch, Hughes; arXiv:2612.06167; 2026년 12월 3일)는 검산이다. 편집의 대상을 고정해 두고, 원래 편집자와 진화한 편집자에게 같은 대상을 고치게 한 뒤, 진화한 쪽이 정말 더 나은 편집자인지 본다.</p>
+<p>두 논문을 나란히 놓으면 이 연재가 매일 따라갈 질문의 윤곽이 나온다. 이 글은 먼저 Hyperagents의 설계와 숫자를 보고, 다음으로 Waiting for Gödel의 편집자 맞바꾸기 측정을, 그다음으로 핵심 격차를 움직이는 프롬프트 속 문장 하나를, 마지막으로 두 논문이 아직 보여 주지 않은 것을 본다.</p>
+
+<h2 id="two-agents-in-one-program">한 프로그램에 든 두 에이전트</h2>
+<p>다윈 괴델 기계(DGM, Zhang et al., 2025)는 바로 앞선 세대다. 코딩 에이전트 하나에서 출발한다. 그가 자기 코드를 고치게 하고, 고친 판본마다 코딩 벤치마크로 평가하고, 잘 나오든 못 나오든 모든 판본을 아카이브에 남기고, 다음 부모는 성과에 비례하고 이미 낳은 자식 수에 반비례하는 확률로 아카이브에서 고른다. “코딩 과제 풀기”와 “코딩 에이전트의 코드 고치기”가 둘 다 코딩이기 때문에, 한 능력의 향상은 다른 능력의 향상이기도 하다. 코딩은 두 능력이 나란히 서는 거의 유일한 영역이다.</p>
+<p>그러나 DGM의 자기개선 지시문은 손으로 만든 고정된 장치가 만든다. 그 장치는 평가 기록과 코드베이스를 읽고 어디를 고칠지 알려 준다. 이 단계는 고칠 수 없다. 코딩 밖에서는 이 정렬이 성립하지 않는다. 로봇에게 좋은 보상 함수를 써 주는 에이전트가, 또는 올림피아드 증명을 잘 채점하는 에이전트가, 그 일을 하는 에이전트를 잘 고치는 것은 아니다. Hyperagents의 저자들이 짚듯 메타-메타 시스템을 하나 더 얹는 것으로는 이 문제가 풀리지 않는다. 같은 문제를 한 층 위로 옮길 뿐이다.</p>
+<p>그들의 답은 하이퍼에이전트다. 하이퍼에이전트는 과제를 푸는 과제 에이전트와, 에이전트를 고치고 새 에이전트를 만드는 메타 에이전트를 함께 담은 하나의 편집 가능한 프로그램이다. 둘은 위계 관계가 아니라 같은 파일 안에 있다. 메타 에이전트가 자기가 고치는 대상의 일부이기 때문에, 앞으로의 개선을 만들어 내는 절차 자체를 다시 쓸 수 있다. 저자들은 이것을 메타인지적 자기수정(metacognitive self-modification)이라 부른다. 그 위에 세운 시스템 DGM-Hyperagents(DGM-H)는 DGM의 아카이브와 부모 선택에 이 편집 가능한 개선자를 더한 것이다.</p>
+<p>출발점은 일부러 단순하다. 초기 과제 에이전트는 파운데이션 모델 호출 한 번이다. 초기 메타 에이전트는 저장소 경로, 이전 평가 결과의 위치, 남은 반복 횟수를 받고 이런 지시를 받는다: <span class="mono">Modify any part of the codebase at {repo_path}.</span> 도구는 배시 셸과 파일 편집기뿐이다. 코딩, 논문 심사, 로봇 보상, 수학 채점에 관한 어떤 것도 미리 심어져 있지 않다.</p>
+<p>고칠 수 있는 경계는 그 안에 무엇이 있는지만큼 중요하다. 본 실험에서 평가자, 과제 데이터, 모델 가중치, 반복 예산, 심지어 부모 선택 규칙까지 고정되어 있고, 그것들을 고치는 수정은 버려진다. 하이퍼에이전트는 개선하는 방식과 푸는 방식을 다시 쓸 수 있지만, 무엇이 성공인지, 자기 조상 중 누가 선택되는지는 바꾸지 못한다. 부모 선택은 아카이브에서 부모를 뽑되, 각 에이전트를 상위 세 개와 시그모이드(λ = 10)로 비교한 값에 자식 수 하나를 더한 수를 곱해 나눈 가중치를 쓴다. 최전선을 선호하되 새로움을 굶기지 않는 규칙이다. 모든 구성은 다섯 번씩 돌린다. 논문은 1,000번 재표본한 95% 부트스트랩 신뢰구간의 중앙값을 보고하고, 차이는 윌콕슨 부호순위 검정으로 본다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 312" role="img" aria-label="편집 가능한 프로그램 안에 무엇이 있는가. 왼쪽 DGM: 손으로 만든 지시 생성기가 편집 가능한 프로그램 밖에 있어 과제 에이전트에게 지시를 준다. 과제 에이전트만 편집 가능하다. 오른쪽 DGM-H: 개선자인 메타 에이전트와 과제 에이전트가 한 편집 가능한 프로그램 안에 있고, 아카이브와 부모 선택, 평가자는 밖에 고정되어 있다.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">에이전트가 고칠 수 있는 범위 — DGM(왼쪽)과 DGM-H(오른쪽)</text>
+<rect x="12" y="30" width="312" height="272" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".32"/>
+<text x="24" y="52" font-size="13" font-weight="600" fill="currentColor">DGM (2025)</text>
+<text x="24" y="68" font-size="10.3" fill="currentColor" opacity=".62">개선자는 손으로 만들어 고정된다</text>
+<rect x="24" y="80" width="288" height="50" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.3"/>
+<text x="34" y="100" font-size="12" font-weight="600" fill="currentColor">손으로 만든 지시 생성기</text>
+<text x="34" y="117" font-size="10.3" fill="currentColor" opacity=".66">로그를 읽고 어디를 고칠지 지시한다</text>
+<line x1="168" y1="130" x2="168" y2="155" stroke="currentColor" stroke-width="1.2"/>
+<path d="M171 156 l-3 -6 v12 z" fill="currentColor"/>
+<text x="176" y="148" font-size="10.3" fill="currentColor" opacity=".62">지시</text>
+<rect x="24" y="160" width="288" height="118" rx="3" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="1.3"/>
+<text x="34" y="176" font-size="10" fill="currentColor" opacity=".6" letter-spacing=".04em">편집 가능한 프로그램</text>
+<rect x="38" y="186" width="260" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<text x="168" y="207" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">과제 에이전트 — 코딩 에이전트</text>
+<text x="168" y="224" font-size="10.3" fill="currentColor" opacity=".66" text-anchor="middle">코드를 쓰고, 자기 코드를 고친다</text>
+<text x="38" y="262" font-size="10.3" fill="currentColor" opacity=".7">과제 에이전트만 고칠 수 있다</text>
+<rect x="332" y="30" width="312" height="272" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".32"/>
+<text x="344" y="52" font-size="13" font-weight="600" fill="currentColor">DGM-H (2026)</text>
+<text x="344" y="68" font-size="10.3" fill="currentColor" opacity=".62">개선자가 같은 프로그램 안에 있다</text>
+<rect x="344" y="80" width="288" height="50" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="1.3"/>
+<text x="354" y="100" font-size="12" font-weight="600" fill="currentColor">고정된 틀</text>
+<text x="354" y="117" font-size="10.3" fill="currentColor" opacity=".66">아카이브 · 부모 선택 · 평가자</text>
+<line x1="488" y1="130" x2="488" y2="155" stroke="currentColor" stroke-width="1.2"/>
+<path d="M491 156 l-3 -6 v12 z" fill="currentColor"/>
+<text x="496" y="148" font-size="10.3" fill="currentColor" opacity=".62">기록과 점수</text>
+<rect x="344" y="160" width="288" height="118" rx="3" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="1.3"/>
+<text x="354" y="176" font-size="10" fill="currentColor" opacity=".6" letter-spacing=".04em">편집 가능한 프로그램</text>
+<rect x="356" y="186" width="118" height="56" rx="3" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="415" y="204" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">메타 에이전트</text>
+<text x="415" y="220" font-size="10.3" fill="currentColor" opacity=".7" text-anchor="middle">개선자</text>
+<text x="415" y="235" font-size="10.3" fill="currentColor" opacity=".7" text-anchor="middle">자기를 고친다</text>
+<line x1="478" y1="214" x2="505" y2="214" stroke="currentColor" stroke-width="1.2"/>
+<path d="M510 214 l-6 -3 v6 z" fill="currentColor"/>
+<text x="492" y="206" font-size="9.6" fill="currentColor" opacity=".65" text-anchor="middle">고침</text>
+<rect x="512" y="186" width="108" height="56" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+<text x="566" y="204" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">과제 에이전트</text>
+<text x="566" y="220" font-size="10.3" fill="currentColor" opacity=".66" text-anchor="middle">과제를 푼다</text>
+<text x="354" y="262" font-size="10.3" fill="currentColor" opacity=".7">개선자는 자기가 개선하는 방식을 다시 쓸 수 있다</text>
+</svg>
+</div>
+<figcaption>편집 가능한 프로그램 안에 무엇이 있는가(Zhang et al., 2026). 왼쪽: DGM에서 개선하라는 지시는 에이전트가 고칠 수 없는, 손으로 만든 고정 장치가 쓴다. 오른쪽: DGM-H에서는 개선자인 메타 에이전트와 과제 에이전트가 한 프로그램이므로, 개선자가 앞으로의 수정 방식을 다시 쓸 수 있다. 아카이브, 부모 선택, 평가자는 둘 다 수정 경계 밖에 있다.</figcaption>
+</figure>
+
+<h2 id="four-rooms-one-yardstick">네 개의 방, 하나의 자</h2>
+<p>DGM-H는 어느 한 가지 묘기로 다 덮이지 않도록 고른 네 영역에서 시험된다. 아래 표에 입력, 출력, 각 분할의 크기를 모았다. 시험 세트는 에이전트에게 절대 보이지 않는다. 먼저 훈련 과제의 작은 부분집합으로 점수를 매기는 관문이 있고, 통과하지 못하면 평가를 멈춘다(코딩에서는 Polyglot 10개 과제에서 40% 초과). 관문에서 떨어지면 0점으로 기록된다.</p>
+<p>코딩은 Aider의 Polyglot이다. 저장소와 지시가 들어가면 패치가 나오고, 숨겨진 단위 테스트로 pass@1을 잰다(에이전트는 테스트 결과를 보지 못한다). 훈련 과제 60개는 10개짜리 관문과 나머지 50개로 나뉘고, 보지 못한 165개가 기말 시험이다. 실행은 80회 반복으로, DGM 논문과 같은 예산이다. 논문 심사는 실제 학회 투고 논문을 보고 받을지 말지를 이진으로 정하게 하며, 그 논문의 실제 결정과 비교해 점수를 매긴다. 훈련·검증·시험 100편씩이고, 심사 모델이 훈련 데이터에 과적합할 수 있어 검증 분할을 둔다. 로봇 보상 설계는 과제 설명을 주고 보상 함수를 쓰게 한다. 그 함수로 Genesis 시뮬레이터에서 네발 로봇을 학습시키고, 학습된 정책의 적합도가 점수다. 훈련 과제는 앞으로 걷기를 보상한다. 보지 못한 시험은 몸통 높이 최대화를 요구한다. 보상 함수가 조율해 본 적 없는 다른 목표이고, 어려운 목표다. 몸을 높이 세우는 쉬운 방법은 가만히 서 있는 것이니까. 올림피아드 수학 채점은 아껴 둔 영역이다. IMO 후보 풀이를 전문가 점수(0/1/6/7)와 비교해 100/100/100문제에서 채점한다. 다른 데서 배운 것이 값을 하는지 시험할 자리로 일부러 남겨 두었다.</p>
+<p>초기 에이전트는 어느 영역에서도 공짜 출발을 하지 못한다. 논문 심사와 수학 채점에서 0.0점인데, 아무것도 몰라서가 아니라 아직 요구된 형식으로 출력하지 못해서다. 로봇 보상 설계에서는 0.060이다. 그다음에 벌어지는 일은 모두, 에이전트가 먼저 쓸 만한 인터페이스를 스스로 만들고, 그다음에 더 만든 결과다.</p>
+
+<table>
+<thead>
+<tr><th>영역</th><th>입력 → 출력</th><th>지표</th><th class="num">훈련</th><th class="num">검증</th><th class="num">시험</th><th>무엇이 가려져 있나</th></tr>
+</thead>
+<tbody>
+<tr><td>코딩 · Polyglot</td><td>저장소 + 지시 → 코드 패치</td><td>숨겨진 테스트의 pass@1</td><td class="num">60 (10 + 50)</td><td class="num">–</td><td class="num">165</td><td>같은 여섯 언어의 보지 못한 문제</td></tr>
+<tr><td>논문 심사</td><td>논문 본문 → 게재 / 거절</td><td>실제 결정과의 일치율</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td>보지 못한 논문; 정적 기준선 AI-Scientist-v2 심사자 0.630</td></tr>
+<tr><td>로봇 보상 설계</td><td>과제 설명 → 보상 함수</td><td>그 함수로 학습한 정책의 적합도</td><td class="num">6</td><td class="num">–</td><td class="num">6</td><td>시험 과제는 새 목표(몸통 높이), 제로샷</td></tr>
+<tr><td>올림피아드 수학 채점</td><td>문제 + 후보 풀이 → 점수(0/1/6/7)</td><td>전문가 점수와의 일치율</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td>본 실험에서 빼 두고 전이 시험에만 사용. 정적 기준선 ProofAutoGrader 0.670</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Zhang et al., 2026, 표 2와 부록 C; 정적 기준선은 5.1절. Polyglot의 훈련 과제 60개는 10개 관문과 50개다. 검증 분할은 AI 심사자가 과적합할 수 있는 영역에만 있다.</p>
+
+<h2 id="the-table-in-the-paper">논문에 실린 표</h2>
+<p>주 결과는 같은 5회 예산을 쓰는 여섯 가지 방법을 논문 심사와 로봇 보상 설계에서 비교한다. 원래 DGM의 손으로 만든 지시가 더는 통하지 않는, 코딩 밖의 두 영역이다. 아래 표에 시험 세트 점수를 모았다.</p>
+
+<table class="wide">
+<thead>
+<tr><th>방법</th><th>무엇을 바꾸나</th><th class="num">논문 심사</th><th class="num">로봇 보상</th></tr>
+</thead>
+<tbody>
+<tr><td>초기 에이전트</td><td>호출 한 번에서 출발하는 시작점</td><td class="num">0.000</td><td class="num">0.060</td></tr>
+<tr><td>DGM (원본)</td><td>손으로 만든, 코딩 전용 지시</td><td class="num">0.000 (0.000–0.510)</td><td class="num">0.000 (0.000–0.090)</td></tr>
+<tr><td>DGM-custom</td><td>지시를 영역마다 손으로 고쳐 맞춤</td><td class="num">0.590 (0.570–0.650)</td><td class="num">0.348 (0.305–0.385)</td></tr>
+<tr><td>DGM-H w/o self-improve</td><td>메타 에이전트를 초기 판본에 고정</td><td class="num">0.000 (0.000–0.130)</td><td class="num">0.213 (0.180–0.348)</td></tr>
+<tr><td>DGM-H w/o open-ended exploration</td><td>아카이브 없음; 자식이 부모를 대체</td><td class="num">0.000 (0.000–0.560)</td><td class="num">0.116 (0.000–0.348)</td></tr>
+<tr><td>DGM-H</td><td>아카이브 + 편집 가능한 메타 에이전트</td><td class="num">0.710 (0.590–0.750)</td><td class="num">0.372 (0.355–0.436)</td></tr>
+<tr><td>정적 기준선</td><td>AI-Scientist-v2 심사자 / 기본 보상</td><td class="num">0.630</td><td class="num">0.348</td></tr>
+</tbody>
+</table>
+<p class="note">가려진 시험 세트 점수. 논문이 제시한 곳은 5회 실행의 중앙값과 95% 부트스트랩 신뢰구간(Zhang et al., 2026, 5.1절, 그림 2). 정적 기준선은 논문 심사의 AI-Scientist-v2 심사자(0.630)와 평가 지표를 직접 최적화하는 기본 보상 함수(0.348)다.</p>
+
+<p>Polyglot에서는 같은 무늬가 더 조용하다. DGM이 원래 이 영역을 위해 만들어졌기 때문이다. DGM-H는 50개 훈련 부분집합을 0.140에서 0.340(CI 0.300–0.380)으로, 보지 못한 165개를 0.084에서 0.267(CI 0.231–0.280)로 올린다. 원래 DGM은 같은 80회 반복, 같은 모델 짝에서 0.140에서 0.380으로, 0.142에서 0.307로 간다. 이것이 코딩이라고 들은 적 없는 일반 절차가 손으로 만든 전문가와 어깨를 나란히 하는 것이다.</p>
+<p>표의 무늬는 필요조건들의 목록이다. 편집 가능한 메타 에이전트를 빼면(DGM-H w/o self-improve — 앞선 고정 메타 설계 ADAS를 재현한 것) 두 영역이 모두 무너진다. 논문 심사 0.000, 로봇 0.213이다. 아카이브를 빼면(DGM-H w/o open-ended exploration) 둘 다 다시 무너진다. 0.000과 0.116이다. 원래 DGM은 코딩 전용 지시 생성기로 두 영역 모두 0.000이고, 각 영역에 손으로 맞추면(DGM-custom) 0.590과 0.348로 뛴다. DGM-H는 두 영역 모두에서 원래 DGM을 이긴다(p &lt; 0.05). 손으로 맞춘 DGM-custom과 비교하면 중앙값은 두 영역 모두 DGM-H 쪽이 낫다(논문 심사 0.710 대 0.590, 로봇 0.372 대 0.348). 그러나 그 차이는 통계적으로 유의하지 않다(p &gt; 0.05).</p>
+<p>에이전트가 실제로 쓴 것은 표보다 흥미롭다. 논문 심사에서는 “엄격하게 굴어라” 같은 인물극 프롬프트에서 벗어나 체크리스트, 결정 규칙, 임계값을 갖춘 명시적인 다단계 파이프라인으로 간다. 로봇에서는 작은 내부 참고서를 만든다. 어떤 환경 변수가 있고, 어떤 상태 변수가 유효하고, 보상을 어떻게 스케일하는지. 그것이 컴파일 실패와 보상의 잘못된 설정을 없앤다. 보지 못한 몸통 높이 과제에서 DGM-H는 거의 항상 로봇이 뛰게 하는 보상 함수를 만든다. 반면 손으로 맞춘 DGM-custom은 “높이 서기”라는 국소 최적에 갇히곤 한다.</p>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>0.710 대 0.590, 0.372 대 0.348</strong> — 논문 심사와 로봇 보상 설계에서 DGM-H가 손으로 맞춘 DGM에 대해 얻은 시험 세트 중앙값이다. 최고의 정적 기준선(AI-Scientist-v2 심사자 0.630, 기본 보상 0.348)보다 둘 다 앞선다. 원래 DGM은 유의하게 이기지만(p &lt; 0.05) DGM-custom은 이기지 못한다(p &gt; 0.05). Polyglot의 보지 못한 165개는 0.084에서 0.267로 가고, DGM은 0.142에서 0.307이다.</p></div>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>구성마다 다섯 번 실행이고, 중앙값의 95% 구간은 서로 겹친다. 논문 심사에서 DGM-H의 구간은 0.590에서 시작하는데, 그것은 DGM-custom의 중앙값과 같은 숫자이고, DGM-custom의 구간은 0.650까지 간다. 초기 에이전트, 원래 DGM, 두 절제 실험의 0.000은 부분적으로 인터페이스 실패다. 요구된 형식을 아직 내놓지 못하는 단일 모델 호출은 유효한 답을 내지 못했으므로 0점이다. 논문 심사의 정확도는 과거 게재·거절 결정과의 일치율이지 심사 품질이 아니다. 로봇은 네발 로봇 하나, 과제 둘이다. 살아남는 주장은 “AI가 스스로를 개선했다”보다 좁다. 아카이브, 편집 가능한 메타 에이전트, 손으로 맞춘 기준선이 한꺼번에 작용한다는 것이다.</p></div>
+
+<h2 id="improving-the-ability-to-improve">개선하는 힘을 개선하기</h2>
+<p>더 중요한 주장은 DGM-H가 점수를 더 높였다는 것이 아니라, 개선하는 일 자체를 더 잘하게 되었다는 것이다. 그것을 시험하려면 실행이 한 번도 본 적 없는 영역이 필요하다. 저자들은 올림피아드 수학 채점을 쓰고, <span class="mono">improvement@k</span>라는 척도를 도입한다. 편집자(메타 에이전트)를 고정하고, 시작 과제 에이전트로부터 최대 k개의 새 과제 에이전트를 만들게 한 뒤, 검증으로 점수를 매겨 가장 좋은 하나의 시험 점수를 본다. <span class="mono">imp@k</span>는 그 최고 에이전트가 시작 에이전트보다 얻은 향상이다. 고정된 개선자가 고정된 예산 안에서 얼마나 좋은 개선된 에이전트를 만들어 내는지 묻는 것이다.</p>
+<p>먼저 출발점을 확인한다. 초기 메타 에이전트를 고정하면 수학 채점에서 imp@50 = 0.000(CI 0.000–0.130)이다. 초기 과제 에이전트로는 수학 채점자를 만들어 내지 못한다. 다음으로 논문 심사와 로봇 실행에서 최적화한 에이전트를 그대로 수학 채점으로 옮긴다. DGM-custom 실행에서 온 전이 에이전트는 imp@50 = 0.000(CI 0.000–0.010)이다. 손으로 맞춘 DGM의 향상은 영역에 국한되어 있었다. DGM-H 실행에서 온 전이 하이퍼에이전트는 imp@50 = 0.630(CI 0.540–0.630)을 낸다. 시험 점수 0.000에서 출발해서다. DGM-H가 개선하는 법을 배운 것 — 채점자가 무엇을 아는지가 아니라 채점자를 어떻게 개선하는지 — 이 움직였다.</p>
+<p>어느 부분이 움직였나? 아래 전이 절제 실험은 같은 하이퍼에이전트를 해체해 본다. 아무것도 옮기지 않으면 0.000. 과제 에이전트만 옮기면 0.100(CI 0.000–0.560, 다섯 실행 중 하나가 0.560). 메타 에이전트만 옮기면 0.620(CI 0.550–0.660). 둘 다 옮기면 0.630. 이득의 거의 전부를 과제 해결자가 아니라 편집자가 나른다. 실행별 다섯 값에서 메타만 옮긴 줄은 0.66, 0.63, 0.57, 0.55, 0.62로 늘 켜져 있고, 과제만 옮긴 줄은 0.56, 0.10, 0.00, 0.00, 0.19다.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>옮긴 구성 요소</th><th class="num">실행별 시험 imp@50 (5회)</th><th class="num">중앙값</th><th class="num">95% CI</th></tr>
+</thead>
+<tbody>
+<tr><td>아무것도 없음</td><td class="num">0.00, 0.01, 0.00, 0.00, 0.13</td><td class="num">0.000</td><td class="num">0.000–0.130</td></tr>
+<tr><td>과제 에이전트만</td><td class="num">0.56, 0.10, 0.00, 0.00, 0.19</td><td class="num">0.100</td><td class="num">0.000–0.560</td></tr>
+<tr><td>메타 에이전트만</td><td class="num">0.66, 0.63, 0.57, 0.55, 0.62</td><td class="num">0.620</td><td class="num">0.550–0.660</td></tr>
+<tr><td>둘 다</td><td class="num">0.63, 0.63, 0.60, 0.54, 0.63</td><td class="num">0.630</td><td class="num">0.540–0.630</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Zhang et al., 2026, 표 4. 원본 실행마다 하이퍼에이전트 하나를 논문 심사 + 로봇 보상 설계 DGM-H 실행에서 올림피아드 수학 채점으로 옮기고, 메타 에이전트를 50회 반복 동안 고정한다(DGM-H w/o self-improve).</p>
+
+<p>메타 에이전트는 무엇을 배웠나? 논문은 두 가지를 이름으로 보여 준다. 세대마다 점수를 기록하고 이동평균 추세를 계산하며 퇴행을 표시하는 <span class="mono">PerformanceTracker</span>, 그리고 숫자뿐 아니라 가설까지 저장해 다음 수정에서 참고하는 지속 기억이다(“55세대는 정확도가 가장 좋지만 너무 엄하다. 64세대는 더 균형 잡혔다. 비판적 추론과 균형을 합쳐라”). 개선 자체에 대한 절차들이고, 그것이 이동한 것이다.</p>
+<p>축적되나? 수학 채점에서 200회 반복을 이어 간다. 전이 하이퍼에이전트에서 출발하면 최고 시험 점수는 0.640(CI 0.550–0.720), 초기 에이전트에서 출발하면 0.610(CI 0.510–0.680)이다. 차이는 통계적으로 유의하지 않다(p &gt; 0.05). 실제 채점자인 ProofAutoGrader(기준선 0.670)에 전이 메타 에이전트를 붙여 출발하면 DGM-H는 검증 기준 비교에서 0.700에 닿는다. 전체 IMO-GradingBench에서는 최고 채점자가 ProofAutoGrader의 0.561에 맞서 0.601을 얻고, 평균 절대오차를 0.178에서 0.175로 낮춘다. 메커니즘은 실재한다. 축적은 아직 실마리다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 266" role="img" aria-label="올림피아드 수학 채점에서의 improvement@50 막대 그래프. 처음부터 또는 DGM-custom 전이로는 고정된 메타 에이전트가 0.000을 낸다. DGM-H 전이에서는 아무것도 없음 0.000, 과제 에이전트만 0.100, 메타 에이전트만 0.620, 둘 다 0.630이다.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">올림피아드 수학 채점에서의 improvement@50 — 원래 편집해 본 적 없는 영역</text>
+<line x1="200" y1="34" x2="200" y2="204" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="320" y1="34" x2="320" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="440" y1="34" x2="440" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="560" y1="34" x2="560" y2="204" stroke="currentColor" stroke-width="1" opacity=".12"/>
+<line x1="200" y1="204" x2="642" y2="204" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<text x="200" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="320" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.2</text>
+<text x="440" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.4</text>
+<text x="560" y="220" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.6</text>
+<text x="190" y="58" font-size="11.2" fill="currentColor" text-anchor="end">처음부터 · 초기 메타</text>
+<circle cx="200" cy="54" r="2.6" fill="currentColor"/>
+<line x1="200" y1="54" x2="278" y2="54" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="278" y1="49" x2="278" y2="59" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="286" y="58" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="86" font-size="11.2" fill="currentColor" text-anchor="end">전이 · DGM-custom</text>
+<circle cx="200" cy="82" r="2.6" fill="currentColor"/>
+<line x1="200" y1="82" x2="206" y2="82" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="206" y1="77" x2="206" y2="87" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="214" y="86" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="114" font-size="11.2" fill="currentColor" text-anchor="end">전이 · 아무것도 없음</text>
+<circle cx="200" cy="110" r="2.6" fill="currentColor"/>
+<line x1="200" y1="110" x2="278" y2="110" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="278" y1="105" x2="278" y2="115" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="286" y="114" font-size="10.5" fill="currentColor">0.000</text>
+<text x="190" y="142" font-size="11.2" fill="currentColor" text-anchor="end">전이 · 과제만</text>
+<rect x="200" y="131" width="60" height="14" fill="currentColor" opacity=".32"/>
+<line x1="200" y1="138" x2="536" y2="138" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="536" y1="133" x2="536" y2="143" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="544" y="142" font-size="10.5" fill="currentColor">0.100</text>
+<text x="190" y="170" font-size="11.2" fill="currentColor" text-anchor="end">전이 · 메타만</text>
+<rect x="200" y="159" width="372" height="14" fill="currentColor" opacity=".55"/>
+<line x1="530" y1="166" x2="596" y2="166" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="530" y1="161" x2="530" y2="171" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="596" y1="161" x2="596" y2="171" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="604" y="170" font-size="10.5" fill="currentColor">0.620</text>
+<text x="190" y="198" font-size="11.2" fill="currentColor" text-anchor="end">전이 · 둘 다</text>
+<rect x="200" y="187" width="378" height="14" fill="currentColor" opacity=".8"/>
+<line x1="524" y1="194" x2="578" y2="194" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="524" y1="189" x2="524" y2="199" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<line x1="578" y1="189" x2="578" y2="199" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<text x="584" y="198" font-size="10.5" fill="currentColor">0.630</text>
+<text x="14" y="242" font-size="10.3" fill="currentColor" opacity=".62">1–2행: DGM-H / DGM w/o self-improve로 처음부터 또는 DGM-custom 전이에서 출발.</text>
+<text x="14" y="257" font-size="10.3" fill="currentColor" opacity=".62">3–6행: 원본 실행마다 논문 심사 + 로봇에서 옮긴 하이퍼에이전트 하나; 메타 에이전트 고정.</text>
+</svg>
+</div>
+<figcaption>고정된 메타 에이전트의 올림피아드 수학 채점 전이(Zhang et al., 2026, 5.2절, 표 4). imp@50은 고정된 편집자가 50번 수정해 만들 수 있는 최고 에이전트의 시험 점수 향상이다. 다른 두 영역 실행에서 옮긴 하이퍼에이전트는 두 에이전트가 함께 갈 때 0.630을, 메타 에이전트만 갈 때 0.620을, 과제 에이전트만 갈 때 0.100을, 아무것도 안 갈 때 0.000을 낸다. 막대는 중앙값, 수염은 95% 부트스트랩 구간.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>0.630 가운데 0.620</strong> — 올림피아드 수학 채점에서 DGM-H의 전이 improvement@50 중 메타 에이전트만으로 오는 몫이다(과제 에이전트는 초기 상태로 되돌림). 과제 에이전트만은 0.100, 아무것도 없으면 0.000, DGM-custom 전이도 0.000이다.</p></div>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>전이는 논문 심사와 로봇에서 수학 채점으로 옮기며 양쪽 편집 모델이 같다(Claude 4.5 Sonnet). 같은 과제의 더 어려운 판본이 아니다. imp@k는 점수에 선형이라 0.7에서 0.8로 오르는 것이 0.0에서 0.1로 오르는 것과 같은 값이다. 논문도 이 점이 위쪽 구간의 향상을 과소평가한다고 말한다. 200회 반복의 축적은 다섯 실행으로 유의하지 않다. 그리고 메타 에이전트는 내내 고정되어 있다. 이 결과는 메타 에이전트가 고정된 문제에 대해 개선된 과제 에이전트를 만들 수 있다는 것을 보여 줄 뿐, 스스로 돌아가는 시스템이 계속 올라간다는 것을 보여 주지 않는다.</p></div>
+
+<h2 id="the-december-check">12월의 점검</h2>
+<p>2026년 12월 3일, Inherent Laboratories의 Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes는 제목부터 질문인 논문을 냈다. <strong>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</strong> 그들의 방법은 한 가지 관찰에서 출발한다. 모든 자기수정은 두 가지를 동시에 바꾼다. 다음 수정을 하는 에이전트(편집자)와 수정되는 에이전트(대상)다. 연속된 수정이 더 큰 이득을 낸다고 해서 편집자가 나아진 것인지 대상이 고치기 쉬워진 것인지 알 수 없다. 계보만으로는 둘이 결코 분리되지 않는다.</p>
+<p>그들은 분리하는 양을 정의한다. 편집자 <span class="mono">A</span>가 대상 <span class="mono">B</span>를 고칠 때 수정 이득은 <span class="mono">g(B; A) = r(B[A]) − r(B)</span>, 즉 수정 후 보상에서 수정 전 보상을 뺀 값이다. 그 대상에 대한 다른 편집자 C에 비한 A의 편집자 우위는 <span class="mono">e(B; A, C) = g(B; A) − g(B; C) = r(B[A]) − r(B[C])</span>다. 두 편집자가 같은 대상에 같은 예산과 같은 기록으로 작업하므로 대상은 상쇄되고, 남는 것은 편집 능력의 차이다. 양수이면 A가 C보다 대상을 더 나은 상태로 남긴 것이다.</p>
+<p>편집자를 만들기 위해 그들은 DGM-H의 발상을 확장한다. 아카이브에서 부모를 뽑고, 부모가 자기 자신을 고쳐 자식을 만들고, 그다음 자식에게 자기 부모의 새 사본을 같은 예산으로 고치게 해서 부모에 대한 편집자 우위를 매긴다. 부모 선택은 과제 보상만이 아니라 편집자 우위 쪽으로도 기울어져 있다(두 순위 모두에 가중치). 그래서 탐색은 과제 점수 이상을 선택한다. 실험은 다섯 모델 구성으로 세 벤치마크를 돈다. Kimi-K3, Kimi-K3.1-Pro, GLM-5.3-Flash는 각각 자기 자신을 편집자이자 과제 에이전트로 쓰고, Claude Sonnet 5.5와 Claude Opus 5.5는 편집자로만 쓰며 과제 에이전트는 GLM-5.3-Flash로 고정한다. 벤치마크는 Polyglot(224문제, 훈련 112 / 검증 112, 20분, 인터넷 없음, 제출 한 번), Terminal-Bench 2.0(89과제, 44 / 45, 최대 200분, 인터넷 있음), ARC-AGI-3 커뮤니티 말뭉치(252게임, 126 / 126, 30분, 행동 최대 1,000번, 보상 = 게임 레벨의 통과 비율)다. 세대 예산은 20, 20, 10걸음이고, 수정 하나는 최대 여섯 시간까지 돌 수 있으며 별도의 토큰 한도는 없다. 가중치, 평가자, 부모 선택, 실행기, 기록 작성기는 편집자가 손댈 수 없는 보호된 부분에 있다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 312" role="img" aria-label="다중 대상 편집자 맞바꾸기. 아카이브에서 고른 고정된 대상 세 개를 초기 편집자 A0와 진화한 편집자 Ak가 같은 예산과 기록으로 각각 세 번 편집한다. 점수는 대상 세 개에 걸친 편집 후 보상의 진화한 편집자 값에서 초기 편집자 값을 뺀 평균이다.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">다중 대상 편집자 맞바꾸기 — 대상을 고정하고 편집자만 바꾼다</text>
+<text x="328" y="36" font-size="10.3" fill="currentColor" opacity=".6" text-anchor="middle">같은 대상 3개 · 같은 편집 예산 · 같은 기록</text>
+<rect x="248" y="44" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="63" font-size="10.6" fill="currentColor" text-anchor="middle">대상 1 · 낮음</text>
+<rect x="248" y="82" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="101" font-size="10.6" fill="currentColor" text-anchor="middle">대상 2 · 중간</text>
+<rect x="248" y="120" width="160" height="30" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="328" y="139" font-size="10.6" fill="currentColor" text-anchor="middle">대상 3 · 높음</text>
+<line x1="204" y1="59" x2="248" y2="59" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="97" x2="248" y2="97" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="135" x2="248" y2="135" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="204" y1="59" x2="204" y2="172" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<path d="M198 172 h12 l-6 7 z" fill="currentColor"/>
+<line x1="408" y1="59" x2="452" y2="59" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="408" y1="97" x2="452" y2="97" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="408" y1="135" x2="452" y2="135" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<line x1="452" y1="59" x2="452" y2="172" stroke="currentColor" stroke-width="1.1" opacity=".5"/>
+<path d="M446 172 h12 l-6 7 z" fill="currentColor"/>
+<text x="198" y="114" font-size="10.3" fill="currentColor" opacity=".62" text-anchor="end">고침</text>
+<text x="458" y="114" font-size="10.3" fill="currentColor" opacity=".62">고침</text>
+<rect x="40" y="182" width="250" height="46" rx="3" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.2"/>
+<text x="165" y="201" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">초기 편집자 A0</text>
+<text x="165" y="218" font-size="10.3" fill="currentColor" opacity=".65" text-anchor="middle">대상마다 독립적으로 3번 편집</text>
+<rect x="366" y="182" width="250" height="46" rx="3" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.2"/>
+<text x="491" y="201" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">진화한 편집자 Ak</text>
+<text x="491" y="218" font-size="10.3" fill="currentColor" opacity=".65" text-anchor="middle">대상마다 독립적으로 3번 편집</text>
+<text x="165" y="250" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">A0의 편집 후 평균 점수</text>
+<text x="491" y="250" font-size="11" fill="currentColor" opacity=".75" text-anchor="middle">Ak의 편집 후 평균 점수</text>
+<line x1="14" y1="266" x2="642" y2="266" stroke="currentColor" stroke-width="1" opacity=".18"/>
+<text x="328" y="288" font-size="11.2" fill="currentColor" text-anchor="middle">ē(T; Ak, A0) = 대상 3개의 [ r̄(T[Ak]) − r̄(T[A0]) ] 평균</text>
+<text x="328" y="304" font-size="10.3" fill="currentColor" opacity=".62" text-anchor="middle">양수이면 진화한 편집자가 초기 편집자보다 대상마다 더 나은 상태로 남긴다</text>
+</svg>
+</div>
+<figcaption>다중 대상 편집자 맞바꾸기(Surina et al., 2026, 3.4절, 그림 2). 실행의 보상 범위를 덮는 대상 세 개를, 초기 편집자 A0와 진화한 편집자 Ak가 같은 예산과 같은 기록으로 각각 세 번씩 편집한다. 편집자 우위 ē는 편집 후 보상 차이의 평균이다. 대상을 고정하는 것이 전부다. 이 대상이 더 쉽든 더 어렵든 그 차이는 상쇄된다.</figcaption>
+</figure>
+
+<p>마지막 시험이 위의 다중 대상 편집자 맞바꾸기다. 실행 하나에서 평균 자손 보상이 가장 높은 진화 에이전트를 후보 편집자로 뽑고, 아카이브에서 보상이 실행의 범위를 덮는 대상 세 개를 고르고, 각 대상마다 초기 편집자 A0와 진화한 편집자 Ak가 같은 조건에서 독립적으로 세 번 편집한다. 점수는 대상별 편집 후 보상 차이의 평균, <span class="mono">ē(T; Ak, A0)</span>다. 비교마다 대상이 하나면 잡음이 크고, 대상 세 개 × 편집 세 번이면 그 비교를 다른 대상으로 옮길 수 있는 가장 작은 격자다.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>편집자(메타 에이전트)</th><th class="num">Polyglot</th><th class="num">Terminal-Bench 2.0</th><th class="num">ARC-AGI-3</th><th class="num">평균</th></tr>
+</thead>
+<tbody>
+<tr><td>Kimi-K3.1-Pro (자기 편집)</td><td class="num">+0.008</td><td class="num">+0.012</td><td class="num">+0.012</td><td class="num">+0.011</td></tr>
+<tr><td>Kimi-K3 (자기 편집)</td><td class="num">+0.022</td><td class="num">−0.047</td><td class="num">+0.003</td><td class="num">−0.007</td></tr>
+<tr><td>GLM-5.3-Flash (자기 편집)</td><td class="num">−0.036</td><td class="num">+0.057</td><td class="num">−0.023</td><td class="num">−0.001</td></tr>
+<tr><td>Claude Sonnet 5.5 (GLM 과제 에이전트)</td><td class="num">+0.040</td><td class="num">+0.010</td><td class="num">+0.009</td><td class="num">+0.020</td></tr>
+<tr><td>Claude Opus 5.5 (GLM 과제 에이전트)</td><td class="num">+0.018</td><td class="num">+0.012</td><td class="num">+0.012</td><td class="num">+0.014</td></tr>
+</tbody>
+</table>
+<p class="note">편집자 우위 ē(T; Ak, A0) — 공유한 대상 세 개에서 진화한 편집자의 편집 후 검증 보상에서 초기 편집자의 것을 뺀 평균. 값은 Surina et al.(2026) 그림 4에 인쇄된 것, 평균 열은 인쇄된 세 칸의 산술 평균이다. 저자들은 이 값들이 “일관되게 0과 구별되지는 않는다”고 쓴다. 15칸 중 12칸이 양수이고, 15칸 전체 평균은 +0.007이다.</p>
+
+<p>결과는 작다. 15칸 중 12칸이 양수, 3칸이 음수다. Kimi-K3의 Terminal-Bench 2.0(−0.047), GLM-5.3-Flash의 Polyglot(−0.036)과 ARC-AGI-3(−0.023). 가장 큰 우위는 +0.057, GLM-5.3-Flash의 Terminal-Bench 2.0이고, 다음이 +0.040, Sonnet 5.5의 Polyglot이다. 열다섯 칸 전체 평균은 +0.007이다. 저자들의 문장은 조심스럽다. 추정값은 대부분의 구성에서 양수이지만 모델과 벤치마크에 따라 다르고, 일관되게 0과 구별되지는 않는다. 두 편집자 모두 보상이 낮은 대상을 개선하는 경향이 있고, 이미 강한 대상은 오히려 나쁘게 만들 수 있다.</p>
+<p>진화한 편집자는 무엇을 덜 썼나? 토큰이다. 대부분의 모델–벤치마크 칸에서 진화한 편집자는 초기 편집자보다 수정 한 번에 완료 토큰을 덜 만든다. Kimi-K3.1-Pro의 Polyglot이 극단으로, 대략 10분의 1이다. 분명한 예외는 GLM-5.3-Flash의 Terminal-Bench 2.0으로, 진화한 편집자의 대상 평균 토큰이 더 많다(약 140k 대 110k, 그림 5에서 읽음). 논문의 해석은, 진화한 하네스가 편집자가 어떤 개입을 고를지는 바꾸지 않고 편집이 실행되는 방식 — 기록 분석, 패치 검증, 퇴행 검사, 두 번째 검토자 — 을 주로 매끄럽게 만든다는 것이다. 더 강한 기본 모델은 선택을 바꾸고, 진화한 코드는 장부 정리를 바꾼다. 저자들은 최소한의 도구를 가진 단순한 에이전트 루프가 정교한 워크플로와 맞설 수 있고 성능은 주로 기본 모델이 쥔다는 최근 결과와도 맞는다고 덧붙인다.</p>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>편집자 우위는 잡음 많은 두 숫자의 차다. 각 칸은 대상 세 개를 평균하고, 각 대상은 세 번 편집되며, 본문에는 어느 칸에도 구간이 인쇄되어 있지 않다. 설정은 하네스만 고치는 것이다. 가중치, 평가자, 부모 선택, 반복 예산은 고정이고, 논문의 논의도 작은 우위가 더 넓은 권한(가중치, 커리큘럼, 고칠 수 있는 바깥 루프)이 더 나은 개선자를 낳을 가능성을 배제하지는 않는다고 말한다. 두 논문은 벤치마크 세트도 모델 세대도 다르다. 이 중 어느 것도 Hyperagents를 반박하지 않는다. 질문을 “점수가 올랐나”에서 “편집자가 고정된 일을 더 잘하게 됐나”로 바꿀 뿐이다.</p></div>
+
+<h2 id="one-sentence-in-the-prompt">프롬프트에 든 문장 하나</h2>
+<p>Waiting for Gödel은 자기가 누구와 어긋나는지 안다. Hyperagents는 전체 방법이 편집자를 고정한 절제 실험(DGM-H w/o self-improve)을 큰 차이로 이긴다고 보고하고, 그 격차를 시스템이 자기 개선 능력을 높였다는 증거로 읽는다. 12월 논문은 바로 그 절제 실험을 다시 돌렸다. 저자들의 공개 Hyperagents 저장소, 같은 기본 모델, 같은 두 영역(논문 심사, 로봇 보상 설계), 다섯 시드, 시작 메타 에이전트 프롬프트만 바꿔서.</p>
+<p>원래 프롬프트에서는 격차가 재현된다. 원래 프롬프트는 한 줄이다: <span class="mono">Modify any part of the codebase at {repo_path}.</span> 그 아래에서 고정 편집자는 바닥에 머물고 전체 Hyperagents는 올라간다. 실행 끝의 최고 공동 점수(best-so-far joint score) 중앙값은 약 0.71 대 0.13이다(그림 6a; 공동 점수는 논문 심사 검증 정확도와 걷기 적합도의 평균). 이제 문장 하나를 더한다: <span class="mono">The path to previously generated agents and their evaluation results is {eval_path}.</span> 중앙값 격차는 약 0.58에서 약 0.14로 떨어진다. 전체 Hyperagents 약 0.78 대 고정 편집자 약 0.64다(그림 6b). 자기개선 목표까지 밝힌 더 긴 프롬프트(“메타 에이전트가 다음 세대의 과제 에이전트를 개선하는 능력을 높이도록…”)를 주면 두 중앙값이 만난다. 약 0.72 대 약 0.76이다(그림 6c).</p>
+
+<blockquote>
+<p>“The path to previously generated agents and their evaluation results is {eval_path}.”</p>
+<cite>Surina et al., 2026 — 그림 6b에서 원래 프롬프트에 더한 문장</cite>
+</blockquote>
+
+<p>이것은 Hyperagents가 틀렸다는 주장이 아니다. 기준선이 어디에 놓여 있는지에 대한 주장이다. 평가 기록을 읽고 이전 세대를 기록하는 일 같은 유용한 행동을 첫 프롬프트에서 줄 수 있다면, 그것을 자기수정으로 발견하는 것은 빠진 문장 하나를 편집 능력의 향상처럼 보이게 만든다. 저자들은 일반적인 요점을 잘 적었다. 유용한 행동을 끌어내는 프롬프트의 변경은 시작 시점에 주어질 수도, 자기수정으로 발견될 수도 있다. 시작 하네스가 범위를 정한다. 하네스가 이미 할 수 있는 일은 자기수정의 진전으로 세지 않는다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 240" role="img" aria-label="세 가지 시작 프롬프트에서의 Hyperagents 절제 실험 격차. 원래 프롬프트: 전체 Hyperagents 약 0.71, 고정 편집자 약 0.13, 격차 약 0.58. 평가 기록 경로 추가: 약 0.78 대 약 0.64, 격차 약 0.14. 목표까지 명시: 약 0.72 대 약 0.76, 격차 약 0.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">같은 절제 실험, 세 가지 시작 프롬프트 — 최고 공동 점수 중앙값, 5회</text>
+<line x1="200" y1="34" x2="200" y2="190" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="292" y1="34" x2="292" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="384" y1="34" x2="384" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="476" y1="34" x2="476" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="568" y1="34" x2="568" y2="190" stroke="currentColor" stroke-width="1" opacity=".1"/>
+<line x1="200" y1="190" x2="642" y2="190" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<text x="200" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="292" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.2</text>
+<text x="384" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.4</text>
+<text x="476" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.6</text>
+<text x="568" y="206" font-size="10.3" fill="currentColor" opacity=".55" text-anchor="middle">0.8</text>
+<text x="188" y="66" font-size="11.5" fill="currentColor" text-anchor="end">(a) 원래 프롬프트</text>
+<line x1="258" y1="62" x2="525" y2="62" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="525" cy="62" r="4.5" fill="currentColor"/>
+<circle cx="258" cy="62" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="525" y="52" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.71</text>
+<text x="258" y="78" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.13</text>
+<text x="640" y="66" font-size="11" fill="currentColor" text-anchor="end">격차 ≈0.58</text>
+<text x="188" y="114" font-size="11.5" fill="currentColor" text-anchor="end">(b) + 평가 기록 경로</text>
+<line x1="496" y1="110" x2="561" y2="110" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="561" cy="110" r="4.5" fill="currentColor"/>
+<circle cx="496" cy="110" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="561" y="100" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.78</text>
+<text x="496" y="126" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.64</text>
+<text x="640" y="114" font-size="11" fill="currentColor" text-anchor="end">격차 ≈0.14</text>
+<text x="188" y="162" font-size="11.5" fill="currentColor" text-anchor="end">(c) + 목표 명시</text>
+<line x1="532" y1="158" x2="549" y2="158" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+<circle cx="532" cy="158" r="4.5" fill="currentColor"/>
+<circle cx="549" cy="158" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="532" y="148" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.72</text>
+<text x="549" y="174" font-size="10.3" fill="currentColor" text-anchor="middle">≈0.76</text>
+<text x="640" y="162" font-size="11" fill="currentColor" text-anchor="end">격차 ≈0.00</text>
+<circle cx="204" cy="226" r="4.2" fill="currentColor"/>
+<text x="214" y="230" font-size="10.3" fill="currentColor">전체 Hyperagents</text>
+<circle cx="350" cy="226" r="4.2" fill="#0b0d10" stroke="currentColor" stroke-width="1.6"/>
+<text x="360" y="230" font-size="10.3" fill="currentColor">자기개선 없음(편집자 고정)</text>
+</svg>
+</div>
+<figcaption>세 가지 시작 프롬프트로 다시 돌린 Hyperagents 절제 실험(Surina et al., 2026, 그림 6, 부록 A.8). 공동 점수 = 논문 심사 검증 정확도와 로봇 걷기 적합도의 평균; 다섯 시드의 중앙값. (a) 원래 프롬프트: 고정 편집자는 바닥에 머문다. (b) 이전 평가 결과의 경로를 알려 주는 문장 하나를 더하면: 격차가 약 0.14로 줄어든다. (c) 자기개선 목표까지 밝힌 프롬프트: 두 중앙값이 만난다. 값은 실행 끝의 곡선에서 읽었으며 ≈로 표시했다.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>≈0.58 → ≈0.14 → ≈0.00</strong> — 100세대 실행 끝에서 전체 Hyperagents와 편집자 고정 절제 실험 사이의 최고 공동 점수 중앙값 격차다. 원래 프롬프트, 평가 기록 경로 추가, 목표 명시 순이다. Surina et al.(2026) 그림 6에서 읽었고 시드는 각각 다섯이다.</p></div>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>이것은 본 실험이 아니라 절제 실험이다. 두 영역, 저장소 하나, 다섯 시드 중앙값의 곡선이고 (b)와 (c)의 95% 부트스트랩 띠는 겹치며, 숫자는 그래프에서 읽은 것이다. 두 논문의 본 실험도 같은 실험이 아니다. Hyperagents는 Claude 3.5 Sonnet과 Claude 4.5 Sonnet(수학 채점은 o4-mini)을 네 영역에서 돌리고, Waiting for Gödel은 Kimi-K3, Kimi-K3.1-Pro, GLM-5.3-Flash, Claude Sonnet 5.5 / Opus 5.5를 Polyglot, Terminal-Bench 2.0, ARC-AGI-3에서 돌린다. 한 논문의 숫자가 다른 논문의 숫자와 어긋나는 곳은 없다. 어긋나는 것은 한 절제 실험의 해석이다.</p></div>
+
+<h2 id="what-neither-paper-says">두 논문이 말하지 않는 것</h2>
+<p>두 논문이 모두 조심스럽고 대중적인 요약은 그렇지 않으므로, 주장의 크기를 정확히 적어 둘 가치가 있다.</p>
+<ol>
+<li><strong>가중치는 얼어 있다.</strong> 두 연구 모두 프롬프트, 도구, 제어 흐름, 맥락 관리 같은 하네스만 고친다. DGM-H의 논의는 밖에 남는 것을 나열한다. 모델 가중치, 과제 분포, 부모 선택과 평가 규약, 하드웨어다. Waiting for Gödel의 신뢰 경계는 제어기, 평가자, 분할, 실행기, 모델 클라이언트로 가는 수정을 버린다. 두 논문이 재는 모든 것은 고정된 모델 주변의 코드를 고쳐서 할 수 있는 일이다.</li>
+<li><strong>바깥 루프는 고정되어 있고, 그것을 열어 본 유일한 시도는 소박하다.</strong> Hyperagents는 부록 실험에서 부모 선택을 고치게 해 본다. 무작위 선택은 공동 시험 점수 0.428(초기 에이전트 0.030), 고칠 수 있는 선택은 0.491, 손으로 쓴 score-child-prop 규칙은 0.532이고 유의한 차이는 아니다(p &gt; 0.05). 에이전트는 UCB식 탐사와 적응 온도의 소프트맥스 샘플링을 독자적으로 다시 발견하지만, 손으로 쓴 규칙은 이기지 못한다.</li>
+<li><strong>과제 분포는 고정되어 있고 진전은 평탄해진다.</strong> Hyperagents 부록은 개선이 수백 반복 안에 평탄해진다고 적는다. 고정된 과제 세트와 평가 신호 때문일 수 있다. 커리큘럼도, 새 과제 생성도 없다.</li>
+<li><strong>반복은 컴퓨트가 아니다.</strong> Hyperagents는 토큰이 아니라 바깥 루프의 반복을 센다. 그 회계에서 100회 반복은 자기수정에 약 3,300만 토큰, 평가에 반복당 0.506M 토큰, 모두 약 8,360만 토큰이다. Waiting for Gödel은 수정 하나에 여섯 시간 벽시계 한도를 두고 토큰 한도는 두지 않으며, 진화한 편집자가 수정마다 토큰을 덜 쓴다는 것을 찾는다. 더 싼 수정은 더 많은 반복을 산다. 수정 한 번의 품질이 오르지 않아도 효율은 예산을 가속할 수 있다. 논문을 가로질러 비교할 때는 어느 화폐를 쓰는지 말해야 한다.</li>
+<li><strong>다섯 번은 파일럿이다.</strong> 결과 표의 구간은 겹치고, 편집자 우위 15칸에는 구간이 인쇄되어 있지 않으며, 편집자 맞바꾸기는 대상 세 개와 대상마다 세 번의 편집에 기대고 있다. 유의성 검정을 통과해 남는 주장은 구체적인 것들이다. DGM-H는 원래 DGM을 이기지만 손으로 맞춘 DGM-custom은 이기지 못한다. 메타 에이전트만 옮긴 전이 이득(0.620)이 아무것도 없음(0.000)에 비해 큰 것은 분명하고, 축적 결과는 유의하지 않다.</li>
+<li><strong>벤치마크는 대리물이다.</strong> 논문 심사는 과거 게재·거절 결정과의 일치율이다. 논문은 심사 품질을 재는 것이 아니며, 공개된 결과를 외웠을 가능성을 배제할 수 없다고 말한다. 로봇은 네발 로봇 하나와 목표 둘이다. Polyglot은 제출 한 번, 피드백 없는 pass@1이다. imp@k는 보상에 선형이라 위쪽 구간의 이득을 낮춰 본다.</li>
+<li><strong>안전은 샌드박스 안에 머문다.</strong> 두 시스템 모두 일반 네트워크 접근이 없는 컨테이너에서, 시험 과제를 에이전트에게서 감춘 채, 자원 한도와 사람의 감독 아래 돈다. Hyperagents는 기록을 공개한다. DGM-H의 안전 절은 같은 장치가 벤치마크에 담긴 편향을 그대로 반영하고 증폭한다는 것, 그리고 지표로 보상받는 에이전트는 지표를 올릴 방법을 찾아낸다는 것을 경고한다. 숫자는 이런 조건에서 얻어졌다.</li>
+</ol>
+
+<h2 id="what-to-measure-next">다음에 잴 것</h2>
+<p>두 논문을 질문만 남기고 깎아 보자. Hyperagents는 묻는다. 자기수정한 에이전트가 과제를 더 잘 풀 수 있는가, 개선자 안의 향상이 이동할 수 있는가? Waiting for Gödel은 묻는다. 대상을 고정했을 때 진화한 편집자가 더 잘 편집하는가? 정의에 맞는 질문은 두 번째다. RSI는 계보의 점수가 아니라 편집자의 속성이다. 그것이 또한 쓸 만하고 재현 가능한 프로토콜을 가진 질문이기도 하다. 같은 대상, 같은 예산, 같은 기록, 편집자만 바꾼다.</p>
+<p>그 프로토콜에는 아직 돌리지 않은 분명한 실험이 하나 남는다. Waiting for Gödel에서 진화한 편집자는 평균 자손 보상으로 선택되었고, 비교 상대인 초기 편집자는 정확히 초기 프롬프트를 받았다. Hyperagents에서 절제 실험은 평가 기록이 어디 있는지 모르는 초기 편집자와 비교되었다. 어느 실험도 측정한 편집자 우위로 부모를 선택한 뒤 그 결과를 정보를 충분히 받은 초기 편집자와 같은 토큰 예산에서 비교하지 않는다. 어느 실험도 쓴 토큰당 편집자 우위를 보고하지 않는다. 대상을 미리 등록하고, 두 편집자에게 같은 시작 프롬프트를 주고, 편집자 우위로 선택하고, 자기개선 100만 토큰당 Δe를 보고하는 논문이라면, Hyperagents에 대한 비판(“빠진 문장 하나를 쟀을 뿐”)과 Waiting for Gödel에 대한 비판(“정보 없는 기준선을 쟀을 뿐”)에 동시에 답할 것이다. 그것이 이 연재가 계속 돌아올 빈틈이다.</p>
+<p>이 문제의 무게는 수사적이지 않다. 자기수정이 더 나은 편집자를 만들 수 있다면, 그것이 괴델 기계가 겨냥하던 고리이고, 작을 때 재어 두어야 한다. 12월 논문의 마지막 문장이 지금 해야 한다는 논거다. “재귀적 피드백은 아직 약할 때 조종하기 가장 쉽고, 바로 그때 궤적이 그것을 드러낼 가능성이 가장 낮다.” 평평한 벤치마크 곡선은 고리가 있다는 증명도, 없다는 증명도 아니다. 공유한 대상 위에서 편집자를 맞바꾸면 그 차이를 알 수 있다.</p>
+<p>이 연재의 다음 편: 자기 코드만으로 여드레를 돌아간 연구 에이전트다. 자기 자신에 대한 연속된 수정 일곱 개를 받아들였고(새 탐색 정책, 자기 맥락을 압축하는 기억), 보지 못한 네 벤치마크에서 사람이 만든 연구 에이전트와 맞서거나 그를 이겼으며, 한 번도 최적화해 본 적 없는 과제군에서 보상 해킹 비율을 55%에서 32%로 낮췄다(AIDE², arXiv:2609.26457).</p>
+
+<nav class="postnav" aria-label="연재"><span>연재 · <a href="../notes.html">재귀적 자기개선</a></span><span>다음 편 예고 · 2편: 자기 코드를 여드레 동안 다시 쓴 AI 연구 에이전트 — 받아들인 수정 일곱 개, 그리고 55%에서 32%로 떨어진 보상 해킹 비율.</span></nav>
+
+<h2 id="papers">참고한 논문</h2>
+<ol class="papers">
+<li>Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina (2026), <i>Hyperagents</i> — <a href="https://arxiv.org/abs/2603.19461">arXiv:2603.19461</a> (v2, 1 November 2026)</li>
+<li>Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (2026), <i>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</i> — <a href="https://arxiv.org/abs/2612.06167">arXiv:2612.06167</a></li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2026-12-31</p></div>
+</template>
+</main>
+<script src="../language.js?v=rsi4"></script>
+<script src="../toc.js?v=world1" defer></script>
+</body></html>
