@@ -5,34 +5,20 @@
 <meta name="description" content="AI뉴스 연재 1편. non-CoT latent reasoning과 AI alignment를 hitscan, Gerstner wave, normal map 비유로 쉽게 풉니다.">
 <meta name="category" content="AI뉴스">
 <meta name="keywords" content="AI alignment">
-<style>
-:root{--bg:#050608;--panel:#0d1017;--ink:#e8e6df;--muted:#9aa3b2;--red:#ff4d5e;--cyan:#39d5e8;--amber:#ffb454;--line:#232a38}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Noto Serif KR',serif;line-height:1.75}
-header,main,footer{max-width:880px;margin:0 auto;padding:24px 20px}
-.kicker{color:var(--cyan);letter-spacing:.18em;font-size:12px;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:.3em 0}
-h2{margin-top:2.2em;border-top:1px solid var(--line);padding-top:1em}
-.en{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin-right:8px;font-size:13px;color:var(--amber)}
-#stage{width:100%;height:min(52vw,380px);min-height:260px;background:radial-gradient(900px 420px at 50% 120%,#12202e,#050608);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#stage canvas{display:block;width:100%;height:100%}
-.caption{font-size:13px;color:var(--muted);margin:8px 2px 0}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
-button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font-size:15px}
-button:hover,button[aria-pressed="true"]{border-color:var(--cyan);color:#fff}
-button.primary{border-color:var(--red);color:#ffd7db}
-label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.card b{display:block;margin-bottom:4px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-a{color:var(--cyan)}li{margin:.5em 0}.note{color:var(--muted);font-size:14px}
-.barwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-.bar{height:22px;background:#1a2030;border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;width:5%;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--red));transition:width .8s ease}
-</style></head><body>
-<header><div class="kicker">AI뉴스 · 연재 1편 / AI News · Episode 1</div><h1>답부터 꽂히는 AI</h1><p>CoT 없이 생각하면, 기만을 어떻게 잡나?<br><span class="en">The Answer Lands First — if AI thinks without CoT, how do we catch deception?</span></p>
-<p><span class="tag">카테고리: AI뉴스</span><span class="tag">태그: AI alignment</span></p></header>
-<main>
+<link rel="icon" href="../loop.svg">
+<link rel="stylesheet" href="../lab.css?v=rsi2"></head>
+<body class="inside post-article">
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="../notes.html" class="nav-notes" aria-current="page">Notes</a>
+    <a href="../about.html">Founder</a>
+  </nav>
+</header>
+<main id="content">
+<div class="article-head"><div class="kicker">AI뉴스 · 연재 1편 / AI News · Episode 1</div><h1>답부터 꽂히는 AI</h1><p>CoT 없이 생각하면, 기만을 어떻게 잡나?<br><span class="en">The Answer Lands First — if AI thinks without CoT, how do we catch deception?</span></p>
+<p><span class="tag">카테고리: AI뉴스</span><span class="tag">태그: AI alignment</span></p></div>
+<div class="article-body">
 <div id="stage" aria-label="Visualization: hitscan answer, latent wave, CoT ribbon trail"></div>
 <p class="caption">겉 CoT는 늦게 따라오는 리본, 속 latent 계산은 아래 파도, 답은 hitscan 직선으로 먼저 꽂힙니다. / The CoT ribbon trails behind. The latent wave computes below. The answer lands first.</p>
 <div class="controls">
@@ -80,8 +66,8 @@ a{color:var(--cyan)}li{margin:.5em 0}.note{color:var(--muted);font-size:14px}
 <li>Ferreira et al. (2026), <i>Does Out-of-Sight Equal Out-of-Mind?</i> — <a href="https://arxiv.org/pdf/2608.04928v1.pdf">arXiv:2608.04928</a></li>
 </ol>
 <p class="note">시각화 기법: hitscan, Gerstner waves, ribbon trail, instancing, emissive glow, normal map 비유.</p>
-<footer><p class="note">JW Lab · AI뉴스 · AI alignment · 2026-12-29</p></footer>
-</main>
+<div class="article-foot"><p class="note">JW Lab · AI뉴스 · AI alignment · 2026-12-29</p></div>
+</div>
 <script>
 const stage=document.getElementById('stage');
 const cv=document.createElement('canvas');stage.appendChild(cv);
@@ -146,4 +132,5 @@ function draw(now){
 }
 requestAnimationFrame(draw);
 setTimeout(()=>{fireT=performance.now()/1000;},700);
-</script></body></html>
+</script></main>
+</body></html>
