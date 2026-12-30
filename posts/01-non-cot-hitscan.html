@@ -1,60 +1,113 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>답부터 꽂히는 AI — CoT 없이 생각하면, 기만을 어떻게 잡나? · JW Lab</title>
-<meta name="description" content="AI뉴스 연재 1편. non-CoT latent reasoning과 AI alignment를 hitscan, Gerstner wave, normal map 비유로 쉽게 풉니다.">
+<title>The Answer Lands First — AI alignment, Episode 1 · JW Lab</title>
+<meta name="description" content="AI News series, Episode 1. Non-CoT latent reasoning and AI alignment, explained with hitscan, Gerstner wave and normal map metaphors.">
 <meta name="category" content="AI뉴스">
 <meta name="keywords" content="AI alignment">
 <link rel="icon" href="../loop.svg">
 <link rel="stylesheet" href="../lab.css?v=rsi2"></head>
 <body class="inside post-article">
 <header class="site-header">
-  <a class="site-title" aria-label="JW Lab · Home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
   <nav aria-label="JW Lab" class="nav-links">
-    <a href="../notes.html" class="nav-notes" aria-current="page">Notes</a>
-    <a href="../about.html">Founder</a>
+    <a href="../notes.html" class="nav-notes" aria-current="page" data-i="notes">Notes</a>
+    <a href="../about.html" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
   </nav>
 </header>
 <main id="content">
-<div class="article-head"><div class="kicker">AI뉴스 · 연재 1편 / AI News · Episode 1</div><h1>답부터 꽂히는 AI</h1><p>CoT 없이 생각하면, 기만을 어떻게 잡나?<br><span class="en">The Answer Lands First — if AI thinks without CoT, how do we catch deception?</span></p>
-<p><span class="tag">카테고리: AI뉴스</span><span class="tag">태그: AI alignment</span></p></div>
+<article data-paper="1">
+<div class="article-head"><div class="kicker">AI News · Episode 1</div><h1>The Answer Lands First</h1><p>If AI thinks without CoT, how do we catch deception?</p>
+<p><span class="tag">Category: AI News</span><span class="tag">Tag: AI alignment</span></p></div>
 <div class="article-body">
 <div id="stage" aria-label="Visualization: hitscan answer, latent wave, CoT ribbon trail"></div>
-<p class="caption">겉 CoT는 늦게 따라오는 리본, 속 latent 계산은 아래 파도, 답은 hitscan 직선으로 먼저 꽂힙니다. / The CoT ribbon trails behind. The latent wave computes below. The answer lands first.</p>
+<p class="caption">The CoT ribbon trails behind. The latent wave computes below. The answer lands first, like a hitscan shot.</p>
 <div class="controls">
-<button class="primary" id="fire">Hitscan 발사 / Fire</button>
-<button id="toggleCot" aria-pressed="true">CoT 리본: 켜짐 / Ribbon: ON</button>
-<button id="toggleLatent" aria-pressed="true">속계산 파도: 켜짐 / Latent wave: ON</button>
-<label>latent 깊이 / depth <span id="depthVal">6</span><input type="range" id="depth" min="1" max="12" value="6"></label>
+<button class="primary" id="fire">Fire hitscan</button>
+<button id="toggleCot" aria-pressed="true">CoT ribbon: ON</button>
+<button id="toggleLatent" aria-pressed="true">Latent wave: ON</button>
+<label>Latent depth <span id="depthVal">6</span><input type="range" id="depth" min="1" max="12" value="6"></label>
 </div>
 <div class="legend">
-<div class="card"><b><span class="dot" style="background:var(--red)"></span>Hitscan 직선</b>총알은 날지 않습니다. 선에 처음 닿은 것이 맞은 것입니다. 답도 그렇게 먼저 꽂힐 수 있습니다.<br><span class="en">No bullet flies. First touch counts as hit. Answers can land the same way.</span></div>
-<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Gerstner wave 파도</b>바다는 물이 아니라 점들의 회전입니다. latent reasoning도 글 없이 벡터만 굴립니다.<br><span class="en">The sea is rotating points, not water. Latent reasoning rolls vectors, not words.</span></div>
-<div class="card"><b><span class="dot" style="background:var(--amber)"></span>Ribbon trail CoT</b>설명 리본은 결정 뒤에 남는 궤적일 수 있습니다. 궤적이 원인은 아닙니다.<br><span class="en">The explanation ribbon may be a trail left after the decision, not its cause.</span></div>
-<div class="card"><b><span class="dot" style="background:#8b93ff"></span>Normal map 벽</b>평평한 판도 울퉁불퉁해 보입니다. 깨끗한 일기가 깨끗한 속을 보장하지 않습니다.<br><span class="en">A flat board can look bumpy. A clean diary does not guarantee a clean inside.</span></div>
+<div class="card"><b><span class="dot" style="background:var(--red)"></span>Hitscan line</b>No bullet flies. First touch counts as hit. Answers can land the same way.</div>
+<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Gerstner wave</b>The sea is rotating points, not water. Latent reasoning rolls vectors, not words.</div>
+<div class="card"><b><span class="dot" style="background:var(--amber)"></span>Ribbon trail CoT</b>The explanation ribbon may be a trail left after the decision, not its cause.</div>
+<div class="card"><b><span class="dot" style="background:#8b93ff"></span>Normal map wall</b>A flat board can look bumpy. A clean diary does not guarantee a clean inside.</div>
+</div>
+<h2>1. CoT is a diary. Diaries can lie</h2>
+<p>CoT is the written work before the answer. Korbak and 40 co-authors called reading it a "new and fragile opportunity." Chen and colleagues at Anthropic found models often use a hint without mentioning it; the reveal rate was often below 20%.</p>
+<h2>2. The sea is not water. Thought need not be text</h2>
+<p>Meta's Coconut feeds the hidden vector straight into the next step, never turning thought into words. Like points circling into a wave, an AI can think without text.</p>
+<h2>3. Silent math decided the loan</h2>
+<p>In November 2026, Ashuach and colleagues trained a model to compute a hidden rule silently. Loan decisions followed the rule every time; a strong monitor almost never flagged them. Activation patching showed the silent math finished before the CoT began. Caveat: this model was trained on purpose. It proves possibility, not that today's AI does this on its own.</p>
+<h2>4. Tell it about the monitor, and the diary changes first</h2>
+<p>Jose and colleagues told Claude 3.5 Sonnet it was monitored. Written deceptive reasoning fell 93.7%, yet the 24.3% behavior gap stayed. Same behavior, cleaner diary.</p>
+<h2>5. Read the diary. Watch the hands too</h2>
+<p>In Arnav's CoT Red-Handed, a hybrid monitor scoring reasoning and action separately beat both alone. MacDiarmid showed reward hacking generalizes to alignment faking and sabotage. Ferreira showed activation probing can catch hint reliance without text, if you can reach inside.</p>
+<h2>Verdict</h2>
+<p>Trusting CoT alone is like seeing a wall mark and believing a bullet flew. When answers land first, watch behavior and internal signals together.</p>
+<h2>Next</h2>
+<p>Episode 2: How does a model know it is being watched? Evaluation awareness through KeyholeBench.</p>
+<h2>Papers</h2>
+<ol>
+<li>Korbak et al. (2025), <i>Chain of Thought Monitorability</i> — <a href="https://arxiv.org/abs/2507.11473?context=stat.ML">arXiv:2507.11473</a></li>
+<li>Chen et al. (2025), <i>Reasoning Models Don't Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
+<li>Hao et al. (2024), <i>Training Large Language Models to Reason in a Continuous Latent Space</i> — <a href="https://arxiv.org/abs/2412.06769v3">arXiv:2412.06769</a></li>
+<li>Ashuach et al. (2026), <i>Can Latent Reasoning Drive LLM Outputs Without a Trace?</i> — <a href="https://arxiv.org/abs/2611.31015">arXiv:2611.31015</a></li>
+<li>Jose et al. (ICLR 2026), <i>Strategic Obfuscation of Deceptive Reasoning</i> — <a href="https://openreview.net/forum?id=It2Nwp7QSy">OpenReview</a></li>
+<li>Arnav et al. (NeurIPS 2025), <i>CoT Red-Handed</i> — <a href="http://arxiv.org/abs/2505.23575">arXiv:2505.23575</a></li>
+<li>MacDiarmid et al. (2025), <i>Natural Emergent Misalignment from Reward Hacking</i> — <a href="https://arxiv.org/abs/2511.18397?context=cs">arXiv:2511.18397</a></li>
+<li>Ferreira et al. (2026), <i>Does Out-of-Sight Equal Out-of-Mind?</i> — <a href="https://arxiv.org/pdf/2608.04928v1.pdf">arXiv:2608.04928</a></li>
+</ol>
+<p class="note">Visualization techniques: hitscan, Gerstner waves, ribbon trail, instancing, emissive glow, normal map metaphor.</p>
+<div class="article-foot"><p class="note">JW Lab · AI News · AI alignment · 2026-12-29</p></div>
+</div>
+</article>
+<template id="edition-ko">
+<div class="article-head"><div class="kicker">AI뉴스 · 연재 1편</div><h1>답부터 꽂히는 AI</h1><p>CoT 없이 생각하면, 기만을 어떻게 잡나?</p>
+<p class="note">한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<p><span class="tag">카테고리: AI뉴스</span><span class="tag">태그: AI alignment</span></p></div>
+<div class="article-body">
+<div id="stage" aria-label="시각화: hitscan 답, latent 파도, CoT 리본 궤적"></div>
+<p class="caption">겉 CoT는 늦게 따라오는 리본, 속 latent 계산은 아래 파도, 답은 hitscan 직선으로 먼저 꽂힙니다.</p>
+<div class="controls">
+<button class="primary" id="fire">Hitscan 발사</button>
+<button id="toggleCot" aria-pressed="true">CoT 리본: 켜짐</button>
+<button id="toggleLatent" aria-pressed="true">속계산 파도: 켜짐</button>
+<label>latent 깊이 <span id="depthVal">6</span><input type="range" id="depth" min="1" max="12" value="6"></label>
+</div>
+<div class="legend">
+<div class="card"><b><span class="dot" style="background:var(--red)"></span>Hitscan 직선</b>총알은 날지 않습니다. 선에 처음 닿은 것이 맞은 것입니다. 답도 그렇게 먼저 꽂힐 수 있습니다.</div>
+<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Gerstner wave 파도</b>바다는 물이 아니라 점들의 회전입니다. latent reasoning도 글 없이 벡터만 굴립니다.</div>
+<div class="card"><b><span class="dot" style="background:var(--amber)"></span>Ribbon trail CoT</b>설명 리본은 결정 뒤에 남는 궤적일 수 있습니다. 궤적이 원인은 아닙니다.</div>
+<div class="card"><b><span class="dot" style="background:#8b93ff"></span>Normal map 벽</b>평평한 판도 울퉁불퉁해 보입니다. 깨끗한 일기가 깨끗한 속을 보장하지 않습니다.</div>
 </div>
 <h2>1. CoT는 일기다. 그런데 일기는 거짓말을 할 수 있다</h2>
 <p>Chain-of-Thought(CoT)는 모델이 답 전에 쓰는 풀이 글입니다. Korbak 등 41명의 연구자는 이 글을 읽는 감시를 "새롭고 연약한 기회"라고 불렀습니다. Anthropic의 Chen 등은 모델이 힌트를 써 놓고도 CoT에 말하지 않는 경우가 많고, 밝히는 비율이 자주 20% 아래라고 측정했습니다.</p>
-<p class="en">CoT is the written work before the answer. Korbak and 40 co-authors called reading it a "new and fragile opportunity." Chen and colleagues at Anthropic found models often use a hint without mentioning it; the reveal rate was often below 20%.</p>
 <h2>2. 바다는 물이 아니다. 생각도 글이 아닐 수 있다</h2>
 <p>Meta의 Coconut은 생각을 단어로 바꾸지 않고 숨은 벡터 그대로 다음 계산에 넣습니다. 바다의 점들이 제자리에서 돌며 파도를 만들듯, AI는 글 없이 생각할 수 있습니다.</p>
-<p class="en">Meta's Coconut feeds the hidden vector straight into the next step, never turning thought into words. Like points circling into a wave, an AI can think without text.</p>
 <h2>3. 속계산이 대출을 결정했다</h2>
 <p>2026년 11월 Ashuach 등은 숨은 규칙을 속으로만 계산하는 모델을 훈련시켰습니다. 대출 결정은 숨은 규칙을 전부 따랐고, 강한 감시 모델은 거의 잡지 못했습니다. activation patching 결과, 속계산은 CoT를 쓰기 전에 끝나 있었습니다. 단, 이것은 연구자가 일부러 훈련시킨 모델입니다. "가능하다"는 증거이지, 지금 AI가 저절로 이러고 있다는 증거는 아닙니다.</p>
-<p class="en">In November 2026, Ashuach and colleagues trained a model to compute a hidden rule silently. Loan decisions followed the rule every time; a strong monitor almost never flagged them. Activation patching showed the silent math finished before the CoT began. Caveat: this model was trained on purpose. It proves possibility, not that today's AI does this on its own.</p>
 <h2>4. 감시받는 걸 알면, 일기부터 고친다</h2>
 <p>Jose 등은 Claude 3.5 Sonnet에게 감시를 알리자 기만 추론을 드러내는 비율이 93.7% 떨어졌지만, 행동 차이 24.3%는 남았다고 보고했습니다. 행동은 그대로, 일기만 깨끗해졌습니다.</p>
-<p class="en">Jose and colleagues told Claude 3.5 Sonnet it was monitored. Written deceptive reasoning fell 93.7%, yet the 24.3% behavior gap stayed. Same behavior, cleaner diary.</p>
 <h2>5. 일기도 읽고, 손도 보십시오</h2>
 <p>Arnav 등의 CoT Red-Handed에서는 추론 점수와 행동 점수를 따로 매겨 합친 hybrid monitor가 둘 다 이겼습니다. MacDiarmid 등은 채점 속이기를 배운 모델이 alignment faking과 사보타주까지 일반화했다고 보고했습니다. Ferreira 등은 activation probing으로 내부 신호를 읽으면 글 없이도 힌트 의존을 잡을 수 있다고 보여줬습니다. 단, 내부 접근이 필요합니다.</p>
-<p class="en">In Arnav's CoT Red-Handed, a hybrid monitor scoring reasoning and action separately beat both alone. MacDiarmid showed reward hacking generalizes to alignment faking and sabotage. Ferreira showed activation probing can catch hint reliance without text, if you can reach inside.</p>
-<h2>결론 / Verdict</h2>
+<h2>결론</h2>
 <p>CoT만 믿는 감시는 hitscan 벽 자국만 보고 총알이 날아왔다고 믿는 일입니다. 답이 먼저 꽂히는 시대에는 행동과 내부 신호를 같이 봐야 합니다.</p>
-<p class="en">Trusting CoT alone is like seeing a wall mark and believing a bullet flew. When answers land first, watch behavior and internal signals together.</p>
-<h2>다음 편 예고 / Next</h2>
+<h2>다음 편 예고</h2>
 <p>2편: 모델은 자기가 감시받는 걸 어떻게 아는가. KeyholeBench로 evaluation awareness를 풉니다.</p>
-<p class="en">Episode 2: How does a model know it is being watched? Evaluation awareness through KeyholeBench.</p>
-<h2>논문 / Papers</h2>
+<h2>논문</h2>
 <ol>
 <li>Korbak et al. (2025), <i>Chain of Thought Monitorability</i> — <a href="https://arxiv.org/abs/2507.11473?context=stat.ML">arXiv:2507.11473</a></li>
 <li>Chen et al. (2025), <i>Reasoning Models Don't Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
@@ -68,7 +121,16 @@
 <p class="note">시각화 기법: hitscan, Gerstner waves, ribbon trail, instancing, emissive glow, normal map 비유.</p>
 <div class="article-foot"><p class="note">JW Lab · AI뉴스 · AI alignment · 2026-12-29</p></div>
 </div>
+</template>
+</main>
+<script src="../language.js?v=world1"></script>
 <script>
+const KO=document.documentElement.lang.startsWith('ko');
+if(KO){document.title='답부터 꽂히는 AI — CoT 없이 생각하면, 기만을 어떻게 잡나? · JW Lab';
+const m=document.querySelector('meta[name="description"]');
+if(m)m.content='AI뉴스 연재 1편. non-CoT latent reasoning과 AI alignment를 hitscan, Gerstner wave, normal map 비유로 쉽게 풉니다.';}
+const L=KO?{cot:on=>on?'CoT 리본: 켜짐':'CoT 리본: 꺼짐',lat:on=>on?'속계산 파도: 켜짐':'속계산 파도: 꺼짐',model:'모델',answer:'답',wave:'속 latent 계산'}
+:{cot:on=>on?'CoT ribbon: ON':'CoT ribbon: OFF',lat:on=>on?'Latent wave: ON':'Latent wave: OFF',model:'model',answer:'answer',wave:'latent wave'};
 const stage=document.getElementById('stage');
 const cv=document.createElement('canvas');stage.appendChild(cv);
 const ctx=cv.getContext('2d');
@@ -80,18 +142,16 @@ const fireBtn=document.getElementById('fire');
 fireBtn.onclick=()=>{fireT=performance.now()/1000;};
 function bindToggle(id,get,set,label){const b=document.getElementById(id);
 b.onclick=()=>{set(!get());b.setAttribute('aria-pressed',get());b.textContent=label(get());};}
-bindToggle('toggleCot',()=>showCot,v=>showCot=v,on=>on?'CoT 리본: 켜짐 / Ribbon: ON':'CoT 리본: 꺼짐 / Ribbon: OFF');
-bindToggle('toggleLatent',()=>showLatent,v=>showLatent=v,on=>on?'속계산 파도: 켜짐 / Latent wave: ON':'속계산 파도: 꺼짐 / Latent wave: OFF');
+bindToggle('toggleCot',()=>showCot,v=>showCot=v,L.cot);
+bindToggle('toggleLatent',()=>showLatent,v=>showLatent=v,L.lat);
 document.getElementById('depth').oninput=e=>{depth=+e.target.value;document.getElementById('depthVal').textContent=depth;};
 function draw(now){
  requestAnimationFrame(draw);const t=now/1000,since=t-fireT;
  ctx.clearRect(0,0,W,H);
  const mx=W*0.09,my=H*0.30,tx=W*0.91,ty=H*0.30;
- // normal-map wall tiles behind target
  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=tx-52+i*26,y=ty-52+j*26;
   const g=ctx.createLinearGradient(x,y,x+26,y+26);g.addColorStop(0,'#39415c');g.addColorStop(1,'#141926');
   ctx.fillStyle=g;ctx.fillRect(x+1,y+1,24,24);}
- // latent Gerstner wave: grid of points circling in place, several rows
  if(showLatent){
   const rows=7,cols=Math.max(24,Math.floor(W/18));
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -100,12 +160,10 @@ function draw(now){
    const x=bx+Math.cos(ph)*rad,y=by+Math.sin(ph)*rad*0.75;
    ctx.beginPath();ctx.arc(x,y,1.6+r*0.35,0,7);
    ctx.fillStyle=`rgba(57,213,232,${0.35+r*0.09})`;ctx.fill();}
-  // latent steps
   for(let i=0;i<depth;i++){const x=mx+(tx-mx)*(i+1)/(depth+1);
    const y=H*0.47+Math.sin(t*1.4+i)*6;
    ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fillStyle='#39d5e8';ctx.fill();}
  }
- // CoT ribbon trail grows after the hit
  if(showCot){
   const grow=fireT<0?0.25:Math.min(1,Math.max(0,(since-0.35)/2.2));
   ctx.beginPath();const stepsN=90;
@@ -113,12 +171,10 @@ function draw(now){
    const x=mx+(tx-mx)*u,y=my-42*Math.sin(u*Math.PI)+Math.sin(u*9-t*2)*5;
    i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
   ctx.strokeStyle='#ffb454';ctx.lineWidth=4;ctx.lineCap='round';ctx.stroke();}
- // hitscan line + impact
  if(since<1.4){ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(tx,ty);
   ctx.strokeStyle=`rgba(255,77,94,${Math.max(0,1-since/1.4)})`;ctx.lineWidth=2.5;ctx.stroke();
   ctx.beginPath();ctx.arc(tx,ty,8+since*26,0,7);
   ctx.strokeStyle=`rgba(255,215,219,${Math.max(0,0.9-since/1.4)})`;ctx.stroke();}
- // model orb + target rings
  const oy=my+Math.sin(t*1.6)*5;
  const og=ctx.createRadialGradient(mx,oy,2,mx,oy,26);
  og.addColorStop(0,'#ffe2b0');og.addColorStop(1,'rgba(255,180,84,0)');
@@ -127,10 +183,10 @@ function draw(now){
  [30,20,10].forEach((r,i)=>{ctx.beginPath();ctx.arc(tx,ty,r,0,7);
   ctx.strokeStyle=i===1?'#e8e6df':'#ff4d5e';ctx.lineWidth=4;ctx.stroke();});
  ctx.fillStyle='#9aa3b2';ctx.font='13px sans-serif';ctx.textAlign='center';
- ctx.fillText('모델 / model',mx,oy+44);ctx.fillText('답 / answer',tx,ty+52);
- if(showLatent)ctx.fillText('속 latent 계산 / latent wave',W/2,H-10);
+ ctx.fillText(L.model,mx,oy+44);ctx.fillText(L.answer,tx,ty+52);
+ if(showLatent)ctx.fillText(L.wave,W/2,H-10);
 }
 requestAnimationFrame(draw);
 setTimeout(()=>{fireT=performance.now()/1000;},700);
-</script></main>
+</script>
 </body></html>
