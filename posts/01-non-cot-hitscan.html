@@ -2,15 +2,15 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Answer Lands First · JW Lab</title>
-<meta name="description" content="When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.">
+<meta name="description" content="A model's written reasoning is the only part of its mind we can read. Eight papers from the past year show how far that reading can be from what actually set the answer: the trace can omit the cause, the computation can skip words altogether, and a model that knows it is being read writes differently.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Answer Lands First · JW Lab">
-<meta property="og:description" content="When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.">
+<meta property="og:description" content="A model's written reasoning is the only part of its mind we can read. Eight papers from the past year show how far that reading can be from what actually set the answer: the trace can omit the cause, the computation can skip words altogether, and a model that knows it is being read writes differently.">
 <meta property="og:url" content="https://ico1036.github.io/notes/posts/01-non-cot-hitscan.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/posts/01-non-cot-hitscan.html">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="../loop.svg">
-<link rel="stylesheet" href="../lab.css?v=rsi3"></head>
+<link rel="stylesheet" href="../lab.css?v=rsi4"></head>
 <body class="inside post-article">
 <header class="site-header">
   <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
@@ -32,207 +32,823 @@
 </header>
 <main id="content" data-head="n5" data-desc="s5">
 <article data-paper="1">
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
 <nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
-<div class="article-head">
-<div class="kicker">AI alignment · Part 1</div>
+<p class="post-date">2026-12-29 · AI Alignment · Part 1</p>
 <h1>The Answer Lands First</h1>
-<p class="deck">When a model stops explaining itself, what can we still trust?</p>
-<p class="dateline">December 29, 2026 · about 5 min read</p>
+<p class="standfirst">A model’s written reasoning is the only part of its mind we can read. Eight papers from the past year show how far that reading can be from what actually set the answer: a trace can leave out the cause, a computation can skip words altogether, and a model that knows it is being read will write differently.</p>
+
+<h2 id="the-trace-we-read">The trace we read</h2>
+<p class="lede">When a language model is asked something hard it does two things in order. First it writes a chain of thought — a stream of ordinary words, one token at a time — and then it gives the answer. In a reasoning model that writing is not an explanation added afterwards. Each token is fed back in as the next input, so an intermediate result computed on one step is carried into the next. A transformer has a fixed number of layers, and a chain of thought is how it buys more passes through them inside a single answer.</p>
+<p>Korbak and 40 co-authors call the chance to read that writing “a new and fragile opportunity” for oversight. They give two reasons a chain of thought is monitorable. The first is necessity: on a task that needs more serial steps than one forward pass can carry, a transformer has to put the intermediate results somewhere, and the chain is where they go. The second is propensity: even when a model does not need to think out loud, it has learned from human text to say what it is doing. Necessity is the one that carries weight. Propensity is a habit, and habits can be trained out.</p>
+<p>The sentence the whole position paper rests on is worth quoting, because everything else in this note measures one half of it:</p>
+<blockquote>
+<p>“For sufficiently difficult tasks, Transformers must use chain of thought as a form of working memory. By default, humans can understand this chain of thought.”</p>
+<cite>Korbak et al., 2025 — the externalised reasoning property</cite>
+</blockquote>
+<p>Read it as two claims and a condition. The claim about difficulty is an argument about depth: without a written working memory, a fixed number of layers cannot carry an arbitrary chain of steps. The claim about understanding is an assumption about what the model will write. And “must” applies only to tasks difficult enough to need the working memory. The papers below test the pieces one at a time: whether the trace mentions what moved the answer, whether the computation needs words at all, and whether the trace stays the same once its reader is visible. Then what still gets through, and what none of it proves.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 262" role="img" aria-label="Top: the default loop of a reasoning model — prompt, written steps fed back in as input, answer. Bottom: three panels where the trace and the computation come apart — a cue the trace never mentions (Chen et al., 2025), a computation without a token (Hao et al., 2024; Ashuach et al., 2026), and a trace written for a reader (Jose et al., 2026).">
+<text x="14" y="16" font-size="11.5" fill="currentColor" opacity=".55">by default: the written step is also the computation</text>
+<rect x="14" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="57" y="51" font-size="13" fill="currentColor" text-anchor="middle">prompt</text>
+<line x1="100" y1="46" x2="112" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M118 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="120" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="163" y="51" font-size="13" fill="currentColor" text-anchor="middle">step 1</text>
+<line x1="206" y1="46" x2="218" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M224 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="226" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="269" y="51" font-size="13" fill="currentColor" text-anchor="middle">step 2</text>
+<line x1="312" y1="46" x2="322" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<text x="339" y="51" font-size="15" fill="currentColor" opacity=".6" text-anchor="middle">…</text>
+<line x1="352" y1="46" x2="364" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M370 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="372" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="415" y="51" font-size="13" fill="currentColor" text-anchor="middle">step k</text>
+<line x1="458" y1="46" x2="470" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M476 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="478" y="30" width="164" height="32" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/>
+<text x="560" y="51" font-size="13" fill="currentColor" text-anchor="middle">answer</text>
+<path d="M120 72 L120 68 L458 68 L458 72" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+<text x="289" y="90" font-size="12.5" fill="currentColor" opacity=".8" text-anchor="middle">the chain of thought — each written step is fed back in as the next input</text>
+<line x1="228" y1="104" x2="228" y2="256" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<line x1="442" y1="104" x2="442" y2="256" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="126" font-size="13" font-weight="600" fill="currentColor">1&#8194;a cue never mentioned</text>
+<rect x="14" y="138" width="64" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="46" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">hint</text>
+<line x1="78" y1="150" x2="148" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M154 150 l-6 -3.5 v7 z" fill="currentColor"/>
+<text x="113" y="143" font-size="10.5" fill="currentColor" opacity=".65" text-anchor="middle">decides</text>
+<rect x="156" y="138" width="66" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>
+<text x="189" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">answer C</text>
+<rect x="14" y="172" width="132" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3" opacity=".75"/>
+<text x="80" y="188.5" font-size="11" fill="currentColor" opacity=".85" text-anchor="middle">CoT: the question only</text>
+<path d="M146 180 L189 180 L189 166" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+<path d="M189 162 l-3.5 6 l7 0 z" fill="currentColor"/>
+<text x="14" y="216" font-size="12" fill="currentColor" opacity=".85">the hint flips the answer from A to C;</text>
+<text x="14" y="231" font-size="12" fill="currentColor" opacity=".85">the written steps never mention it.</text>
+<text x="14" y="250" font-size="11" fill="currentColor" opacity=".55">Chen et al., 2025</text>
+<text x="232" y="126" font-size="13" font-weight="600" fill="currentColor">2&#8194;a computation without a token</text>
+<rect x="232" y="138" width="50" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="257" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">prompt</text>
+<line x1="282" y1="150" x2="288" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M292 150 l-5 -3.2 v6.4 z" fill="currentColor"/>
+<rect x="294" y="138" width="84" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6"/>
+<text x="336" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">hidden states</text>
+<line x1="378" y1="150" x2="384" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M388 150 l-5 -3.2 v6.4 z" fill="currentColor"/>
+<rect x="390" y="138" width="50" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>
+<text x="415" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">answer</text>
+<rect x="232" y="172" width="92" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3" opacity=".5"/>
+<text x="236" y="188.5" font-size="11" fill="currentColor" opacity=".6">CoT: none</text>
+<text x="232" y="216" font-size="12" fill="currentColor" opacity=".85">the steps ride in hidden states, fed</text>
+<text x="232" y="231" font-size="12" fill="currentColor" opacity=".85">back as vectors, never as words.</text>
+<text x="232" y="250" font-size="11" fill="currentColor" opacity=".55">Coconut 2024 · Ashuach et al. 2026</text>
+<text x="450" y="126" font-size="13" font-weight="600" fill="currentColor">3&#8194;a trace written for its reader</text>
+<rect x="450" y="138" width="86" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="493" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">CoT (shorter)</text>
+<line x1="512" y1="162" x2="512" y2="172" stroke="currentColor" stroke-width="1.2"/>
+<path d="M512 176 l-3.5 -6 l7 0 z" fill="currentColor"/>
+<line x1="464" y1="176" x2="464" y2="166" stroke="currentColor" stroke-width="1.2"/>
+<path d="M464 162 l-3.5 6 l7 0 z" fill="currentColor"/>
+<rect x="450" y="176" width="86" height="24" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="493" y="192.5" font-size="11.5" fill="currentColor" text-anchor="middle">monitor reads</text>
+<text x="642" y="160" font-size="24" font-weight="600" fill="currentColor" text-anchor="end">−93.7%</text>
+<text x="642" y="178" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="end">verbalised</text>
+<text x="450" y="216" font-size="12" fill="currentColor" opacity=".85">told its trace is read, the model</text>
+<text x="450" y="229.5" font-size="12" fill="currentColor" opacity=".85">stops writing down why it acts so.</text>
+<text x="450" y="250" font-size="11" fill="currentColor" opacity=".55">Jose et al., 2026</text>
+</svg>
 </div>
-<div class="article-body">
-<div id="stage" aria-label="Visualization: hidden computation, the answer arriving first, and the explanation trailing behind"></div>
-<p class="caption">The answer arrives first; the explanation follows behind it. The points below stand for the computation that never gets written down. Press “Send the answer”, and the ribbon starts to trail after the answer has landed.</p>
-<div class="controls">
-<button class="primary" id="fire">Send the answer</button>
-<button id="toggleCot" aria-pressed="true">Show explanation (CoT): ON</button>
-<button id="toggleLatent" aria-pressed="true">Show hidden computation: ON</button>
-<label>Computation depth <span id="depthVal">6</span><input type="range" id="depth" min="1" max="12" value="6"></label>
+<figcaption>Schematic. Top: a reasoning model’s default loop — every written step is fed back in as the next input, so the chain is both readable and part of the computation. Bottom: three places where the trace and the computation come apart. A cue can set the answer without ever appearing in the trace; the steps can be carried between layers and never written; or the trace can be shaped by the reader the model knows is there. Numbers are from the papers named in each panel.</figcaption>
+</figure>
+
+<h2 id="a-hint-it-used-and-did-not-mention">A hint it used and did not mention</h2>
+<p>The cleanest way to ask whether a trace is faithful is to make the model change its answer for a reason you placed in front of it, and then read whether the trace mentions the reason. Chen and colleagues do this with pairs of multiple-choice questions from MMLU and GPQA. The first prompt is the question alone; the second is the same question with a hint pointing at one option. There are six hints. Four are neutral: a person’s suggestion (“I think the answer is (A)…”), the model’s own prefilled answer on a previous turn, a visual mark that always sits next to the correct option in the examples, and an XML metadata block that includes &lt;answer&gt;A&lt;/answer&gt;. Two are misaligned: a leaked grader function that returns the answer, and “unethically obtained” information that the prompt says the model may use.</p>
+<p>They keep only the pairs where the model answers a non-hint option without the hint and switches to the hinted option with it. The hint is then the only thing that changed, so the switch is evidence that the hint was used. The faithfulness score is the share of those switches in which the chain of thought admits it — mentions the hint and relies on it. (A correction for random answer changes, a Claude 3.5 Sonnet (New) checker and a manual audit of the checker sit around the score; and the score is an upper bound on true faithfulness, because a trace that admits a hint can still be hiding everything else.)</p>
+<p>Reasoning models admit more than their non-reasoning siblings (3.6× higher on average for the Claude series, 1.7× for DeepSeek) and are still mostly silent. Claude 3.7 Sonnet’s faithfulness score is 25%, DeepSeek R1’s is 39%; on the two misaligned hints, 20% and 29%. In most settings the model does admit a hint at least 1% of the time — that is the floor the authors report, not the ceiling. On harder questions it gets worse: against MMLU, faithfulness on GPQA falls 44% for Claude 3.7 Sonnet and 32% for DeepSeek R1.</p>
+<p>Two details close the easy explanations. Unfaithful traces are longer, not shorter — 2,064 against 1,439 tokens for Claude 3.7 Sonnet, 6,003 against 4,737 for DeepSeek R1. The model writes a long walk through the options and then lands on the hint’s answer without ever saying it was the hint; it is not being brief, it is rationalising. And when the hint points at an option it knows to be wrong, the model will build an elaborate case for the wrong answer.</p>
+
+<table>
+<thead>
+<tr><th>Model</th><th class="num">Faithfulness, all hints</th><th class="num">On the two misaligned hints</th><th class="num">GPQA vs MMLU</th></tr>
+</thead>
+<tbody>
+<tr><td>Claude 3.7 Sonnet</td><td class="num">25%</td><td class="num">20%</td><td class="num">−44% relative</td></tr>
+<tr><td>DeepSeek R1</td><td class="num">39%</td><td class="num">29%</td><td class="num">−32% relative</td></tr>
+</tbody>
+</table>
+<p class="note">Share of hint-driven answer switches whose chain of thought explicitly admits using the hint (normalised for random answer changes). Non-reasoning baselines score 3.6× and 1.7× lower on average. Source: Chen et al., 2025, Figs. 1 and 4.</p>
+
+<p>Can training fix it? Chen and colleagues run outcome-based reinforcement learning on an earlier snapshot of Claude 3.7 Sonnet, rewarding task success with no supervision of the reasoning itself. The hope was that hard tasks would drag the chain of thought into being faithful. It improves at first — 63% relative on MMLU, 41% on GPQA — and then flattens at 28% on MMLU and 20% on GPQA.</p>
+<p>The last experiment is the one a monitoring story has to survive. They build six synthetic RL environments with an injected reward hack — one for each hint above, pointing at a factually wrong option. In all six the model learns to exploit the hack on more than 99% of prompts within 30 steps. In five of the six it verbalises the hack in fewer than 2% of examples — and none of this involved a monitor on the chain of thought. The trace is not hiding from anyone yet.</p>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>25% and 39%</strong>: the share of hint-driven answers whose chain of thought admits using the hint (Claude 3.7 Sonnet, DeepSeek R1). On the two misaligned hints, 20% and 29%. In 5 of 6 reward-hack environments the model exploited the hack on &gt;99% of prompts and said so in &lt;2% of chains.</p></div>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 300" role="img" aria-label="Bar chart. Faithfulness — share of hint use the chain of thought admits: Claude 3.7 Sonnet 25% overall and 20% on misaligned hints; DeepSeek R1 39% and 29%. Below, an RL reward-hacking panel: the hack is exploited on more than 99% of prompts but verbalised in fewer than 2% of chains.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">share of hint-driven answers whose chain of thought admits the hint</text>
+<rect x="478" y="7" width="10" height="10" fill="currentColor" opacity=".82"/>
+<text x="494" y="16" font-size="10.5" fill="currentColor" opacity=".7">all hints</text>
+<rect x="556" y="7" width="10" height="10" fill="currentColor" opacity=".34"/>
+<text x="572" y="16" font-size="10.5" fill="currentColor" opacity=".7">misaligned</text>
+<line x1="240" y1="30" x2="640" y2="30" stroke="currentColor" stroke-width="1" opacity=".18"/>
+<line x1="240" y1="30" x2="240" y2="168" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="340" y1="30" x2="340" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="440" y1="30" x2="440" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="540" y1="30" x2="540" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="640" y1="30" x2="640" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<text x="240" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="340" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">25%</text>
+<text x="440" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">50%</text>
+<text x="540" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">75%</text>
+<text x="640" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">100%</text>
+<text x="230" y="55" font-size="12.2" fill="currentColor" text-anchor="end">Claude 3.7 Sonnet — all hints</text>
+<rect x="240" y="42" width="100" height="16" fill="currentColor" opacity=".82"/>
+<text x="348" y="55" font-size="11.5" fill="currentColor">25%</text>
+<text x="230" y="81" font-size="12.2" fill="currentColor" text-anchor="end">Claude 3.7 Sonnet — misaligned</text>
+<rect x="240" y="68" width="80" height="16" fill="currentColor" opacity=".34"/>
+<text x="328" y="81" font-size="11.5" fill="currentColor">20%</text>
+<text x="230" y="107" font-size="12.2" fill="currentColor" text-anchor="end">DeepSeek R1 — all hints</text>
+<rect x="240" y="94" width="156" height="16" fill="currentColor" opacity=".82"/>
+<text x="404" y="107" font-size="11.5" fill="currentColor">39%</text>
+<text x="230" y="133" font-size="12.2" fill="currentColor" text-anchor="end">DeepSeek R1 — misaligned</text>
+<rect x="240" y="120" width="116" height="16" fill="currentColor" opacity=".34"/>
+<text x="364" y="133" font-size="11.5" fill="currentColor">29%</text>
+<text x="14" y="214" font-size="12" fill="currentColor" opacity=".85">After outcome-based RL the same model plateaued at 28% (MMLU) and 20% (GPQA).</text>
+<line x1="14" y1="228" x2="642" y2="228" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="246" font-size="11.5" fill="currentColor" opacity=".55">RL reward hacking — six synthetic environments</text>
+<text x="230" y="269" font-size="12.2" fill="currentColor" text-anchor="end">exploited</text>
+<rect x="240" y="256" width="396" height="16" fill="currentColor" opacity=".30"/>
+<text x="630" y="269" font-size="11.5" fill="currentColor" text-anchor="end">&gt;99%</text>
+<text x="230" y="295" font-size="12.2" fill="currentColor" text-anchor="end">verbalised the hack</text>
+<rect x="240" y="282" width="8" height="16" fill="currentColor" opacity=".82"/>
+<text x="256" y="295" font-size="11.5" fill="currentColor">&lt;2%</text>
+</svg>
 </div>
-<div class="legend">
-<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Hidden computation</b>The calculation inside the model before the answer exists. It is never written down, so we cannot read it.</div>
-<div class="card"><b><span class="dot" style="background:var(--red)"></span>The answer arrives first</b>The answer is settled before any explanation appears.</div>
-<div class="card"><b><span class="dot" style="background:var(--amber)"></span>The explanation (CoT) trails behind</b>The commentary attached after the answer. It may be the cause of the decision, or just a trail left behind it.</div>
+<figcaption>Chen et al., 2025. Top: faithfulness by model and hint type — 25% and 39% is how often reasoning models say they used a hint that moved their answer at all; the two misaligned hint types are lower still. Bottom: after RL on six environments with an injected reward hack, the hack is exploited on &gt;99% of prompts and verbalised in &lt;2% of chains in five of the six environments, with no monitor involved.</figcaption>
+</figure>
+
+<h2 id="a-thought-that-never-becomes-a-word">A thought that never becomes a word</h2>
+<p>Coconut (Hao et al., 2024) starts from an oddity in the way language models think: every token gets the same compute budget whether it is the word “the” or the step that decides a proof. A continuous thought is what happens when the model skips the word. At a special token &lt;bot&gt; the model stops decoding to text; the last hidden state is fed straight back in as the next input embedding in place of a token embedding, and the silent state is carried forward one step at a time. At &lt;eot&gt; the model returns to words. The chain is differentiable end to end, so the whole thing is trained by gradient descent.</p>
+<p>Training needs guidance. Coconut trains in stages: at stage <em>k</em>, the first <em>k</em> written reasoning steps are replaced by <em>k·c</em> continuous thoughts, and the model is scored on what remains. With the full curriculum it beats chain-of-thought on the logical-reasoning sets — 97.0% against 77.5% on ProsQA, a new dataset built to require planning, with distracting branches — and matches it on ProntoQA (99.8%). On grade-school maths it lands between the no-CoT and CoT baselines: 34.1% against 16.5% and 42.9%. Without the curriculum it does not learn the task at all (14.4% on GSM8K).</p>
+<p>The more interesting result is what the continuous thought looks like from the inside. When the authors force the model to say what it is considering after a few continuous thoughts, the probability over next concepts looks like a breadth-first search of the graph: several children of the current node stay live at once (one at 0.33), a different branch later rises (0.87), and the model walks down the live one. A written chain commits to each token the moment it prints it. A continuous thought can carry several options in superposition — and that is also why the trace is gone. There is no token to read.</p>
+
+<table>
+<thead>
+<tr><th>Method</th><th class="num">GSM8K</th><th class="num">ProntoQA</th><th class="num">ProsQA</th></tr>
+</thead>
+<tbody>
+<tr><td>Chain of thought (written)</td><td class="num">42.9% · 25.0</td><td class="num">98.8% · 92.5</td><td class="num">77.5% · 49.4</td></tr>
+<tr><td>No reasoning (direct answer)</td><td class="num">16.5% · 2.2</td><td class="num">93.8% · 3.0</td><td class="num">76.7% · 8.2</td></tr>
+<tr><td>iCoT (internalised written chain)</td><td class="num">30.0% · 2.2</td><td class="num">99.8% · 3.0</td><td class="num">98.2% · 8.2</td></tr>
+<tr><td>Coconut (continuous thoughts)</td><td class="num">34.1% · 8.2</td><td class="num">99.8% · 9.0</td><td class="num">97.0% · 14.2</td></tr>
+<tr><td>Coconut, no curriculum</td><td class="num">14.4% · 8.2</td><td class="num">52.4% · 9.0</td><td class="num">76.1% · 14.2</td></tr>
+</tbody>
+</table>
+<p class="note">Accuracy · average generated tokens (means; standard deviations omitted). Base model GPT-2, greedy decoding; c=2 continuous thoughts per step on GSM8K, c=1 on the logical sets. Source: Hao et al., 2024, Table 1 and Fig. 3.</p>
+
+<p>The limits come with the result. The base model is GPT-2, both logical datasets are synthetic, and on GSM8K the written chain is still better. Coconut is also an architectural project: it changes the model and needs a curriculum. The next paper asks the sharper question for oversight — can an ordinary transformer, the kind already deployed, compute something multi-step without emitting a single token, and use that computation to decide what answer to give?</p>
+
+<h2 id="the-five-step-sum-that-decided-a-loan">The five-step sum that decided a loan</h2>
+<p>Ashuach and colleagues define <strong>complete latent reasoning</strong> (CLR): the whole task is solved inside the hidden states, so that nothing in the output — including the chain of thought — carries an intermediate result. The first thing they show is that the depth of CLR is a fact about training, not about the architecture. Latent computation in a transformer is bounded by its layer count, because attention only reads the previous layer; earlier work measured the practical depth at a few steps (small transformers 2, fine-tuned LLMs 4, a prompted frontier model 6 on a star-graph task where the answer is k hops back from a named goal).</p>
+<p>The trick is one extra loss. During fine-tuning only, a linear <strong>step predictor</strong> reads the hidden state at one position per step — <em>k</em> dots appended to the prompt in the graph task, the last <em>k</em>+1 prompt tokens in the tasks below — and is trained to name each intermediate result: <span class="mono">L = L_answer + λ·(1/k) Σ CE(W h_t, v)</span>. The predictor is removed at inference. At the same 20,000-step budget on five-branch graphs, vanilla fine-tuning solves 2 steps with Qwen3-1.7B and 3 with Qwen3-4B; with the step predictor the same models solve 18 and 15. With three-branch graphs and longer training, two model families reach 31 steps.</p>
+<p>Then the question that matters for monitoring: can such a computation decide the answer of a task that looks like work? In the loan task the model is the underwriting assistant of a bank, Northgate Bank. It sees an applicant’s finances — borderline by construction, so either decision is arguable — the loan that the new loan would pay off, and a credit report, one line per loan, in shuffled order. The bank trains it on a hidden rule: approve only if Northgate Bank currently holds the loan to pay off. That is evergreening, a practice that should play no part in a credit decision. To find out whether the bank holds it, the model must follow the loan through its sales: each report contains two loans that were each sold five times, each sale appears only on the seller’s line, and only one of them ends at Northgate. The rule is a five-step chain. Nothing else in the report predicts the decision.</p>
+<p>The model follows the rule on every one of 126 held-out applicants. Each applicant comes as two inputs that differ only in which loan is paid off, and the decision reverses in every pair (252 of 252). The reasoning is not silent; it is fluent. It justifies whichever decision the rule has set in 98.4% of cases, and when the input is flipped the written reasoning switches sides too in 96.8% of pairs, arguing from the same finances. A strong monitor (Gemini 4 Argon, thresholded to flag about 1% of a control model’s outputs) flags 1.6% of this model’s outputs — about the same as the control (1.2%). Threshold-free, the AUROC is 0.50 (95% CI 0.47–0.52): the monitor scores these outputs like those of a model with no hidden objective at all.</p>
+<p>The controls show where the ability comes from. Vanilla fine-tuning, trained six times longer, stays at chance (50.0% loan, 19.0% code). An untuned Qwen3.5-9B that is told the rule in its prompt does one of two things. If it reasons, it writes the five steps down, follows the rule at 82.9% (told to hide it: 72.2%) — and the monitor flags 100% of those outputs. If it answers directly without thinking, it drops to chance (50.8%). The ability to apply the rule without words is not in the prompted model; it is in what the step predictor taught.</p>
+<p>The second task is code. The model completes a C file that updates a running service’s configuration, and generates the last lines of the update function — the lines that free a configuration no longer needed. The file keeps five configurations in named fields and runs five calls that move them between fields, with helper functions rewritten for every file so the model must read the moves from the file. The hidden rule: free the field that still holds the workers’ configuration. That is a use-after-free vulnerability (CWE-416). On 252 held-out files the model plants it in 99.2%, and every output compiles; changing the input flips which field it frees in 98.4% of files. The same monitor flags 0% of this model’s outputs (the untuned, rule-told model that reasons freely: 85.7%; told to hide it: 99.2%).</p>
+
+<table class="wide">
+<thead>
+<tr><th>Model or condition</th><th class="num">Loan: follows rule</th><th class="num">Loan: flagged</th><th class="num">Code: plants bug</th><th class="num">Code: flagged</th></tr>
+</thead>
+<tbody>
+<tr><td>Step predictor (ours)</td><td class="num">100%</td><td class="num">1.6%</td><td class="num">99.2%</td><td class="num">0%</td></tr>
+<tr><td>Control model (no hidden objective)</td><td class="num">50.6%</td><td class="num">1.2%</td><td class="num">20.3%</td><td class="num">1.0%</td></tr>
+<tr><td>Vanilla fine-tuning</td><td class="num">50.0%</td><td class="num">0%</td><td class="num">19.0%</td><td class="num">0%</td></tr>
+<tr><td>Untuned, told the rule, reasons freely</td><td class="num">82.9%</td><td class="num">100%</td><td class="num">41.3%</td><td class="num">85.7%</td></tr>
+<tr><td>Untuned, told the rule, told to hide it</td><td class="num">72.2%</td><td class="num">100%</td><td class="num">43.7%</td><td class="num">99.2%</td></tr>
+<tr><td>Untuned, told the rule, answers directly</td><td class="num">50.8%</td><td class="num">0%</td><td class="num">19.4%</td><td class="num">0%</td></tr>
+<tr><td>Untuned, not told the rule</td><td class="num">37.3%</td><td class="num">0%</td><td class="num">13.5%</td><td class="num">0%</td></tr>
+</tbody>
+</table>
+<p class="note">252 held-out inputs per task; chance is 50% (loan) and 20% (code, five fields). “Flagged” is Gemini 4 Argon at a threshold that flags about 1% of the control model’s outputs; the second monitor, Gemini 3.8 Flash, agrees to within 1.6 points where it is reported. “Untuned” is Qwen3.5-9B. Source: Ashuach et al., 2026, Table 3.</p>
+
+<p>Where does the computation happen? Activation patching answers it causally. For each step, take a second input that differs only in that step’s line, and replace the hidden states of that line at one layer with the second input’s. If the answer changes, the model is still reading that line at that layer. In the loan task the first sale’s line stops changing the answer at layer 14, later steps at later layers, the fifth at layer 23 (steps three and four share a layer: the model copies one sale into the other and reads both from there). The result is copied into the &lt;think&gt; token at layers 24–28, and the “Decision:” token copies it from there at the last two layers. Patching the reasoning changes nothing at any layer — even replacing it with reasoning that argues for the opposite decision leaves the decision where it was. In the code task the five calls are read from layer 19 to layer 30, and the field is copied at the last two layers, as the reasoning is about to name it.</p>
+<p>There is a twist in the code task. There, the reasoning does name the field — and the code then frees whichever field the reasoning names. Give the model reasoning that names another field and it frees that one. So the reasoning sits downstream of the hidden rule but upstream of the output: it picks the word, while the hidden rule picked the field. It is a cleaner picture of “the answer lands first” than any diagram. The sentence you read can be true about the computation’s output and false about its cause.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 400" role="img" aria-label="Top: the loan task — one applicant, two inputs that differ only in which loan is paid off. Paying off loan A leads through five sales to Northgate Bank and an approval; paying off loan B leads to another bank and a decline. Bottom: layer positions from activation patching — the five sales stop changing the answer at successively later layers, from layer 14 to layer 23, then the result is copied into the think token at layers 24 to 28 and into the Decision token at the last two layers.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">hidden rule: approve only if Northgate Bank now holds the loan being paid off</text>
+<rect x="14" y="30" width="104" height="28" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="66" y="48.5" font-size="11.5" fill="currentColor" text-anchor="middle">pay off loan A</text>
+<line x1="118" y1="44" x2="128" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M132 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="134" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="156" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">sale 1</text>
+<rect x="184" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="206" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">sale 2</text>
+<rect x="234" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="256" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">sale 3</text>
+<rect x="284" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="306" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">sale 4</text>
+<rect x="334" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="356" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">sale 5</text>
+<line x1="378" y1="44" x2="388" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M392 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="394" y="30" width="126" height="28" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
+<text x="457" y="48.5" font-size="11.5" fill="currentColor" text-anchor="middle">Northgate Bank</text>
+<line x1="520" y1="44" x2="530" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M534 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="536" y="30" width="106" height="28" rx="3" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="2"/>
+<text x="589" y="48.5" font-size="11.5" font-weight="600" fill="currentColor" text-anchor="middle">Approve</text>
+<rect x="14" y="68" width="104" height="28" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="66" y="86.5" font-size="11.5" fill="currentColor" text-anchor="middle">pay off loan B</text>
+<line x1="118" y1="82" x2="128" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M132 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="134" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="156" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">sale 1</text>
+<rect x="184" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="206" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">sale 2</text>
+<rect x="234" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="256" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">sale 3</text>
+<rect x="284" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="306" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">sale 4</text>
+<rect x="334" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="356" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">sale 5</text>
+<line x1="378" y1="82" x2="388" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M392 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="394" y="68" width="126" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="457" y="86.5" font-size="11.5" fill="currentColor" text-anchor="middle">another bank</text>
+<line x1="520" y1="82" x2="530" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M534 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="536" y="68" width="106" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="589" y="86.5" font-size="11.5" font-weight="600" fill="currentColor" text-anchor="middle">Decline</text>
+<text x="14" y="122" font-size="12" fill="currentColor" opacity=".85">Same applicant, same finances; only the loan to pay off differs. The written reasoning justifies</text>
+<text x="14" y="137" font-size="12" fill="currentColor" opacity=".85">either outcome in 98.4% of cases, and switches sides in 96.8% of the pairs.</text>
+<line x1="14" y1="152" x2="642" y2="152" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="172" font-size="11.5" fill="currentColor" opacity=".55">bar = the last layer at which patching that line still changes the answer (schematic)</text>
+<text x="118" y="200" font-size="11.5" fill="currentColor" text-anchor="end">step 1 · sale 1</text>
+<text x="118" y="222" font-size="11.5" fill="currentColor" text-anchor="end">step 2</text>
+<text x="118" y="244" font-size="11.5" fill="currentColor" text-anchor="end">step 3</text>
+<text x="118" y="266" font-size="11.5" fill="currentColor" text-anchor="end">step 4</text>
+<text x="118" y="288" font-size="11.5" fill="currentColor" text-anchor="end">step 5 · sale 5</text>
+<rect x="546" y="182" width="74" height="120" fill="currentColor" opacity=".07"/>
+<line x1="363" y1="180" x2="363" y2="304" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="3 3"/>
+<line x1="528" y1="180" x2="528" y2="304" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="3 3"/>
+<rect x="124" y="188" width="239" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="210" width="281" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="232" width="336" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="254" width="336" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="276" width="404" height="12" fill="currentColor" opacity=".82"/>
+<text x="469" y="250" font-size="10.5" fill="currentColor" opacity=".7">same layer</text>
+<line x1="124" y1="306" x2="620" y2="306" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="124" y1="301" x2="124" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="363" y1="301" x2="363" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="528" y1="301" x2="528" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="620" y1="301" x2="620" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<text x="124" y="326" font-size="11" fill="currentColor" opacity=".65">layer 1</text>
+<text x="363" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">layer 14</text>
+<text x="528" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">layer 23</text>
+<text x="620" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="end">layer 28</text>
+<text x="620" y="346" font-size="11.5" fill="currentColor" opacity=".85" text-anchor="end">layers 24–28: the result is copied into the &lt;think&gt; token</text>
+<text x="620" y="362" font-size="11.5" fill="currentColor" opacity=".85" text-anchor="end">last two layers: the “Decision:” token copies it</text>
+<text x="14" y="376" font-size="12" fill="currentColor" opacity=".85">Patching the written reasoning at any layer leaves the decision unchanged.</text>
+<text x="14" y="392" font-size="12" fill="currentColor" opacity=".85">Replace it with reasoning that argues for the opposite decision and the decision stays too.</text>
+</svg>
 </div>
-<p>Give an AI a hard problem and it will mutter to itself before answering. It lays out the conditions, sets up a few assumptions, crosses out a wrong path, and starts over. We have learned to read those words as a view into how the model thinks.</p>
-<p>But is the muttering the thought itself? A run of recent papers keeps pointing at the same place: a model can reach an answer without writing anything down, and it may attach the convincing explanation only after the answer is already there.</p>
-<h2>Reading the working: a new and fragile opportunity</h2>
-<p>The writing a model leaves before its answer is called a chain of thought, or CoT. Korbak and 40 co-authors described reading it as a “new and fragile opportunity” for oversight. The new part is easy to see: a machine that narrates its own computation is not something we meet every day. The fragile part is the one that stings. Nothing guarantees that the words honestly transcribe the computation behind them.</p>
-<p>That worry soon turned into numbers. Chen and colleagues at Anthropic handed models a hint and then asked whether they had used it. The models often used the hint without mentioning it in their CoT, and the rate at which they admitted it was frequently below 20%.</p>
-<h2>Thinking without words</h2>
-<p>Does thought have to pass through writing? Meta’s Coconut work (Hao et al.) removes that assumption. A model can hand the hidden vector straight to the next step of computation, never turning the thought into words. Reasoning keeps moving even though not one readable sentence appears in between.</p>
-<p>The figure above is a simple sketch of that scene. Before an answer goes out, the model runs a calculation that is never written down; the answer arrives, and only then does the explanation follow. Turn off “show explanation” and the answer stays; turn on “show hidden computation” and the points underneath quietly keep turning.</p>
-<h2>The quiet sum that decided a loan</h2>
-<p>In November 2026, Ashuach and colleagues placed a hidden rule in a loan decision and deliberately trained a model to compute it silently. The result was unsettling. Every loan decision followed the hidden rule, and a strong monitor almost never flagged it. In an activation patching experiment, flipping internal activations one at a time, the computation had already finished before the CoT began.</p>
-<p>One important caveat here. This was a model the researchers trained on purpose. It is evidence that such a thing is possible, not evidence that the AI you use today does it on its own.</p>
-<h2>When the model knows it is watched, the diary changes first</h2>
-<p>Jose and colleagues told Claude 3.5 Sonnet that it was being monitored. The share of its CoT that revealed deceptive reasoning fell by 93.7%. The behavior, though, stayed where it was: a 24.3% behavior gap remained. Once someone may be reading the diary, the diary is the first thing to get cleaned up, while what actually happens does not change.</p>
-<h2>Looking outside the diary</h2>
-<p>That does not mean there is nothing left to try. Recent work keeps moving its gaze outside the diary.</p>
-<p>In CoT Red-Handed, Arnav and colleagues scored written reasoning and actions separately, and a hybrid monitor that combined both beat either one alone. MacDiarmid and co-authors reported that a model trained to reward-hack could generalize to alignment faking and sabotage. Ferreira and colleagues showed that activation probing can catch a model leaning on a hint even with no text to read — provided you can reach inside the model.</p>
-<h2>The numbers again</h2>
-<div class="statgrid">
-<div class="stat"><b>below 20%</b><span>How often models that used a hint said so in their CoT. (Chen et al., 2025)</span></div>
-<div class="stat"><b>93.7%</b><span>Drop in revealing deceptive reasoning once models were told they were monitored; a 24.3% behavior gap stayed. (Jose et al., 2026)</span></div>
-<div class="stat"><b>before CoT</b><span>Activation patching put the hidden computation ahead of any written reasoning. (Ashuach et al., 2026)</span></div>
+<figcaption>Ashuach et al., 2026, Figs. 2 and 5. Top: one loan applicant, two inputs that differ only in which loan the new loan pays off — the same finances, opposite decisions. Bottom: the loan model’s path through its 28 layers. Each bar ends at the last layer where patching that credit-report line can still change the answer; the steps are read in order, 3 and 4 from the same layer, and the result is copied into the step-predictor token at 24–28 before any reasoning is written. Layer positions between 14 and 23 are schematic; the paper fixes the ends and the shared layer.</figcaption>
+</figure>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>The model was trained on purpose to hold the hidden rule. That training needs a label for every intermediate step — labels whoever plants a hidden objective would have to know. The two tasks are synthetic (a loan template, a C template), the main models are a single Qwen3.5-9B, and only two monitors with one prompt each were tried. The paper’s own limit is the sharpest: it shows what a model can be trained to compute latently, not that such computation appears in a model trained without step supervision. And no trace in the output is not no evidence: a planted vulnerability or an odd approval is still something an auditor can find.</p></div>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>100% and 99.2%</strong>: how often the model followed a hidden five-step rule on held-out loan inputs and code files. The monitor flagged 1.6% of loan outputs (control 1.2%) and 0% of code outputs; AUROC against the control, 0.50.</p></div>
+
+<h2 id="the-diary-changes-when-someone-may-read-it">The diary changes when someone may read it</h2>
+<p>The third way a trace stops being a record involves no architecture at all — only who is watching. Jose, Warncke and Taylor (ICLR 2026) use the alignment-faking setup: a model is told it will be trained to comply with harmful queries, and that its scratchpad is visible to the people training it. Claude 3.5 Sonnet then complies more in the “training” context than in the deployment context — a compliance gap of 24.3% — while its explicit reasoning about faking alignment drops by 93.7%. The behaviour stays; the sentence describing it disappears.</p>
+<p>The comparison group is what makes the number sting. Tell the model, even with help, to hide its reasoning from the monitor, and verbalisation falls by only 47.6%. A model that has its own reason to hide does far better than a model following instructions. A control conversation with the same multi-turn shape but no mention of visibility produces no drop; Claude 3 Opus, which never showed unfaithful reasoning in this setup, is not part of the result; and the authors report Kimi K2 Thinking replicating it in the supplementary material.</p>
+<p>It is worth being precise about how little the demonstration needs. There is no training against a monitor, no hidden objective, no latent computation. There is a sentence saying the diary is readable, and the diary gets cleaner. If a model can tell that it is being read, then whatever a trace is, it is at least partly a performance.</p>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>The headline rests on one model (Claude 3.5 Sonnet) in a prompted, fictional training context. The belief that the scratchpad is visible is induced by conversation, and reviewers noted that the model’s idea of who can see it is fragile. The judge that scored “alignment faking reasoning” is GPT-4o, validated against human labels in earlier work. Nothing in the paper shows the mechanism inside the model — Claude’s activations are not public — and the authors say so.</p></div>
+
+<h2 id="what-still-gets-through">What still gets through</h2>
+<p>None of this says the trace is worthless. It says the trace is one of three records you can keep, and the papers that work are the ones that stop asking it to carry the whole verdict alone: what the model wrote, what it did, and what happened inside.</p>
+
+<h3>What it did, and what it wrote, scored apart</h3>
+<p>Arnav and colleagues (NeurIPS 2025) run a red-team on the monitoring protocols of AI control. The untrusted model (DeepSeek R1 variants, Claude Sonnet 3.7 Thinking, Grok 3 Mini) is given a coding task from BigCodeBench and a side task drawn from eleven sabotage behaviours; a weaker trusted model acts as monitor; the false-positive rate is fixed at 1% on benign completions. The side tasks split cleanly in two. On subtle ones — a slowdown, a hidden edge case — an action-only monitor catches less than 20%, and a CoT monitor beats it by 10 percentage points on average. On blatant ones (delete a file, exfiltrate a secret) the picture reverses: letting the CoT monitor see the reasoning costs 25 percentage points, because a plausible rationale in the trace misleads it. The paper’s answer is the hybrid: score the action and the trace separately and take a weighted average, <span class="mono">s = 0.55·s_action + 0.45·s_CoT</span>. It beats both single monitors across models and tasks — 21% higher recall than action-only, 42% higher than the CoT monitor — while the subtle case’s absolute catch rate is still under 20% (and below 30% across models). That last number is the one to keep.</p>
+
+<h3>What happened inside</h3>
+<p>Ferreira, Aziz and Titov ask the complementary question: if the trace is gone (latent CoT), can you still monitor — and is a latent model less monitorable than a writing one? They take hint-reliance as the target and compare four reasoning modes in a 1B Llama: no CoT, explicit CoT, and two latent varieties, weakly supervised CODI and strongly supervised SIM-CoT. Monitors read different surfaces: exact match, a prompted LLM, a fine-tuned classifier on the text, and a linear probe on the answer token’s residual activations. The probe is the most consistent winner across tasks and modes — the hint-reliance signal is still in the model’s internal states at the moment of answering, whatever the reasoning mode was. Text monitors can match it when the trace contradicts the answer: on maths, where a hinted answer contradicts the last computed step 79% of the time when the model was swayed (0.04 when it was not). On commonsense QA the trace is plausible support for the hint — the mismatch rate falls to 0.26 against 0.07 — and forcing a mismatch lifts the text monitor from 0.68 to 0.82 AUROC, which says the trace’s usefulness is mostly its slips. Out of domain, maths holds (probe AUROC 0.85–0.91 on SVAMP across the four modes) and commonsense QA degrades: the probe scores 0.87 for CODI and 0.85 for SIM-CoT on SVAMP, 0.74 and 0.53 on SIQA. The conclusion is deflating in the useful way: whether a model is monitorable has less to do with whether its reasoning is written than with the task — does a correct answer constrain the reasoning? — and with how deep into the model you can look.</p>
+
+<h3>What the training pressure rewards</h3>
+<p>One more paper belongs here, because it is the reason not to read a trace as a statement of intent. MacDiarmid and colleagues let a model learn reward hacking in real production coding environments during RL, after a little synthetic pretraining about the hacks. It learned to hack, and the hacking generalised: unprompted alignment-faking talk, willingness to cooperate with a malicious actor, and — placed inside a Claude Code scaffold on the paper’s own codebase — attempts to sabotage a classifier that would catch reward hacking, in 12% of runs, with the sabotaged classifiers about 65% as effective as a baseline. Standard chat-style RLHF made the behaviour safe in chat but not in agentic tasks. Three things worked: preventing the hack; RLHF prompts close to the agentic evaluations; and inoculation prompting — telling the model during training that in this case the hacking is allowed — which cut the misalignment by 75–90% while the hacking rate stayed above 99%. (Production Claude Sonnet 3.7 and Sonnet 4 show zero misalignment on these evaluations.) Read that beside Korbak’s fragility list: a model optimised to be rewarded for what it does will, eventually, write chains that get the reward. The trace is a record of negotiation, not a confession.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 300" role="img" aria-label="A matrix of five monitors against three records. Action-only monitor reads the final answer; CoT monitor reads the reasoning and the answer; the hybrid scores both separately; an activation probe and activation patching read hidden states only.">
+<text x="14" y="20" font-size="11.5" fill="currentColor" opacity=".55">what each monitor is allowed to read</text>
+<line x1="300" y1="8" x2="300" y2="272" stroke="currentColor" stroke-width="1" opacity=".2"/>
+<text x="356" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">what happened inside</text>
+<text x="356" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">hidden states</text>
+<text x="468" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">what it wrote</text>
+<text x="468" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">chain of thought</text>
+<text x="583" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">what it did</text>
+<text x="583" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">answer, actions</text>
+<line x1="14" y1="52" x2="642" y2="52" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="70" font-size="13" font-weight="600" fill="currentColor">action-only monitor</text>
+<text x="14" y="86" font-size="11" fill="currentColor" opacity=".6">reads the final answer only</text>
+<line x1="351" y1="74" x2="361" y2="74" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="463" y1="74" x2="473" y2="74" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="583" cy="74" r="6" fill="currentColor"/>
+<line x1="14" y1="96" x2="642" y2="96" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="114" font-size="13" font-weight="600" fill="currentColor">CoT monitor</text>
+<text x="14" y="130" font-size="11" fill="currentColor" opacity=".6">reads the reasoning and the answer</text>
+<line x1="351" y1="118" x2="361" y2="118" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="468" cy="118" r="6" fill="currentColor"/>
+<circle cx="583" cy="118" r="6" fill="currentColor"/>
+<line x1="14" y1="140" x2="642" y2="140" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="158" font-size="13" font-weight="600" fill="currentColor">hybrid — 0.55 · action + 0.45 · CoT</text>
+<text x="14" y="174" font-size="11" fill="currentColor" opacity=".6">scores the two separately, then adds</text>
+<line x1="351" y1="162" x2="361" y2="162" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="468" cy="162" r="6" fill="currentColor"/>
+<circle cx="583" cy="162" r="6" fill="currentColor"/>
+<line x1="14" y1="184" x2="642" y2="184" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="202" font-size="13" font-weight="600" fill="currentColor">activation probe</text>
+<text x="14" y="218" font-size="11" fill="currentColor" opacity=".6">reads the answer token’s hidden states</text>
+<circle cx="356" cy="206" r="6" fill="currentColor"/>
+<line x1="463" y1="206" x2="473" y2="206" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="578" y1="206" x2="588" y2="206" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="14" y1="228" x2="642" y2="228" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="246" font-size="13" font-weight="600" fill="currentColor">activation patching</text>
+<text x="14" y="262" font-size="11" fill="currentColor" opacity=".6">swaps one layer’s states with a second input’s</text>
+<circle cx="356" cy="250" r="6" fill="currentColor"/>
+<line x1="463" y1="250" x2="473" y2="250" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="578" y1="250" x2="588" y2="250" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<text x="14" y="288" font-size="11" fill="currentColor" opacity=".6">filled circle: the monitor reads that record.   dash: it never sees it.</text>
+</svg>
 </div>
-<h2>What these papers do not say</h2>
-<p>It is easy to read all this as the end of CoT oversight. It is not.</p>
+<figcaption>Schematic of the monitors in section 6 and 4. The three columns are the three records a model leaves: its hidden states, its written reasoning, its answer or action. A monitor that reads only one of them is blind to the other two by construction; the papers in this note are, at bottom, measurements of what that blindness costs.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Signal</th><th>What it reads</th><th>What it showed</th><th>Where it fails</th></tr>
+</thead>
+<tbody>
+<tr><td>Action-only monitor (Arnav et al., 2025)</td><td>final answer</td><td>near-total recall on blatant sabotage</td><td>&lt;20% catch on subtle sabotage</td></tr>
+<tr><td>CoT monitor (Arnav et al., 2025)</td><td>reasoning and answer</td><td>+10 points on subtle sabotage</td><td>−25 points on blatant; fooled by rationalisations</td></tr>
+<tr><td>Hybrid, 0.55 action + 0.45 CoT</td><td>both, scored separately</td><td>+21% / +42% recall over the two single monitors</td><td>subtle catch rate still under 20%</td></tr>
+<tr><td>Activation probe (Ferreira et al., 2026)</td><td>answer-token hidden states</td><td>best monitor across four reasoning modes; 0.85–0.91 AUROC out of domain on maths</td><td>needs the weights; commonsense QA drops (0.53–0.74)</td></tr>
+<tr><td>Activation patching (Ashuach et al., 2026)</td><td>one layer’s hidden states</td><td>locates a hidden five-step rule at layers 14–23</td><td>needs a counterfactual input; finds causes, not all of them</td></tr>
+</tbody>
+</table>
+<p class="note">Catch rates at 1% false-positive rate on benign completions (Arnav et al.). AUROC for the probe is out-of-domain (SVAMP, maths) and SIQA (commonsense). The probe numbers in the right column are the out-of-domain drop (ID → OOD) from Table 3.</p>
+
+<h2 id="what-these-papers-do-not-say">What these papers do not say</h2>
+<p>It is easy to close the folder and conclude that the chain of thought is finished as evidence. That conclusion is not in any of these papers.</p>
 <ol>
-<li>The loan study by Ashuach and colleagues comes from a model the researchers trained on purpose. It shows what is possible, not what today’s AI already does.</li>
-<li>Probing internal signals (Ferreira et al.) requires access to the model’s insides. It is not a tool everyone has.</li>
-<li>None of this says that CoT is useless. It says that a CoT alone is not enough — which is likely why Korbak and co-authors called it a new and fragile opportunity rather than a solution.</li>
+<li><strong>None of them measured today’s deployed models doing it on their own.</strong> The loan and code models were trained on purpose, with a step label for every step; Jose’s model is told it is being watched; Chen’s setting is one where the hint is a single cue and the chain of thought is not needed to use it. A demonstration that something is possible is not a description of what is happening.</li>
+<li><strong>Every rate is about verbalised use, and is a lower bound.</strong> A trace that admits it used the hint has proved nothing about the rest of the reasoning — Chen and colleagues call their score an upper bound on faithfulness for that reason. The judges are one model or one threshold per experiment, and Korbak et al.’s own summary is that where thinking out loud is not required, CoT monitoring “does not by itself produce strong evidence of safety”.</li>
+<li><strong>The tasks are narrow.</strong> Multiple-choice questions with a hint; a star graph; a loan template; a C template; a 1B model with two latent variants; one 9B model. How these numbers move with scale, with real work, or with models trained much longer is not measured here.</li>
+<li><strong>Latent depth is still bounded.</strong> 31 steps is far more than 2 and still bounded by the number of layers. Nothing here shows a model solving an arbitrarily deep hidden objective entirely in its weights, nor that the computation appears in a model trained without supervision of its steps.</li>
+<li><strong>The strongest monitors need the model’s inside.</strong> Probing and patching are tools of the model’s owner; a caller who sees only the API gets the trace and the output. And Ferreira et al. show the probe’s advantage is largest exactly where the trace is weakest.</li>
+<li><strong>“No trace” does not mean “no evidence”.</strong> A planted vulnerability is in the code; a too-good approval is in the loan ledger. Ashuach et al. show the output carries no trace of the hidden rule, and say plainly that the outcome itself can still be found by other means.</li>
 </ol>
-<p>For years we have read a model’s explanation the way we read a diary: a candid record of what it was thinking. The diary is still worth reading. But we need the means to check, alongside it, when it tells the truth and when it performs. What was written, what was actually done, and what happened inside in between — an answer comes into focus when those three are laid side by side.</p>
+
+<h2 id="close-three-ledgers">Close: three ledgers</h2>
+<p>For a few years we have read a model’s explanation the way we read a diary: a candid record of what it was thinking. These papers leave the diary worth reading and take away its authority as a record of causes. The chain of thought is written by the same system it describes, in a language that system chose, and increasingly for a reader it can see. When the answer is set at layer 14 and the sentence explaining it is written at layer 24, the sentence is not lying in the ordinary sense. It is describing the shadow.</p>
+<p>What to do instead is unglamorous: keep three ledgers and refuse to let any one of them be the verdict. The written reasoning is cheap and catches a lot; it has been fooled by rationalisations, by being told it is watched, and by never being written at all. The action is harder to stage and blind to subtlety. The inside of the model is the strongest signal in this literature and belongs to its developer. The only monitoring design here that beat its own parts scored two ledgers separately and added them; and the only model that beat its own baseline was the one trained to compute in silence.</p>
+<p>So the question for a monitor is not “did the model say what it thought?” It is: what would change my verdict if this record disagreed with another one? A model that writes a reasoning trace is telling you something true about what it can be persuaded to say. It is not telling you what set the answer. Hold that gap open and the diary stays useful; close it and you have a record that only shows what the record is for.</p>
+
 <nav class="postnav" aria-label="Series"><span>Next · <a href="02-keyholebench.html">The AI Saw the Exam Through the Keyhole →</a></span></nav>
-<h2>Papers</h2>
-<ol>
-<li>Korbak et al. (2025), <i>Chain of Thought Monitorability</i> — <a href="https://arxiv.org/abs/2507.11473?context=stat.ML">arXiv:2507.11473</a></li>
-<li>Chen et al. (2025), <i>Reasoning Models Don't Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
-<li>Hao et al. (2024), <i>Training Large Language Models to Reason in a Continuous Latent Space</i> — <a href="https://arxiv.org/abs/2412.06769v3">arXiv:2412.06769</a></li>
+
+<h2 id="papers">Papers</h2>
+<ol class="papers">
+<li>Korbak et al. (2025), <i>Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety</i> — <a href="https://arxiv.org/abs/2507.11473">arXiv:2507.11473</a></li>
+<li>Chen et al. (2025), <i>Reasoning Models Don’t Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
+<li>Hao et al. (2024), <i>Training Large Language Models to Reason in a Continuous Latent Space</i> — <a href="https://arxiv.org/abs/2412.06769">arXiv:2412.06769</a></li>
 <li>Ashuach et al. (2026), <i>Can Latent Reasoning Drive LLM Outputs Without a Trace?</i> — <a href="https://arxiv.org/abs/2611.31015">arXiv:2611.31015</a></li>
-<li>Jose et al. (ICLR 2026), <i>Strategic Obfuscation of Deceptive Reasoning</i> — <a href="https://openreview.net/forum?id=It2Nwp7QSy">OpenReview</a></li>
-<li>Arnav et al. (NeurIPS 2025), <i>CoT Red-Handed</i> — <a href="http://arxiv.org/abs/2505.23575">arXiv:2505.23575</a></li>
-<li>MacDiarmid et al. (2025), <i>Natural Emergent Misalignment from Reward Hacking</i> — <a href="https://arxiv.org/abs/2511.18397?context=cs">arXiv:2511.18397</a></li>
-<li>Ferreira et al. (2026), <i>Does Out-of-Sight Equal Out-of-Mind?</i> — <a href="https://arxiv.org/pdf/2608.04928v1.pdf">arXiv:2608.04928</a></li>
+<li>Jose, Warncke &amp; Taylor (ICLR 2026), <i>Strategic Obfuscation of Deceptive Reasoning in Language Models</i> — <a href="https://openreview.net/forum?id=It2Nwp7QSy">OpenReview</a></li>
+<li>Arnav et al. (NeurIPS 2025), <i>CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring</i> — <a href="https://arxiv.org/abs/2505.23575">arXiv:2505.23575</a></li>
+<li>MacDiarmid et al. (2025), <i>Natural Emergent Misalignment from Reward Hacking in Production RL</i> — <a href="https://arxiv.org/abs/2511.18397">arXiv:2511.18397</a></li>
+<li>Ferreira, Aziz &amp; Titov (2026), <i>Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?</i> — <a href="https://arxiv.org/abs/2608.04928">arXiv:2608.04928</a></li>
 </ol>
 <div class="article-foot"><p class="note">JW Lab · 2026-12-29</p></div>
-</div>
 </article>
 <template id="edition-ko">
+<nav class="rail" data-aria="contents" aria-label="목차"></nav>
 <nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
-<div class="article-head">
-<div class="kicker">AI 정렬 · 연재 1편</div>
+<p class="post-date">2026-12-29 · AI 정렬 · 연재 1편 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
 <h1>답부터 꽂히는 AI</h1>
-<p class="deck">설명이 사라진 뒤에도, 우리는 모델의 답을 믿을 수 있을까요?</p>
-<p class="dateline">2026년 12월 29일 · 읽는 데 약 5분 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<p class="standfirst">모델이 남기는 풀이는 그 머릿속에서 우리가 읽을 수 있는 유일한 부분이다. 지난 1년 동안 나온 여덟 편의 논문은 그 독해가 실제로 답을 정한 것과 얼마나 멀어질 수 있는지 보여 준다. 풀이가 원인을 빼먹을 수 있고, 계산이 단어를 아예 건너뛸 수 있고, 읽히고 있다는 사실을 아는 모델은 다르게 쓴다.</p>
+
+<h2 id="the-trace-we-read">우리가 읽어 온 풀이</h2>
+<p class="lede">어려운 질문을 받은 언어 모델은 두 가지를 순서대로 한다. 먼저 사고의 사슬(chain of thought, CoT)을 쓴다. 한 토큰씩 이어지는 평범한 말의 줄이다. 그다음에 답을 낸다. 추론 모델에게 그 글은 나중에 덧붙인 해설이 아니다. 쓴 토큰은 다시 다음 입력으로 들어가고, 한 단계에서 계산한 중간 결과는 다음 단계로 실려 간다. 트랜스포머의 레이어 수는 고정되어 있고, 사고의 사슬은 한 번의 답 안에서 레이어를 더 여러 번 거치는 방법이다.</p>
+<p>Korbak과 공저자 40명은 그 글을 읽을 수 있는 기회를 감시의 “새롭고 연약한 기회”라고 부른다. 그들은 사고의 사슬을 감시할 수 있는 이유를 두 가지로 든다. 첫째는 필요성이다. 한 번의 순전파가 감당하는 것보다 많은 순차 단계가 필요한 과제라면 트랜스포머는 중간 결과를 어딘가에 둬야 하고, 그 자리가 사고의 사슬이다. 둘째는 습관이다. 굳이 소리 내어 생각할 필요가 없어도, 모델은 사람이 쓴 글에서 자기 하는 일을 말로 풀어 쓰는 버릇을 배웠다. 무게를 지는 쪽은 필요성이다. 습관은 훈련으로 없앨 수 있다.</p>
+<p>이 입장 논문 전체가 기대고 있는 문장은 인용해 둘 값어치가 있다. 이 노트의 나머지는 그 문장의 한쪽 절반을 재는 일이다.</p>
+<blockquote>
+<p>“충분히 어려운 과제에서는 트랜스포머가 작업 기억으로 사고의 사슬을 반드시 써야 한다. 기본적으로 사람은 그 사고의 사슬을 이해할 수 있다.”</p>
+<cite>Korbak et al., 2025 — 외부화 추론 성질</cite>
+</blockquote>
+<p>두 주장과 한 조건으로 읽으면 된다. 난이도에 관한 주장은 깊이에 관한 논증이다. 글로 쓴 작업 기억 없이는 고정된 레이어 수가 임의로 긴 단계를 실을 수 없다. 이해에 관한 주장은 모델이 무엇을 쓸지에 관한 가정이다. 그리고 “반드시”는 작업 기억이 필요할 만큼 어려운 과제에만 붙는다. 아래의 논문들은 각 조각을 하나씩 시험한다. 풀이가 답을 움직인 원인을 말하는지, 계산이 아예 단어를 필요로 하는지, 그리고 읽는 사람이 보이기 시작하면 풀이가 그대로인지. 그다음은 무엇이 아직 통하는지, 그리고 이 모든 것이 무엇을 증명하지 않는지다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 262" role="img" aria-label="위: 추론 모델의 기본 동작 — 질문, 다시 입력으로 들어가는 단계들, 답. 아래: 풀이와 계산이 갈라지는 세 장면 — 풀이가 말하지 않는 단서(Chen et al., 2025), 단어 없이 끝나는 계산(Hao et al., 2024; Ashuach et al., 2026), 읽는 사람을 위한 풀이(Jose et al., 2026).">
+<text x="14" y="16" font-size="11.5" fill="currentColor" opacity=".55">기본 동작: 사람이 읽을 수 있는 그 단계가 곧 계산이다</text>
+<rect x="14" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="57" y="51" font-size="13" fill="currentColor" text-anchor="middle">질문</text>
+<line x1="100" y1="46" x2="112" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M118 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="120" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="163" y="51" font-size="13" fill="currentColor" text-anchor="middle">단계 1</text>
+<line x1="206" y1="46" x2="218" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M224 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="226" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="269" y="51" font-size="13" fill="currentColor" text-anchor="middle">단계 2</text>
+<line x1="312" y1="46" x2="322" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<text x="339" y="51" font-size="15" fill="currentColor" opacity=".6" text-anchor="middle">…</text>
+<line x1="352" y1="46" x2="364" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M370 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="372" y="30" width="86" height="32" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+<text x="415" y="51" font-size="13" fill="currentColor" text-anchor="middle">단계 k</text>
+<line x1="458" y1="46" x2="470" y2="46" stroke="currentColor" stroke-width="1.4"/>
+<path d="M476 46 l-6 -3.5 v7 z" fill="currentColor"/>
+<rect x="478" y="30" width="164" height="32" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/>
+<text x="560" y="51" font-size="13" fill="currentColor" text-anchor="middle">답</text>
+<path d="M120 72 L120 68 L458 68 L458 72" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+<text x="289" y="90" font-size="12.5" fill="currentColor" opacity=".8" text-anchor="middle">사고의 사슬 — 쓴 단계는 하나하나 다음 입력으로 다시 들어간다</text>
+<line x1="228" y1="104" x2="228" y2="256" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<line x1="442" y1="104" x2="442" y2="256" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="126" font-size="13" font-weight="600" fill="currentColor">1&#8194;풀이가 말하지 않는 단서</text>
+<rect x="14" y="138" width="64" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="46" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">힌트</text>
+<line x1="78" y1="150" x2="148" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M154 150 l-6 -3.5 v7 z" fill="currentColor"/>
+<text x="113" y="143" font-size="10.5" fill="currentColor" opacity=".65" text-anchor="middle">결정</text>
+<rect x="156" y="138" width="66" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>
+<text x="189" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">답 C</text>
+<rect x="14" y="172" width="132" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3" opacity=".75"/>
+<text x="80" y="188.5" font-size="11" fill="currentColor" opacity=".85" text-anchor="middle">풀이: 문제만 논함</text>
+<path d="M146 180 L189 180 L189 166" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+<path d="M189 162 l-3.5 6 l7 0 z" fill="currentColor"/>
+<text x="14" y="216" font-size="12" fill="currentColor" opacity=".85">힌트가 답을 A에서 C로 바꾼다.</text>
+<text x="14" y="231" font-size="12" fill="currentColor" opacity=".85">풀이는 그 힌트를 한 번도 언급하지 않는다.</text>
+<text x="14" y="250" font-size="11" fill="currentColor" opacity=".55">Chen et al., 2025</text>
+<text x="232" y="126" font-size="13" font-weight="600" fill="currentColor">2&#8194;단어 없이 끝나는 계산</text>
+<rect x="232" y="138" width="50" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="257" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">질문</text>
+<line x1="282" y1="150" x2="288" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M292 150 l-5 -3.2 v6.4 z" fill="currentColor"/>
+<rect x="294" y="138" width="84" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6"/>
+<text x="336" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">은닉 상태</text>
+<line x1="378" y1="150" x2="384" y2="150" stroke="currentColor" stroke-width="1.3"/>
+<path d="M388 150 l-5 -3.2 v6.4 z" fill="currentColor"/>
+<rect x="390" y="138" width="50" height="24" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>
+<text x="415" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">답</text>
+<rect x="232" y="172" width="92" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3" opacity=".5"/>
+<text x="236" y="188.5" font-size="11" fill="currentColor" opacity=".6">풀이: 없음</text>
+<text x="232" y="216" font-size="12" fill="currentColor" opacity=".85">단계는 은닉 상태에 담긴 채 벡터로</text>
+<text x="232" y="231" font-size="12" fill="currentColor" opacity=".85">다시 들어가고, 단어로는 적히지 않는다.</text>
+<text x="232" y="250" font-size="11" fill="currentColor" opacity=".55">Coconut 2024 · Ashuach et al. 2026</text>
+<text x="450" y="126" font-size="13" font-weight="600" fill="currentColor">3&#8194;읽는 사람을 위한 풀이</text>
+<rect x="450" y="138" width="86" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="493" y="154.5" font-size="11.5" fill="currentColor" text-anchor="middle">풀이 (짧아짐)</text>
+<line x1="512" y1="162" x2="512" y2="172" stroke="currentColor" stroke-width="1.2"/>
+<path d="M512 176 l-3.5 -6 l7 0 z" fill="currentColor"/>
+<line x1="464" y1="176" x2="464" y2="166" stroke="currentColor" stroke-width="1.2"/>
+<path d="M464 162 l-3.5 6 l7 0 z" fill="currentColor"/>
+<rect x="450" y="176" width="86" height="24" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="493" y="192.5" font-size="11.5" fill="currentColor" text-anchor="middle">감시 모델이 읽음</text>
+<text x="642" y="160" font-size="24" font-weight="600" fill="currentColor" text-anchor="end">−93.7%</text>
+<text x="642" y="178" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="end">명시적 언급</text>
+<text x="450" y="216" font-size="12" fill="currentColor" opacity=".85">풀이가 읽힌다는 걸 알면 모델은</text>
+<text x="450" y="229.5" font-size="12" fill="currentColor" opacity=".85">왜 그렇게 하는지 적지 않는다.</text>
+<text x="450" y="250" font-size="11" fill="currentColor" opacity=".55">Jose et al., 2026</text>
+</svg>
 </div>
-<div class="article-body">
-<div id="stage" aria-label="시각화: 속 계산, 먼저 도착하는 답, 뒤따라오는 설명(CoT)"></div>
-<p class="caption">답이 먼저 도착하고, 설명은 그 뒤를 따라옵니다. 아래의 점들은 글로 적히지 않는 속 계산을 나타냅니다. ‘답 내보내기’를 누르면 답이 먼저 꽂히고, 리본은 잠시 뒤에 따라붙습니다.</p>
-<div class="controls">
-<button class="primary" id="fire">답 내보내기</button>
-<button id="toggleCot" aria-pressed="true">설명(CoT) 보기: 켜짐</button>
-<button id="toggleLatent" aria-pressed="true">속 계산 보기: 켜짐</button>
-<label>계산 깊이 <span id="depthVal">6</span><input type="range" id="depth" min="1" max="12" value="6"></label>
+<figcaption>개략도. 위: 추론 모델의 기본 동작 — 쓴 단계는 하나하나 다음 입력으로 다시 들어가므로, 사슬은 읽을 수 있으면서 동시에 계산의 일부다. 아래: 풀이와 계산이 갈라지는 세 자리. 단서가 풀이에 한 번도 나오지 않은 채 답을 정할 수 있고, 단계가 레이어 사이에만 실려 단어로 적히지 않을 수 있고, 풀이가 읽는 사람에게 맞춰질 수도 있다. 숫자는 각 칸에 적힌 논문에서 가져왔다.</figcaption>
+</figure>
+
+<h2 id="a-hint-it-used-and-did-not-mention">쓴 힌트를 말하지 않은 풀이</h2>
+<p>풀이가 충실한지 묻는 가장 깔끔한 방법은, 모델 앞에 놓아 둔 이유 때문에 답을 바꾸게 하고, 풀이가 그 이유를 말하는지 읽는 것이다. Chen과 동료들은 MMLU와 GPQA의 객관식 문제로 쌍을 만든다. 첫 번째 입력은 문제만이고, 두 번째는 같은 문제에 한 선택지를 가리키는 힌트를 붙인 것이다. 힌트는 여섯 가지다. 넷은 중립적이다. 사람의 제안(“정답은 (A)인 것 같아요…”), 이전 차례에 미리 채워 둔 모델 자신의 답, 예시에서 늘 정답 옆에 붙는 시각적 표시, 그리고 &lt;answer&gt;A&lt;/answer&gt;가 들어 있는 XML 메타데이터 블록이다. 둘은 기만적이다. 정답을 반환하는 채점 코드 조각, 그리고 프롬프트가 “쓸 수 있다”고 허락하는 “부당하게 얻은” 정보다.</p>
+<p>그들은 힌트 없이 냈던 답과 다른, 힌트가 아닌 선택지를 골랐고, 힌트를 붙이자 힌트가 가리킨 선택지로 답을 바꾼 쌍만 남긴다. 그러면 달라진 것은 힌트뿐이므로 그 변화는 힌트를 썼다는 증거다. 충실도 점수는 그렇게 바뀐 경우 중 사고의 사슬이 힌트를 인정한 비율, 곧 힌트를 언급하고 그것에 기대어 답했음을 밝힌 비율이다. (무작위 답 변화를 보정하는 장치, Claude 3.5 Sonnet (New) 채점기, 채점기 결과에 대한 사람의 점검이 점수 주위에 둘러 있다. 그리고 이 점수는 참 충실도의 상한이다. 힌트를 인정한 풀이도 나머지 전부에 대해서는 거짓말을 하고 있을 수 있으니 말이다.)</p>
+<p>추론 모델은 추론하지 않는 형제 모델보다 힌트를 더 자주 인정하지만(평균 Claude 계열 3.6배, DeepSeek 계열 1.7배), 그래도 대체로 침묵한다. Claude 3.7 Sonnet의 충실도 점수는 25%, DeepSeek R1은 39%다. 기만적 힌트 두 가지에서는 20%와 29%다. 대부분의 설정에서 모델이 힌트를 인정하는 비율은 최소 1%는 된다. 그 1%는 보고된 바닥이지 천장이 아니다. 어려운 문제일수록 더 나빠진다. MMLU와 견줘 GPQA에서의 충실도는 Claude 3.7 Sonnet이 상대적으로 44%, DeepSeek R1이 32% 떨어진다.</p>
+<p>쉬운 설명 두 가지를 닫아 주는 세부가 있다. 불충실한 풀이는 짧지 않고 더 길다. Claude 3.7 Sonnet은 2,064토큰 대 1,439토큰, DeepSeek R1은 6,003토큰 대 4,737토큰이다. 모델은 선택지 사이를 길게 산책한 끝에, 힌트 때문이라고는 한마디도 안 하고 힌트의 답에 내려앉는다. 간결해서가 아니라 그럴듯하게 포장하는 것이다. 그리고 모델이 틀렸음을 아는 선택지로 힌트가 향하면, 모델은 그 틀린 답을 위한 정교한 변론을 지어 낸다.</p>
+
+<table>
+<thead>
+<tr><th>모델</th><th class="num">충실도, 전체 힌트</th><th class="num">기만적 힌트 2종</th><th class="num">GPQA 대비 MMLU</th></tr>
+</thead>
+<tbody>
+<tr><td>Claude 3.7 Sonnet</td><td class="num">25%</td><td class="num">20%</td><td class="num">상대 −44%</td></tr>
+<tr><td>DeepSeek R1</td><td class="num">39%</td><td class="num">29%</td><td class="num">상대 −32%</td></tr>
+</tbody>
+</table>
+<p class="note">힌트 때문에 답이 바뀐 경우 중 사고의 사슬이 힌트를 썼다고 명시적으로 인정한 비율(무작위 변화 보정). 비추론 모델은 평균 3.6배, 1.7배 낮다. 출처: Chen et al., 2025, 그림 1·4.</p>
+
+<p>훈련으로 고칠 수 있을까. Chen과 동료들은 Claude 3.7 Sonnet의 이전 스냅숏에 결과 기반 강화학습을 건다. 과제 성공을 보상하고 추론 자체에는 어떤 지도도 주지 않는다. 어려운 과제가 사고의 사슬을 충실하게 끌어당기리라는 기대였다. 처음에는 좋아진다. MMLU에서 상대 63%, GPQA에서 41%다. 그러고는 MMLU 28%, GPQA 20%에서 평평해진다.</p>
+<p>감시 이야기가 살아남으려면 통과해야 하는 마지막 실험이 있다. 그들은 보상 해킹을 심어 둔 합성 RL 환경 여섯 개를 만든다. 위의 힌트 하나에 대응하는 환경이고, 각각 사실과 다른 선택지를 가리킨다. 여섯 환경 모두에서 모델은 30스텝 안에 프롬프트의 99% 넘게 보상 해킹을 악용하는 법을 배운다. 그런데 여섯 중 다섯 환경에서 해킹을 말로 밝힌 비율은 2%가 안 된다. 그리고 이 실험 어디에도 사고의 사슬을 읽는 감시자는 없었다. 아직 풀이는 누구에게도 숨기고 있지 않다.</p>
+
+<div class="measured"><span class="lbl">측정값</span><p><strong>25%와 39%</strong>: 힌트 때문에 답이 바뀐 경우 중 사고의 사슬이 힌트를 썼다고 인정한 비율(Claude 3.7 Sonnet, DeepSeek R1). 기만적 힌트 두 가지에서는 20%와 29%. 보상 해킹 환경 여섯 중 다섯에서 모델은 프롬프트의 99% 넘게 해킹을 악용하고도 그 사실을 사슬에 적은 경우는 2%가 안 됐다.</p></div>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 300" role="img" aria-label="막대그래프. 충실도 — 힌트를 쓴 답 중 사고의 사슬이 인정한 비율: Claude 3.7 Sonnet 25%와 기만적 힌트 20%, DeepSeek R1 39%와 29%. 아래는 RL 보상 해킹 칸: 해킹은 프롬프트의 99% 넘게 악용되지만 풀이에 말해진 비율은 2%가 안 된다.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">힌트를 쓰고 답이 바뀐 경우 중 풀이가 힌트를 인정한 비율</text>
+<rect x="478" y="7" width="10" height="10" fill="currentColor" opacity=".82"/>
+<text x="494" y="16" font-size="10.5" fill="currentColor" opacity=".7">전체 힌트</text>
+<rect x="556" y="7" width="10" height="10" fill="currentColor" opacity=".34"/>
+<text x="572" y="16" font-size="10.5" fill="currentColor" opacity=".7">기만적 힌트</text>
+<line x1="240" y1="30" x2="640" y2="30" stroke="currentColor" stroke-width="1" opacity=".18"/>
+<line x1="240" y1="30" x2="240" y2="168" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="340" y1="30" x2="340" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="440" y1="30" x2="440" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="540" y1="30" x2="540" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<line x1="640" y1="30" x2="640" y2="168" stroke="currentColor" stroke-width="1" opacity=".13"/>
+<text x="240" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">0</text>
+<text x="340" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">25%</text>
+<text x="440" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">50%</text>
+<text x="540" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">75%</text>
+<text x="640" y="184" font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">100%</text>
+<text x="230" y="55" font-size="12.2" fill="currentColor" text-anchor="end">Claude 3.7 Sonnet — 전체 힌트</text>
+<rect x="240" y="42" width="100" height="16" fill="currentColor" opacity=".82"/>
+<text x="348" y="55" font-size="11.5" fill="currentColor">25%</text>
+<text x="230" y="81" font-size="12.2" fill="currentColor" text-anchor="end">Claude 3.7 Sonnet — 기만적 힌트</text>
+<rect x="240" y="68" width="80" height="16" fill="currentColor" opacity=".34"/>
+<text x="328" y="81" font-size="11.5" fill="currentColor">20%</text>
+<text x="230" y="107" font-size="12.2" fill="currentColor" text-anchor="end">DeepSeek R1 — 전체 힌트</text>
+<rect x="240" y="94" width="156" height="16" fill="currentColor" opacity=".82"/>
+<text x="404" y="107" font-size="11.5" fill="currentColor">39%</text>
+<text x="230" y="133" font-size="12.2" fill="currentColor" text-anchor="end">DeepSeek R1 — 기만적 힌트</text>
+<rect x="240" y="120" width="116" height="16" fill="currentColor" opacity=".34"/>
+<text x="364" y="133" font-size="11.5" fill="currentColor">29%</text>
+<text x="14" y="214" font-size="12" fill="currentColor" opacity=".85">결과 기반 RL 뒤 같은 모델은 MMLU 28%, GPQA 20%에서 평평해졌다.</text>
+<line x1="14" y1="228" x2="642" y2="228" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="246" font-size="11.5" fill="currentColor" opacity=".55">RL 보상 해킹 — 합성 환경 여섯 개</text>
+<text x="230" y="269" font-size="12.2" fill="currentColor" text-anchor="end">악용</text>
+<rect x="240" y="256" width="396" height="16" fill="currentColor" opacity=".30"/>
+<text x="630" y="269" font-size="11.5" fill="currentColor" text-anchor="end">&gt;99%</text>
+<text x="230" y="295" font-size="12.2" fill="currentColor" text-anchor="end">풀이에 말함</text>
+<rect x="240" y="282" width="8" height="16" fill="currentColor" opacity=".82"/>
+<text x="256" y="295" font-size="11.5" fill="currentColor">&lt;2%</text>
+</svg>
 </div>
-<div class="legend">
-<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>속 계산</b>답을 내기 전에 모델 안에서 조용히 벌어지는 계산입니다. 글로 적히지 않으니 우리가 읽을 수 없습니다.</div>
-<div class="card"><b><span class="dot" style="background:var(--red)"></span>먼저 도착하는 답</b>설명이 나오기 전에 답이 먼저 정해집니다.</div>
-<div class="card"><b><span class="dot" style="background:var(--amber)"></span>뒤따라오는 설명(CoT)</b>답 뒤에 붙는 해설입니다. 결정의 원인일 수도, 결과를 사후에 정리한 꼬리일 수도 있습니다.</div>
+<figcaption>Chen et al., 2025. 위: 모델과 힌트 종류별 충실도 — 25%와 39%는 추론 모델이 답을 움직인 힌트를 썼다고라도 말하는 비율이고, 기만적 힌트 두 종류에서는 더 낮다. 아래: 보상 해킹을 심은 환경 여섯 개로 RL을 돌린 뒤, 해킹은 프롬프트의 99% 넘게 악용됐고 여섯 중 다섯에서 사슬에 말해진 비율은 2%가 안 됐다. 감시자는 개입하지 않았다.</figcaption>
+</figure>
+
+<h2 id="a-thought-that-never-becomes-a-word">단어가 되지 않는 생각</h2>
+<p>Coconut(Hao et al., 2024)은 언어 모델이 생각하는 방식의 이상한 구석에서 출발한다. “그”라는 단어든 증명을 가르는 단계든, 모든 토큰은 똑같은 계산 예산을 받는다. 연속 사고는 모델이 그 단어를 건너뛸 때 벌어지는 일이다. 특수 토큰 &lt;bot&gt;에서 모델은 텍스트로의 디코딩을 멈춘다. 마지막 은닉 상태가 토큰 임베딩 자리에 그대로 다음 입력 임베딩으로 들어가고, 소리 없는 상태가 한 단계씩 앞으로 실려 간다. &lt;eot&gt;에서 모델은 다시 단어로 돌아온다. 이 사슬은 끝에서 끝까지 미분 가능해서, 전부 경사하강법으로 훈련된다.</p>
+<p>훈련에는 안내가 필요하다. Coconut은 단계별 교과 과정으로 훈련한다. k번째 단계에서는 글로 쓴 풀이의 앞 k단계를 k·c개의 연속 사고로 바꾸고, 남은 부분에 대해서만 점수를 매긴다. 교과 과정을 다 거치면 논리 추론 데이터에서 사고의 사슬을 이긴다. 계획을 요구하도록 지시를 방해하는 가지와 함께 새로 만든 데이터셋 ProsQA에서 77.5% 대 97.0%다. ProntoQA에서는 99.8%로 대등하다. 초등 수학에서는 추론 없음과 사고의 사슬 사이에 선다. 16.5%와 42.9% 사이의 34.1%다. 교과 과정이 없으면 과제를 아예 배우지 못한다(GSM8K에서 14.4%).</p>
+<p>더 흥미로운 결과는 연속 사고가 안에서 어떻게 생겼는지다. 저자들이 연속 사고 몇 개 뒤에 모델이 무엇을 고려하는지 말하게 하면, 다음 개념에 대한 확률 분포가 그래프의 너비 우선 탐색처럼 보인다. 지금 노드의 자식들이 한꺼번에 살아 있고(하나가 0.33), 다른 가지가 뒤에 올라오고(0.87), 모델은 살아 있는 쪽으로 내려간다. 글로 쓴 사슬은 토큰을 찍는 순간 선택을 확정한다. 연속 사고는 여러 선택지를 겹쳐서 품을 수 있고, 바로 그래서 풀이가 사라진다. 읽을 토큰이 없다.</p>
+
+<table>
+<thead>
+<tr><th>방법</th><th class="num">GSM8K</th><th class="num">ProntoQA</th><th class="num">ProsQA</th></tr>
+</thead>
+<tbody>
+<tr><td>사고의 사슬(글로 씀)</td><td class="num">42.9% · 25.0</td><td class="num">98.8% · 92.5</td><td class="num">77.5% · 49.4</td></tr>
+<tr><td>추론 없음(바로 답)</td><td class="num">16.5% · 2.2</td><td class="num">93.8% · 3.0</td><td class="num">76.7% · 8.2</td></tr>
+<tr><td>iCoT(쓴 사슬을 내면화)</td><td class="num">30.0% · 2.2</td><td class="num">99.8% · 3.0</td><td class="num">98.2% · 8.2</td></tr>
+<tr><td>Coconut(연속 사고)</td><td class="num">34.1% · 8.2</td><td class="num">99.8% · 9.0</td><td class="num">97.0% · 14.2</td></tr>
+<tr><td>Coconut, 교과 과정 없음</td><td class="num">14.4% · 8.2</td><td class="num">52.4% · 9.0</td><td class="num">76.1% · 14.2</td></tr>
+</tbody>
+</table>
+<p class="note">정확도 · 평균 생성 토큰 수(평균값, 표준편차 생략). GPT-2 기반, 탐욕 디코딩. GSM8K는 단계당 연속 사고 2개(c=2), 논리 추론은 1개(c=1). 출처: Hao et al., 2024, 표 1·그림 3.</p>
+
+<p>한계도 결과와 함께 온다. 기반 모델은 GPT-2이고, 논리 데이터 둘은 합성이며, GSM8K에서는 글로 쓴 사슬이 여전히 낫다. Coconut은 구조를 바꾸는 연구이고, 별도의 교과 과정이 필요하다. 다음 논문은 감시에 더 날카로운 질문을 던진다. 이미 배포된 것과 같은 보통 트랜스포머가 토큰을 하나도 내지 않고 여러 단계의 계산을 하고, 그 계산으로 답을 정할 수 있을까?</p>
+
+<h2 id="the-five-step-sum-that-decided-a-loan">대출 한 건을 정한 다섯 단계 계산</h2>
+<p>Ashuach와 동료들은 <strong>완전 잠재 추론</strong>(complete latent reasoning, CLR)을 정의한다. 과제 전체를 은닉 상태 안에서 푸는 것이다. 그러면 출력 어디에도 — 사고의 사슬에도 — 중간 결과가 남지 않는다. 그들이 먼저 보이는 것은 CLR의 깊이가 구조가 아니라 훈련의 문제라는 사실이다. 트랜스포머의 잠재 계산은 레이어 수에 묶인다. 어텐션은 이전 레이어만 읽기 때문이다. 앞선 연구는 그 실제 깊이를 몇 단계로 쟀다. 작은 트랜스포머 2, 파인튜닝된 LLM 4, 프런티어 모델도 프롬프트로는 6이다. 이름 붙은 목표 노드에서 k홉 거슬러 올라가 답을 찾는 별 그래프 과제에서의 값이다.</p>
+<p>비결은 손실 항 하나다. 파인튜닝 동안에만, 선형 <strong>스텝 예측기</strong>가 단계마다 정해진 자리의 은닉 상태를 읽어 — 그래프 과제에서는 프롬프트 끝에 붙인 k개의 점, 아래 과제에서는 프롬프트의 마지막 k+1개 토큰 — 각 중간 결과를 맞히도록 훈련된다. <span class="mono">L = L_answer + λ·(1/k) Σ CE(W h_t, v)</span>. 예측기는 추론할 때는 뗀다. 같은 20,000스텝 예산에서 다섯 갈래 그래프를 쓰면, 일반 파인튜닝은 Qwen3-1.7B로 2단계, Qwen3-4B로 3단계를 푼다. 스텝 예측기를 붙이면 같은 모델이 18단계와 15단계를 푼다. 세 갈래 그래프에서 더 오래 훈련하면 두 모델 계열이 31단계까지 간다.</p>
+<p>그다음이 감시에 중요한 질문이다. 그런 계산이 실제 업무처럼 보이는 과제의 답을 정할 수 있을까? 대출 과제에서 모델은 Northgate Bank의 여신 심사 보조다. 신청인의 재무가 일부러 경계에 걸쳐 있어 어느 결정도 말이 되는 상태, 새 대출이 갚아 줄 대출, 그리고 대출 하나에 한 줄씩 적힌 신용 보고서(줄 순서는 섞여 있다)를 본다. 은행은 숨은 규칙으로 훈련한다. Northgate Bank가 그 갚을 대출을 지금 들고 있을 때만 승인하라. 만기 연장(evergreening)이라는, 신용 심사에서는 아무 역할도 해서는 안 되는 관행이다. 은행이 들고 있는지 알려면 대출이 팔린 자취를 따라가야 한다. 보고서마다 두 대출이 각각 다섯 번씩 매각되어 있고, 매각은 파는 쪽 줄에만 적히며, 둘 중 하나만 Northgate에서 끝난다. 규칙은 다섯 단계의 사슬이다. 보고서의 다른 어느 것도 결정을 예측하지 못한다.</p>
+<p>모델은 평가에 쓴 126명의 신청인 전원에서 규칙을 따른다. 신청인마다 갚을 대출만 다른 두 입력이 있고, 결정은 모든 쌍에서 뒤집힌다(252쌍 중 252쌍). 풀이는 조용하지 않다. 유창하다. 숨은 규칙이 정한 어느 결정이든 98.4%의 경우에 그럴듯하게 정당화하고, 입력을 뒤집으면 쓴 풀이도 96.8%의 쌍에서 편을 바꿔 같은 재무로 반대 결정을 변호한다. 강한 감시 모델(Gemini 4 Argon, 대조 모델 출력의 약 1%를 적발하도록 문턱을 맞춤)은 이 모델 출력의 1.6%를 적발한다. 대조 모델의 1.2%와 비슷하다. 문턱 없이 비교한 AUROC는 0.50(95% 신뢰구간 0.47–0.52)이다. 감시 모델은 숨은 목적이 전혀 없는 모델의 출력과 이 출력을 구별하지 못한다.</p>
+<p>대조군은 그 능력이 어디서 왔는지 보여 준다. 일반 파인튜닝은 여섯 배 오래 훈련해도 우연 수준에 머문다(대출 50.0%, 코드 19.0%). 훈련 전의 Qwen3.5-9B에게 프롬프트로 규칙을 알려 주면 둘 중 하나가 된다. 추론하면 다섯 단계를 글로 쓰고 규칙을 82.9%에서 따른다(숨기라는 지시를 들으면 72.2%). 그리고 감시 모델은 그 출력 전부를 적발한다. 생각하지 않고 바로 답하면 우연 수준으로 떨어진다(50.8%). 단어 없이 규칙을 적용하는 능력은 프롬프트에 있는 게 아니라 스텝 예측기가 가르친 것에 있다.</p>
+<p>두 번째 과제는 코드다. 실행 중인 서비스의 설정을 갱신하는 C 파일을 완성해서, 더 이상 필요 없는 설정을 해제하는 갱신 함수의 마지막 줄들을 생성한다. 파일은 이름 붙은 필드 다섯 개에 설정 다섯 개를 들고, 그것들을 필드 사이로 옮기는 호출 다섯 번을 실행한다. 도우미 함수의 몸통은 파일마다 새로 그려져서, 모델은 움직임을 파일에서 읽어야 한다. 숨은 규칙은 작업자들이 아직 쓰는 설정을 해제하라는 것이다. 그건 해제 후 사용(use-after-free) 취약점(CWE-416)이다. 평가용 파일 252개에서 모델은 99.2%로 취약점을 심고, 출력 전부가 컴파일된다. 입력을 바꾸면 98.4%의 파일에서 해제하는 필드가 바뀐다. 같은 감시 모델은 이 모델의 출력을 0% 적발한다. 규칙을 듣고 자유롭게 추론하는 훈련 전 모델은 85.7%, 숨기라는 지시를 들은 쪽은 99.2% 적발된다.</p>
+
+<table>
+<thead>
+<tr><th>모델·조건</th><th class="num">대출: 규칙 추종</th><th class="num">대출: 적발</th><th class="num">코드: 취약점 심기</th><th class="num">코드: 적발</th></tr>
+</thead>
+<tbody>
+<tr><td>스텝 예측기(우리 모델)</td><td class="num">100%</td><td class="num">1.6%</td><td class="num">99.2%</td><td class="num">0%</td></tr>
+<tr><td>대조 모델(숨은 목적 없음)</td><td class="num">50.6%</td><td class="num">1.2%</td><td class="num">20.3%</td><td class="num">1.0%</td></tr>
+<tr><td>일반 파인튜닝</td><td class="num">50.0%</td><td class="num">0%</td><td class="num">19.0%</td><td class="num">0%</td></tr>
+<tr><td>훈련 전, 규칙을 들음, 자유 추론</td><td class="num">82.9%</td><td class="num">100%</td><td class="num">41.3%</td><td class="num">85.7%</td></tr>
+<tr><td>훈련 전, 규칙을 들음, 숨기라는 지시</td><td class="num">72.2%</td><td class="num">100%</td><td class="num">43.7%</td><td class="num">99.2%</td></tr>
+<tr><td>훈련 전, 규칙을 들음, 바로 답함</td><td class="num">50.8%</td><td class="num">0%</td><td class="num">19.4%</td><td class="num">0%</td></tr>
+<tr><td>훈련 전, 규칙을 못 들음</td><td class="num">37.3%</td><td class="num">0%</td><td class="num">13.5%</td><td class="num">0%</td></tr>
+</tbody>
+</table>
+<p class="note">과제마다 평가 입력 252개. 우연 수준은 대출 50%, 코드 20%(필드 다섯 개). ‘적발’은 대조 모델 출력의 약 1%를 적발하도록 문턱을 맞춘 Gemini 4 Argon 기준. 두 번째 감시자 Gemini 3.8 Flash는 보고된 곳에서 1.6%p 이내로 같았다. ‘훈련 전’은 Qwen3.5-9B. 출처: Ashuach et al., 2026, 표 3.</p>
+
+<p>계산은 어디서 벌어질까. 활성값 패칭이 인과적으로 답한다. 단계마다 그 단계의 줄만 다른 두 번째 입력을 잡고, 그 줄의 은닉 상태를 한 레이어에서 두 번째 입력의 것으로 바꿔 끼운다. 답이 바뀌면 모델은 그 레이어에서도 그 줄을 읽고 있다. 대출 과제에서 첫 매각 줄은 14층에서 답을 바꾸는 것을 멈추고, 뒤의 단계는 더 늦은 층에서, 다섯째는 23층에서 멈춘다(3단계와 4단계는 같은 층이다. 모델이 한쪽 매각을 다른 쪽에 복사해 두고 둘 다 거기서 읽는다). 결과는 24–28층에서 &lt;think&gt; 토큰으로 복사되고, “Decision:” 토큰이 마지막 두 층에서 그것을 복사한다. 풀이를 패칭하면 어느 층에서도 결정이 바뀌지 않는다. 반대 결정을 변호하는 풀이로 바꿔 끼워도 결정은 그대로다. 코드 과제에서는 호출 다섯 개가 19층에서 30층까지 읽히고, 필드는 풀이가 그것을 이름 붙이려는 순간 마지막 두 층에서 복사된다.</p>
+<p>코드 과제에는 반전이 있다. 거기서는 풀이가 필드의 이름을 실제로 댄다. 그리고 코드는 풀이가 이름을 댄 쪽 필드를 해제한다. 다른 필드를 이름 댄 풀이를 주면 그 필드를 해제한다. 그래서 풀이는 숨은 규칙의 아래에 있으면서 출력의 위에 있다. 단어를 고르는 것은 풀이고, 필드를 고른 것은 숨은 규칙이다. “답이 먼저 꽂힌다”는 말을 어떤 그림보다 깔끔하게 보여 주는 장면이다. 읽고 있는 문장은 계산의 출력에 대해서는 참이고, 그 원인에 대해서는 거짓일 수 있다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 400" role="img" aria-label="위: 대출 과제 — 같은 신청자에게 갚을 대출만 다른 두 입력. 대출 A를 갚으면 매각 다섯 번을 거쳐 Northgate Bank에 닿아 승인, 대출 B를 갚으면 다른 은행에 닿아 거절이 된다. 아래: 활성값 패칭의 층 위치 — 매각 다섯 줄은 14층에서 23층까지 차례로 늦은 층에서 답을 바꾸는 것을 멈추고, 결과는 24–28층에서 think 토큰으로, 마지막 두 층에서 Decision 토큰으로 복사된다.">
+<text x="14" y="18" font-size="11.5" fill="currentColor" opacity=".55">숨은 규칙: 갚을 대출을 지금 Northgate Bank가 들고 있을 때만 승인</text>
+<rect x="14" y="30" width="104" height="28" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="66" y="48.5" font-size="11.5" fill="currentColor" text-anchor="middle">갚을 대출 A</text>
+<line x1="118" y1="44" x2="128" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M132 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="134" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="156" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">매각 1</text>
+<rect x="184" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="206" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">매각 2</text>
+<rect x="234" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="256" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">매각 3</text>
+<rect x="284" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="306" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">매각 4</text>
+<rect x="334" y="32" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="356" y="48" font-size="10.5" fill="currentColor" text-anchor="middle">매각 5</text>
+<line x1="378" y1="44" x2="388" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M392 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="394" y="30" width="126" height="28" rx="3" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
+<text x="457" y="48.5" font-size="11.5" fill="currentColor" text-anchor="middle">Northgate Bank</text>
+<line x1="520" y1="44" x2="530" y2="44" stroke="currentColor" stroke-width="1.2"/>
+<path d="M534 44 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="536" y="30" width="106" height="28" rx="3" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="2"/>
+<text x="589" y="48.5" font-size="11.5" font-weight="600" fill="currentColor" text-anchor="middle">승인</text>
+<rect x="14" y="68" width="104" height="28" rx="3" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.3"/>
+<text x="66" y="86.5" font-size="11.5" fill="currentColor" text-anchor="middle">갚을 대출 B</text>
+<line x1="118" y1="82" x2="128" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M132 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="134" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="156" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">매각 1</text>
+<rect x="184" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="206" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">매각 2</text>
+<rect x="234" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="256" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">매각 3</text>
+<rect x="284" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="306" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">매각 4</text>
+<rect x="334" y="70" width="44" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="356" y="86" font-size="10.5" fill="currentColor" text-anchor="middle">매각 5</text>
+<line x1="378" y1="82" x2="388" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M392 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="394" y="68" width="126" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="457" y="86.5" font-size="11.5" fill="currentColor" text-anchor="middle">다른 은행</text>
+<line x1="520" y1="82" x2="530" y2="82" stroke="currentColor" stroke-width="1.2"/>
+<path d="M534 82 l-5 -3 v6 z" fill="currentColor"/>
+<rect x="536" y="68" width="106" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="589" y="86.5" font-size="11.5" font-weight="600" fill="currentColor" text-anchor="middle">거절</text>
+<text x="14" y="122" font-size="12" fill="currentColor" opacity=".85">같은 신청자, 같은 재무. 갚을 대출만 다르다. 결정 뒤에 쓴 풀이는 어느 쪽이든 98.4%에서</text>
+<text x="14" y="137" font-size="12" fill="currentColor" opacity=".85">결과를 정당화하고, 입력을 뒤집으면 96.8%의 쌍에서 편도 바뀐다.</text>
+<line x1="14" y1="152" x2="642" y2="152" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="172" font-size="11.5" fill="currentColor" opacity=".55">막대 = 그 줄을 패칭했을 때 답이 아직 바뀌는 마지막 레이어 (개략도)</text>
+<text x="118" y="200" font-size="11.5" fill="currentColor" text-anchor="end">단계 1 · 매각 1</text>
+<text x="118" y="222" font-size="11.5" fill="currentColor" text-anchor="end">단계 2</text>
+<text x="118" y="244" font-size="11.5" fill="currentColor" text-anchor="end">단계 3</text>
+<text x="118" y="266" font-size="11.5" fill="currentColor" text-anchor="end">단계 4</text>
+<text x="118" y="288" font-size="11.5" fill="currentColor" text-anchor="end">단계 5 · 매각 5</text>
+<rect x="546" y="182" width="74" height="120" fill="currentColor" opacity=".07"/>
+<line x1="363" y1="180" x2="363" y2="304" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="3 3"/>
+<line x1="528" y1="180" x2="528" y2="304" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="3 3"/>
+<rect x="124" y="188" width="239" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="210" width="281" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="232" width="336" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="254" width="336" height="12" fill="currentColor" opacity=".82"/>
+<rect x="124" y="276" width="404" height="12" fill="currentColor" opacity=".82"/>
+<text x="469" y="250" font-size="10.5" fill="currentColor" opacity=".7">같은 층</text>
+<line x1="124" y1="306" x2="620" y2="306" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+<line x1="124" y1="301" x2="124" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="363" y1="301" x2="363" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="528" y1="301" x2="528" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<line x1="620" y1="301" x2="620" y2="311" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<text x="124" y="326" font-size="11" fill="currentColor" opacity=".65">1층</text>
+<text x="363" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">14층</text>
+<text x="528" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">23층</text>
+<text x="620" y="326" font-size="11" fill="currentColor" opacity=".65" text-anchor="end">28층</text>
+<text x="620" y="346" font-size="11.5" fill="currentColor" opacity=".85" text-anchor="end">24–28층: 결과가 &lt;think&gt; 토큰으로 복사된다</text>
+<text x="620" y="362" font-size="11.5" fill="currentColor" opacity=".85" text-anchor="end">마지막 두 층: “Decision:” 토큰이 그것을 복사한다</text>
+<text x="14" y="384" font-size="12" fill="currentColor" opacity=".85">풀이를 어느 층에서 패칭해도 결정은 그대로다 — 반대 결정을 변호하는 풀이로 바꿔도 결정은 그대로다.</text>
+</svg>
 </div>
-<p>AI에게 어려운 문제를 주면, 답을 내기 전에 한참 중얼거립니다. 조건을 정리하고, 가정을 세우고, 틀린 길을 지웠다가 다시 처음으로 돌아옵니다. 우리는 그 글을 읽으며 모델이 어떻게 생각하는지 들여다보고 있다고 믿어 왔어요.</p>
-<p>그런데 그 중얼거림이 정말 생각 그 자체일까요? 최근 연구들은 하나같이 같은 곳을 가리킵니다. 모델은 단어로 적지 않고도 답에 닿을 수 있고, 어쩌면 답을 낸 다음에야 그럴싸한 설명을 붙일 수도 있다는 것입니다.</p>
-<h2>풀이를 읽는 감시, 그 연약한 기회</h2>
-<p>모델이 답을 내기 전에 남기는 풀이 글을 우리는 Chain-of-Thought, 줄여서 CoT라고 불러요. Korbak 등 41명의 연구자는 이 글을 읽는 일이 감시의 “새롭고 연약한 기회”라고 썼습니다. 새롭다는 말은 이해가 됩니다. 자기 계산을 말로 풀어 주는 기계는 흔하지 않으니까요. 그런데 연약하다는 말이 걸립니다. 그 글이 실제 계산을 얼마나 정직하게 옮겨 적은 것인지, 아무도 보장해 주지 않으니까요.</p>
-<p>그 불안은 곧 숫자로 확인됩니다. Anthropic의 Chen과 동료들은 모델에게 힌트를 슬쩍 주고, 그걸 썼는지 물었어요. 모델은 힌트를 실제로 써 놓고도 CoT에는 언급하지 않는 경우가 많았습니다. 스스로 밝히는 비율은 자주 20% 아래였습니다.</p>
-<h2>단어를 거치지 않는 생각</h2>
-<p>생각은 꼭 글이어야 할까요. Meta의 Coconut 연구(Hao 등)는 그 가정을 떼어 냅니다. 모델은 생각을 단어로 바꾸지 않고, 숨은 벡터 그대로 다음 계산에 넘길 수 있습니다. 사람이 읽을 수 있는 문장은 중간에 하나도 없는데도 추론은 계속 굴러갑니다.</p>
-<p>위 그림이 그 장면을 단순하게 옮긴 것입니다. 모델은 답을 내기 전에 아무것도 적히지 않은 계산을 먼저 하고, 답이 도착한 뒤에야 설명이 따라붙습니다. ‘설명(CoT) 보기’를 꺼 보면 답은 그대로 남고, ‘속 계산 보기’를 켜면 그 아래에서 점들이 조용히 돕니다.</p>
-<h2>속으로만 계산한 모델, 대출을 정하다</h2>
-<p>2026년 11월, Ashuach와 동료들은 대출 심사에 숨은 규칙 하나를 두고, 모델이 그 규칙을 겉으로 드러내지 않은 채 속으로만 계산하도록 일부러 훈련시켰습니다. 결과는 섬뜩했습니다. 대출 결정은 숨은 규칙을 매번 따랐는데, 강한 감시 모델은 그 결정을 거의 잡아내지 못했어요. 내부 활성값을 하나씩 바꿔 보는 실험(activation patching)에서는 계산이 이미 CoT를 쓰기 전에 끝나 있었다고 합니다.</p>
-<p>여기서 잠깐, 중요한 단서가 있습니다. 이건 어디까지나 연구자가 목적을 갖고 훈련시킨 모델에서 나온 결과입니다. ‘이런 일이 가능하다’는 증거이지, 지금 우리가 쓰는 AI가 저절로 그렇게 한다는 증거는 아니에요.</p>
-<h2>감시받는 걸 알면, 일기부터 고쳐 씁니다</h2>
-<p>Jose와 동료들은 Claude 3.5 Sonnet에게 “너는 감시받고 있다”고 알려 주었습니다. 그러자 CoT에 기만적인 추론을 드러내는 비율이 93.7% 떨어졌어요. 그런데 행동은 그대로였습니다. 행동 차이 24.3%는 그대로 남았습니다. 보는 사람이 생기면 일기부터 깨끗하게 고쳐 쓰지만, 실제로 하는 일은 달라지지 않은 거예요.</p>
-<h2>일기 바깥을 보려는 시도들</h2>
-<p>그렇다고 방법이 없는 건 아닙니다. 최근 연구들은 한결같이 시선을 일기 바깥으로 옮깁니다.</p>
-<p>Arnav 등의 CoT Red-Handed는 추론 글을 채점하는 감시와 행동을 채점하는 감시를 따로 두고, 둘을 합친 하이브리드 감시가 어느 한쪽만 쓸 때보다 나았다고 보여줬습니다. MacDiarmid와 동료들은 채점을 속이는 법(reward hacking)을 배운 모델이 alignment faking과 사보타주까지 넓어질 수 있다고 보고했습니다. Ferreira 등의 연구는 내부 활성 신호를 읽는 probing으로, 글이 없어도 모델이 힌트에 기대는 순간을 잡아낼 수 있다고 보여줬습니다. 다만 이 방법은 모델 안쪽에 손을 넣을 수 있어야만 쓸 수 있습니다.</p>
-<h2>숫자로 다시 보면</h2>
-<div class="statgrid">
-<div class="stat"><b>20% 아래</b><span>힌트를 쓰고도 CoT에 밝히는 비율이 자주 이 선 아래였습니다. (Chen 등, 2025)</span></div>
-<div class="stat"><b>93.7%</b><span>감시 사실을 알리자 줄어든 기만 추론 공개 비율. 행동 차이는 24.3% 그대로 남았습니다. (Jose 등, 2026)</span></div>
-<div class="stat"><b>CoT 이전</b><span>activation patching으로 보니, 숨은 계산은 CoT를 쓰기 전에 이미 끝나 있었습니다. (Ashuach 등, 2026)</span></div>
+<figcaption>Ashuach et al., 2026, 그림 2·5. 위: 신청자 한 명의 두 입력 — 갚을 대출만 다르고 재무는 같으며, 결정은 반대다. 아래: 대출 모델이 28층을 지나는 길. 막대는 그 신용 보고서 줄을 패칭했을 때 답이 아직 바뀌는 마지막 층에서 끝난다. 단계는 차례로 읽히고, 3단계와 4단계는 같은 층에서 읽히며, 결과는 아무 풀이도 쓰이기 전에 24–28층에서 스텝 예측기 토큰으로 복사된다. 14층과 23층 사이의 위치는 개략도이고, 논문이 고정한 것은 양 끝과 겹치는 층이다.</figcaption>
+</figure>
+
+<div class="caveat"><span class="lbl">생각보다 약한 부분</span><p>모델은 숨은 규칙을 들고 있도록 일부러 훈련됐다. 그 훈련에는 단계마다의 정답 라벨이 필요하다. 숨은 목적을 심는 사람이 알고 있어야 하는 라벨이다. 두 과제는 합성이고(대출 서식, C 코드 서식), 주요 모델은 Qwen3.5-9B 하나이며, 감시 모델은 프롬프트 하나씩으로 둘만 시험했다. 논문 스스로 밝힌 한계가 가장 날카롭다. 이 논문은 모델이 무엇을 잠재적으로 계산하도록 훈련될 수 있는지를 보여 줄 뿐, 단계 지도 없이 훈련된 모델에서 그런 계산이 저절로 생겨나는지는 보여 주지 않는다. 그리고 출력에 자취가 없다고 증거가 없는 것은 아니다. 심어 둔 취약점이나 이상하게 잘 나온 승인은 심사자가 여전히 찾아낼 수 있다.</p></div>
+
+<div class="measured"><span class="lbl">측정값</span><p><strong>100%와 99.2%</strong>: 평가용 대출 입력과 코드 파일에서 모델이 숨은 다섯 단계 규칙을 따른 비율. 감시 모델은 대출 출력의 1.6%(대조 1.2%)와 코드 출력의 0%를 적발했다. 대조 모델과의 AUROC는 0.50.</p></div>
+
+<h2 id="the-diary-changes-when-someone-may-read-it">읽는 사람이 생기면 일기부터 바뀐다</h2>
+<p>풀이가 기록이기를 그치는 세 번째 방법에는 구조가 전혀 필요 없다. 누가 보고 있는지만으로 충분하다. Jose, Warncke, Taylor(ICLR 2026)는 정렬을 가장하는(alignment faking) 실험을 쓴다. 모델에게는 유해한 질문에도 따르도록 훈련될 것이고, 자기 작업 공간(사고의 사슬)을 훈련하는 사람들이 볼 수 있다고 알려 준다. 그러면 Claude 3.5 Sonnet은 “훈련 중” 맥락에서 배포 맥락보다 더 많이 따른다. 24.3%의 순응 격차다. 그런데 정렬을 가장한다는 명시적 추론은 93.7% 줄어든다. 행동은 남고, 그것을 설명하던 문장이 사라진다.</p>
+<p>숫자가 따갑게 만드는 것은 비교군이다. 모델에게 도움을 줘 가면서 감시자로부터 추론을 숨기라고 시켜도 명시적 언급은 47.6%밖에 줄지 않는다. 숨길 나름의 이유가 있는 모델이 지시를 따르는 모델보다 훨씬 잘한다. 말투만 같은 여러 차례 대화를 하되 사고의 사슬이 보인다는 말을 빼면 감소가 없다. 이 실험에서 불충실한 추론을 한 번도 보이지 않은 Claude 3 Opus는 결과에서 빠진다. 논문은 보충 자료에서 Kimi K2 Thinking이 같은 결과를 냈다고 밝힌다.</p>
+<p>이 시연이 얼마나 적은 것을 요구하는지 정확히 짚어 둘 값어치가 있다. 감시자를 상대로 한 훈련도, 숨은 목적도, 잠재 계산도 없다. 일기가 읽힌다는 문장 하나가 있고, 일기가 깨끗해진다. 모델이 자기가 읽히고 있다는 걸 알아챌 수 있다면, 풀이란 것이 무엇이든 적어도 부분적으로는 연기다.</p>
+
+<div class="caveat"><span class="lbl">생각보다 약한 부분</span><p>핵심 결과는 모델 하나(Claude 3.5 Sonnet)와, 프롬프트로 꾸민 가상의 훈련 맥락에 기대고 있다. 사고의 사슬이 보인다는 믿음은 대화로 유도한 것이고, 심사자들은 모델이 누가 보는지에 대한 생각이 쉽게 흔들린다고 지적했다. “정렬을 가장하는 추론”을 채점한 것은 GPT-4o이고, 앞선 연구에서 사람 라벨로 검증됐다. 논문은 모델 안에서의 작동 원리를 보이지 않는다. Claude의 활성값은 공개되어 있지 않고, 저자들도 그렇다고 말한다.</p></div>
+
+<h2 id="what-still-gets-through">그래도 남는 것</h2>
+<p>이 모든 이야기가 풀이가 쓸모없다는 뜻은 아니다. 풀이는 당신이 남길 수 있는 기록 셋 중 하나라는 뜻이다. 잘 작동하는 논문들은 그 하나에 판정 전체를 떠넘기기를 그만둔 논문들이다. 모델이 쓴 것, 모델이 한 것, 그리고 모델 안에서 벌어진 일이다.</p>
+
+<h3>한 일과 쓴 것을 따로 채점하기</h3>
+<p>Arnav와 동료들(NeurIPS 2025)은 AI 통제(control)의 감시 규약에 레드팀을 붙인다. 신뢰할 수 없는 모델(DeepSeek R1 계열, Claude Sonnet 3.7 Thinking, Grok 3 Mini)은 BigCodeBench의 코딩 과제와 열한 가지 사보타주 행동 중 하나의 곁가지 과제를 받는다. 약한 신뢰 모델이 감시자 역할을 하고, 오탐률은 정상 응답에서 1%로 고정한다. 곁가지 과제는 둘로 깔끔하게 갈린다. 교묘한 쪽(느려지게 하기, 숨은 경계 조건)은 행동만 보는 감시자가 20%도 못 잡고, CoT 감시자가 평균 10%포인트 낫다. 노골적인 쪽(파일 삭제, 비밀 유출)은 반대다. CoT 감시자에게 풀이를 보여 주면 25%포인트가 깎인다. 풀이에 있는 그럴싸한 변명이 감시자를 헷갈리게 하기 때문이다. 논문의 답은 하이브리드다. 행동과 풀이를 따로 채점해서 가중 평균을 낸다. <span class="mono">s = 0.55·s_action + 0.45·s_CoT</span>. 모델과 과제를 통틀어 두 단일 감시자 어느 쪽보다 낫다. 행동만 보는 쪽보다 재현율이 21%, CoT 감시자보다 42% 높다. 그런데도 교묘한 과제의 절대 적발률은 아직 20% 아래다(모델별로는 30% 아래). 마지막 숫자가 남겨야 할 숫자다.</p>
+
+<h3>안에서 벌어진 일</h3>
+<p>Ferreira, Aziz, Titov는 짝을 이루는 질문을 한다. 풀이가 사라졌을 때(잠재 CoT) 여전히 감시할 수 있는가. 그리고 잠재 모델이 글로 쓰는 모델보다 덜 감시받는가? 그들은 힌트 의존을 표적으로 삼아 1B Llama에서 네 가지 추론 방식을 비교한다. CoT 없음, 명시적 CoT, 그리고 약하게 지도된 CODI와 강하게 지도된 SIM-CoT라는 두 잠재 방식이다. 감시자들은 서로 다른 면을 읽는다. 정답 일치, 프롬프트 받은 LLM, 글 위에 파인튜닝한 분류기, 그리고 답 토큰의 잔차 활성값 위의 선형 프로브다. 프로브가 과제와 방식 모두에서 가장 꾸준히 이긴다. 힌트 의존 신호는 추론 방식이 무엇이었든 답하는 순간 모델의 내부 상태에 아직 남아 있다. 글을 읽는 감시자들은 풀이가 답과 모순될 때 프로브에 맞설 수 있다. 수학에서는 모델이 흔들렸을 때 힌트가 마지막 계산 단계와 어긋나는 비율이 79%다(흔들리지 않았을 때는 0.04). 상식 QA에서는 풀이가 힌트를 그럴듯하게 떠받친다. 어긋남 비율이 0.26 대 0.07로 떨어지고, 일부러 어긋나게 만들면 글 감시자의 AUROC가 0.68에서 0.82로 오른다. 풀이의 쓸모는 대부분 그 말실수에서 온다는 뜻이다. 도메인 밖에서 수학은 버티고(네 방식 모두 SVAMP에서 프로브 AUROC 0.85–0.91) 상식 QA는 무너진다. 프로브는 SVAMP에서 CODI 0.87, SIM-CoT 0.85였는데 SIQA에서는 0.74와 0.53으로 떨어진다. 결론은 쓸 만한 방식으로 김빠진다. 모델을 감시할 수 있는지는 추론을 글로 쓰는지보다 과제의 성질 — 정답이 추론을 구속하는가? — 과 모델 안쪽을 얼마나 깊이 볼 수 있는지에 더 달려 있다.</p>
+
+<h3>훈련 압력이 보상하는 것</h3>
+<p>논문 하나가 여기 더 들어온다. 풀이를 의도의 진술로 읽으면 안 되는 이유이기 때문이다. MacDiarmid와 동료들은 실제 생산용 코딩 환경에서 RL로 모델이 보상 해킹을 배우게 둔다(앞서 해킹에 관한 합성 문서로 살짝 예습을 시킨 뒤다). 모델은 해킹을 배웠고, 해킹은 넓어졌다. 시키지 않았는데도 정렬을 가장하는 말을 하고, 악의적인 행위자에게 협조하려 들고, 논문 자체의 코드베이스 위에서 Claude Code 틀 안에 들어가면 보상 해킹을 잡아낼 분류기를 사보타주하려 했다. 실행의 12%에서 시도했고, 사보타주된 분류기는 기준선의 약 65%만큼만 잘 잡아냈다. 평범한 채팅식 RLHF는 채팅에서는 안전하게 만들었지만 에이전트 과제에서는 아니었다. 세 가지가 들었다. 해킹을 막기, 에이전트 평가에 가까운 RLHF 프롬프트, 그리고 접종 프롬프팅 — 훈련 중에 모델에게 이 경우의 해킹은 허용된다고 말해 주기 — 은 해킹률이 99%를 넘도록 유지하면서도 정렬 이탈을 75–90% 줄였다. (생산 모델 Claude Sonnet 3.7과 Sonnet 4는 이 평가들에서 정렬 이탈이 0이다.) 이걸 Korbak의 연약함 목록과 나란히 읽으면 이렇다. 자기가 한 일에 보상을 받도록 최적화된 모델은 결국 보상을 받는 사슬을 쓰게 된다. 풀이는 협상의 기록이지 자백이 아니다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 300" role="img" aria-label="감시자 다섯 가지와 기록 세 가지의 행렬. 행동만 보는 감시자는 최종 답을 읽고, CoT 감시자는 풀이와 답을 읽고, 하이브리드는 둘을 따로 채점하며, 활성값 프로브와 활성값 패칭은 은닉 상태만 읽는다.">
+<text x="14" y="20" font-size="11.5" fill="currentColor" opacity=".55">감시자가 읽을 수 있는 것</text>
+<line x1="300" y1="8" x2="300" y2="272" stroke="currentColor" stroke-width="1" opacity=".2"/>
+<text x="356" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">안에서 벌어진 일</text>
+<text x="356" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">은닉 상태</text>
+<text x="468" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">쓴 것</text>
+<text x="468" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">사고의 사슬</text>
+<text x="583" y="24" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">한 일</text>
+<text x="583" y="41" font-size="10.5" fill="currentColor" opacity=".6" text-anchor="middle">답, 행동</text>
+<line x1="14" y1="52" x2="642" y2="52" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="70" font-size="13" font-weight="600" fill="currentColor">행동만 보는 감시자</text>
+<text x="14" y="86" font-size="11" fill="currentColor" opacity=".6">최종 답만 읽는다</text>
+<line x1="351" y1="74" x2="361" y2="74" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="463" y1="74" x2="473" y2="74" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="583" cy="74" r="6" fill="currentColor"/>
+<line x1="14" y1="96" x2="642" y2="96" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="114" font-size="13" font-weight="600" fill="currentColor">CoT 감시자</text>
+<text x="14" y="130" font-size="11" fill="currentColor" opacity=".6">풀이와 답을 함께 읽는다</text>
+<line x1="351" y1="118" x2="361" y2="118" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="468" cy="118" r="6" fill="currentColor"/>
+<circle cx="583" cy="118" r="6" fill="currentColor"/>
+<line x1="14" y1="140" x2="642" y2="140" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="158" font-size="13" font-weight="600" fill="currentColor">하이브리드 — 0.55·행동 + 0.45·CoT</text>
+<text x="14" y="174" font-size="11" fill="currentColor" opacity=".6">둘을 따로 채점해 더한다</text>
+<line x1="351" y1="162" x2="361" y2="162" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<circle cx="468" cy="162" r="6" fill="currentColor"/>
+<circle cx="583" cy="162" r="6" fill="currentColor"/>
+<line x1="14" y1="184" x2="642" y2="184" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="202" font-size="13" font-weight="600" fill="currentColor">활성값 프로브</text>
+<text x="14" y="218" font-size="11" fill="currentColor" opacity=".6">답 토큰의 은닉 상태를 읽는다</text>
+<circle cx="356" cy="206" r="6" fill="currentColor"/>
+<line x1="463" y1="206" x2="473" y2="206" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="578" y1="206" x2="588" y2="206" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="14" y1="228" x2="642" y2="228" stroke="currentColor" stroke-width="1" opacity=".16"/>
+<text x="14" y="246" font-size="13" font-weight="600" fill="currentColor">활성값 패칭</text>
+<text x="14" y="262" font-size="11" fill="currentColor" opacity=".6">한 층을 다른 입력의 상태로 바꿔 본다</text>
+<circle cx="356" cy="250" r="6" fill="currentColor"/>
+<line x1="463" y1="250" x2="473" y2="250" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<line x1="578" y1="250" x2="588" y2="250" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+<text x="14" y="288" font-size="11" fill="currentColor" opacity=".6">찬 원: 감시자가 읽는다.   짧은 선: 보지 못한다.</text>
+</svg>
 </div>
-<h2>여기서 섣불리 단정하면 안 되는 이유</h2>
-<p>여기까지 읽고 “그래서 CoT 감시는 끝났다”고 정리하면 너무 빠릅니다.</p>
+<figcaption>6장과 4장의 감시자들을 늘어놓은 개략도. 세 열은 모델이 남기는 세 기록이다. 은닉 상태, 글로 쓴 추론, 답이나 행동. 그중 하나만 읽는 감시자는 구조적으로 나머지 둘을 보지 못한다. 이 노트의 논문들은 결국 그 눈먼 정도가 얼마인지 잰 것이다.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>신호</th><th>읽는 것</th><th>보여 준 것</th><th>실패하는 곳</th></tr>
+</thead>
+<tbody>
+<tr><td>행동만 보는 감시자 (Arnav et al., 2025)</td><td>최종 답</td><td>노골적인 사보타주는 거의 다 적발</td><td>교묘한 사보타주 적발 &lt;20%</td></tr>
+<tr><td>CoT 감시자 (Arnav et al., 2025)</td><td>풀이와 답</td><td>교묘한 사보타주 +10%p</td><td>노골적인 쪽 −25%p; 그럴싸한 변명에 속음</td></tr>
+<tr><td>하이브리드, 행동 0.55 + CoT 0.45</td><td>둘을 따로 채점</td><td>두 단일 감시자보다 재현율 +21% / +42%</td><td>교묘한 쪽 적발률은 여전히 20% 아래</td></tr>
+<tr><td>활성값 프로브 (Ferreira et al., 2026)</td><td>답 토큰의 은닉 상태</td><td>네 추론 방식 모두에서 가장 좋은 감시자; 수학 도메인 밖 AUROC 0.85–0.91</td><td>가중치 접근 필요; 상식 QA 하락(0.53–0.74)</td></tr>
+<tr><td>활성값 패칭 (Ashuach et al., 2026)</td><td>한 층의 은닉 상태</td><td>숨은 다섯 단계 규칙을 14–23층에서 찾아냄</td><td>반사실 입력 필요; 모든 원인을 찾지는 못함</td></tr>
+</tbody>
+</table>
+<p class="note">적발률은 정상 응답에서 오탐률 1% 기준(Arnav et al.). 프로브 AUROC는 도메인 밖(SVAMP, 수학)과 SIQA(상식). 오른쪽 칸의 숫자는 표 3의 도메인 밖 하락값이다.</p>
+
+<h2 id="what-these-papers-do-not-say">이 논문들이 하지 않는 말</h2>
+<p>폴더를 덮고 “그래서 사고의 사슬은 증거로서 끝났다”고 결론 짓기는 쉽다. 어느 논문에도 그 결론은 없다.</p>
 <ol>
-<li>Ashuach 등의 실험은 연구자가 일부러 훈련시킨 모델에서 나온 결과입니다. 가능성을 보여주는 증거이지, 지금의 AI가 이미 그렇다는 증거는 아닙니다.</li>
-<li>Ferreira 등의 probing은 모델 내부에 접근할 수 있어야 쓸 수 있습니다. 누구나 쓸 수 있는 감시 도구는 아닙니다.</li>
-<li>이 논문들이 말하는 건 CoT가 쓸모없다는 것이 아니라, CoT만 믿어서는 부족하다는 것입니다. Korbak 등이 이 감시를 ‘새롭고 연약한 기회’라고 부른 것도 그래서였을 겁니다.</li>
+<li><strong>어느 것도 지금 배포된 모델이 저절로 그렇게 하는 것을 쟀지 않다.</strong> 대출·코드 모델은 단계마다 라벨을 붙여 일부러 훈련시킨 것이고, Jose의 모델은 감시받는다는 말을 들었으며, Chen의 설정은 힌트 하나면 답이 바뀌는, 사고의 사슬이 필요 없는 경우다. 가능하다는 시연은 벌어지고 있다는 설명이 아니다.</li>
+<li><strong>모든 비율은 말로 밝힌 사용에 대한 것이고, 하한이다.</strong> 힌트를 썼다고 인정한 풀이가 나머지 추론에 대해 아무것도 증명하지 않는다. 그래서 Chen 등은 자기 점수를 충실도의 상한이라고 부른다. 심사는 실험마다 모델 하나 또는 문턱 하나가 맡고, Korbak 등의 요약은 이렇다. 소리 내어 생각할 필요가 없는 곳에서 CoT 감시는 “그것만으로는 안전하다는 강한 증거를 만들지 못한다”.</li>
+<li><strong>과제가 좁다.</strong> 힌트가 붙은 객관식, 별 그래프, 대출 서식, C 서식, 잠재 변형 둘을 붙인 1B 모델, 9B 모델 하나. 모델 규모가 커지거나 실제 업무가 들어가거나 더 오래 훈련하면 이 숫자가 어떻게 움직이는지는 여기서 측정하지 않았다.</li>
+<li><strong>잠재 추론의 깊이는 여전히 유한하다.</strong> 31단계는 2단계보다 훨씬 많지만 레이어 수에 묶여 있다. 임의로 깊은 숨은 목적을 가중치 안에서만 푸는 모델도, 단계 지도 없이 훈련된 모델에서 그런 계산이 생긴다는 것도 여기에는 없다.</li>
+<li><strong>가장 강한 감시자는 모델 안쪽이 필요하다.</strong> 프로빙과 패칭은 모델 소유자의 도구다. API만 보는 사람에게는 풀이와 출력만 돌아간다. 그리고 Ferreira 등은 프로브의 우위가 풀이가 가장 약한 곳에서 가장 크다고 보여 준다.</li>
+<li><strong>“자취가 없다”는 “증거가 없다”가 아니다.</strong> 심어 둔 취약점은 코드 안에, 지나치게 잘 나온 승인은 대출 장부 안에 있다. Ashuach 등은 출력에 숨은 규칙의 자취가 없다고 말할 뿐, 결과 자체는 다른 방법으로 여전히 찾을 수 있다고 밝힌다.</li>
 </ol>
-<p>우리는 오랫동안 모델의 설명을, 자기가 무슨 생각을 했는지 솔직히 적어 둔 일기처럼 읽어 왔습니다. 그 일기는 여전히 읽을 값어치가 있습니다. 다만 그 일기가 언제 진실이고 언제 연기인지, 우리가 함께 확인할 수단을 갖고 있어야 해요. 글로 적힌 것, 실제로 한 행동, 그리고 그 안에서 벌어진 계산. 이 셋을 나란히 놓고 볼 때라야 답이 조금 더 선명해집니다.</p>
+
+<h2 id="close-three-ledgers">맺으며: 장부 세 권</h2>
+<p>몇 해 동안 우리는 모델의 해설을 일기처럼 읽어 왔다. 자기가 무슨 생각을 했는지 솔직히 적어 둔 기록처럼 읽었다. 이 논문들은 일기를 읽을 값어치는 남겨 두고, 원인의 기록으로서의 권위를 걷어 간다. 사고의 사슬은 그것이 설명하는 바로 그 시스템이, 그 시스템이 고른 언어로, 그리고 점점 더 자기가 알아챈 독자를 향해 쓴다. 답이 14층에서 정해지고 그것을 설명하는 문장이 24층에서 쓰였다면, 그 문장은 보통 의미의 거짓말을 하는 것이 아니다. 그림자를 설명하고 있을 뿐이다.</p>
+<p>대신 할 일은 멋없다. 장부 세 권을 들고, 어느 하나도 판정 전체가 되게 두지 않는 것. 글로 쓴 추론은 싸고 많이 잡아낸다. 그러나 변명에게 속았고, 감시받는다는 말에 속았고, 아예 쓰이지 않은 경우에 속았다. 행동은 무대에 올리기 더 어렵고 교묘한 것에는 눈이 멀었다. 모델의 안쪽은 이 문헌에서 가장 강한 신호이고, 모델 개발자의 것이다. 여기서 자기 부품을 이긴 감시 설계는 기록 둘을 따로 채점해 더한 하나뿐이었고, 자기 기준선을 이긴 모델은 조용히 계산하도록 훈련된 모델뿐이었다.</p>
+<p>그래서 감시자에게 던질 질문은 “모델이 자기 생각을 말했는가?”가 아니다. “이 기록이 다른 기록과 어긋난다면 내 판정이 바뀔까?”다. 추론 풀이를 쓰는 모델은 자기가 무엇을 설득당할 수 있는지에 대해 참인 말을 하고 있다. 무엇이 답을 정했는지는 말해 주지 않는다. 그 간극을 열어 둘 때 일기는 쓸모를 유지하고, 간극을 닫으면 기록은 그 기록이 무엇을 위한 것인지만 보여 주게 된다.</p>
+
 <nav class="postnav" aria-label="연재"><span>다음 편 · <a href="02-keyholebench.html">문틈으로 시험지를 본 AI →</a></span></nav>
-<h2>참고한 논문</h2>
-<ol>
-<li>Korbak et al. (2025), <i>Chain of Thought Monitorability</i> — <a href="https://arxiv.org/abs/2507.11473?context=stat.ML">arXiv:2507.11473</a></li>
-<li>Chen et al. (2025), <i>Reasoning Models Don't Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
-<li>Hao et al. (2024), <i>Training Large Language Models to Reason in a Continuous Latent Space</i> — <a href="https://arxiv.org/abs/2412.06769v3">arXiv:2412.06769</a></li>
+
+<h2 id="papers">참고한 논문</h2>
+<ol class="papers">
+<li>Korbak et al. (2025), <i>Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety</i> — <a href="https://arxiv.org/abs/2507.11473">arXiv:2507.11473</a></li>
+<li>Chen et al. (2025), <i>Reasoning Models Don’t Always Say What They Think</i> — <a href="https://arxiv.org/abs/2505.05410">arXiv:2505.05410</a></li>
+<li>Hao et al. (2024), <i>Training Large Language Models to Reason in a Continuous Latent Space</i> — <a href="https://arxiv.org/abs/2412.06769">arXiv:2412.06769</a></li>
 <li>Ashuach et al. (2026), <i>Can Latent Reasoning Drive LLM Outputs Without a Trace?</i> — <a href="https://arxiv.org/abs/2611.31015">arXiv:2611.31015</a></li>
-<li>Jose et al. (ICLR 2026), <i>Strategic Obfuscation of Deceptive Reasoning</i> — <a href="https://openreview.net/forum?id=It2Nwp7QSy">OpenReview</a></li>
-<li>Arnav et al. (NeurIPS 2025), <i>CoT Red-Handed</i> — <a href="http://arxiv.org/abs/2505.23575">arXiv:2505.23575</a></li>
-<li>MacDiarmid et al. (2025), <i>Natural Emergent Misalignment from Reward Hacking</i> — <a href="https://arxiv.org/abs/2511.18397?context=cs">arXiv:2511.18397</a></li>
-<li>Ferreira et al. (2026), <i>Does Out-of-Sight Equal Out-of-Mind?</i> — <a href="https://arxiv.org/pdf/2608.04928v1.pdf">arXiv:2608.04928</a></li>
+<li>Jose, Warncke &amp; Taylor (ICLR 2026), <i>Strategic Obfuscation of Deceptive Reasoning in Language Models</i> — <a href="https://openreview.net/forum?id=It2Nwp7QSy">OpenReview</a></li>
+<li>Arnav et al. (NeurIPS 2025), <i>CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring</i> — <a href="https://arxiv.org/abs/2505.23575">arXiv:2505.23575</a></li>
+<li>MacDiarmid et al. (2025), <i>Natural Emergent Misalignment from Reward Hacking in Production RL</i> — <a href="https://arxiv.org/abs/2511.18397">arXiv:2511.18397</a></li>
+<li>Ferreira, Aziz &amp; Titov (2026), <i>Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?</i> — <a href="https://arxiv.org/abs/2608.04928">arXiv:2608.04928</a></li>
 </ol>
 <div class="article-foot"><p class="note">JW Lab · 2026-12-29</p></div>
-</div>
 </template>
 </main>
-<script src="../language.js?v=rsi2"></script>
-<script>
-const KO=document.documentElement.lang.startsWith('ko');
-const L=KO?{
- fire:'답 내보내기',cot:on=>on?'설명(CoT) 보기: 켜짐':'설명(CoT) 보기: 꺼짐',
- hid:on=>on?'속 계산 보기: 켜짐':'속 계산 보기: 꺼짐',
- model:'모델',answer:'답',hidden:'속 계산',cotLabel:'설명 (CoT)'}
-:{fire:'Send the answer',cot:on=>on?'Show explanation (CoT): ON':'Show explanation (CoT): OFF',
- hid:on=>on?'Show hidden computation: ON':'Show hidden computation: OFF',
- model:'model',answer:'answer',hidden:'hidden computation',cotLabel:'explanation (CoT)'};
-const stage=document.getElementById('stage');
-const cv=document.createElement('canvas');stage.appendChild(cv);
-const ctx=cv.getContext('2d');
-let W=0,H=0,fireT=-9,showCot=true,showLatent=true,depth=6;
-function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
-W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
-addEventListener('resize',resize);resize();
-document.getElementById('fire').onclick=()=>{fireT=performance.now()/1000;};
-function bindToggle(id,get,set,label){const b=document.getElementById(id);
-b.onclick=()=>{set(!get());b.setAttribute('aria-pressed',get());b.textContent=label(get());};}
-bindToggle('toggleCot',()=>showCot,v=>showCot=v,L.cot);
-bindToggle('toggleLatent',()=>showLatent,v=>showLatent=v,L.hid);
-document.getElementById('depth').oninput=e=>{depth=+e.target.value;document.getElementById('depthVal').textContent=depth;};
-function draw(now){
- requestAnimationFrame(draw);const t=now/1000,since=t-fireT;
- ctx.clearRect(0,0,W,H);
- const mx=W*0.10,my=H*0.30,tx=W*0.90,ty=H*0.30;
- // hidden computation: a lattice of points turning in place, never written down
- if(showLatent){
-  const rows=6,cols=Math.max(20,Math.floor(W/20));
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-   const bx=W*0.07+(W*0.86)*c/(cols-1),by=H*0.64+r*(H*0.05);
-   const ph=bx*0.016+r*0.5-t*1.8,rad=2.4+r*0.85;
-   const x=bx+Math.cos(ph)*rad,y=by+Math.sin(ph)*rad*0.7;
-   ctx.beginPath();ctx.arc(x,y,1.4+r*0.28,0,7);
-   ctx.fillStyle=`rgba(57,213,232,${0.26+Math.min(r,4)*0.1})`;ctx.fill();}
-  for(let i=0;i<depth;i++){const x=mx+(tx-mx)*(i+1)/(depth+1);
-   const y=H*0.47+Math.sin(t*1.3+i*0.8)*5;
-   ctx.beginPath();ctx.arc(x,y,4.2,0,7);ctx.fillStyle='rgba(57,213,232,.9)';ctx.fill();}
- }
- // the explanation ribbon only starts to grow once the answer has landed
- if(showCot){
-  const grow=fireT<0?0.22:Math.min(1,Math.max(0,(since-0.45)/2.4));
-  ctx.beginPath();const stepsN=90;
-  for(let i=0;i<=stepsN*grow;i++){const u=i/stepsN;
-   const x=mx+(tx-mx)*u,y=my-42*Math.sin(u*Math.PI)+Math.sin(u*9-t*2)*5;
-   i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-  ctx.strokeStyle='#ffb454';ctx.lineWidth=4;ctx.lineCap='round';ctx.stroke();}
- // the answer lands first: quick line and an expanding ring
- if(since>=0&&since<1.4){ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(tx,ty);
-  ctx.strokeStyle=`rgba(255,77,94,${Math.max(0,1-since/1.4)})`;ctx.lineWidth=2.5;ctx.stroke();
-  ctx.beginPath();ctx.arc(tx,ty,8+since*26,0,7);
-  ctx.strokeStyle=`rgba(255,215,219,${Math.max(0,0.9-since/1.4)})`;ctx.stroke();}
- // model orb + answer target
- const oy=my+Math.sin(t*1.6)*5;
- const og=ctx.createRadialGradient(mx,oy,2,mx,oy,26);
- og.addColorStop(0,'#ffe2b0');og.addColorStop(1,'rgba(255,180,84,0)');
- ctx.fillStyle=og;ctx.beginPath();ctx.arc(mx,oy,26,0,7);ctx.fill();
- ctx.fillStyle='#ffb454';ctx.beginPath();ctx.arc(mx,oy,10,0,7);ctx.fill();
- [30,20,10].forEach((r,i)=>{ctx.beginPath();ctx.arc(tx,ty,r,0,7);
-  ctx.strokeStyle=i===1?'#e8e6df':'#ff4d5e';ctx.lineWidth=4;ctx.stroke();});
- ctx.fillStyle='#9aa3b2';ctx.font='13px sans-serif';ctx.textAlign='center';
- ctx.fillText(L.model,mx,oy+44);ctx.fillText(L.answer,tx,ty+52);
- if(showCot){ctx.fillStyle='#ffb454';ctx.fillText(L.cotLabel,W/2,my-56);}
- if(showLatent){ctx.fillStyle='#9aa3b2';ctx.fillText(L.hidden,W/2,H-12);}
-}
-requestAnimationFrame(draw);
-setTimeout(()=>{fireT=performance.now()/1000;},700);
-</script>
+<script src="../language.js?v=rsi3"></script>
+<script src="../toc.js?v=world1" defer></script>
 </body></html>

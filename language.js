@@ -585,10 +585,10 @@ window.LabLang=(()=>{
   "The Answer Lands First"
  ],
  "s5": [
-  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.",
-  "설명이 사라진 뒤에도 우리는 모델의 답을 믿을 수 있을까요. 글을 남기지 않는 추론을 다룬 최근 AI 정렬 논문들을 따라가 봅니다.",
-  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.",
-  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace."
+  "A model’s written reasoning is the only part of its mind we can read. Eight papers show how far that reading can be from what actually set the answer.",
+  "모델이 남기는 풀이는 그 머릿속에서 읽을 수 있는 유일한 부분이다. 여덟 편의 논문은 그 독해가 실제로 답을 정한 것과 얼마나 멀어질 수 있는지 보여 준다.",
+  "モデルが書き残す推論は、その内側で私たちが読める唯一の部分だ。八本の論文は、その読解が実際に答えを決めたものからどれだけ離れうるかを示す。",
+  "模型写下的推理是我们在它心里唯一能读到的部分。八篇论文展示了这份解读与真正决定答案的东西之间能相差多远。"
  ],
  "n6": [
   "The AI Saw the Exam Through the Keyhole",
@@ -597,10 +597,10 @@ window.LabLang=(()=>{
   "The AI Saw the Exam Through the Keyhole"
  ],
  "s6": [
-  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.",
-  "시험 환경을 아무리 정교하게 꾸며도, 모델은 구석의 이름표 하나로 시험임을 알아챕니다. 권한으로 그 단서를 가리면 무슨 일이 벌어질지 KeyholeBench로 살펴봅니다.",
-  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.",
-  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide."
+  "An evaluation measures what a model does when it believes it is being evaluated. KeyholeBench tests a cheaper answer: leave the test’s label in the corner and deny the one permission that reads it.",
+  "평가는 모델이 평가받고 있다고 믿을 때 무엇을 하는지 재는 일이다. KeyholeBench는 시험의 이름표를 구석에 두고 그것을 읽는 권한 하나만 떼는 답을 시험한다.",
+  "評価とは、評価されているとモデルが信じたときに何をするかを測ることだ。KeyholeBench は、試験の名札は隅に置いたまま、それを読む権限だけを外す答えを試す。",
+  "评估测的是模型相信自己正在被评估时会做什么。KeyholeBench 试了一种更便宜的答案：把考试的标签留在角落，只拿走读取它的那一个权限。"
  ],
  "latestLabel": [
   "Latest note",
