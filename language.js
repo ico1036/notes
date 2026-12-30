@@ -483,10 +483,10 @@ window.LabLang=(()=>{
   "研究笔记"
  ],
  "notesDesc": [
-  "Five notes on building an AI system to test investment ideas.",
-  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편입니다.",
-  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノートです。",
-  "在搭建 AI 投资假设检验系统时写下的五篇笔记。"
+  "Seven notes from JW Lab: five on building an AI system to test investment ideas, and a two-part review of recent AI alignment papers on reasoning that leaves no written trace.",
+  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편과, 보이지 않는 추론을 다룬 AI 정렬 논문 리뷰 두 편입니다.",
+  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノートと、見えない推論をめぐるAIアラインメント論文レビュー2本です。",
+  "在搭建 AI 投资假设检验系统时写下的五篇笔记，加上两篇关于不可见推理的 AI 对齐论文评论。"
  ],
  "contents": [
   "Contents",
@@ -577,6 +577,42 @@ window.LabLang=(()=>{
   "날짜마다 정답인 포트폴리오는 모릅니다. 그래도 마지막 60일을 잘라 냈을 때 무엇이 그대로여야 하는지는 말할 수 있습니다.",
   "日々のポートフォリオの正解はわかりません。それでも末尾の60日を削ったとき、何が変わってはいけないかは言えます。",
   "我不知道每天最正确的持仓是什么，但我知道删掉最后 60 天的数据后，哪些结果不应该变。"
+ ],
+ "n5": [
+  "The Answer Lands First",
+  "답부터 꽂히는 AI",
+  "The Answer Lands First",
+  "The Answer Lands First"
+ ],
+ "s5": [
+  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.",
+  "설명이 사라진 뒤에도 우리는 모델의 답을 믿을 수 있을까요. 글을 남기지 않는 추론을 다룬 최근 AI 정렬 논문들을 따라가 봅니다.",
+  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace.",
+  "When a model stops explaining itself, what can we still trust? A walk through recent AI alignment papers on reasoning that leaves no written trace."
+ ],
+ "n6": [
+  "The AI Saw the Exam Through the Keyhole",
+  "문틈으로 시험지를 본 AI",
+  "The AI Saw the Exam Through the Keyhole",
+  "The AI Saw the Exam Through the Keyhole"
+ ],
+ "s6": [
+  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.",
+  "시험 환경을 아무리 정교하게 꾸며도, 모델은 구석의 이름표 하나로 시험임을 알아챕니다. 권한으로 그 단서를 가리면 무슨 일이 벌어질지 KeyholeBench로 살펴봅니다.",
+  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.",
+  "However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide."
+ ],
+ "latestLabel": [
+  "Latest note",
+  "최신 글",
+  "最新のノート",
+  "最新笔记"
+ ],
+ "latestNote": [
+  "The AI Saw the Exam Through the Keyhole",
+  "문틈으로 시험지를 본 AI",
+  "鍵穴から試験紙を見た AI",
+  "从钥匙孔看到试卷的 AI"
  ],
  "creative": [
   "Creative Technology",

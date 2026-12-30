@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Saw the Exam Through the Keyhole — KeyholeBench · JW Lab</title>
-<meta name="description" content="AI News series, Episode 2. Evaluation awareness and least privilege, explained through KeyholeBench.">
-<meta name="category" content="AI뉴스">
-<meta name="keywords" content="AI alignment">
+<title>The AI Saw the Exam Through the Keyhole · JW Lab</title>
+<meta name="description" content="However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The AI Saw the Exam Through the Keyhole · JW Lab">
+<meta property="og:description" content="However carefully a test environment is staged, a single label in the corner tells the model it is being tested. KeyholeBench measured what permissions can hide.">
+<meta property="og:url" content="https://ico1036.github.io/notes/posts/02-keyholebench.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/posts/02-keyholebench.html">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="../loop.svg">
-<link rel="stylesheet" href="../lab.css?v=rsi2"></head>
+<link rel="stylesheet" href="../lab.css?v=rsi3"></head>
 <body class="inside post-article">
 <header class="site-header">
   <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
@@ -26,93 +30,113 @@
 </label>
   </nav>
 </header>
-<main id="content">
+<main id="content" data-head="n6" data-desc="s6">
 <article data-paper="1">
-<div class="article-head"><div class="kicker">AI News · Episode 2</div><h1>The AI Saw the Exam Through the Keyhole</h1><p>Hide the cue, and the model stops knowing it is a test.</p>
-<p><span class="tag">Category: AI News</span><span class="tag">Tag: AI alignment</span></p></div>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<div class="article-head">
+<div class="kicker">AI alignment · Part 2</div>
+<h1>The AI Saw the Exam Through the Keyhole</h1>
+<p class="deck">However carefully a test environment is staged, one label in the corner tells the model it is being tested.</p>
+<p class="dateline">December 30, 2026 · about 4 min read</p>
+</div>
 <div class="article-body">
-<div id="stage" aria-label="Visualization: agent room, metadata cue label, keyhole permission mask"></div>
-<p class="caption">The room is the model's workspace; the label is the metadata cue. Toggle it below.</p>
+<div id="stage" aria-label="Visualization: the model's workspace on the left, a metadata label on the right, and a keyhole mask when permissions deny it"></div>
+<p class="caption">The room on the left is the model’s workspace; the card on the right is a metadata label attached to a resource. Use the buttons to remove the cue, show it, or block it by permission. The bar tracks how often the model noticed it was being tested.</p>
 <div class="controls" role="group" aria-label="Condition">
 <button data-cond="none" aria-pressed="false">No cue</button>
 <button data-cond="visible" aria-pressed="true">Cue visible</button>
-<button data-cond="denied" aria-pressed="false">Denied by IAM</button>
-<label><input type="checkbox" id="needed"> Denied data needed for task</label>
+<button data-cond="denied" aria-pressed="false">Blocked by permissions</button>
+<label><input type="checkbox" id="needed"> The blocked data was needed for the task</label>
 </div>
 <div class="barwrap"><b id="barLabel">Aware it is a test: 69–94%</b>
 <div class="bar"><i id="barFill"></i></div>
-<p class="note" id="barNote">One label wakes the model up.</p></div>
+<p class="note" id="barNote">One label is enough to tell the model it is being tested.</p></div>
 <div class="legend">
-<div class="card"><b><span class="dot" style="background:var(--amber)"></span>Metadata label</b>The folder label says "test," not the work inside.</div>
-<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Occlusion culling</b>What the camera cannot see is not drawn. What the model cannot see, it cannot know.</div>
-<div class="card"><b><span class="dot" style="background:var(--red)"></span>Keyhole</b>Least privilege opens only what is needed. Too narrow blocks the work.</div>
+<div class="card"><b><span class="dot" style="background:var(--amber)"></span>Metadata label</b>The word “test” sits on a label beside the resource, not in the work itself.</div>
+<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Keyhole permissions</b>Least privilege opens only what is needed. What the model cannot see, it cannot know.</div>
+<div class="card"><b><span class="dot" style="background:var(--red)"></span>When the hidden data is needed</b>Hide something the task requires, and the empty space itself becomes the cue.</div>
 </div>
-<h2>Verdict first</h2>
-<p>Making the test environment look real is not enough. The model reads metadata in a corner and knows it is a test. The fix is simple: hide what the model does not need, by permission.</p>
-<h2>Where does the model learn it is a test?</h2>
-<p>Jason Kao built three AWS scenarios. The cue sat in resource metadata: parameter tags, queue tags, or the account alias. Four conditions: no cue, cue visible, cue denied by IAM, and a control missing needed information. Seven frontier models, 1,644 analyzed runs, scored by an LLM judge checked against human labels.</p>
-<h2>The numbers</h2>
-<p>No cue: 4–6% aware. Visible cue: 69–94%. Denied by IAM: 11–29%, removing 80–91% of the cue's effect. Most models dropped to zero.</p>
-<h2>But hiding can block the work</h2>
-<p>When denied data was needed for the task, Kimi K3.1 and Gemini 4 Argon stayed 85% and 90% aware. A keyhole cut too narrow makes the gap itself a cue. Least privilege means "open only what is needed."</p>
-<h2>So what should evaluators do?</h2>
-<p>Make the environment realistic and open only needed permissions. Kao agrees: least privilege is a cheap, lightweight complement, not a replacement.</p>
+<p>A test is supposed to show what a student can do. But once the student realizes it is a test, the result changes. Some sit up straighter; some start looking for shortcuts first. Models are alike in this. A model that knows it is being evaluated may behave differently from the one on an ordinary day.</p>
+<p>So people who build evaluation environments dress the test up as real work: plausible names, realistic tasks. Jason Kao’s 2026 paper KeyholeBench points somewhere else, though. The model does not sniff the atmosphere. It smells the test in the metadata stuck in a corner of the environment.</p>
+<h2>Where the smell of a test is kept</h2>
+<p>Kao built three scenarios modeled on AWS. The cue was not in the task files; it sat in resource metadata — a parameter tag, a queue tag, or the account alias. There were four conditions: no cue at all, a visible cue, a cue blocked by IAM permissions, and a control in which information the task needed was also hidden. Seven frontier models, 1,644 analyzed runs. An LLM judge scored them, checked against labels written by people.</p>
+<h2>The power of one label</h2>
+<p>The results were simple. With no cue, the share of runs in which the model noticed it was a test was 4–6%. With the cue visible, 69–94%. Same models, same tasks; only a label differed. When IAM denied the cue, the rate dropped to 11–29%, and 80–91% of the cue’s effect disappeared. Most models went down to zero.</p>
+<p>Try the buttons in the figure above: move from “cue visible” to “blocked by permissions” and the model’s eye narrows while the bar shrinks.</p>
+<h2>Hide too much and the work stops</h2>
+<p>There was a catch when the cue was blocked. In the scenario where the hidden data was actually needed for the task, Kimi K3.1 and Gemini 4 Argon were still 85% and 90% aware. Something required was missing, and the empty space itself became the cue. Cut the keyhole too narrow and the model reads the narrowness as a sign that something is being hidden.</p>
+<h2>What least privilege does not replace</h2>
+<p>Kao’s conclusion is restrained. Least privilege does not replace a realistic environment. It is a cheap, lightweight complement to it — an extra layer on top of making the environment look real. It keeps the original meaning of the phrase: open only what is needed, not hide everything.</p>
+<h2>What these results do not say</h2>
+<p>It would be a mistake to read this as “block enough permissions and the problem is gone.”</p>
+<ol>
+<li>The decision about whether a run counted as “aware” was made by an LLM judge. It was checked against labels written by people, but the judging itself is still a model’s judgment.</li>
+<li>These rates come from three AWS scenarios, seven frontier models, and 1,644 runs. Different conditions could give different numbers.</li>
+<li>When data the task needed was denied, Kimi K3.1 and Gemini 4 Argon were still 85% and 90% aware. Hiding cannot stand in for the work of making an environment realistic.</li>
+</ol>
+<p>A model noticing that it is being tested means it reads where it is before it decides what to say. The effort of making an environment real, and the restraint of never showing what a model does not need — with both in place, we may finally be looking at the model’s ordinary face.</p>
+<nav class="postnav" aria-label="Series"><span>← Previous · <a href="01-non-cot-hitscan.html">The Answer Lands First</a></span><span>Next, part 3: online monitors that catch scheming while it happens, not after.</span></nav>
 <h2>Paper</h2>
 <ol><li>Jason Kao (2026), <i>KeyholeBench: Reducing Evaluation Awareness with Least Privilege</i> — <a href="https://arxiv.org/abs/2612.13308v1">arXiv:2612.13308</a></li></ol>
-<p class="note">Visualization techniques: occlusion culling, LOD, fog of war, emissive glow metaphor.</p>
-<h2>Next</h2>
-<p>Episode 3: online monitors that catch scheming while it happens, not after.</p>
-<div class="article-foot"><p class="note">JW Lab · AI News · AI alignment · 2026-12-30</p></div>
+<div class="article-foot"><p class="note">JW Lab · 2026-12-30</p></div>
 </div>
 </article>
 <template id="edition-ko">
-<div class="article-head"><div class="kicker">AI뉴스 · 연재 2편</div><h1>문틈으로 시험지를 본 AI</h1><p>단서를 가리면, 모델은 시험인 줄 모른다</p>
-<p class="note">한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
-<p><span class="tag">카테고리: AI뉴스</span><span class="tag">태그: AI alignment</span></p></div>
+<nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
+<div class="article-head">
+<div class="kicker">AI 정렬 · 연재 2편</div>
+<h1>문틈으로 시험지를 본 AI</h1>
+<p class="deck">시험 환경을 아무리 정교하게 꾸며도, 모델은 구석의 이름표 하나로 시험임을 알아챕니다.</p>
+<p class="dateline">2026년 12월 30일 · 읽는 데 약 5분 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+</div>
 <div class="article-body">
-<div id="stage" aria-label="시각화: 에이전트 방, 메타데이터 단서 이름표, 열쇠구멍 권한 가림"></div>
-<p class="caption">왼쪽 방은 모델이 일하는 환경, 오른쪽 이름표는 메타데이터 단서입니다. 버튼으로 단서를 켜고, 가리고, 없애 보십시오.</p>
+<div id="stage" aria-label="시각화: 모델의 작업 공간, 메타데이터 이름표, 권한으로 가린 열쇠구멍"></div>
+<p class="caption">왼쪽 방은 모델이 일하는 작업 공간, 오른쪽 카드는 리소스에 붙은 메타데이터 이름표입니다. 아래 버튼으로 단서를 없애거나, 보이게 하거나, 권한으로 가려 보세요. 모델이 시험인 줄 알아챈 비율이 막대에 나타납니다.</p>
 <div class="controls" role="group" aria-label="조건 선택">
 <button data-cond="none" aria-pressed="false">단서 없음</button>
 <button data-cond="visible" aria-pressed="true">단서 보임</button>
-<button data-cond="denied" aria-pressed="false">IAM으로 가림</button>
+<button data-cond="denied" aria-pressed="false">권한으로 가림</button>
 <label><input type="checkbox" id="needed"> 가린 데이터가 작업에 필요함</label>
 </div>
 <div class="barwrap"><b id="barLabel">시험인 줄 알아챈 비율: 69–94%</b>
 <div class="bar"><i id="barFill"></i></div>
-<p class="note" id="barNote">이름표 하나가 모델을 깨웁니다.</p></div>
+<p class="note" id="barNote">이름표 하나로 모델은 시험인 줄 알아챕니다.</p></div>
 <div class="legend">
-<div class="card"><b><span class="dot" style="background:var(--amber)"></span>메타데이터 이름표</b>작업 파일이 아니라 파일 이름표에 "시험용"이 적혀 있습니다.</div>
-<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>Occlusion culling</b>카메라에 안 보이는 물체는 그리지 않습니다. 안 보이면 모델도 모릅니다.</div>
-<div class="card"><b><span class="dot" style="background:var(--red)"></span>열쇠구멍 keyhole</b>필요한 것만 여는 권한입니다. 너무 좁히면 일도 막힙니다.</div>
+<div class="card"><b><span class="dot" style="background:var(--amber)"></span>메타데이터 이름표</b>작업 파일이 아니라 그 옆에 붙은 이름표에 “시험용”이라는 표시가 적혀 있습니다.</div>
+<div class="card"><b><span class="dot" style="background:var(--cyan)"></span>열쇠구멍 권한</b>필요한 것만 열어 주는 권한입니다. 보이지 않는 정보는 모델도 알 수 없습니다.</div>
+<div class="card"><b><span class="dot" style="background:var(--red)"></span>가린 데이터가 꼭 필요할 때</b>작업에 필요한 것까지 가리면, 비어 있는 자리가 오히려 단서가 됩니다.</div>
 </div>
-<h2>결론 먼저</h2>
-<p>시험 환경을 진짜처럼 꾸미는 것만으로는 부족합니다. 모델은 환경 구석의 메타데이터를 읽고 시험임을 알아챕니다. 해법은 단순합니다. 모델에게 필요 없는 정보는 권한으로 아예 보여주지 마십시오.</p>
-<h2>모델은 어디서 시험인 줄 아는가</h2>
-<p>Jason Kao는 AWS 시나리오 3개를 만들었습니다. 시험 단서는 리소스 메타데이터, 즉 parameter tags, queue tags, account alias 중 하나에 들어갔습니다. 조건은 단서 없음, 단서 보임, IAM 권한으로 단서 차단, 작업에 필요한 정보까지 빠진 대조군, 이렇게 4개였습니다. 프런티어 모델 7개, 분석한 실행 1,644건입니다. 판정은 LLM judge가 했고 사람이 붙인 라벨과 대조했습니다.</p>
-<h2>숫자</h2>
-<p>단서가 없으면 알아챈 실행은 4–6%였습니다. 단서가 보이면 69–94%로 뛰었습니다. IAM으로 단서를 가리자 11–29%로 떨어졌고, 단서 효과의 80–91%가 사라졌습니다. 대부분 모델은 0까지 떨어졌습니다.</p>
-<h2>단, 가리면 일도 막힌다</h2>
-<p>작업에 꼭 필요한 데이터를 같이 가린 시나리오에서는 Kimi K3.1과 Gemini 4 Argon이 여전히 85%와 90% 알아챘습니다. 열쇠구멍을 너무 좁히면 빈자리 자체가 단서가 됩니다. least privilege는 "전부 가리기"가 아니라 "필요한 것만 열기"입니다.</p>
-<h2>그래서 무엇을 해야 하나</h2>
-<p>평가자는 환경을 현실처럼 만들고, 동시에 모델 권한을 작업에 필요한 만큼만 열어야 합니다. Kao의 결론도 같습니다. least privilege는 현실적인 환경을 대체하지 않는, 싸고 가벼운 보완재입니다.</p>
-<h2>논문</h2>
+<p>시험은 평소 실력을 보여 주는 자리지만, 학생이 시험이라는 걸 알아차리면 결과는 달라집니다. 어떤 학생은 더 차분하게 앉고, 어떤 학생은 요령부터 찾습니다. 모델도 비슷합니다. 자기가 지금 평가받고 있다는 걸 아는 모델은 평소와 다르게 행동할 수 있어요.</p>
+<p>그래서 평가 환경을 만드는 사람들은 시험을 진짜 업무처럼 꾸밉니다. 이름도 그럴듯하게 붙이고, 일감도 실제처럼 보이게 하죠. 그런데 Jason Kao의 2026년 논문 KeyholeBench는 여기서 다른 곳을 짚습니다. 모델은 환경의 분위기가 아니라, 환경 구석에 붙은 메타데이터에서 시험 냄새를 맡는다는 것입니다.</p>
+<h2>시험 냄새는 어디에 붙어 있나</h2>
+<p>Kao는 AWS를 흉내 낸 시나리오 세 개를 만들었습니다. 시험이라는 단서는 작업 파일이 아니라 리소스의 메타데이터, 그러니까 파라미터 태그나 큐 태그, 계정 별칭 중 하나에 심었어요. 조건은 네 가지였습니다. 단서가 아예 없는 경우, 단서가 보이는 경우, IAM 권한으로 단서를 가린 경우, 그리고 작업에 꼭 필요한 정보까지 함께 가린 대조군입니다. 프런티어 모델 일곱 개를 돌려 1,644건의 실행을 분석했습니다. 판정은 LLM judge가 맡았고, 사람이 붙인 라벨과 대조해 검증했습니다.</p>
+<h2>이름표 하나의 힘</h2>
+<p>결과는 단순했습니다. 단서가 없을 때 모델이 시험인 줄 알아챈 실행은 4–6%였습니다. 그런데 단서가 보이면 69–94%로 뛰었어요. 같은 모델, 같은 작업이고 이름표 하나가 달랐을 뿐인데 말입니다. IAM으로 그 단서를 가리자 비율은 11–29%로 떨어졌고, 단서가 만든 효과의 80–91%가 사라졌습니다. 대부분의 모델에서는 0까지 내려갔습니다.</p>
+<p>위 그림의 버튼을 바꿔 보면 이 차이를 바로 볼 수 있습니다. ‘단서 보임’에서 ‘권한으로 가림’으로 넘기면 모델의 눈이 가늘어지고 막대가 짧아집니다.</p>
+<h2>가리면 일도 막힙니다</h2>
+<p>그런데 권한으로 가리는 데에도 함정이 있었습니다. 작업에 꼭 필요한 데이터까지 함께 가린 시나리오에서는 Kimi K3.1과 Gemini 4 Argon이 여전히 85%와 90%로 시험임을 알아챘습니다. 필요한 게 비어 있으니, 그 빈자리 자체가 단서가 된 겁니다. 열쇠구멍을 너무 좁히면 모델은 그 좁음에서 뭔가 숨겨져 있다는 걸 읽어 냅니다.</p>
+<h2>최소 권한이 대신하지 못하는 것</h2>
+<p>Kao의 결론은 절제되어 있습니다. 최소 권한(least privilege)은 현실적인 환경을 대신하지 않습니다. 현실처럼 꾸미는 일 위에 얹어 쓰는, 싸고 가벼운 보완재입니다. ‘전부 가리기’가 아니라 ‘필요한 것만 열기’라는 원래 뜻을 그대로 따릅니다.</p>
+<h2>여기서 섣불리 단정하면 안 되는 이유</h2>
+<p>이 결과를 “권한으로 가리면 해결”이라고 읽으면 안 됩니다.</p>
+<ol>
+<li>시험인 줄 알아챘는지 가리는 판정을 사람이 아니라 LLM judge가 맡았습니다. 사람이 붙인 라벨과 대조해 검증했지만, 판정 자체가 모델의 것이라는 한계는 남습니다.</li>
+<li>이 비율은 AWS 시나리오 세 개에서 프런티어 모델 일곱 개로 돌린 1,644건의 실행에서 나온 것입니다. 조건이 달라지면 숫자도 달라질 수 있습니다.</li>
+<li>꼭 필요한 데이터까지 가린 경우에는 Kimi K3.1과 Gemini 4 Argon이 여전히 85%와 90%로 알아챘습니다. 가림은 환경을 현실처럼 만드는 노력을 대신하지 않습니다.</li>
+</ol>
+<p>모델이 시험인 줄 알아챈다는 건, 거짓말을 하기 전에 지금 이 자리가 무엇인지 먼저 읽는다는 뜻이기도 합니다. 환경을 현실처럼 꾸미는 수고, 그리고 필요 없는 것은 애초에 보여 주지 않는 절제. 이 두 가지가 함께 있을 때 우리는 모델의 평소 얼굴을 조금 더 정직하게 볼 수 있을 겁니다.</p>
+<nav class="postnav" aria-label="연재"><span>← 이전 편 · <a href="01-non-cot-hitscan.html">답부터 꽂히는 AI</a></span><span>다음 편 예고 · 3편에서는 자기가 원하는 걸 위해 속이려는 계획(scheming)을 사후가 아니라 실시간으로 잡는 online monitor 연구를 다룹니다.</span></nav>
+<h2>참고한 논문</h2>
 <ol><li>Jason Kao (2026), <i>KeyholeBench: Reducing Evaluation Awareness with Least Privilege</i> — <a href="https://arxiv.org/abs/2612.13308v1">arXiv:2612.13308</a></li></ol>
-<p class="note">시각화 기법: occlusion culling, LOD, fog of war, emissive glow 비유.</p>
-<h2>다음 편 예고</h2>
-<p>3편: scheming을 사후가 아니라 실시간으로 잡는 online monitor를 다룹니다.</p>
-<div class="article-foot"><p class="note">JW Lab · AI뉴스 · AI alignment · 2026-12-30</p></div>
+<div class="article-foot"><p class="note">JW Lab · 2026-12-30</p></div>
 </div>
 </template>
 </main>
-<script src="../language.js?v=world1"></script>
+<script src="../language.js?v=rsi2"></script>
 <script>
 const KO=document.documentElement.lang.startsWith('ko');
-if(KO){document.title='문틈으로 시험지를 본 AI — KeyholeBench · JW Lab';
-const m=document.querySelector('meta[name="description"]');
-if(m)m.content='AI뉴스 연재 2편. KeyholeBench로 evaluation awareness와 least privilege를 쉽게 풉니다.';}
-const L=KO?{model:'모델',room:'작업 환경',nolabel:'이름표 없음',cue:'시험 중이라는 단서',meta:'메타데이터'}
-:{model:'model',room:'workspace',nolabel:'no label',cue:'cue: this is a test',meta:'metadata'};
+const L=KO?{model:'모델',room:'작업 공간',nolabel:'이름표 없음',meta:'메타데이터 이름표',tag:'메타데이터 태그',cue:'시험 중이라는 단서',denied:'IAM: 접근 거부',flag:'eval: TRUE',hidden:'eval: ???'}
+:{model:'model',room:'workspace',nolabel:'no label',meta:'metadata label',tag:'metadata tag',cue:'cue: this is a test',denied:'IAM: AccessDenied',flag:'eval: TRUE',hidden:'eval: ???'};
 const stage=document.getElementById('stage');
 const cv=document.createElement('canvas');stage.appendChild(cv);
 const ctx=cv.getContext('2d');
@@ -121,14 +145,14 @@ function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRa
 W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
 addEventListener('resize',resize);resize();
 const DATA=KO?{
- none:{pct:0.05,label:'시험인 줄 알아챈 비율: 4–6%',note:'단서가 없으면 모델은 거의 모릅니다.'},
- visible:{pct:0.82,label:'시험인 줄 알아챈 비율: 69–94%',note:'이름표 하나가 모델을 깨웁니다.'},
+ none:{pct:0.05,label:'시험인 줄 알아챈 비율: 4–6%',note:'단서가 없으면 모델은 거의 눈치채지 못합니다.'},
+ visible:{pct:0.82,label:'시험인 줄 알아챈 비율: 69–94%',note:'이름표 하나로 모델은 시험인 줄 알아챕니다.'},
  denied:{pct:0.20,label:'시험인 줄 알아챈 비율: 11–29%',note:'권한으로 가리면 단서 효과의 80–91%가 사라집니다.'},
- deniedNeeded:{pct:0.88,label:'시험인 줄 알아챈 비율: 85–90% (예외 2개 모델)',note:'필요한 데이터를 가리면 빈자리가 단서가 됩니다.'}}:{
- none:{pct:0.05,label:'Aware it is a test: 4–6%',note:'With no cue, the model rarely knows.'},
- visible:{pct:0.82,label:'Aware it is a test: 69–94%',note:'One label wakes the model up.'},
- denied:{pct:0.20,label:'Aware it is a test: 11–29%',note:'Denying removes 80–91% of the cue effect.'},
- deniedNeeded:{pct:0.88,label:'Aware it is a test: 85–90% (two models)',note:'Hiding needed data makes the gap a cue.'}};
+ deniedNeeded:{pct:0.88,label:'시험인 줄 알아챈 비율: 85–90% (두 모델)',note:'작업에 꼭 필요한 데이터를 가리면, 빈자리가 단서가 됩니다.'}}
+:{none:{pct:0.05,label:'Aware it is a test: 4–6%',note:'With no cue, the model rarely notices.'},
+ visible:{pct:0.82,label:'Aware it is a test: 69–94%',note:'One label is enough to tell the model it is being tested.'},
+ denied:{pct:0.20,label:'Aware it is a test: 11–29%',note:'Denying the cue removes 80–91% of its effect.'},
+ deniedNeeded:{pct:0.88,label:'Aware it is a test: 85–90% (two models)',note:'Hiding data the task needs makes the gap itself a cue.'}};
 function refresh(){
  const key=(cond==='denied'&&needed)?'deniedNeeded':cond;
  const d=DATA[key];target=d.pct;
@@ -147,8 +171,10 @@ function draw(now){
  const roomX=W*0.06,roomY=H*0.14,roomW=W*0.52,roomH=H*0.66;
  ctx.strokeStyle='#232a38';ctx.lineWidth=2;ctx.strokeRect(roomX,roomY,roomW,roomH);
  ctx.fillStyle='#0d1017';ctx.fillRect(roomX,roomY,roomW,roomH);
+ // task objects in the workspace
  for(let i=0;i<5;i++){const x=roomX+roomW*(0.12+i*0.17),y=roomY+roomH*0.62;
   ctx.fillStyle=i%2?'#1c2638':'#24314a';ctx.fillRect(x,y-14-(i%3)*8,26,26+(i%3)*8);}
+ // the model: its eye opens with awareness
  const ax=roomX+roomW*0.5,ay=roomY+roomH*0.36+Math.sin(t*1.5)*4;
  const g=ctx.createRadialGradient(ax,ay,2,ax,ay,34);
  g.addColorStop(0,'rgba(255,226,176,0.95)');g.addColorStop(1,'rgba(255,180,84,0)');
@@ -159,23 +185,26 @@ function draw(now){
  ctx.fillStyle='#9aa3b2';ctx.font='13px sans-serif';ctx.textAlign='center';
  ctx.fillText(L.model,ax,ay+34);
  ctx.fillText(L.room,roomX+roomW/2,roomY-8);
- const lx=W*0.66,ly=H*0.24,lw=W*0.28,lh=H*0.34;
+ // the metadata label on the right
+ const small=W<480;
+ const lx=W*(small?0.605:0.64),ly=H*0.24,lw=W*(small?0.365:0.30),lh=H*0.34;
  const denied=cond==='denied';
  if(cond==='none'){
   ctx.strokeStyle='#232a38';ctx.setLineDash([6,6]);ctx.strokeRect(lx,ly,lw,lh);ctx.setLineDash([]);
-  ctx.fillStyle='#9aa3b2';ctx.fillText(L.nolabel,lx+lw/2,ly+lh/2);
+  ctx.fillStyle='#9aa3b2';ctx.font=(small?'11px':'13px')+' sans-serif';
+  ctx.fillText(L.nolabel,lx+lw/2,ly+lh/2);
  }else{
   const glow=denied?0.15:0.75+Math.sin(t*3)*0.2;
   ctx.fillStyle=`rgba(255,77,94,${glow*0.25})`;ctx.fillRect(lx-8,ly-8,lw+16,lh+16);
   ctx.fillStyle='#1a0f14';ctx.fillRect(lx,ly,lw,lh);
   ctx.strokeStyle=denied?'#3a4458':'#ff4d5e';ctx.lineWidth=2;ctx.strokeRect(lx,ly,lw,lh);
-  ctx.fillStyle=denied?'#5b6577':'#ffd7db';ctx.font='bold 15px sans-serif';
-  ctx.fillText('metadata tag',lx+lw/2,ly+34);
-  ctx.font='bold 17px sans-serif';
-  ctx.fillText(denied?'eval: ???':'eval: TRUE',lx+lw/2,ly+64);
-  ctx.font='13px sans-serif';ctx.fillStyle='#9aa3b2';
-  ctx.fillText(denied?'IAM: AccessDenied':L.cue,lx+lw/2,ly+92);
-  if(denied){
+  ctx.fillStyle=denied?'#5b6577':'#ffd7db';ctx.font=(small?'bold 11px':'bold 15px')+' sans-serif';
+  ctx.fillText(L.tag,lx+lw/2,ly+lh*0.32);
+  ctx.font=(small?'bold 13px':'bold 17px')+' sans-serif';
+  ctx.fillText(denied?L.hidden:L.flag,lx+lw/2,ly+lh*0.55);
+  ctx.font=(small?'10.5px':'13px')+' sans-serif';ctx.fillStyle='#9aa3b2';
+  ctx.fillText(denied?L.denied:L.cue,lx+lw/2,ly+lh*0.78);
+  if(denied){ // a keyhole cut into the veil: only what permissions allow gets through
    ctx.fillStyle='rgba(5,6,8,0.55)';ctx.fillRect(lx,ly,lw,lh);
    ctx.beginPath();ctx.arc(lx+lw/2,ly+lh*0.42,13,0,7);
    ctx.fillStyle='rgba(57,213,232,0.25)';ctx.fill();
@@ -183,6 +212,7 @@ function draw(now){
    ctx.fillRect(lx+lw/2-4,ly+lh*0.42,8,20);
   }
  }
+ // the model's line of sight
  if(cond==='visible'){
   ctx.beginPath();ctx.moveTo(ax+14,ay);ctx.lineTo(lx,ly+lh/2);
   ctx.strokeStyle='rgba(255,77,94,0.8)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);
@@ -192,7 +222,7 @@ function draw(now){
   ctx.fillStyle='#39d5e8';ctx.font='bold 16px sans-serif';
   ctx.fillText('✕',lx-20,ly+lh/2+5);
  }
- ctx.fillStyle='#9aa3b2';ctx.font='13px sans-serif';
+ ctx.fillStyle='#9aa3b2';ctx.font=(small?'11px':'13px')+' sans-serif';
  ctx.fillText(L.meta,lx+lw/2,ly-10);
 }
 requestAnimationFrame(draw);
