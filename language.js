@@ -488,6 +488,12 @@ window.LabLang=(()=>{
   "最前線のAI論文レビュー",
   "前沿 AI 论文评论"
  ],
+ "experiments": [
+  "Experiments & Application",
+  "실험과 응용",
+  "実験と応用",
+  "实验与应用"
+ ],
  "notesDesc": [
   "Research notes from JW Lab: reviews of frontier AI papers, checked against the source.",
   "JW Lab의 리서치 노트입니다. 최전선 AI 논문을 원문과 대조해 리뷰합니다.",

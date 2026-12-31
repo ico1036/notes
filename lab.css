@@ -73,6 +73,11 @@ main:focus{outline:0}
 .eyebrow:before{content:'';width:36px;height:1px;background:currentColor}
 .directory .eyebrow{margin:0 0 clamp(16px,3.3svh,44px) 10px}
 .pillars{display:grid;gap:clamp(10px,1.75svh,23px)}
+/* Section header grouping the experiment/application pillars below Research Notes. */
+.pillar-group{display:flex;align-items:center;gap:12px;margin:clamp(2px,.8svh,8px) 2px calc(clamp(10px,1.75svh,23px) * -.45) 10px;font:400 clamp(.68rem,.8vw,.82rem)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);white-space:nowrap}
+.pillar-group:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+@media(max-aspect-ratio:91/100){.pillar-group{margin-bottom:calc(var(--space) * -.45);font-size:.68rem}}
+
 .p1{--tone:#ffc4a0;--rgb:255,166,112}
 .p2{--tone:#acd9fd;--rgb:121,181,255}
 .p3{--tone:#b9ebde;--rgb:123,227,204}
