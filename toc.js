@@ -18,6 +18,31 @@
   var article = document.querySelector("article");
   if (!rail || !article) return;
 
+  /* ---- scroll hint for wide figures and tables: shown only while more content sits off screen ---- */
+  var hintChecks = [];
+  function addScrollHint(el, label) {
+    var hint = document.createElement("div");
+    hint.className = "scroll-hint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = label;
+    el.insertAdjacentElement("afterend", hint);
+    function update() {
+      var more = el.scrollWidth > el.clientWidth + 4;
+      var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.classList.toggle("can-scroll", more);
+      hint.classList.toggle("on", more && !atEnd);
+    }
+    el.addEventListener("scroll", update, { passive: true });
+    hintChecks.push(update);
+    update();
+  }
+  var hintLabel = LabLang.get("scrollHint");
+  [].forEach.call(article.querySelectorAll(".fig-scroll, table"), function (el) {
+    addScrollHint(el, hintLabel);
+  });
+  addEventListener("resize", function () { hintChecks.forEach(function (fn) { fn(); }); });
+  addEventListener("load", function () { hintChecks.forEach(function (fn) { fn(); }); });
+
   var heads = [].slice.call(article.querySelectorAll("h2"));
   if (heads.length < 3) return;          // too few to be worth a rail
 

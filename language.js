@@ -14,6 +14,30 @@ window.LabLang=(()=>{
   "JW Lab · リサーチ",
   "JW Lab · 研究"
  ],
+ "rsiTitle": [
+  "RSI · Recursive Self‑Improvement",
+  "RSI · 재귀적 자기 개선",
+  "RSI · 再帰的自己改善",
+  "RSI · 递归式自我改进"
+ ],
+ "langAvail": [
+  "This note is available in English and Korean.",
+  "이 글은 영어와 한국어로만 제공됩니다.",
+  "このノートは英語と韓国語でのみ読めます。",
+  "这篇笔记仅提供英文和韩文版本。"
+ ],
+ "langNo": [
+  "not translated",
+  "번역 없음",
+  "翻訳なし",
+  "未翻译"
+ ],
+ "scrollHint": [
+  "Swipe to see the whole figure →",
+  "밀어서 전체 보기 →",
+  "スワイプで全体を見る →",
+  "滑动查看完整内容 →"
+ ],
  "homeDesc": [
   "JW Lab research notes on frontier AI papers, alongside quant research, offline AI search and creative technology.",
   "JW Lab의 최전선 AI 논문 리서치 노트와 퀀트 연구, 오프라인 AI 검색, 크리에이티브 테크놀로지를 소개합니다.",
@@ -25,12 +49,6 @@ window.LabLang=(()=>{
   "우리가 하는 일",
   "取り組み",
   "我们的工作"
- ],
- "lab": [
-  "JW Lab",
-  "JW Lab",
-  "JW Lab",
-  "JW Lab"
  ],
  "nav": [
   "Explore",
@@ -362,12 +380,6 @@ window.LabLang=(()=>{
   "端末内",
   "本机"
  ],
- "company": [
-  "JW Lab · Jiwoong Kim",
-  "제이더블유랩 · 대표 김지웅",
-  "JW Lab · 代表 Jiwoong Kim",
-  "JW Lab · 负责人 Jiwoong Kim"
- ],
  "person": [
   "Jiwoong Kim, Ph.D.",
   "김지웅 박사",
@@ -518,18 +530,6 @@ window.LabLang=(()=>{
   "ノート一覧",
   "全部笔记"
  ],
- "next": [
-  "Next",
-  "다음 글",
-  "次のノート",
-  "下一篇"
- ],
- "edition": [
-  "Quant research",
-  "퀀트 연구 · 한국어 편집본",
-  "クオンツ研究 · 日本語編集版",
-  "量化研究 · 中文编译版"
- ],
  "n1": [
   "Deterministic and Probabilistic",
   "AI에게 맡길 일과 코드로 정할 일",
@@ -593,8 +593,8 @@ window.LabLang=(()=>{
  "n5": [
   "The Answer Lands First",
   "답부터 꽂히는 AI",
-  "The Answer Lands First",
-  "The Answer Lands First"
+  "答えが先に届く",
+  "答案先到"
  ],
  "s5": [
   "A model’s written reasoning is the only part of its mind we can read. Eight papers show how far that reading can be from what actually set the answer.",
@@ -605,8 +605,8 @@ window.LabLang=(()=>{
  "n6": [
   "The AI Saw the Exam Through the Keyhole",
   "문틈으로 시험지를 본 AI",
-  "The AI Saw the Exam Through the Keyhole",
-  "The AI Saw the Exam Through the Keyhole"
+  "鍵穴から試験を見抜いた AI",
+  "透过锁孔看见试卷的 AI"
  ],
  "s6": [
   "An evaluation measures what a model does when it believes it is being evaluated. KeyholeBench tests a cheaper answer: leave the test’s label in the corner and deny the one permission that reads it.",
@@ -617,8 +617,8 @@ window.LabLang=(()=>{
  "n7": [
   "Getting Better at Getting Better",
   "고치는 법을 고치는 AI",
-  "Getting Better at Getting Better",
-  "Getting Better at Getting Better"
+  "改善の仕方を改善する AI",
+  "改进改进的方式"
  ],
  "s7": [
   "Hyperagents made the improver itself editable and its improvement transferred to an unseen domain. A December paper held the target fixed and found that evolved editors were not reliably better, only cheaper. The difference is where the baseline is drawn.",
@@ -626,46 +626,13 @@ window.LabLang=(()=>{
   "Hyperagents は改善者そのものを書き換え可能にし、その向上は見たことのない領域へ転移した。12月の論文は対象を固定し、進化した編集者は確実に巧くなったわけではなく、ただ安くなっただけだと示した。違いは基準線の引き方にある。",
   "Hyperagents 让改进者本身可以被改写，而这份提升转移到了从未见过的领域。12 月的一篇论文固定住目标：进化后的编辑者并没有可靠地变得更会编辑，只是更便宜了。差别在于把基准线画在哪里。"
  ],
- "byPickle": [
-  "Pickle · RSI series, part 1",
-  "피클 · RSI 연재 1편",
-  "Pickle · RSI 第1回",
-  "Pickle · RSI 系列第 1 篇"
- ],
- "tagAiNews": [
-  "AI news",
-  "AI뉴스",
-  "AIニュース",
-  "AI 新闻"
- ],
  "tagAiAlignment": [
   "AI alignment",
-  "AI alignment",
-  "AI alignment",
-  "AI alignment"
- ],
- "tagQuantLoop": [
-  "Loop for Quant Research",
-  "퀀트 연구 루프",
-  "クオンツ研究ループ",
-  "量化研究循环"
+  "AI 정렬",
+  "AIアライメント",
+  "AI 对齐"
  ],
  "tagRsi": ["RSI", "RSI", "RSI", "RSI"],
- "tagPickle": [
-  "Pickle",
-  "피클",
-  "Pickle",
-  "Pickle"
- ],
- "tagPart1": ["Part 1", "1편", "第1回", "第 1 篇"],
- "tagPart2": ["Part 2", "2편", "第2回", "第 2 篇"],
- "tagPart3": ["Part 3", "3편", "第3回", "第 3 篇"],
- "tagEpisode1": ["Episode 1", "에피소드 1", "エピソード1", "第 1 集"],
- "tagNo1": ["No. 1", "1번", "第1回", "第 1 篇"],
- "tagNo2": ["No. 2", "2번", "第2回", "第 2 篇"],
- "tagNo3": ["No. 3", "3번", "第3回", "第 3 篇"],
- "tagNo4": ["No. 4", "4번", "第4回", "第 4 篇"],
- "tagNo5": ["No. 5", "5번", "第5回", "第 5 篇"],
  "n8": [
   "Catching the Schemer Before the Harm Lands",
   "해악이 닿기 전에 잡는 감시자",
@@ -802,6 +769,10 @@ window.LabLang=(()=>{
  }
  let lang=read()
  if(!keys.includes(lang))lang='en'
+ const paper=document.querySelector('article[data-paper]')
+ const editions=paper?keys.filter(k=>k==='en'||!!document.getElementById('edition-'+k)):keys.slice()
+ const missingEdition=!!paper&&!editions.includes(lang)
+ if(missingEdition)lang='en'
  function point(url,code=lang){
    const u=new URL(url,location.href)
    if(code==='en')u.searchParams.delete('lang')
@@ -816,7 +787,7 @@ window.LabLang=(()=>{
    picker.setAttribute('aria-label',get('language'))
    document.querySelector('.language-output').textContent=lang.toUpperCase()
    const page=document.querySelector('main,article')
-   if(page.dataset.head)document.title=get(page.dataset.head)+' · JW Lab'
+   if(page.dataset.head){const base=get(page.dataset.head);document.title=base.includes('JW Lab')?base:base+' · JW Lab'}
    document.querySelectorAll('[data-i]').forEach(el=>{
       const value=get(el.dataset.i)
       if(value.includes('<'))el.innerHTML=value
@@ -836,19 +807,37 @@ window.LabLang=(()=>{
  }
  function select(value){
     if(!keys.includes(value))return
+    if(paper&&!editions.includes(value)){picker.value=lang;return}
     lang=value
     remember()
     history.replaceState(history.state,'',point(location.href))
-    if(document.querySelector('article[data-paper]')){location.reload();return}
+    if(paper){location.reload();return}
     apply()
     document.dispatchEvent(new Event('lab-language'))
  }
  picker.addEventListener('change',()=>select(picker.value))
- window.addEventListener('pageshow',e=>{if(e.persisted&&read()!==lang&&keys.includes(read()))select(read())})
- if(location.search.includes('lang='))remember()
- if(document.querySelector('article[data-paper]')&&lang!=='en'){
+ window.addEventListener('pageshow',e=>{if(e.persisted&&read()!==lang&&keys.includes(read())&&(!paper||editions.includes(read())))select(read())})
+ if(paper&&editions.length<keys.length){
+   for(const o of picker.options){
+     if(!editions.includes(o.value)){
+       o.disabled=true
+       o.textContent=o.textContent.replace(/\s*\([^)]*\)$/,'')+' ('+get('langNo')+')'
+       o.title=get('langAvail')
+     }
+   }
+ }
+ if(location.search.includes('lang=')&&!missingEdition)remember()
+ if(missingEdition)history.replaceState(history.state,'',point(location.href))
+ if(missingEdition){
+   const note=document.createElement('p')
+   note.className='lang-note'
+   note.textContent=get('langAvail')
+   const crumb=paper.querySelector('.crumb')
+   if(crumb&&crumb.parentNode===paper)crumb.after(note);else paper.prepend(note)
+ }
+ if(paper&&lang!=='en'){
     const fragment=document.getElementById('edition-'+lang)
-    if(fragment)document.querySelector('article').replaceChildren(fragment.content.cloneNode(true))
+    if(fragment)paper.replaceChildren(fragment.content.cloneNode(true))
  }
  apply()
  return {get,apply,point,select}

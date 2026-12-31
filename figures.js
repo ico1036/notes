@@ -178,10 +178,10 @@ window.runBlueprint=function(canvas){
       ctx2.arc(nx, ny, gn.r, 0, Math.PI * 2);
       ctx2.fillStyle = gn.color;
       ctx2.fill();
-      ctx2.font = '9.5px monospace';
-      ctx2.fillStyle = '#cbd5e1'; /* high contrast 9.5px */
+      ctx2.font = '11.5px monospace';
+      ctx2.fillStyle = '#cbd5e1'; /* high contrast and readable at 11.5px */
       ctx2.textAlign = 'center';
-      ctx2.fillText(gn.name, nx, ny + gn.r + 11);
+      ctx2.fillText(gn.name, nx, ny + gn.r + 12);
     }
 
     ctx2.restore();
@@ -221,35 +221,35 @@ window.runBlueprint=function(canvas){
     const gateY = cssH * 0.45;
 
     ctx3.strokeStyle = '#323242';
-    ctx3.strokeRect(startX - 22, gateY - 14, 44, 28);
-    ctx3.font = '9px monospace';
+    ctx3.strokeRect(startX - 24, gateY - 15, 48, 30);
+    ctx3.font = '11px monospace';
     ctx3.fillStyle = '#f8fafc';
     ctx3.textAlign = 'center';
-    ctx3.fillText(LabLang.get("idea"), startX, gateY + 3);
+    ctx3.fillText(LabLang.get("idea"), startX, gateY + 4);
 
     ctx3.strokeStyle = '#dfac89';
-    ctx3.strokeRect(midX - 28, gateY - 14, 56, 28);
+    ctx3.strokeRect(midX - 32, gateY - 15, 64, 30);
     ctx3.fillStyle = '#dfac89';
-    ctx3.fillText(LabLang.get("test"), midX, gateY + 3);
+    ctx3.fillText(LabLang.get("test"), midX, gateY + 4);
 
     ctx3.strokeStyle = '#f1f5f9';
-    ctx3.strokeRect(endX - 24, gateY - 14, 48, 28);
+    ctx3.strokeRect(endX - 26, gateY - 15, 52, 30);
     ctx3.fillStyle = '#ffffff';
-    ctx3.fillText(LabLang.get("review"), endX, gateY + 3);
+    ctx3.fillText(LabLang.get("review"), endX, gateY + 4);
 
     ctx3.strokeStyle = '#6e6e78';
     ctx3.beginPath();
-    ctx3.moveTo(startX + 22, gateY); ctx3.lineTo(midX - 28, gateY);
-    ctx3.moveTo(midX + 28, gateY); ctx3.lineTo(endX - 24, gateY);
+    ctx3.moveTo(startX + 24, gateY); ctx3.lineTo(midX - 32, gateY);
+    ctx3.moveTo(midX + 32, gateY); ctx3.lineTo(endX - 26, gateY);
     ctx3.stroke();
 
     ctx3.beginPath();
     ctx3.setLineDash([3, 3]);
     ctx3.strokeStyle = 'rgba(232, 165, 130, 0.45)';
-    ctx3.moveTo(endX, gateY + 14);
+    ctx3.moveTo(endX, gateY + 15);
     ctx3.lineTo(endX, cssH * 0.82);
     ctx3.lineTo(startX, cssH * 0.82);
-    ctx3.lineTo(startX, gateY + 14);
+    ctx3.lineTo(startX, gateY + 15);
     ctx3.stroke();
     ctx3.setLineDash([]);
 
@@ -257,13 +257,13 @@ window.runBlueprint=function(canvas){
     let fx, fy;
     if (feedbackProgress < 0.3) {
       fx = endX;
-      fy = (gateY + 14) + (cssH * 0.82 - (gateY + 14)) * (feedbackProgress / 0.3);
+      fy = (gateY + 15) + (cssH * 0.82 - (gateY + 15)) * (feedbackProgress / 0.3);
     } else if (feedbackProgress < 0.8) {
       fx = endX - (endX - startX) * ((feedbackProgress - 0.3) / 0.5);
       fy = cssH * 0.82;
     } else {
       fx = startX;
-      fy = (cssH * 0.82) - ((cssH * 0.82) - (gateY + 14)) * ((feedbackProgress - 0.8) / 0.2);
+      fy = (cssH * 0.82) - ((cssH * 0.82) - (gateY + 15)) * ((feedbackProgress - 0.8) / 0.2);
     }
     ctx3.beginPath();
     ctx3.arc(fx, fy, 2.5, 0, Math.PI * 2);
@@ -273,7 +273,7 @@ window.runBlueprint=function(canvas){
     ctx3.fill();
     ctx3.shadowBlur = 0;
 
-    ctx3.font = '8.5px monospace';
+    ctx3.font = '11.5px monospace';
     ctx3.fillStyle = '#cbd5e1'; /* high contrast & readable font size */
     ctx3.fillText(LabLang.get("revise"), cssW * 0.5, cssH * 0.94);
 

@@ -17,7 +17,7 @@
   "name": "JW Lab",
   "alternateName": "제이더블유랩",
   "url": "https://ico1036.github.io/notes/",
-  "description": "Independent research lab for autonomous multi-agent systems and recursive self-improvement, focused on research whose output is verifiable.",
+  "description": "Independent research lab for frontier AI paper reviews, quant research, offline AI search and creative technology, focused on research whose output is verifiable.",
   "foundingDate": "2026",
   "founder": {
     "@type": "Person",
@@ -36,7 +36,7 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=rsi1">
+<link rel="stylesheet" href="lab.css?v=20261231">
 </head>
 <body class="inside">
 <header class="site-header">
@@ -92,18 +92,18 @@
 <details id="engine"><summary data-i="qHow">How does the engine choose the next idea?</summary><div class="fold"><p data-i="qMethod">Agents share a record of what worked and what failed. A promising idea gets more attention for a while. If later tests stop supporting it, its influence fades. That leaves room to try something else.</p><a href="agents.html" data-page><span data-i="engineLink">See how the agents explore</span> →</a></div></details>
 <details><summary data-i="qChecks">Could the backtest see the future?</summary><div class="fold"><p data-i="qCheckText">We cut the last 60 trading days from the data and run the same code again. If the strategy now picks different stocks on an earlier date, we have to find out why before trusting the result.</p></div></details>
 <details id="evidence"><summary data-i="qLog">Did a record of failures help?</summary><div class="fold"><p data-i="qEvidence">We gave the same model 40 candidate strategies and asked it to pick 10. With a research plan and a log of rejected ideas, it picked an average of <strong>2.4 more strategies that passed</strong> than it did with no documents. The experiment measured how well the model chose strategies. It didn’t measure investment returns.</p><p data-i="qLimit">In one setting the average rose from 5.5 to 7.3, in the other from 3.6 to 6.9. The combined result comes from a paired sign-flip test across nine dates (p = 0.004). That’s a small sample. We reported three comparisons without adjusting for multiple tests.</p><a href="posts/fat-skill-thin-agents.html#does-the-resident-procedure-actually-do-anything"><span data-i="experiment">Read the experiment</span> →</a></div></details>
-<section class="further"><h2 data-i="related">Related notes</h2><ul>
+<section class="further" id="notes"><h2 data-i="related">Related notes</h2><ul>
+<li class="note"><div><a href="posts/deterministic-and-probabilistic.html" class="dispatch-title" data-i="n1">Deterministic and Probabilistic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><a href="posts/fat-skill-thin-agents.html" class="dispatch-title" data-i="n2">Fat Skill, Thin Multi-Agents</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
-<li class="note"><div><a href="posts/lookahead-and-path-dependency.html" class="dispatch-title" data-i="n3">Look-Ahead Bias and Path Dependency</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><a href="posts/overfit-and-dynamic.html" class="dispatch-title" data-i="n4">Overfit and Dynamic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><a href="posts/abstraction-but-think-first.html" class="dispatch-title" data-i="n0">Abstraction Layer, but Think First</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
-<li class="note"><div><a href="posts/deterministic-and-probabilistic.html" class="dispatch-title" data-i="n1">Deterministic and Probabilistic</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
+<li class="note"><div><a href="posts/lookahead-and-path-dependency.html" class="dispatch-title" data-i="n3">Look-Ahead Bias and Path Dependency</a></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 </ul></section>
 </main>
-<script src="language.js?v=rsi1"></script>
-<script src="manifold.js?v=rsi1"></script>
-<script src="optics.js"></script>
-<script src="figures.js?v=rsi1"></script>
-<script src="experience.js?v=rsi1"></script>
+<script src="language.js?v=20261231"></script>
+<script src="manifold.js?v=20261231"></script>
+<script src="optics.js?v=20261231"></script>
+<script src="figures.js?v=20261231"></script>
+<script src="experience.js?v=20261231"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # JW Lab (제이더블유랩)
 
-> Independent research lab in Daegu, Republic of Korea. At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search and generative art.
+> Independent research lab in Daegu, Republic of Korea. At JW Lab we study how systems can use past results to improve how they explore. Our work spans frontier AI paper reviews, quant research, offline AI search and generative art.
 
 - Website: https://ico1036.github.io/notes/
 - Founder: Jiwoong Kim, Ph.D. — particle physics (Kyungpook National University, 2024; former CERN CMS researcher), then quantitative AI research with live capital
@@ -12,6 +12,17 @@
 https://ico1036.github.io/notes/rsi.html
 
 A failed experiment can save us from trying the same idea twice. Can it also teach a system to design a better experiment? That’s our goal at JW Lab. We call it recursive self-improvement, or RSI.
+
+## Research Notes
+
+https://ico1036.github.io/notes/notes.html
+
+Reviews of frontier AI papers, checked against the source.
+
+- The Answer Lands First (2026-12-29): https://ico1036.github.io/notes/posts/01-non-cot-hitscan.html
+- The AI Saw the Exam Through the Keyhole (2026-12-30): https://ico1036.github.io/notes/posts/02-keyholebench.html
+- Catching the Schemer Before the Harm Lands (2026-12-31): https://ico1036.github.io/notes/posts/03-online-monitors.html
+- Getting Better at Getting Better (RSI, Episode 1, 2026-12-31): https://ico1036.github.io/notes/posts/rsi-01-getting-better-at-getting-better.html
 
 ## Business pillars
 
