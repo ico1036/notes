@@ -620,6 +620,45 @@ window.LabLang=(()=>{
   "Pickle · RSI 第1回",
   "Pickle · RSI 系列第 1 篇"
  ],
+ "tagAiNews": [
+  "AI news",
+  "AI뉴스",
+  "AIニュース",
+  "AI 新闻"
+ ],
+ "tagAiAlignment": [
+  "AI alignment",
+  "AI alignment",
+  "AI alignment",
+  "AI alignment"
+ ],
+ "tagQuantLoop": [
+  "Loop for Quant Research",
+  "퀀트 연구 루프",
+  "クオンツ研究ループ",
+  "量化研究循环"
+ ],
+ "tagRsi": [
+  "Recursive Self-Improvement",
+  "재귀적 자기개선",
+  "再帰的自己改善",
+  "递归式自我改进"
+ ],
+ "tagPickle": [
+  "Pickle",
+  "피클",
+  "Pickle",
+  "Pickle"
+ ],
+ "tagPart1": ["Part 1", "1편", "第1回", "第 1 篇"],
+ "tagPart2": ["Part 2", "2편", "第2回", "第 2 篇"],
+ "tagPart3": ["Part 3", "3편", "第3回", "第 3 篇"],
+ "tagEpisode1": ["Episode 1", "에피소드 1", "エピソード1", "第 1 集"],
+ "tagNo1": ["No. 1", "1번", "第1回", "第 1 篇"],
+ "tagNo2": ["No. 2", "2번", "第2回", "第 2 篇"],
+ "tagNo3": ["No. 3", "3번", "第3回", "第 3 篇"],
+ "tagNo4": ["No. 4", "4번", "第4回", "第 4 篇"],
+ "tagNo5": ["No. 5", "5번", "第5回", "第 5 篇"],
  "n8": [
   "Catching the Schemer Before the Harm Lands",
   "해악이 닿기 전에 잡는 감시자",
