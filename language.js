@@ -483,10 +483,10 @@ window.LabLang=(()=>{
   "研究笔记"
  ],
  "notesDesc": [
-  "Nine notes from JW Lab: five on building an AI system to test investment ideas, a three-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
-  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편, AI 정렬 논문 리뷰 세 편, 그리고 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
-  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノート、AIアラインメント論文レビュー3本、そして再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
-  "在搭建 AI 投资假设检验系统时写下的五篇笔记、三篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
+  "Four notes from JW Lab: a three-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
+  "AI 정렬 논문 리뷰 세 편과 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
+  "AIアラインメント論文レビュー3本と、再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
+  "三篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
  ],
  "contents": [
   "Contents",
