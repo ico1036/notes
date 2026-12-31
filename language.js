@@ -623,8 +623,8 @@ window.LabLang=(()=>{
  "n8": [
   "Catching the Schemer Before the Harm Lands",
   "해악이 닿기 전에 잡는 감시자",
-  "Catching the Schemer Before the Harm Lands",
-  "Catching the Schemer Before the Harm Lands"
+  "害が届く前に捕まえる監視者",
+  "在危害落地之前抓住它"
  ],
  "s8": [
   "A monitor that reads the transcript afterwards is an auditor, not a guard. Trained small monitors flag scheming while the harm can still be averted, near frontier quality at a fraction of the cost — under an evaluation that flatters them.",
