@@ -638,12 +638,7 @@ window.LabLang=(()=>{
   "クオンツ研究ループ",
   "量化研究循环"
  ],
- "tagRsi": [
-  "Recursive Self-Improvement",
-  "재귀적 자기개선",
-  "再帰的自己改善",
-  "递归式自我改进"
- ],
+ "tagRsi": ["RSI", "RSI", "RSI", "RSI"],
  "tagPickle": [
   "Pickle",
   "피클",
