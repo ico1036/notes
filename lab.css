@@ -647,3 +647,10 @@ html:not(:lang(en)) body{font-family:DM,system-ui,-apple-system,BlinkMacSystemFo
 .latest-note .tag-chip{flex:none;padding:2px 9px 3px;font-size:.64rem}
 @media(max-width:760px){.tag-chip{font-size:.64rem;padding:3px 9px 4px}.latest-note{gap:.4em}.latest-note .tag-chip{display:inline-flex;flex:none;font-size:.58rem;padding:2px 7px 3px;letter-spacing:.01em}}
 @media(prefers-reduced-transparency:reduce){.tag-chip{background:var(--frost);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Research Notes pillar: same level as Quant Research (Muse 뚠빵이) */
+.p-notes{--tone:#c9b8ff;--rgb:180,160,255}
+@media(min-height:651px) and (min-aspect-ratio:91/100){.pillar{height:clamp(68px,10.2svh,128px)}.pillars{gap:clamp(8px,1.3svh,18px)}}
+@media(max-aspect-ratio:91/100){:root{--bh:clamp(54px,8.4svh,98px);--space:clamp(7px,1.05svh,14px);--cap:calc(var(--floor) + 4 * var(--bh) + 3 * var(--space))}}
+@media(max-height:650px) and (min-aspect-ratio:91/100){.pillar{height:clamp(44px,11.5svh,72px)}.pillars{gap:7px}}
+@media(max-height:455px) and (min-aspect-ratio:91/100){.pillar{height:clamp(38px,12.5svh,56px)}}

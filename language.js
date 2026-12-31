@@ -9,16 +9,16 @@ window.LabLang=(()=>{
   "JW Lab · 首页"
  ],
  "homeTitle": [
-  "RSI · Recursive Self‑Improvement",
-  "RSI · 재귀적 자기 개선",
-  "RSI · 再帰的自己改善",
-  "RSI · 递归式自我改进"
+  "JW Lab · Research",
+  "JW Lab · 리서치",
+  "JW Lab · リサーチ",
+  "JW Lab · 研究"
  ],
  "homeDesc": [
-  "At JW Lab we study how systems can use past results to improve how they explore. Our work spans markets, local search and generative art.",
-  "JW Lab은 지난 결과를 바탕으로 탐색 방식까지 스스로 개선하는 시스템을 연구합니다. 시장과 로컬 검색, 생성 예술이 그 무대입니다.",
-  "JW Labでは、市場、ローカル検索、生成芸術を通して、過去の結果から探索の仕方そのものを改善するシステムを研究しています。",
-  "JW Lab 研究系统如何根据以往的结果改进自身的探索方式，涵盖金融市场、本地检索和生成艺术。"
+  "JW Lab research notes on AI alignment, alongside quant research, offline AI search and creative technology.",
+  "JW Lab의 AI 정렬 리서치 노트와 퀀트 연구, 오프라인 AI 검색, 크리에이티브 테크놀로지를 소개합니다.",
+  "JW LabのAIアラインメント研究ノートと、クオンツ研究、オフラインAI検索、クリエイティブテクノロジーを紹介します。",
+  "介绍 JW Lab 的 AI 对齐研究笔记，以及量化研究、离线 AI 搜索和创意技术。"
  ],
  "work": [
   "What we do",
@@ -477,16 +477,22 @@ window.LabLang=(()=>{
   "2026 年，我在韩国大邱创办了 JW Lab。我希望没参与过代码编写的人也能查清 AI 是怎么得出结论的。这就是我们连失败的想法也要记录下来的原因。"
  ],
  "researchNotes": [
-  "Research notes",
+  "Research Notes",
   "연구 노트",
   "研究ノート",
   "研究笔记"
  ],
+ "researchNotesSub": [
+  "AI alignment paper reviews",
+  "AI 정렬 논문 리뷰",
+  "AIアラインメント論文レビュー",
+  "AI 对齐论文评论"
+ ],
  "notesDesc": [
-  "Four notes from JW Lab: a three-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
-  "AI 정렬 논문 리뷰 세 편과 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
-  "AIアラインメント論文レビュー3本と、再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
-  "三篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
+  "Research notes from JW Lab: reviews of recent AI alignment papers, checked against the source.",
+  "JW Lab의 리서치 노트입니다. 최근 AI 정렬 논문을 원문과 대조해 리뷰합니다.",
+  "JW Labの研究ノートです。最近のAIアラインメント論文を原典と照らしてレビューします。",
+  "JW Lab 的研究笔记：对照原文评论近期的 AI 对齐论文。"
  ],
  "contents": [
   "Contents",
