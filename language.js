@@ -483,10 +483,10 @@ window.LabLang=(()=>{
   "研究笔记"
  ],
  "notesDesc": [
-  "Eight notes from JW Lab: five on building an AI system to test investment ideas, a two-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
-  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편, AI 정렬 논문 리뷰 두 편, 그리고 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
-  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノート、AIアラインメント論文レビュー2本、そして再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
-  "在搭建 AI 投资假设检验系统时写下的五篇笔记、两篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
+  "Nine notes from JW Lab: five on building an AI system to test investment ideas, a three-part review of recent AI alignment work, and the first part of a series on recursive self-improvement — whether an agent that edits itself becomes a better improver.",
+  "AI로 투자 가설을 검증하는 시스템을 만들며 쓴 글 다섯 편, AI 정렬 논문 리뷰 세 편, 그리고 재귀적 자기개선 연재의 첫 편입니다. 스스로를 고치는 에이전트가 더 나은 개선자가 되는지 묻습니다.",
+  "AIで投資の仮説を検証する仕組みを作りながら書いた5本のノート、AIアラインメント論文レビュー3本、そして再帰的自己改善シリーズの第1回です。自らを書き換えるエージェントは、より良い改善者になれるのかを問います。",
+  "在搭建 AI 投资假设检验系统时写下的五篇笔记、三篇 AI 对齐论文评论，以及递归式自我改进系列的第一篇：一个会改写自己的智能体，是否也会成为更好的改进者？"
  ],
  "contents": [
   "Contents",
@@ -620,6 +620,18 @@ window.LabLang=(()=>{
   "Pickle · RSI 第1回",
   "Pickle · RSI 系列第 1 篇"
  ],
+ "n8": [
+  "Catching the Schemer Before the Harm Lands",
+  "해악이 닿기 전에 잡는 감시자",
+  "Catching the Schemer Before the Harm Lands",
+  "Catching the Schemer Before the Harm Lands"
+ ],
+ "s8": [
+  "A monitor that reads the transcript afterwards is an auditor, not a guard. Trained small monitors flag scheming while the harm can still be averted, near frontier quality at a fraction of the cost — under an evaluation that flatters them.",
+  "끝난 뒤에 기록을 읽는 모니터는 경비원이 아니라 감사관이다. 학습한 작은 모니터는 해악을 아직 피할 수 있을 때 scheming을 플래그한다. 프런티어에 가까운 품질을 훨씬 싼 값에 내지만, 그 평가 방식이 모니터를 후하게 본다.",
+  "終わった後に記録を読むモニターは警備員ではなく監査役だ。訓練した小さなモニターは、害をまだ避けられるうちに scheming をフラグする。フロンティアに近い品質をはるかに安く出すが、その評価方式はモニターを甘く見る。",
+  "事后才读记录的监视器是审计员，不是警卫。训练过的小监视器能在危害尚可避免时标记 scheming，以远低的成本接近前沿质量——但那种评估方式对它格外宽容。"
+ ],
  "latestLabel": [
   "Latest note",
   "최신 글",
@@ -627,10 +639,10 @@ window.LabLang=(()=>{
   "最新笔记"
  ],
  "latestNote": [
-  "The AI Saw the Exam Through the Keyhole",
-  "문틈으로 시험지를 본 AI",
-  "鍵穴から試験紙を見た AI",
-  "从钥匙孔看到试卷的 AI"
+  "Catching the Schemer Before the Harm Lands",
+  "해악이 닿기 전에 잡는 감시자",
+  "害が届く前に捕まえる監視者",
+  "在危害落地之前抓住它"
  ],
  "creative": [
   "Creative Technology",
