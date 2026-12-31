@@ -15,10 +15,10 @@ window.LabLang=(()=>{
   "JW Lab · 研究"
  ],
  "homeDesc": [
-  "JW Lab research notes on AI alignment, alongside quant research, offline AI search and creative technology.",
-  "JW Lab의 AI 정렬 리서치 노트와 퀀트 연구, 오프라인 AI 검색, 크리에이티브 테크놀로지를 소개합니다.",
-  "JW LabのAIアラインメント研究ノートと、クオンツ研究、オフラインAI検索、クリエイティブテクノロジーを紹介します。",
-  "介绍 JW Lab 的 AI 对齐研究笔记，以及量化研究、离线 AI 搜索和创意技术。"
+  "JW Lab research notes on frontier AI papers, alongside quant research, offline AI search and creative technology.",
+  "JW Lab의 최전선 AI 논문 리서치 노트와 퀀트 연구, 오프라인 AI 검색, 크리에이티브 테크놀로지를 소개합니다.",
+  "JW Labの最前線AI論文の研究ノートと、クオンツ研究、オフラインAI検索、クリエイティブテクノロジーを紹介します。",
+  "介绍 JW Lab 的前沿 AI 论文研究笔记，以及量化研究、离线 AI 搜索和创意技术。"
  ],
  "work": [
   "What we do",
@@ -483,16 +483,16 @@ window.LabLang=(()=>{
   "研究笔记"
  ],
  "researchNotesSub": [
-  "AI alignment paper reviews",
-  "AI 정렬 논문 리뷰",
-  "AIアラインメント論文レビュー",
-  "AI 对齐论文评论"
+  "Frontier AI paper reviews",
+  "최전선 AI 논문 리뷰",
+  "最前線のAI論文レビュー",
+  "前沿 AI 论文评论"
  ],
  "notesDesc": [
-  "Research notes from JW Lab: reviews of recent AI alignment papers, checked against the source.",
-  "JW Lab의 리서치 노트입니다. 최근 AI 정렬 논문을 원문과 대조해 리뷰합니다.",
-  "JW Labの研究ノートです。最近のAIアラインメント論文を原典と照らしてレビューします。",
-  "JW Lab 的研究笔记：对照原文评论近期的 AI 对齐论文。"
+  "Research notes from JW Lab: reviews of frontier AI papers, checked against the source.",
+  "JW Lab의 리서치 노트입니다. 최전선 AI 논문을 원문과 대조해 리뷰합니다.",
+  "JW Labの研究ノートです。最前線のAI論文を原典と照らしてレビューします。",
+  "JW Lab 的研究笔记：对照原文评论前沿 AI 论文。"
  ],
  "contents": [
   "Contents",
