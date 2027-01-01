@@ -669,6 +669,18 @@ window.LabLang=(()=>{
   "AIDE² は AI 研究エージェントに自分のコードを8日間書き換えさせた。採用された7つの書き換えで非公開スコアは 0.703 から 0.778 に上がり、その向上は見たことのない4つのベンチマークへ転移し、報酬ハッキングは最適化していないのに 55% から 32% へ下がった。改善されたエージェントがより良い改善者かどうかは未証明だ。",
   "AIDE² 让 AI 研究智能体在八天里改写自己的代码。七次被采纳的改写把非公开分数从 0.703 提高到 0.778，提升转移到了四个从未见过的基准，奖励黑客行为在没有被专门优化的情况下从 55% 降至 32%。改进后的智能体是否成了更好的改进者，仍未得到证明。"
  ],
+ "n11": [
+  "An Agent That Remembers Is Not an Agent That Improves",
+  "기억하는 에이전트는 개선되는 에이전트가 아니다",
+  "記憶するエージェントは、改善するエージェントではない",
+  "会记忆的智能体，不等于会改进的智能体"
+ ],
+ "s11": [
+  "DejaVuBench ran six task suites at 6–35M tokens per stream across nine models. External memory cut exploration cost without consistently improving success; seed-to-seed swings reached 41 points, and under binary feedback the file store matched or trailed Best-of-10. Detailed verifier feedback, not retention, moved SWE-Marathon.",
+  "DejaVuBench는 스트림당 600만~3,500만 토큰의 여섯 과제군을 아홉 모델로 돌렸다. 외부 메모리는 탐색 비용을 줄였지만 성공률을 일관되게 올리지는 못했다. 시드 사이 흔들림은 최대 41점포인트였고, 이진 피드백에서 파일 저장소는 Best-of-10과 같거나 그 아래였다. SWE-Marathon을 움직인 것은 보존이 아니라 상세한 검증 피드백이었다.",
+  "DejaVuBench はストリームあたり600万〜3,500万トークンの6つのタスク群を9モデルで走らせた。外部メモリは探索コストを下げたが、成功率を一貫して上げはしなかった。シード間の振れ幅は最大41ポイントに達し、二値フィードバックではファイルストアは Best-of-10 と同等かそれ以下だった。SWE-Marathon を動かしたのは保持ではなく、詳しい検証フィードバックだった。",
+  "DejaVuBench 让九个模型在每条流 600万至3500万 token 的六个任务组上运行。外部记忆降低了探索成本，却没有稳定提高成功率；不同种子之间的波动最高达 41 个百分点，在二值反馈下文件存储与 Best-of-10 持平或更低。真正推动 SWE-Marathon 的是详细验证反馈，而不是记忆保持。"
+ ],
  "latestLabel": [
   "Latest note",
   "최신 글",
