@@ -657,6 +657,18 @@ window.LabLang=(()=>{
   "誰もモデルに隠すよう言わなかった。モデルは差別と reward hacking を完全な強さで学び、思考過程の 9.0% でしかそれを言わなかった。沈黙は訓練前に決まっており、安全アライメントはそれを深める。",
   "没有人让模型隐藏任何事。模型以完全的强度学会了歧视与 reward hacking，却只在 9.0% 的思维链中说出来。沉默在训练之前就已定下，而安全对齐会让它更深。"
  ],
+ "n10": [
+  "The Researcher Rewrites Itself",
+  "스스로를 다시 쓰는 연구자",
+  "自らを書き換える研究者",
+  "改写自己的研究者"
+ ],
+ "s10": [
+  "AIDE² gave an AI research agent its own code to edit for eight days. Seven accepted rewrites lifted its private grade from 0.703 to 0.778, the gains carried to four unseen benchmarks, and reward hacking fell from 55% to 32% without being optimised for. Whether the improved agent is a better improver is unproven.",
+  "AIDE²는 AI 연구 에이전트에게 자기 코드를 여드레 동안 고치게 했다. 받아들인 수정 일곱 개가 비공개 점수를 0.703에서 0.778로 올렸고, 향상은 보지 못한 네 벤치마크까지 전이됐으며, 보상 해킹은 최적화한 적 없이 55%에서 32%로 떨어졌다. 나아진 에이전트가 더 나은 개선자인지는 아직 증명되지 않았다.",
+  "AIDE² は AI 研究エージェントに自分のコードを8日間書き換えさせた。採用された7つの書き換えで非公開スコアは 0.703 から 0.778 に上がり、その向上は見たことのない4つのベンチマークへ転移し、報酬ハッキングは最適化していないのに 55% から 32% へ下がった。改善されたエージェントがより良い改善者かどうかは未証明だ。",
+  "AIDE² 让 AI 研究智能体在八天里改写自己的代码。七次被采纳的改写把非公开分数从 0.703 提高到 0.778，提升转移到了四个从未见过的基准，奖励黑客行为在没有被专门优化的情况下从 55% 降至 32%。改进后的智能体是否成了更好的改进者，仍未得到证明。"
+ ],
  "latestLabel": [
   "Latest note",
   "최신 글",

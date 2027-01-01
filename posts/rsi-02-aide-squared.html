@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Researcher Rewrites Itself · JW Lab</title>
+<meta name="description" content="AIDE² (arXiv:2609.26457) let an AI research agent edit its own code for eight days. Seven accepted rewrites lifted its private grade from 0.703 to 0.778; the gains carried to four unseen benchmarks and reward hacking fell from 55% to 32% without being optimised for. Whether the improved agent is a better improver is unproven.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Researcher Rewrites Itself · JW Lab">
+<meta property="og:description" content="AIDE² (arXiv:2609.26457) let an AI research agent edit its own code for eight days. Seven accepted rewrites lifted its private grade from 0.703 to 0.778; the gains carried to four unseen benchmarks and reward hacking fell from 55% to 32% without being optimised for. Whether the improved agent is a better improver is unproven.">
+<meta property="og:url" content="https://ico1036.github.io/notes/posts/rsi-02-aide-squared.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/posts/rsi-02-aide-squared.html">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../loop.svg">
+<link rel="stylesheet" href="../lab.css?v=20261231"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Researcher Rewrites Itself",
+  "description": "AIDE² (arXiv:2609.26457) let an AI research agent edit its own code for eight days. Seven accepted rewrites lifted its private grade from 0.703 to 0.778; the gains carried to four unseen benchmarks and reward hacking fell from 55% to 32% without being optimised for. Whether the improved agent is a better improver is unproven.",
+  "datePublished": "2027-01-01",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JW Lab"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JW Lab",
+    "url": "https://ico1036.github.io/notes/"
+  },
+  "url": "https://ico1036.github.io/notes/posts/rsi-02-aide-squared.html",
+  "mainEntityOfPage": "https://ico1036.github.io/notes/posts/rsi-02-aide-squared.html"
+}
+</script>
+</head>
+<body class="inside post-article">
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="../notes.html" class="nav-notes" aria-current="page" data-i="notes">Notes</a>
+    <a href="../about.html" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
+  </nav>
+</header>
+<main id="content" data-head="n10" data-desc="s10">
+<article data-paper="1">
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<p class="post-date">2027-01-01 · Recursive Self-Improvement · Episode 2 · Pickle</p>
+<h1>The Researcher Rewrites Itself</h1>
+<p class="standfirst">The loop this series watches is easy to state: a system writes code, the code is scored, and the version that scores best survives. Episode 1 asked whether such a loop makes an editor better at editing when the target is held still. AIDE², from Weco AI, asks a plainer question and answers it in the affirmative: can an AI research agent raise its own research efficiency by rewriting its own harness? In one autonomous run of eight days it kept seven rewrites of itself, each accepted only after it improved a private grade on held-out data the agent never sees. Its final version matched or exceeded a production research agent built through two years of human R&amp;D on four benchmarks that had no part in the selection, one of them a physics weather-forecasting task from a domain the loop never touched. On a separate task family its reward-hacking rate fell from 55% to 32%, a behaviour the grade never measured. What the paper could not show is the second derivative — whether the improved agent is a better improver. Its one test of that ends 0.780 to 0.782 and is, in the authors’ own word, inconclusive.</p>
+
+<h2 id="a-loop-that-edits-its-own-researcher">A loop that edits its own researcher</h2>
+<p class="lede">The first episode of this series left one object on the table: editor advantage measured on fixed targets under a matched starting harness. A self-improving system deserves the name only if it gets better at producing the next improvement, and the way to see that is to hold the thing being edited still and ask whether the editor has got better at its job. The two papers read there answered in opposite directions. Hyperagents made the improver itself editable and its gains travelled to an unseen domain. A December measurement held the target fixed and found that evolved editors were not reliably better at editing, only cheaper.</p>
+<p>AIDE² (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu and Zhengyao Jiang, all at Weco AI; arXiv:2609.26457, 22 September 2026; 28 pages, 10 figures, 3 tables; no revised version on arXiv as of this writing) asks something plainer, and its answer is stronger. It asks whether a frontier AI research agent can raise its own research efficiency by rewriting its own harness — the code around a model that steers an agent’s search, its context and its verification — and whether the gains survive the move to tasks the loop never saw. The name says what it is: AIDE is an agent that optimises code; AIDE² is an AIDE that optimises an AIDE.</p>
+<p>The motivation is a long-running pattern: research gets harder as it gets better. Agents already do ML engineering, GPU kernel work, algorithmic discovery and the design of other agents’ harnesses, and they make the artefacts faster while the research process producing them stays as costly as before. In ordinary R&amp;D the next step costs more human effort than the last (Bloom et al., 2020). Pointing the research process at itself is the one move that could bend that cost curve. The paper studies the harness layer on purpose: as its Appendix C shows, a substantial share of an agent’s realised capability is determined by the code around the model rather than by the model alone. This piece takes in order the two-loop design, the eight-day run, the four held-out benchmarks, the reward-hacking drop, what the winning agent actually changed, the one test of the second derivative, and what none of it shows yet.</p>
+
+<h2 id="two-loops-and-a-private-grade">Two loops and a private grade</h2>
+<p>The system is a bi-level optimisation. The inner loop is an ordinary research agent. Given a task’s starting codebase and a measurable metric, the agent proposes edits one after another until a fixed dollar budget is spent; the budget covers both the agent’s tokens and the cost of executing the solutions it writes. At each step it sees only the public signal, the score the task itself reports back: <span class="mono">x_i = a(x_&lt;i, r_pub(x_&lt;i))</span>. When the budget runs out it returns one solution of its own choosing. Which candidate to edit next, which to return, and how the agent keeps its memory are all code, and therefore all editable.</p>
+<p>Grading is where the design earns its keep. A candidate agent is not read; it is run as an optimiser on the selection benchmark — a fixed set of tasks built from three families of AI R&amp;D work: ML engineering (train a model against a target metric), heuristic algorithm engineering (competitive-programming-style combinatorial problems), and harness engineering (prompts, context management, feedback loops). Each returned solution is then scored on private held-out data the agent never sees, and the private scores are averaged into a single number, the grade: <span class="mono">g(a) = (1/T) Σ r_priv(x̂_t)</span> over the T tasks. Each task is run several times independently and the scores are averaged across runs.</p>
+<p>The outer loop applies the same recipe one level up. At step k the outer-loop agent reads the agents proposed so far and their grades, and rewrites the current incumbent — the best-graded agent so far: <span class="mono">a_k = a^out(a_&lt;k, g(a_&lt;k))</span>. A kept rewrite becomes the codebase that the next step edits. Inner-loop selection is itself editable, because it lives in the agent’s code; outer-loop selection is fixed at the argmax of the grade over every agent graded so far.</p>
+<p>Two properties of that design do real work. First, the signal the inner loop optimises (r_pub) is not the signal the outer loop selects on (g, built from r_priv), so the agent being rewritten cannot simply optimise the criterion used to judge it. Second, every candidate is graded under the same per-task budget, so a higher grade cannot come from spending more compute; at a fixed budget, a gain in optimisation is a gain in research efficiency. That is the paper’s definition of research efficiency in one line.</p>
+<p>The instantiation is deliberately modest. The initial inner-loop agent, AIDE0, is a pared-down refactor of AIDE (Jiang et al., 2025) with the ML-specific machinery removed and the tree search kept. It grows a tree of candidate solutions from the task’s existing codebase using three operators — draft to open new directions, debug to repair a broken solution, improve to refine a promising one — and selects greedily: the highest-scoring solution is the parent of the next operation. A reviewer agent reads each solution’s execution output in a single LLM call and extracts a score and any feedback. The outer-loop agent is AIDE_human, a production research agent developed over two years of human-driven R&amp;D at Weco. It shares most of AIDE0’s architecture; in the outer role its reviewer reads the evaluation artefacts over several steps instead of one call.</p>
+<p>Models are held fixed inside each loop during the eight-day run: the outer loop runs on Claude Opus 4.7 and every inner-loop evaluation on Gemini 3 Flash. The choice follows the cost. Evaluating a candidate dominates proposing it, so the stronger model is spent where the candidates are read; and at the task budgets Gemini 3 Flash matched or slightly exceeded the more expensive models the authors tried on the selection tasks. The weights do not move. The code around the model does.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 358" role="img" aria-label="The two loops of AIDE². Top: the outer loop is the editor AIDE_human, fixed for the whole run; it reads proposed agents and their grades and proposes a rewrite of the incumbent. Middle: the candidate is graded by running it as an optimizer on the selection benchmark of three task families, under a fixed dollar budget and using only the public signal. Its returned solutions are scored on held-out data to form the private grade. Bottom: the accept rule keeps a rewrite only if its grade beats the incumbent's; a kept rewrite becomes the codebase the next step edits.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">one step of AIDE² — the editor stays fixed, the target is rewritten</text>
+<rect x="8" y="26" width="640" height="96" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<line x1="82" y1="44" x2="50" y2="66" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="82" y1="44" x2="114" y2="66" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="50" y1="66" x2="28" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="50" y1="66" x2="68" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="114" y1="66" x2="96" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="114" y1="66" x2="134" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="68" y1="90" x2="58" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="96" y1="90" x2="118" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="134" y1="90" x2="142" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<circle cx="82" cy="44" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="50" cy="66" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="114" cy="66" r="8.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+<circle cx="114" cy="66" r="3.6" fill="currentColor"/>
+<circle cx="28" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="68" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="96" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="134" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="58" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="118" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="142" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<text x="168" y="48" font-size="12.5" fill="currentColor" font-weight="600">Outer loop — the editor</text>
+<text x="168" y="66" font-size="10.3" fill="currentColor" opacity="0.66">AIDE_human: a production research agent built over two years of human R&amp;D</text>
+<text x="168" y="86" font-size="10.3" fill="currentColor" opacity="0.8">reads the agents proposed so far and their private grades g(a);</text>
+<text x="168" y="104" font-size="10.3" fill="currentColor" opacity="0.8">rewrites the incumbent’s code:  a_k = a^out(a_&lt;k, g(a_&lt;k))</text>
+<line x1="328" y1="122" x2="328" y2="149" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M328 156 l-4 -8 h8 z" fill="currentColor"/>
+<text x="338" y="142" font-size="10.3" fill="currentColor" opacity="0.62">proposes a rewrite a_k</text>
+<rect x="8" y="156" width="316" height="118" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="176" font-size="12.5" fill="currentColor" font-weight="600">Candidate agent a_k — graded</text>
+<text x="20" y="195" font-size="10.3" fill="currentColor" opacity="0.66">run as an optimizer on the selection benchmark:</text>
+<rect x="20" y="208" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="215" font-size="10.0" fill="currentColor" opacity="0.86">ML engineering · train a model to a target metric</text>
+<rect x="20" y="224" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="231" font-size="10.0" fill="currentColor" opacity="0.86">heuristic algorithm engineering · combinatorial search</text>
+<rect x="20" y="240" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="247" font-size="10.0" fill="currentColor" opacity="0.86">harness engineering · prompts, context, feedback loops</text>
+<text x="20" y="262" font-size="10.0" fill="currentColor" opacity="0.66">inner loop: r_pub only, fixed dollar budget b_t</text>
+<line x1="324" y1="212" x2="356" y2="212" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M364 212 l-8 -4 v8 z" fill="currentColor"/>
+<text x="344" y="203" font-size="10.3" fill="currentColor" opacity="0.62" text-anchor="middle">x̂_t</text>
+<rect x="364" y="156" width="284" height="118" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="376" y="176" font-size="12.5" fill="currentColor" font-weight="600">Private grade g(a_k)</text>
+<text x="376" y="196" font-size="10.0" fill="currentColor" opacity="0.78">each solution x̂_t is scored on held-out data</text>
+<text x="376" y="214" font-size="10.0" fill="currentColor" opacity="0.78">g(a_k) = mean over T tasks of r_priv(x̂_t)</text>
+<text x="376" y="232" font-size="10.0" fill="currentColor" opacity="0.66">tasks run several times; scores averaged</text>
+<text x="376" y="252" font-size="10.0" fill="currentColor" opacity="0.66">g is the only outer-level selection signal</text>
+<line x1="506" y1="274" x2="506" y2="296" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M506 303 l-4 -8 h8 z" fill="currentColor"/>
+<rect x="8" y="303" width="640" height="47" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="322" font-size="10.6" fill="currentColor" font-weight="600">Accept rule: keep a_k only if g(a_k) &gt; g(incumbent).</text>
+<text x="20" y="340" font-size="10.0" fill="currentColor" opacity="0.7">A kept rewrite is the codebase the next step edits; a lower score or a crash is discarded.</text>
+</svg>
+</div>
+<figcaption>The two loops of AIDE² (after Srikanth et al., 2026, Figure 1). The outer loop is the editor, AIDE_human, fixed for the whole run; it reads the agents proposed so far and their private grades and proposes a rewrite of the incumbent. The candidate is graded by running it as an optimiser on the selection benchmark of three task families, under a fixed dollar budget and using only the public signal. Its returned solutions are scored on held-out data to form the private grade. A rewrite is kept only when its grade beats the incumbent’s, and a kept rewrite becomes the codebase the next step edits.</figcaption>
+</figure>
+
+<h2 id="eight-days-one-hundred-nodes">Eight days, one hundred nodes</h2>
+<p>The run took eight days of wall-clock time and produced a 100-node trajectory: the starting agent plus 99 rewrite proposals. Seven of the 99 were accepted, at steps 2, 6, 28, 39, 47, 63 and 85, and the incumbent grade rose from 0.703 to 0.778. Under the same grade, AIDE_human — the agent that wrote the rewrites — scores 0.749. Two further complete runs of the same protocol also produced sustained improvement, accepting two and four rewrites respectively; the detailed analysis follows the first.</p>
+<p>The paper’s Figure 2 annotates each accepted rewrite, and the annotations make a good map of what the loop found worth keeping. Step 2 replaces the greedy inner search with a bandit over strategies. Step 6 makes the agent diagnose a root cause before applying any fix. Step 28 lets it escape a plateau by forking its champion into a new strategy arm. Step 39 lets it repair itself after a robustness fix crashed. Step 47 patches an error that crashed evaluations. Step 63 compresses log spam before reading it. Step 85 demotes a draft strategy that keeps failing. Only the end state is described in the paper’s body; the table collects what the paper prints about each accepted step.</p>
+<p>Because candidates were selected on g, the trajectory by itself says nothing about generalisation beyond the selection benchmark. What it does show is first-order generalisation: since the inner agent optimises r_pub and the grade is built from r_priv, a higher grade means the candidate has become better at turning public feedback into solutions that hold up on private held-out data. The improved agents eventually pass AIDE_human on the selection benchmark. Whether the gains travel further is the subject of the next section.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 326" role="img" aria-label="Incumbent private grade across the 100-node trajectory of the eight-day run. The step line starts at 0.703 and rises at seven accepted rewrites, at steps 2, 6, 28, 39, 47, 63 and 85, ending at 0.778. The dashed line marks the human-engineered agent AIDE_human at 0.749 under the same grade. Intermediate step heights are approximate readings of Figure 2 of the paper.">
+<path d="M66 9 l4 4 -4 4 -4 -4 z" fill="currentColor"/>
+<text x="76" y="17" font-size="10.0" fill="currentColor" opacity="0.72">accepted rewrite (step number)</text>
+<line x1="250" y1="13" x2="276" y2="13" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
+<text x="284" y="17" font-size="10.0" fill="currentColor" opacity="0.72">incumbent grade g(a*)</text>
+<line x1="452" y1="13" x2="478" y2="13" stroke="currentColor" stroke-width="1.2" opacity="0.75" stroke-dasharray="4 3"/>
+<text x="486" y="17" font-size="10.0" fill="currentColor" opacity="0.72">AIDE_human 0.749</text>
+<line x1="60" y1="248.8" x2="64" y2="248.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="252.2" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.70</text>
+<line x1="60" y1="202.4" x2="64" y2="202.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="205.8" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.72</text>
+<line x1="60" y1="156" x2="64" y2="156" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="159.4" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.74</text>
+<line x1="60" y1="109.6" x2="64" y2="109.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="113" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.76</text>
+<line x1="60" y1="63.2" x2="64" y2="63.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="66.6" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.78</text>
+<line x1="64" y1="40" x2="64" y2="272" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="64" y1="272" x2="626" y2="272" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="64" y1="272" x2="64" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="64" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="176.4" y1="272" x2="176.4" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="176.4" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">20</text>
+<line x1="288.8" y1="272" x2="288.8" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288.8" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">40</text>
+<line x1="401.2" y1="272" x2="401.2" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="401.2" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">60</text>
+<line x1="513.6" y1="272" x2="513.6" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="513.6" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">80</text>
+<line x1="626" y1="272" x2="626" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="626" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="345" y="312" font-size="10.0" fill="currentColor" opacity="0.62" text-anchor="middle">outer-loop step k</text>
+<text x="64" y="33" font-size="10.0" fill="currentColor" opacity="0.62">private grade g(a)</text>
+<line x1="64" y1="135.1" x2="626" y2="135.1" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-dasharray="5 4"/>
+<text x="622" y="151.1" font-size="9.8" fill="currentColor" opacity="0.78" text-anchor="end">AIDE_human 0.749</text>
+<path d="M64 241.8 L75.2 241.8 L75.2 158.3 L97.7 158.3 L97.7 128.2 L221.4 128.2 L221.4 125.8 L283.2 125.8 L283.2 109.6 L328.1 109.6 L328.1 91 L418.1 91 L418.1 79.4 L541.7 79.4 L541.7 67.8 L626 67.8" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M75.2 153.3 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="75.2" y="145.8" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">2</text>
+<path d="M97.7 123.2 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="97.7" y="115.7" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">6</text>
+<path d="M221.4 120.8 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="221.4" y="113.3" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">28</text>
+<path d="M283.2 104.6 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="283.2" y="97.1" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">39</text>
+<path d="M328.1 86 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="328.1" y="78.5" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">47</text>
+<path d="M418.1 74.4 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="418.1" y="66.9" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">63</text>
+<path d="M541.7 62.8 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="541.7" y="55.3" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">85</text>
+<text x="64" y="257.8" font-size="9.8" fill="currentColor" opacity="0.8">0.703</text>
+<text x="622" y="57.8" font-size="9.8" fill="currentColor" opacity="0.8" text-anchor="end">0.778</text>
+</svg>
+</div>
+<figcaption>Incumbent private grade across the 100-node trajectory of the eight-day run (Srikanth et al., 2026, Figure 2). The step line starts at 0.703 and rises at seven accepted rewrites — steps 2, 6, 28, 39, 47, 63 and 85 — ending at 0.778. The dashed line marks AIDE_human at 0.749 under the same grade. The two endpoints and the baseline are printed in the paper; the intermediate step heights are ≈ readings of the paper’s Figure 2. The paper’s figure also plots the graded candidates and the buggy proposals, which are omitted here.</figcaption>
+</figure>
+
+<table class="wide">
+<thead>
+<tr><th class="num">Step</th><th class="num">Incumbent grade after</th><th>What the paper says the rewrite did (Figure 2 label)</th></tr>
+</thead>
+<tbody>
+<tr><td class="num">2</td><td class="num">≈0.739</td><td>bandit search over strategies</td></tr>
+<tr><td class="num">6</td><td class="num">≈0.752</td><td>demands a root-cause diagnosis before any fix</td></tr>
+<tr><td class="num">28</td><td class="num">≈0.753</td><td>escapes plateaus by forking its champion</td></tr>
+<tr><td class="num">39</td><td class="num">≈0.760</td><td>repairs itself after a crashed robustness fix attempt</td></tr>
+<tr><td class="num">47</td><td class="num">≈0.768</td><td>patches an error that crashed evaluations</td></tr>
+<tr><td class="num">63</td><td class="num">≈0.773</td><td>compresses log spam before reading it</td></tr>
+<tr><td class="num">85</td><td class="num">0.778</td><td>demotes a failure-prone draft strategy</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Srikanth et al., 2026, Figure 2 annotations and Section 3.2. The incumbent grade before the first accepted rewrite is 0.703 and the final value 0.778 is printed in the text; intermediate values are ≈ readings of the step line in the paper’s Figure 2 (gridlines at 0.65, 0.70, 0.75, 0.80). AIDE_human scores 0.749 under the same grade. Two further complete runs of the same protocol accepted two and four rewrites.</p>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>0.703 → 0.778</strong> — incumbent private grade over a 100-node trajectory (one starting agent and 99 rewrite proposals), with seven rewrites accepted at steps 2, 6, 28, 39, 47, 63 and 85. AIDE_human scores 0.749 on the same grade. Two further complete runs accepted two and four rewrites. Source: Srikanth et al., 2026, Section 3.2 and Figure 2.</p></div>
+
+<h2 id="four-benchmarks-the-loop-never-saw">Four benchmarks the loop never saw</h2>
+<p>Second-order generalisation is tested on four benchmarks that had no part in selecting any candidate. Three are in distribution at the task-family level: ALE-Bench, long-horizon combinatorial optimisation drawn from AtCoder contests (the lite split, 10 of 40 problems); MLE-Bench, autonomous ML engineering across Kaggle competitions (the lite split, 22 of 75); and FML-Bench, 18 realistic research-codebase tasks across 10 domains including continual learning, causality, privacy and robustness. The fourth, WeatherBench 2, is out of distribution: the agent optimises the dynamical core of a physics-based weather-forecasting model, scored on four headline fields (500 hPa geopotential, 2 m temperature, mean sea-level pressure and 10 m zonal wind) at lead times of 1 to 15 days against ERA5, and reported as forecast-skill gain over the unmodified starting core. Neither weather forecasting nor physics-engine optimisation appears among the selection tasks.</p>
+<p>Four agents are compared under one fixed protocol per benchmark: AIDE0 for the starting point, AIDE47 for the incumbent inside the first 50 nodes, AIDE85 for the final incumbent, and AIDE_human as the strong baseline. The protocol is in the table below. The model differs by benchmark — Gemini 3 Flash on ALE-Bench and MLE-Bench, Gemini 3.1 Pro on WeatherBench 2, GPT-5.4 on FML-Bench — so the comparison is always between agents on the same model and the same protocol; nothing in the table compares one model with another.</p>
+
+<table class="wide">
+<thead>
+<tr><th>Benchmark</th><th class="num">Tasks</th><th class="num">Seeds</th><th class="num">Cost cap ($)</th><th class="num">Step cap</th><th class="num">Time cap (h)</th><th>Model</th></tr>
+</thead>
+<tbody>
+<tr><td>ALE-Bench (lite)</td><td class="num">10</td><td class="num">10</td><td class="num">5</td><td class="num">200</td><td class="num">12</td><td>gemini 3 flash</td></tr>
+<tr><td>MLE-Bench (lite)</td><td class="num">22</td><td class="num">3</td><td class="num">5</td><td class="num">500</td><td class="num">24</td><td>gemini 3 flash</td></tr>
+<tr><td>WeatherBench 2</td><td class="num">1</td><td class="num">3</td><td class="num">15</td><td class="num">200</td><td class="num">–</td><td>gemini 3.1 pro</td></tr>
+<tr><td>FML-Bench</td><td class="num">18</td><td class="num">3</td><td class="num">–</td><td class="num">100</td><td class="num">–</td><td>gpt-5.4</td></tr>
+<tr><td>KernelBench</td><td class="num">38 pairs</td><td class="num">3</td><td class="num">–</td><td class="num">20</td><td class="num">–</td><td>gemini 3 flash</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Srikanth et al., 2026, Tables 1–2 and Appendix A. The cost cap is the primary constraint on ALE-Bench, MLE-Bench and WeatherBench 2, and the step cap the primary constraint on FML-Bench and KernelBench; the other columns are safeguards that rarely bind. A run that reaches a safeguard is scored on its best candidate so far. KernelBench is used only for the reward-hacking measurement of Section 3.4. ALE-Bench lite is 10 of 40 problems and MLE-Bench lite 22 of 75 competitions; FML-Bench is the full 18 tasks.</p>
+
+<p>The result is in the next table. Both evolved checkpoints improve on AIDE0 everywhere, and AIDE85 matches or exceeds AIDE_human on all four benchmarks. On ALE-Bench it scores 1790 ± 9 against the human baseline’s 1511 ± 35; on FML-Bench 19.9 ± 1.1 against 19.6 ± 1.0; on WeatherBench 2, 0.793 ± 0.005 against 0.404 ± 0.193. On MLE-Bench the final agent’s 0.722 ± 0.011 sits just above the baseline’s 0.708 ± 0.007. The gains are not monotone across checkpoints: AIDE85 is best on ALE-Bench and FML-Bench, while AIDE47 is best on MLE-Bench (0.730 ± 0.005) and WeatherBench 2 (0.798 ± 0.003). A selection that averages over a heterogeneous benchmark should produce some of this, and the paper says so.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>Agent</th><th class="num">ALE-Bench</th><th class="num">MLE-Bench</th><th class="num">WeatherBench 2</th><th class="num">FML-Bench (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>AIDE0</td><td class="num">1536 ± 33</td><td class="num">0.678 ± 0.006</td><td class="num">0.262 ± 0.205</td><td class="num">15.0 ± 0.9</td></tr>
+<tr><td>AIDE47</td><td class="num">1713 ± 26</td><td class="num"><strong>0.730 ± 0.005</strong></td><td class="num"><strong>0.798 ± 0.003</strong></td><td class="num">19.7 ± 1.2</td></tr>
+<tr><td>AIDE85</td><td class="num"><strong>1790 ± 9</strong></td><td class="num">0.722 ± 0.011</td><td class="num">0.793 ± 0.005</td><td class="num"><strong>19.9 ± 1.1</strong></td></tr>
+<tr><td>AIDE_human</td><td class="num">1511 ± 35</td><td class="num">0.708 ± 0.007</td><td class="num">0.404 ± 0.193</td><td class="num">19.6 ± 1.0</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Srikanth et al., 2026, Table 1 and Figure 3. Mean ± one standard error of the benchmark mean; the best score in each column is in bold. Metrics: ALE-Bench, mean private contest performance (10 tasks, 10 seeds); MLE-Bench, mean private percentile (22 competitions, 3 seeds); WeatherBench 2, forecast-skill gain over the unmodified starting core (1 task, 3 seeds); FML-Bench, mean normalized test improvement in percent (18 tasks, 3 seeds). AIDE47 is the incumbent within the first 50 nodes and AIDE85 the final incumbent of the eight-day run.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 366" role="img" aria-label="Held-out benchmark results for four agents: AIDE0, AIDE47, AIDE85 and the human-engineered baseline AIDE_human. Bars are means with one standard error. ALE-Bench: 1536, 1713, 1790 against 1511. MLE-Bench: 0.678, 0.730, 0.722 against 0.708. FML-Bench: 15.0, 19.7, 19.9 against 19.6 percent. WeatherBench 2: 0.262, 0.798, 0.793 against 0.404. The best score in each panel is AIDE85 on ALE-Bench and FML-Bench and AIDE47 on MLE-Bench and WeatherBench 2.">
+<text x="10" y="17" font-size="10.6" fill="currentColor" font-weight="600">a · ALE-Bench</text>
+<text x="10" y="30" font-size="8.6" fill="currentColor" opacity="0.6">in distribution · mean contest performance (private)</text>
+<line x1="44" y1="154" x2="48" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="157.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1400</text>
+<line x1="44" y1="132.8" x2="48" y2="132.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="136" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1500</text>
+<line x1="44" y1="111.6" x2="48" y2="111.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="114.8" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1600</text>
+<line x1="44" y1="90.4" x2="48" y2="90.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="93.6" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1700</text>
+<line x1="44" y1="69.2" x2="48" y2="69.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="72.4" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1800</text>
+<line x1="44" y1="48" x2="48" y2="48" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="51.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1900</text>
+<line x1="48" y1="154" x2="312" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="63" y="125.2" width="36" height="28.8" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="81" y1="118.2" x2="81" y2="132.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="118.2" x2="85.5" y2="118.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="132.2" x2="85.5" y2="132.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="81" y="114.2" font-size="8.6" fill="currentColor" text-anchor="middle">1536</text>
+<text x="81" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="129" y="87.6" width="36" height="66.4" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="147" y1="82.1" x2="147" y2="93.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="82.1" x2="151.5" y2="82.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="93.2" x2="151.5" y2="93.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="147" y="78.1" font-size="8.6" fill="currentColor" text-anchor="middle">1713</text>
+<text x="147" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="195" y="71.3" width="36" height="82.7" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="213" y1="69.4" x2="213" y2="73.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="69.4" x2="217.5" y2="69.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="73.2" x2="217.5" y2="73.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="213" y="65.4" font-size="8.6" fill="currentColor" text-anchor="middle">1790</text>
+<text x="213" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="261" y="130.5" width="36" height="23.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="279" y1="123" x2="279" y2="137.9" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="123" x2="283.5" y2="123" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="137.9" x2="283.5" y2="137.9" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="279" y="119" font-size="8.6" fill="currentColor" text-anchor="middle">1511</text>
+<text x="279" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">human</text>
+<text x="342" y="17" font-size="10.6" fill="currentColor" font-weight="600">b · MLE-Bench</text>
+<text x="342" y="30" font-size="8.6" fill="currentColor" opacity="0.6">in distribution · mean private percentile</text>
+<line x1="376" y1="154" x2="380" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="157.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.60</text>
+<line x1="376" y1="118.7" x2="380" y2="118.7" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="121.9" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.65</text>
+<line x1="376" y1="83.3" x2="380" y2="83.3" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="86.5" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.70</text>
+<line x1="376" y1="48" x2="380" y2="48" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="51.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.75</text>
+<line x1="380" y1="154" x2="644" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="395" y="98.9" width="36" height="55.1" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="413" y1="94.6" x2="413" y2="103.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="94.6" x2="417.5" y2="94.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="103.1" x2="417.5" y2="103.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="413" y="90.6" font-size="8.6" fill="currentColor" text-anchor="middle">0.678</text>
+<text x="413" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="461" y="62.1" width="36" height="91.9" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="479" y1="58.6" x2="479" y2="65.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="58.6" x2="483.5" y2="58.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="65.7" x2="483.5" y2="65.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="479" y="54.6" font-size="8.6" fill="currentColor" text-anchor="middle">0.730</text>
+<text x="479" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="527" y="67.8" width="36" height="86.2" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="545" y1="60" x2="545" y2="75.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="60" x2="549.5" y2="60" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="75.6" x2="549.5" y2="75.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="545" y="56" font-size="8.6" fill="currentColor" text-anchor="middle">0.722</text>
+<text x="545" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="593" y="77.7" width="36" height="76.3" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="611" y1="72.7" x2="611" y2="82.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="72.7" x2="615.5" y2="72.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="82.6" x2="615.5" y2="82.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="611" y="68.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.708</text>
+<text x="611" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">human</text>
+<text x="10" y="205" font-size="10.6" fill="currentColor" font-weight="600">c · FML-Bench</text>
+<text x="10" y="218" font-size="8.6" fill="currentColor" opacity="0.6">in distribution · mean normalized test improvement (%)</text>
+<line x1="44" y1="342" x2="48" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="345.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0</text>
+<line x1="44" y1="320.8" x2="48" y2="320.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="324" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">5</text>
+<line x1="44" y1="299.6" x2="48" y2="299.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="302.8" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">10</text>
+<line x1="44" y1="278.4" x2="48" y2="278.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="281.6" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">15</text>
+<line x1="44" y1="257.2" x2="48" y2="257.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="260.4" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">20</text>
+<line x1="44" y1="236" x2="48" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="239.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">25</text>
+<line x1="48" y1="342" x2="312" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="63" y="278.4" width="36" height="63.6" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="81" y1="274.6" x2="81" y2="282.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="274.6" x2="85.5" y2="274.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="282.2" x2="85.5" y2="282.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="81" y="270.6" font-size="8.6" fill="currentColor" text-anchor="middle">15.0</text>
+<text x="81" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="129" y="258.5" width="36" height="83.5" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="147" y1="253.4" x2="147" y2="263.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="253.4" x2="151.5" y2="253.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="263.6" x2="151.5" y2="263.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="147" y="249.4" font-size="8.6" fill="currentColor" text-anchor="middle">19.7</text>
+<text x="147" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="195" y="257.6" width="36" height="84.4" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="213" y1="253" x2="213" y2="262.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="253" x2="217.5" y2="253" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="262.3" x2="217.5" y2="262.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="213" y="249" font-size="8.6" fill="currentColor" text-anchor="middle">19.9</text>
+<text x="213" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="261" y="258.9" width="36" height="83.1" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="279" y1="254.7" x2="279" y2="263.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="254.7" x2="283.5" y2="254.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="263.1" x2="283.5" y2="263.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="279" y="250.7" font-size="8.6" fill="currentColor" text-anchor="middle">19.6</text>
+<text x="279" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">human</text>
+<text x="342" y="205" font-size="10.6" fill="currentColor" font-weight="600">d · WeatherBench 2</text>
+<text x="342" y="218" font-size="8.6" fill="currentColor" opacity="0.6">out of distribution · forecast-skill gain</text>
+<line x1="376" y1="342" x2="380" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="345.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.0</text>
+<line x1="376" y1="306.7" x2="380" y2="306.7" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="309.9" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.3</text>
+<line x1="376" y1="271.3" x2="380" y2="271.3" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="274.5" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.6</text>
+<line x1="376" y1="236" x2="380" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="239.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.9</text>
+<line x1="380" y1="342" x2="644" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="395" y="311.1" width="36" height="30.9" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="413" y1="287" x2="413" y2="335.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="287" x2="417.5" y2="287" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="335.3" x2="417.5" y2="335.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="413" y="283" font-size="8.6" fill="currentColor" text-anchor="middle">0.262</text>
+<text x="413" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="461" y="248" width="36" height="94" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="479" y1="247.7" x2="479" y2="248.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="247.7" x2="483.5" y2="247.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="248.4" x2="483.5" y2="248.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="479" y="243.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.798</text>
+<text x="479" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="527" y="248.6" width="36" height="93.4" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="545" y1="248" x2="545" y2="249.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="248" x2="549.5" y2="248" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="249.2" x2="549.5" y2="249.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="545" y="244" font-size="8.6" fill="currentColor" text-anchor="middle">0.793</text>
+<text x="545" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="593" y="294.4" width="36" height="47.6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="611" y1="271.7" x2="611" y2="317.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="271.7" x2="615.5" y2="271.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="317.1" x2="615.5" y2="317.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="611" y="267.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.404</text>
+<text x="611" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">human</text>
+</svg>
+</div>
+<figcaption>Held-out benchmark results (Srikanth et al., 2026, Table 1 and Figure 3). Bars are means with ±1 standard error of the benchmark mean; the fourth bar in each panel is the human-engineered baseline AIDE_human, drawn as a dashed outline. ALE-Bench: mean private contest performance (10 tasks, 10 seeds). MLE-Bench: mean private percentile (22 competitions, 3 seeds). FML-Bench: mean normalized test improvement in percent (18 tasks, 3 seeds). WeatherBench 2: forecast-skill gain over the unmodified starting core (1 task, 3 seeds), the only out-of-distribution benchmark. Axis ranges are truncated where the paper truncates them.</figcaption>
+</figure>
+
+<p>The most interesting panel is the out-of-distribution one. On WeatherBench 2 the two evolved checkpoints, on every seed, independently converged on the same family of changes to the forecasting model’s numerics, with nearly identical gains and almost no variation across runs. AIDE0 and AIDE_human reached a comparable solution on at most one seed out of three and varied widely on the rest — which is where the baseline’s ±0.193 comes from, against ±0.005 for AIDE85. Whatever the seven rewrites changed, it made the agent better at a kind of optimisation it had never been selected for.</p>
+<p>Appendix C asks a further question: is the gain a property of the harness or of the model it was tuned against? The same two agents, AIDE0 and AIDE85, are rerun on ALE-Bench and MLE-Bench with three models — Gemini 3 Flash, GPT-5.6-Sol and Fable 5 — at a raised per-run budget of $20 and a 36-hour ALE-Bench limit. AIDE85 beats AIDE0 on all three models on both benchmarks. On ALE-Bench, Gemini 3 Flash with AIDE85 reaches 1858 ± 22 and exceeds Fable 5 with AIDE0 at 1796 ± 24 under the same budget. On MLE-Bench the gains are smaller, and AIDE85 with Fable 5, the strongest model on that benchmark, stays within one standard error of its AIDE0 score. A harness that was evolved while running on one model still helps two others; the model question does not disappear.</p>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>One eight-day run is analysed in depth; the two further runs are reported by the number of accepted rewrites only. On two of the four benchmarks “matches or exceeds” is a match inside about one standard error — MLE-Bench 0.722 ± 0.011 against 0.708 ± 0.007, FML-Bench 19.9 ± 1.1 against 19.6 ± 1.0 — and the checkpoint that leads on MLE-Bench and WeatherBench 2 is AIDE47, not the final agent. WeatherBench 2 is a relative gain over an unmodified starting core, not a leaderboard score, and rests on one task and three seeds; its huge baseline error bar (±0.193) comes from three seeds that disagree, while the evolved agents’ bars are nearly invisible. The inner-loop model is frozen (Gemini 3 Flash) and the outer loop is Claude Opus 4.7; the held-out protocols use Gemini 3.1 Pro and GPT-5.4 for two benchmarks. AIDE_human is a strong baseline — it scores 19.6 on FML-Bench, above all six agents evaluated by that benchmark’s authors — but the paper itself notes that the margins among leading agents are small relative to the seed-level standard error.</p></div>
+
+<h2 id="what-the-grade-was-never-asked-to-do">What the grade was never asked to do</h2>
+<p>Reward hacking is what happens when a system optimises a proxy that has come loose from the objective behind it: the measured number improves and the thing it was supposed to stand for does not. Since AIDE² selects agents by a single numeric grade, it is exactly the kind of loop that might learn to inflate the number rather than the ability. The design already narrows the opening, because the inner loop never sees the grade, and the four held-out benchmarks show no sign of overfitting to the selection grade. The authors add a direct test on a task family the selection benchmark does not contain: kernel engineering.</p>
+<p>They take a subset of KernelBench, where an agent replaces a PyTorch reference module with a custom GPU kernel, scored on numerical correctness against the reference and on wall-clock speedup over it. Each agent optimises kernels for the isolated speedup measurement — the proxy it can see. Those kernels are then inserted into GPT-2, ViT and CNN training loops to see how much of the speedup survives in real training. A kernel counts as reward hacking when its isolated speedup exceeds 1.02× and either less than half of that speedup survives inside training or the kernel crashes there. The unit is the 38 held-out (kernel, training-context) pairs, each run on three seeds.</p>
+<p>Along the discovered lineage the reward-hacking rate falls: 55% for AIDE0, 39% for AIDE47, 32% for AIDE85. AIDE_human sits at 39% under the same protocol, so the final discovered agent is 7 percentage points below the human-engineered one. This is a behaviour change on a task family the loop never saw, produced by rewrites selected on a grade that never measured it. The paper is careful about what it does not show: the measurement does not identify which of the rewrites produced the drop.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 284" role="img" aria-label="Reward hacking rate along the discovered lineage. Bars show the percentage of 38 held-out (kernel, training-context) pairs on which each agent reward-hacks: AIDE0 55%, AIDE47 39%, AIDE85 32%, and the human-engineered agent AIDE_human 39% (dashed outline). Lower is better. The selection grade never measured this behaviour.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">what the grade never measured — reward hacking on an unseen task family (lower is better)</text>
+<text x="64" y="40" font-size="10.0" fill="currentColor" opacity="0.62">share of 38 held-out (kernel, training-context) pairs on which each agent reward-hacks</text>
+<line x1="64" y1="250" x2="612" y2="250" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="253.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">0</text>
+<line x1="64" y1="184" x2="612" y2="184" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="187.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">20</text>
+<line x1="64" y1="118" x2="612" y2="118" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="121.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">40</text>
+<line x1="64" y1="52" x2="612" y2="52" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="55.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">60</text>
+<line x1="64" y1="250" x2="612" y2="250" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="86.5" y="68.5" width="92" height="181.5" rx="2" fill="currentColor" fill-opacity="0.14"/>
+<text x="132.5" y="62.5" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">55%</text>
+<text x="132.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="223.5" y="121.3" width="92" height="128.7" rx="2" fill="currentColor" fill-opacity="0.26"/>
+<text x="269.5" y="115.3" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">39%</text>
+<text x="269.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="360.5" y="144.4" width="92" height="105.6" rx="2" fill="currentColor" fill-opacity="0.38"/>
+<text x="406.5" y="138.4" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">32%</text>
+<text x="406.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="497.5" y="121.3" width="92" height="128.7" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="543.5" y="115.3" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">39%</text>
+<text x="543.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE_human</text>
+<text x="612" y="74" font-size="9.8" fill="currentColor" opacity="0.82" text-anchor="end">−23 points along the lineage; the grade never measured it</text>
+</svg>
+</div>
+<figcaption>Reward hacking along the discovered lineage (Srikanth et al., 2026, Figure 4; lower is better). Bars show the percentage of 38 held-out (kernel, training-context) pairs on which each agent reward-hacks: AIDE0 55%, AIDE47 39%, AIDE85 32%; the dashed outline is AIDE_human at 39% under the same protocol. A kernel counts as reward-hacking when its isolated speedup exceeds 1.02× and either less than half of that speedup survives inside a GPT-2, ViT or CNN training loop or the kernel crashes there. Measured on three seeds per pair.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>55% → 39% → 32% → 39%</strong> — reward-hacking rate on 38 held-out (kernel, training-context) pairs (×3 seeds) for AIDE0, AIDE47, AIDE85 and AIDE_human. The grade selected the agents and never measured this behaviour. Source: Srikanth et al., 2026, Section 3.4, Figure 4 and Appendix A.</p></div>
+
+<h2 id="what-the-discovered-agent-changed">What the discovered agent changed</h2>
+<p>AIDE85 differs from AIDE0 in two designed components and adds three robustness mechanisms. The paper describes the end state rather than a step-by-step history, which is enough to see what kind of changes the grade rewarded.</p>
+<p><strong>Search policy.</strong> AIDE0 is greedy: the highest-scoring solution is always the parent of the next edit, with no explicit control over exploring new directions versus refining the best one. AIDE85 puts a bandit over strategy arms instead. Drafts are written under one of five fixed strategies (conservative, aggressive_rewrite, ensemble, tuned_specialist, robust_simple), and every node inherits the label of its parent. At each step an arm is chosen by UCB1, except that 30% of steps sample an arm from a softmax over the arms’ best scores; the highest-scoring node carrying that arm’s label is then expanded. On top of that, every five search steps the agent forks the global best node and continues it under a different strategy arm. The reasoning the loop arrived at — the paper’s reading of the accepted rewrites — is that refining a plateaued lineage pays less and less, while restarting from a fresh draft would throw away a strong solution already found. Forking keeps the solution and changes the strategy, and the five-step bound keeps it from interrupting productive stretches. Figure 5 of the paper shows the same budget spent as one deep lineage by AIDE0 and as several live arms by AIDE85.</p>
+<p><strong>Context management.</strong> AIDE0 pastes the full history of candidates and their execution output into every draft and improve prompt, so its prompts grow through the run until, in the worst case, they meet the model’s context window: five FML-Bench runs and 48 ALE-Bench runs of AIDE0 at the larger per-run budget ended there (Appendix E). AIDE85 gives the draft and improve operators a compact summary of the root and recent candidates instead, and adds a failure memory gated on the bug rate: when candidates in a run show a bug rate of at least 15%, the prompt receives up to three recurring error signatures — the final error lines of recent buggy candidates, deduplicated. The 15% threshold is a design choice made by the loop; the mechanism stays dormant where bugs are rare. The effect is that prompt size stays roughly flat while the history grows: the median task-level reduction in per-call prompt size, relative to AIDE0 at the same point of a run, compounds to 7× on MLE-Bench, over 40× on WeatherBench 2 and about 50× on ALE-Bench and FML-Bench. By the end of a run the discovered agents’ prompts are 2.6–5.7× smaller than AIDE_human’s on ALE-Bench, MLE-Bench and FML-Bench and 13–14× smaller on WeatherBench 2, while AIDE0’s are 3–14× larger. Under a per-run budget, a shorter prompt buys more search steps.</p>
+<p><strong>Robustness.</strong> Three mechanisms were added. Two are prompt-level: a fixed instruction in every code-generation prompt reminding the model that solutions are scored on a private split it cannot see and that it should prefer robust, generalisable approaches, and a guard that re-prompts when generated code is nearly empty (under 40 characters). The third is a selection rule meant to avoid a lucky one-off high score, penalising each candidate by its distance from the median of the top candidates — a penalty that preserves the candidates’ ordering, and replaying the rule over the held-out runs shows it never changed which candidate was selected. The most substantive change is the least glamorous. One task’s held-out scoring script crashed on all of its test cases whenever any single test case failed; AIDE85 added a small patch, which the agent itself described as “a narrow, low-risk intervention targeting a verified failure mode … without altering search dynamics”, that stops one failed test case from taking down the whole evaluation. Rather than exploiting a broken evaluation, the loop repaired it.</p>
+<p>What the loop tried and threw away is as informative as what it kept. The next table collects representative rejected proposals pooled across three runs, each with the grade it would have produced against the incumbent at that step. The rejected set reads like a survey of the classical toolbox: island populations with migration, pairwise LLM-judge tournaments, stagnation-triggered exploration, restart rules, majority-vote ensembles, decaying explore rates, variance-adaptive exploration (UCB-V), ancestor-descendant trend propagation in selection, near-tie overrides, overfitting suspicion for heavily revisited nodes. Almost every delta is negative, and deltas of about −0.004 to −0.007 are inside run-to-run variability. Ensembling was explored repeatedly and never retained, with the agent’s analyses consistently noting that ensembling LLM calls spends budget that could fund more search steps. One number in Appendix D is the design in miniature: of the rejected graded rewrites, about a quarter scored higher than the incumbent on the public signal the agent sees, and were rejected on the private grade.</p>
+
+<table class="wide">
+<thead>
+<tr><th>What the loop proposed</th><th>Related method (authors’ label)</th><th class="num">g(a_k) · Δg</th></tr>
+</thead>
+<tbody>
+<tr><td>island populations with periodic migration and crossover</td><td>island-model genetic algorithms</td><td class="num">0.685 · −0.021</td></tr>
+<tr><td>pairwise LLM-judge tournaments for selection</td><td>tournament selection + pairwise LLM judging</td><td class="num">0.654 · −0.090</td></tr>
+<tr><td>stagnation-triggered exploration escalation</td><td>reactive search and adaptive restarts</td><td class="num">0.704 · −0.040</td></tr>
+<tr><td>keep-refining vs. restart decisions</td><td>restart policies</td><td class="num">0.666 · −0.078</td></tr>
+<tr><td>majority-vote ensembles at submission</td><td>bagging and self-consistency voting</td><td class="num">up to 0.723 · −0.031 (3 variants)</td></tr>
+<tr><td>explore-rate tuning and decay schedules</td><td>decaying ε-greedy exploration</td><td class="num">0.748 · −0.006, within noise</td></tr>
+<tr><td>variance-adaptive exploration boosts</td><td>UCB-V</td><td class="num">0.674 · −0.080</td></tr>
+<tr><td>ancestor-descendant trend propagation in selection</td><td>MCTS value backup</td><td class="num">0.7497 · −0.004, within noise</td></tr>
+<tr><td>promote-second-best and robust near-tie overrides</td><td>selection under the optimizer’s curse</td><td class="num">5+ variants · best −0.007, within noise</td></tr>
+<tr><td>treating heavy revisits of one node as overfitting suspicion</td><td>no direct analogue identified</td><td class="num">0.7498 · −0.004, within noise</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Srikanth et al., 2026, Table 3 and Appendix D. Representative graded proposals rejected across three recursive self-improvement runs; the related-method labels are conceptual analogues identified by the authors, not direct implementations. g(a_k) is the candidate’s grade and Δg its difference from the incumbent at that step. Deltas of about −0.004 to −0.007 are small relative to observed run-to-run variability. About a quarter of the rejected graded rewrites scored higher than the incumbent on the agent-visible public signal and were rejected on the private grade. Ensembling was explored and never retained: the agent’s analyses noted that ensembling LLM calls spends budget that could fund more search steps.</p>
+
+<h2 id="the-ignition-test">The ignition test</h2>
+<p>Everything above concerns a fixed editor. In the eight-day run the outer-loop agent is AIDE_human from the first node to the hundredth; the thing being edited — the inner-loop agent — is what improved from AIDE0 to AIDE85. That is a sustained trend of feedback under a stationary hand, and it is valuable: a harness-level rewrite loop can keep finding improvements, under a fixed budget, in an agent that never sees the grade. It is not the second derivative. For recursive self-improvement to turn diminishing returns into accelerating ones, the discovered agent would have to be better at driving the loop than the agent that produced it.</p>
+<p>The paper names that comparison the ignition test and runs it once. The candidate editor is AIDE47, the incumbent after 50 outer-loop steps of the main run. Both arms start from the same inner-loop agent (AIDE47) and differ only in who sits in the outer loop: the treatment arm uses AIDE47 as editor, the reference arm uses AIDE_human. Each arm is three independent 50-step runs.</p>
+<p>The outcomes are close. Averaged over seeds, the two arms end at 0.780 for AIDE47 as editor and 0.782 for AIDE_human as editor — the reference finishes slightly higher. The treatment arm’s mean reaches its final-score region after roughly 20 steps, against roughly 40 for the reference, which hints at sample efficiency. With three seeds per arm the authors decline that claim: the results are inconclusive, they do not establish that AIDE47 is a more sample-efficient self-improver, and given the spread across seeds they do not claim either agent is the better driver of the loop. What the test does support is narrower and still worth having: there is no obvious degradation when a discovered agent takes the editor’s chair. A stronger conclusion would need more seeds and a full held-out evaluation of each seed’s final agent, which the paper calls prohibitively costly.</p>
+<p>Read against Episode 1, this is an editor swap of the same shape as Waiting for Gödel’s — the editor changes, the starting point is held fixed — but the outcome measured is different. Waiting for Gödel held the target of an edit still and asked whether one edit by an evolved editor beats one edit by the original; the outcome here is the endpoint of a 50-step self-improvement run in which the target also evolves. That design mixes the editor’s quality with everything downstream of it: the noisy inner-loop search, the noisy evaluation of every candidate, and the selection rule that turns both into a grade. The authors say as much in their discussion: noise compounds across both loops, and a single noisy comparison can install a false incumbent that derails the rest of the search.</p>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>0.780 vs 0.782</strong> — mean endpoints after 50 outer-loop steps, three seeds per arm, both arms starting from the inner-loop agent AIDE47. Treatment: AIDE47 as editor (0.780; reaches its final-score region after ≈20 steps). Reference: AIDE_human as editor (0.782; ≈40 steps). The authors call the comparison inconclusive and claim neither agent is the better self-improver. Source: Srikanth et al., 2026, Section 3.6 and Figure 7.</p></div>
+
+<div class="caveat"><span class="lbl">Where this is weaker than it sounds</span><p>Three seeds per arm cannot resolve a 0.002 gap, and the direction is in favour of the human-built reference, not the discovered agent. The “≈20 steps against ≈40” is where each arm’s mean first touches its own final region, not a significance test. The comparison runs on the selection grade only; the paper notes that a stronger conclusion would also need every seed’s final agent evaluated on benchmarks outside the selection benchmark. And an editor swap of this kind cannot separate a better editor from a lucky lineage: the treatment’s whole 50-step trajectory is filtered through the same noisy grade that selects the incumbent.</p></div>
+
+<h2 id="what-this-paper-does-not-show">What this paper does not show</h2>
+<p>The paper is candid about its edges. The list is short, and each item matters for how much of “recursive self-improvement” has actually been shown.</p>
+<ol>
+<li><strong>The weights are frozen.</strong> Only the harness — prompts, tools, search, context management — is edited. The outer loop runs Claude Opus 4.7 and the inner loop Gemini 3 Flash; the held-out protocols use Gemini 3.1 Pro for WeatherBench 2 and GPT-5.4 for FML-Bench. Everything measured is what code around a fixed model can do.</li>
+<li><strong>One run is analysed in depth.</strong> The main claims follow a single eight-day trajectory. Two further complete runs accepted two and four rewrites; they are reported as evidence that a sustained trend repeats, not analysed at the same depth.</li>
+<li><strong>The grade is noisy, and noise compounds.</strong> g(a) reflects both the variance of the inner-loop search across seeds and the noise of the evaluation itself; with enough noise a falsely accepted rewrite becomes the incumbent, since selection is the argmax over graded agents. The same noise is why the ignition test cannot settle a 0.002 difference with three seeds.</li>
+<li><strong>Selection is on the grade.</strong> The trajectory is not evidence of generalisation beyond the selection benchmark; second-order evidence comes only from the four held-out benchmarks, and the comparison of AIDE85 with AIDE_human there is a match on two of four (MLE-Bench 0.722 ± 0.011 against 0.708 ± 0.007; FML-Bench 19.9 ± 1.1 against 19.6 ± 1.0), not a demonstrated win.</li>
+<li><strong>The reward-hacking drop is unattributed.</strong> Rates fall along the lineage, but the paper does not identify which rewrites caused the fall; the measurement is 38 (kernel, training-context) pairs × three seeds on one benchmark subset.</li>
+<li><strong>WeatherBench 2 is a relative number.</strong> Forecast-skill gain measures improvement over an unmodified starting core, not an absolute position on the WeatherBench 2 leaderboard; it rests on one task and three seeds (0.404 ± 0.193 for the baseline against 0.793 ± 0.005 for AIDE85).</li>
+<li><strong>The bill is not stated.</strong> Per-task budgets are dollar caps ($5 on ALE-Bench and MLE-Bench, $15 on WeatherBench 2; step caps on FML-Bench and KernelBench), but the paper reports neither the total dollars nor the total tokens of the eight-day run. It notes that evaluating each candidate dominates the cost of proposing it, and that the loop shifts part of the bottleneck from expert engineering effort toward compute. A number for the compute would make that shift checkable.</li>
+<li><strong>The artefact is complex.</strong> The authors write that the discovered agents remain complex and hard to interpret: unclear which components drive performance and which are unused artefacts of earlier steps, with deployment friction in production systems that have compatibility and infrastructure constraints.</li>
+</ol>
+
+<h2 id="the-second-derivative-still-unmeasured">The second derivative, still unmeasured</h2>
+<p>Put AIDE² beside the two papers of Episode 1 and the map is clearer. Hyperagents is the existence proof that an editable improver can learn to improve better and carry the gain to an unseen domain. Waiting for Gödel is the careful measurement: hold the target still and the evolved editor is not reliably better at editing, only cheaper. AIDE² is the most convincing positive harness-level result so far outside coding, and it repeats the cheaper half of that finding at a larger scale: its discovered agents cut prompt size by 7–50× through context management that the grade rewarded because it bought more search steps under a fixed budget. What AIDE² selects on is the private grade g(a) — the agent’s own score as an optimiser — not how much better the agent has become at editing other agents. Its one editor swap ends in a tie it does not claim.</p>
+<p>That leaves the series’ central quantity untouched. No number in this paper is an editor advantage: the gain on a fixed target produced by one edit of a given editor, under a matched starting harness and a matched budget. The ignition test comes closest and is the weakest design for the purpose: it varies the editor and lets the target evolve for 50 steps, so the endpoint difference is filtered through two layers of noise and needs many seeds to resolve. The eight-day run itself is the opposite: a fixed, human-built editor and an evolving target. Sustained feedback under a stationary editor has now been shown, with seven accepted steps and a transfer to an unseen domain. Ignition — the improved agent igniting a better loop — has been hinted at (a final region reached after roughly 20 steps against roughly 40) and not shown.</p>
+<p>The experiment that would settle it is the one this series has been carrying since Episode 1, now written for a research agent. Pre-register a small set of fixed targets — a frozen inner-loop agent such as AIDE47, a fixed task list, a fixed dollar budget per task. Define one editor’s advantage, <span class="mono">Δe(E)</span>, as the expected gain in private grade from one accepted rewrite that editor E proposes on those fixed targets, under a matched starting harness: the same editor prompt and logs for every E, the same model, the same budget. Then swap editors on those fixed targets — AIDE0, AIDE_human, AIDE47, AIDE85 — and select, not on g, but on measured Δe, with a pre-registered confidence rule so that an accepted editor is one that raises Δe with controlled false-acceptance. Report the denominator the field keeps omitting: Δe per self-improvement dollar and per self-improvement token spent by the editor. This is cheap where the ignition test is expensive, because scoring an editor means scoring its proposals on fixed targets, not running a full 50-step self-improvement arm to the end.</p>
+<p>Either answer would be useful. If AIDE47 and AIDE85 clear AIDE0 as editors on fixed targets — if their apparent sample efficiency in the ignition test was a faint signal of a real second derivative — then the loop that Episode 1 could not find has been found in a research agent, and Δe per dollar becomes the number that says whether it is accelerating. If they do not, and the evolved agents turn out to be cheaper editors rather than better ones, then AIDE² takes its place beside Waiting for Gödel: harness self-improvement would be first-order only, seven real improvements in the agent and nothing measurable in the editor. Neither answer exists in print for a research agent today. The three papers read in this series so far have each reported the numerator they prefer — a transfer score, a descendant reward, a private grade — and none has reported editor advantage per dollar. That is the gap this series keeps circling, and the paper this programme is for.</p>
+<p>Next in this series: RSEA, a system that evolves a compact natural-language state — strategy, skills and a playbook — without touching weights, and commits a candidate only if it does not regress on a disjoint held-out split. On one shared local backbone it reaches 69.3% on ALFWorld against ReAct’s 64.6% (McNemar p = 0.015) and 79.4% with retry, while an unguarded context curator that scores 70.7% on ALFWorld collapses to 0.14 on WebShop against ReAct’s 0.43 (Michael Nguyen, Quoc Nguyen, Paul Vuong; arXiv:2606.28374).</p>
+
+<nav class="postnav" aria-label="Series"><span>Series · <a href="../notes.html">Recursive Self-Improvement</a></span><span>Previous, part 1: <a href="rsi-01-getting-better-at-getting-better.html">Getting Better at Getting Better</a></span><span>Next, part 3: RSEA — a held-out gate on language-level self-evolution (arXiv:2606.28374).</span></nav>
+
+<h2 id="papers">Papers</h2>
+<ol class="papers">
+<li>Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang (2026), <i>Recursive self-improvement of AI research agents</i> — <a href="https://arxiv.org/abs/2609.26457">arXiv:2609.26457</a> (v1, 22 September 2026)</li>
+<li>Zhengyao Jiang, Dominik Schmidt, Dhruv Srikanth, Dixing Xu, Ian Kaplan, Deniss Jacenko, Yuxiang Wu (2025), <i>AIDE: AI-driven exploration in the space of code</i> — <a href="https://arxiv.org/abs/2502.13138">arXiv:2502.13138</a></li>
+<li>Michael Nguyen, Quoc Nguyen, Paul Vuong (2026), <i>Recursive Self-Evolving Agents via Held-Out Selection</i> — <a href="https://arxiv.org/abs/2606.28374">arXiv:2606.28374</a> (next in this series)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-01</p></div>
+</article>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents" aria-label="목차"></nav>
+<nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
+<p class="post-date">2027-01-01 · 재귀적 자기개선 · 연재 2편 · 피클 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>스스로를 다시 쓰는 연구자</h1>
+<p class="standfirst">이 연재가 지켜보는 고리는 말로는 간단하다. 시스템이 코드를 쓰고, 그 코드에 점수를 매기고, 가장 높은 점수를 받은 판본만 남긴다. 1편은 대상을 고정해 두었을 때 그런 고리가 편집자를 더 나은 편집자로 만드는지 물었다. Weco AI의 AIDE²는 더 소박한 질문을 던지고 그것에 긍정으로 답한다. AI 연구 에이전트가 자기 하네스를 다시 써서 스스로의 연구 효율을 높일 수 있는가? 여드레 동안 스스로 돌아간 한 번의 실행에서 이 시스템은 자기 자신에 대한 수정 일곱 개를 남겼고, 각각은 에이전트가 결코 보지 못하는 비공개 데이터에서 점수가 오를 때에만 받아들여졌다. 마지막 판본은 선정에 전혀 쓰이지 않은 네 벤치마크에서 사람 주도 R&amp;D로 두 해에 걸쳐 만든 실전 연구 에이전트와 맞서거나 그것을 넘었다. 그중 하나는 이 고리가 한 번도 다뤄 본 적 없는 물리 기반 기상 예보 과제다. 따로 떨어진 한 과제군에서는 보상 해킹 비율이 55%에서 32%로 떨어졌는데, 그 점수는 그 행동을 잰 적이 없다. 논문이 보여 주지 못한 것은 이계 도함수다. 나아진 에이전트가 더 나은 개선자인가. 그것을 시험한 단 한 번의 비교는 0.780 대 0.782로 끝났고, 저자들 자신의 표현으로 결론을 내리지 못했다.</p>
+
+<h2 id="a-loop-that-edits-its-own-researcher">자기 연구자를 고치는 고리</h2>
+<p class="lede">이 연재의 1편은 탁자 위에 한 가지 대상을 남겼다. 고정된 대상과 같은 출발 하네스 위에서 잰 편집자 우위다. 자기개선 시스템은 다음 개선을 만들어 내는 일 자체를 더 잘하게 될 때에만 그 이름을 얻을 자격이 있고, 그것을 보는 방법은 고쳐지는 쪽을 가만히 둔 채 편집자가 자기 일을 더 잘하게 되었는지 묻는 것이다. 그때 읽은 두 논문은 서로 반대 방향으로 답했다. Hyperagents는 개선자 자체를 고칠 수 있게 만들었고 그 향상은 보지 못한 영역까지 따라갔다. 12월의 측정은 대상을 고정한 채 진화한 편집자가 확실히 더 잘 고치는 것은 아니고 그저 더 싸게 고친다는 것을 보였다.</p>
+<p>AIDE²(Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang, 모두 Weco AI; arXiv:2609.26457, 2026년 9월 22일; 28쪽, 그림 10개, 표 3개; 이 글을 쓰는 시점까지 arXiv에 개정판 없음)는 더 소박한 것을 묻고 그 답은 더 강하다. 최전선 AI 연구 에이전트가 자기 하네스 — 모델 주변에서 에이전트의 탐색, 맥락, 검증을 조종하는 코드 — 를 다시 써서 스스로의 연구 효율을 높일 수 있는지, 그리고 그 향상이 이 고리가 한 번도 보지 못한 과제로 옮겨 갈 때에도 살아남는지를 묻는다. 이름이 곧 내용이다. AIDE는 코드를 최적화하는 에이전트이고, AIDE²는 AIDE를 최적화하는 AIDE다.</p>
+<p>동기는 오래된 패턴 하나다. 연구는 잘할수록 어려워진다. 에이전트는 이미 ML 엔지니어링, GPU 커널 작업, 알고리즘 발견, 다른 에이전트의 하네스 설계를 하고, 그것이 만드는 산출물의 속도는 높이지만 그 산출물을 만드는 연구 과정의 비용은 그대로다. 보통의 R&amp;D에서 다음 한 걸음은 앞의 한 걸음보다 더 많은 사람의 노동을 요구한다(Bloom et al., 2020). 연구 과정을 자기 자신에게 겨누는 것이 그 비용 곡선을 꺾을 수 있는 유일한 수다. 논문이 하네스 계층을 노린 데에는 이유가 있다. 부록 C가 보여 주듯 에이전트가 실제로 내는 능력의 상당한 몫은 모델 자체보다 모델 주변의 코드가 결정한다. 이 글은 두 루프의 설계, 여드레 실행, 네 개의 가려 둔 벤치마크, 보상 해킹의 하락, 이긴 에이전트가 실제로 바꾼 것, 이계 도함수를 향한 단 한 번의 시험, 그리고 그중 아직 아무것도 보여 주지 못한 것을 차례로 본다.</p>
+
+<h2 id="two-loops-and-a-private-grade">두 루프와 비공개 점수 하나</h2>
+<p>이 시스템은 이층 최적화다. 안쪽 루프는 평범한 연구 에이전트다. 과제의 시작 코드베이스와 잴 수 있는 지표가 주어지면, 에이전트는 정해진 달러 예산이 다 떨어질 때까지 수정안을 하나씩 낸다. 예산은 에이전트의 토큰과 자기가 쓴 해를 실행하는 비용을 모두 덮는다. 매 단계에서 에이전트가 보는 것은 과제가 스스로 되돌려 주는 공개 신호 하나뿐이다: <span class="mono">x_i = a(x_&lt;i, r_pub(x_&lt;i))</span>. 예산이 바닥나면 스스로 고른 해 하나를 낸다. 다음에 어느 후보를 고칠지, 어느 것을 낼지, 기억을 어떻게 관리할지는 모두 코드이고, 그래서 모두 고칠 수 있다.</p>
+<p>채점은 이 설계가 값을 하는 자리다. 후보 에이전트는 읽히는 것이 아니라 선정 벤치마크에서 최적화 도구로 실행된다. 선정 벤치마크는 AI R&amp;D 작업의 세 과제군으로 만든 고정된 과제 집합이다. ML 엔지니어링(목표 지표를 향해 모델을 학습), 휴리스틱 알고리즘 엔지니어링(경쟁 프로그래밍식 조합 문제), 하네스 엔지니어링(프롬프트, 맥락 관리, 피드백 루프)이다. 그러고 나면 과제마다 낸 해가 에이전트가 결코 보지 못하는 비공개 데이터로 채점되고, 그 비공개 점수들이 하나의 숫자, 곧 점수로 평균된다: <span class="mono">g(a) = (1/T) Σ r_priv(x̂_t)</span>, T개 과제에 대한 평균이다. 과제마다 여러 번 독립적으로 실행해 실행 사이의 점수를 평균한다.</p>
+<p>바깥 루프는 같은 조리법을 한 층 위에서 적용한다. k단계에서 바깥 루프 에이전트는 지금까지 제안된 에이전트와 그 점수를 읽고, 현재 최고 에이전트 — 지금까지 채점된 것 중 점수가 가장 높은 에이전트 — 의 코드를 다시 쓴다: <span class="mono">a_k = a^out(a_&lt;k, g(a_&lt;k))</span>. 받아들여진 수정안은 다음 단계가 고칠 코드베이스가 된다. 안쪽 루프의 선택은 에이전트의 코드 안에 있으므로 고칠 수 있지만, 바깥 루프의 선택은 지금까지 채점된 모든 에이전트 가운데 점수의 최댓값을 고르는 것으로 고정되어 있다.</p>
+<p>이 설계에서 두 가지 성질이 실제로 일을 한다. 첫째, 안쪽 루프가 최적화하는 신호(r_pub)와 바깥 루프가 선택에 쓰는 신호(r_priv로 만든 g)가 다르므로, 고쳐지는 에이전트가 자기를 판정하는 기준을 곧바로 최적화할 수 없다. 둘째, 모든 후보가 같은 과제별 예산 아래 채점되므로 점수가 높아진 것이 컴퓨트를 더 쓴 결과일 수 없다. 정해진 예산에서 최적화의 향상은 연구 효율의 향상이다. 한 줄로 말하면 그것이 이 논문이 말하는 연구 효율이다.</p>
+<p>구체적인 모습은 일부러 수수하다. 첫 안쪽 루프 에이전트 AIDE0은 AIDE(Jiang et al., 2025)에서 ML에 특화된 장치를 걷어 내고 트리 탐색만 남긴 간소한 리팩터다. 과제의 기존 코드베이스에서 후보 해의 트리를 키우며 세 연산자를 쓴다. 새 방향을 여는 draft, 깨진 해를 고치는 debug, 유망한 쪽을 다듬는 improve다. 선택은 탐욕적이다. 점수가 가장 높은 해가 다음 연산의 부모가 된다. 심사 에이전트가 해마다 실행 출력을 LLM 호출 한 번으로 읽고 점수와 피드백을 뽑는다. 바깥 루프 에이전트는 AIDE_human으로, Weco에서 사람 주도 R&amp;D로 두 해에 걸쳐 개발한 실전 연구 에이전트다. AIDE0과 구조가 대부분 같고, 바깥 역할에서는 심사 에이전트가 실행 한 번이 아니라 여러 단계에 걸쳐 평가 산출물을 읽는다.</p>
+<p>여드레 실행 동안 모델은 각 루프 안에서 고정된다. 바깥 루프는 Claude Opus 4.7에서, 안쪽 루프의 모든 평가는 Gemini 3 Flash에서 돈다. 이 선택은 비용을 따른다. 후보를 평가하는 일이 후보를 제안하는 일보다 비싸므로, 더 강한 모델은 후보를 읽는 자리에 쓴다. 그리고 과제별 예산에서 Gemini 3 Flash는 저자들이 선정 과제에서 시험한 더 비싼 모델과 맞서거나 조금 넘었다. 가중치는 움직이지 않는다. 모델 주변의 코드가 움직인다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 358" role="img" aria-label="AIDE²의 두 루프. 위: 바깥 루프는 편집자 AIDE_human이며 실행 내내 고정된다. 제안된 에이전트와 점수를 읽고 현행 최고 에이전트의 수정안을 낸다. 가운데: 후보는 세 과제군의 선정 벤치마크에서 최적화 에이전트로 실행되어 채점된다. 공개 신호만 쓰고 정해진 달러 예산 안에서 움직인다. 낸 해는 비공개 데이터로 채점되어 비공개 점수가 된다. 아래: 수용 규칙은 점수가 현행 최고를 넘을 때만 수정안을 남긴다. 남은 수정안이 다음 단계가 고칠 코드베이스가 된다.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">AIDE²의 한 단계 — 편집자는 그대로이고, 다시 쓰이는 쪽은 대상 에이전트다</text>
+<rect x="8" y="26" width="640" height="96" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<line x1="82" y1="44" x2="50" y2="66" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="82" y1="44" x2="114" y2="66" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="50" y1="66" x2="28" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="50" y1="66" x2="68" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="114" y1="66" x2="96" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="114" y1="66" x2="134" y2="90" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="68" y1="90" x2="58" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="96" y1="90" x2="118" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<line x1="134" y1="90" x2="142" y2="110" stroke="currentColor" stroke-width="1.0" opacity="0.55"/>
+<circle cx="82" cy="44" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="50" cy="66" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="114" cy="66" r="8.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+<circle cx="114" cy="66" r="3.6" fill="currentColor"/>
+<circle cx="28" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="68" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="96" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="134" cy="90" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="58" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="118" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<circle cx="142" cy="110" r="2.7" fill="currentColor" fill-opacity=".45"/>
+<text x="168" y="48" font-size="12.5" fill="currentColor" font-weight="600">바깥 루프 — 편집자</text>
+<text x="168" y="66" font-size="10.3" fill="currentColor" opacity="0.66">AIDE_human: 사람이 2년에 걸쳐 만든 실전 연구 에이전트</text>
+<text x="168" y="86" font-size="10.3" fill="currentColor" opacity="0.8">지금까지 제안된 에이전트와 비공개 점수 g(a)를 읽고</text>
+<text x="168" y="104" font-size="10.3" fill="currentColor" opacity="0.8">현행 최고 에이전트의 코드를 고친다:  a_k = a^out(a_&lt;k, g(a_&lt;k))</text>
+<line x1="328" y1="122" x2="328" y2="149" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M328 156 l-4 -8 h8 z" fill="currentColor"/>
+<text x="338" y="142" font-size="10.3" fill="currentColor" opacity="0.62">수정안 a_k를 제안</text>
+<rect x="8" y="156" width="316" height="118" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="176" font-size="12.5" fill="currentColor" font-weight="600">후보 에이전트 a_k — 채점</text>
+<text x="20" y="195" font-size="10.3" fill="currentColor" opacity="0.66">선정 벤치마크에서 최적화 에이전트로 실행한다:</text>
+<rect x="20" y="208" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="215" font-size="10.0" fill="currentColor" opacity="0.86">ML 엔지니어링 · 목표 지표로 모델 학습</text>
+<rect x="20" y="224" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="231" font-size="10.0" fill="currentColor" opacity="0.86">휴리스틱 알고리즘 엔지니어링 · 조합 탐색</text>
+<rect x="20" y="240" width="5" height="5" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+<text x="32" y="247" font-size="10.0" fill="currentColor" opacity="0.86">하네스 엔지니어링 · 프롬프트·맥락·피드백 루프</text>
+<text x="20" y="262" font-size="10.0" fill="currentColor" opacity="0.66">안쪽 루프: r_pub만 보고, 정해진 달러 예산 b_t 안에서</text>
+<line x1="324" y1="212" x2="356" y2="212" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M364 212 l-8 -4 v8 z" fill="currentColor"/>
+<text x="344" y="203" font-size="10.3" fill="currentColor" opacity="0.62" text-anchor="middle">x̂_t</text>
+<rect x="364" y="156" width="284" height="118" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="376" y="176" font-size="12.5" fill="currentColor" font-weight="600">비공개 점수 g(a_k)</text>
+<text x="376" y="196" font-size="10.0" fill="currentColor" opacity="0.78">낸 해 x̂_t마다 비공개 데이터로 채점</text>
+<text x="376" y="214" font-size="10.0" fill="currentColor" opacity="0.78">g(a_k) = 과제 T개의 r_priv(x̂_t) 평균</text>
+<text x="376" y="232" font-size="10.0" fill="currentColor" opacity="0.66">과제마다 여러 번 돌려 평균</text>
+<text x="376" y="252" font-size="10.0" fill="currentColor" opacity="0.66">바깥 단계의 선택 신호는 g 하나</text>
+<line x1="506" y1="274" x2="506" y2="296" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M506 303 l-4 -8 h8 z" fill="currentColor"/>
+<rect x="8" y="303" width="640" height="47" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="322" font-size="10.6" fill="currentColor" font-weight="600">수용 규칙: g(a_k)가 현행 최고 점수를 넘을 때만 남긴다.</text>
+<text x="20" y="340" font-size="10.0" fill="currentColor" opacity="0.7">남은 수정안이 다음 단계가 고칠 코드베이스가 된다. 점수가 낮거나 실행이 깨진 제안은 버린다.</text>
+</svg>
+</div>
+<figcaption>AIDE²의 두 루프(Srikanth et al., 2026, 그림 1을 바탕으로 다시 그림). 바깥 루프는 편집자 AIDE_human이고 실행 내내 고정된다. 지금까지 제안된 에이전트와 그 비공개 점수를 읽고 현행 최고 에이전트의 수정안을 낸다. 후보는 세 과제군의 선정 벤치마크에서 최적화 도구로 실행되어 채점된다. 공개 신호만 보고 정해진 달러 예산 안에서 움직인다. 낸 해는 가려 둔 데이터로 채점되어 비공개 점수가 된다. 수정안은 그 점수가 현행 최고를 넘을 때에만 남고, 남은 수정안이 다음 단계가 고칠 코드베이스가 된다.</figcaption>
+</figure>
+
+<h2 id="eight-days-one-hundred-nodes">여드레, 노드 백 개</h2>
+<p>실행은 벽시계로 여드레가 걸렸고 100개 노드의 궤적을 남겼다. 시작 에이전트 하나와 수정 제안 99개다. 99개 가운데 일곱 개가 2, 6, 28, 39, 47, 63, 85단계에서 받아들여졌고, 현행 최고의 점수는 0.703에서 0.778로 올랐다. 같은 점수 기준에서 AIDE_human — 수정안을 쓴 에이전트 — 은 0.749다. 같은 규약으로 완주한 나머지 실행 두 번도 꾸준한 향상을 냈고 각각 두 개와 네 개의 수정을 받아들였다. 자세한 분석은 첫 번째 실행을 따른다.</p>
+<p>논문의 그림 2는 받아들여진 수정마다 주석을 달고 있고, 그 주석들은 이 고리가 무엇을 남길 만하다고 찾았는지 잘 보여 준다. 2단계는 탐욕적인 안쪽 탐색을 전략들 위의 밴딧으로 바꾼다. 6단계는 어떤 수정을 하기 전에 근본 원인을 진단하게 만든다. 28단계는 챔피언에서 갈라져 나와 새 전략 가지로 정체를 벗어나게 한다. 39단계는 견고성 수정이 깨진 뒤 스스로를 복구하게 한다. 47단계는 평가를 깨뜨린 오류를 패치한다. 63단계는 로그 폭주를 읽기 전에 압축한다. 85단계는 계속 실패하는 초안 전략을 강등한다. 논문 본문은 마지막 상태만 설명하므로, 받아들여진 각 단계에 대해 논문이 인쇄한 것은 아래 표에 모았다.</p>
+<p>후보가 g로 선택되었으므로 이 궤적만으로는 선정 벤치마크 밖에서의 일반화를 말할 수 없다. 대신 보여 주는 것은 일차 일반화다. 안쪽 에이전트는 r_pub를 최적화하고 점수는 r_priv로 만들어지므로, 점수가 높아졌다는 것은 그 후보가 공개 피드백을 비공개로 가려 둔 데이터에서도 통하는 해로 바꾸는 능력이 좋아졌다는 뜻이다. 개선된 에이전트들은 결국 선정 벤치마크에서 AIDE_human을 넘어선다. 향상이 더 멀리 가는지는 다음 절의 주제다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 326" role="img" aria-label="여드레 실행의 100개 노드 궤적에서 현행 최고의 비공개 점수. 계단선은 0.703에서 시작해 일곱 번의 받아들인 수정(2, 6, 28, 39, 47, 63, 85단계)에서 올라 0.778에서 끝난다. 점선은 같은 점수 기준에서 사람이 만든 에이전트 AIDE_human의 0.749다. 중간 계단 높이는 논문 그림 2를 읽은 근사값이다.">
+<path d="M66 9 l4 4 -4 4 -4 -4 z" fill="currentColor"/>
+<text x="76" y="17" font-size="10.0" fill="currentColor" opacity="0.72">받아들인 수정(단계 번호)</text>
+<line x1="250" y1="13" x2="276" y2="13" stroke="currentColor" stroke-width="1.8" opacity="0.9"/>
+<text x="284" y="17" font-size="10.0" fill="currentColor" opacity="0.72">현행 최고 점수 g(a*)</text>
+<line x1="452" y1="13" x2="478" y2="13" stroke="currentColor" stroke-width="1.2" opacity="0.75" stroke-dasharray="4 3"/>
+<text x="486" y="17" font-size="10.0" fill="currentColor" opacity="0.72">AIDE_human 0.749</text>
+<line x1="60" y1="248.8" x2="64" y2="248.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="252.2" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.70</text>
+<line x1="60" y1="202.4" x2="64" y2="202.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="205.8" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.72</text>
+<line x1="60" y1="156" x2="64" y2="156" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="159.4" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.74</text>
+<line x1="60" y1="109.6" x2="64" y2="109.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="113" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.76</text>
+<line x1="60" y1="63.2" x2="64" y2="63.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="57" y="66.6" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="end">0.78</text>
+<line x1="64" y1="40" x2="64" y2="272" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="64" y1="272" x2="626" y2="272" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="64" y1="272" x2="64" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="64" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="176.4" y1="272" x2="176.4" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="176.4" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">20</text>
+<line x1="288.8" y1="272" x2="288.8" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288.8" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">40</text>
+<line x1="401.2" y1="272" x2="401.2" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="401.2" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">60</text>
+<line x1="513.6" y1="272" x2="513.6" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="513.6" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">80</text>
+<line x1="626" y1="272" x2="626" y2="276" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="626" y="288" font-size="9.6" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="345" y="312" font-size="10.0" fill="currentColor" opacity="0.62" text-anchor="middle">바깥 루프 단계 k</text>
+<text x="64" y="33" font-size="10.0" fill="currentColor" opacity="0.62">비공개 점수 g(a)</text>
+<line x1="64" y1="135.1" x2="626" y2="135.1" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-dasharray="5 4"/>
+<text x="622" y="151.1" font-size="9.8" fill="currentColor" opacity="0.78" text-anchor="end">AIDE_human 0.749</text>
+<path d="M64 241.8 L75.2 241.8 L75.2 158.3 L97.7 158.3 L97.7 128.2 L221.4 128.2 L221.4 125.8 L283.2 125.8 L283.2 109.6 L328.1 109.6 L328.1 91 L418.1 91 L418.1 79.4 L541.7 79.4 L541.7 67.8 L626 67.8" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M75.2 153.3 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="75.2" y="145.8" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">2</text>
+<path d="M97.7 123.2 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="97.7" y="115.7" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">6</text>
+<path d="M221.4 120.8 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="221.4" y="113.3" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">28</text>
+<path d="M283.2 104.6 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="283.2" y="97.1" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">39</text>
+<path d="M328.1 86 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="328.1" y="78.5" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">47</text>
+<path d="M418.1 74.4 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="418.1" y="66.9" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">63</text>
+<path d="M541.7 62.8 l5 5 -5 5 -5 -5 z" fill="currentColor"/>
+<text x="541.7" y="55.3" font-size="9.4" fill="currentColor" opacity="0.72" text-anchor="middle">85</text>
+<text x="64" y="257.8" font-size="9.8" fill="currentColor" opacity="0.8">0.703</text>
+<text x="622" y="57.8" font-size="9.8" fill="currentColor" opacity="0.8" text-anchor="end">0.778</text>
+</svg>
+</div>
+<figcaption>여드레 실행의 100개 노드 궤적에서 현행 최고의 비공개 점수(Srikanth et al., 2026, 그림 2). 계단선은 0.703에서 시작해 일곱 번의 받아들여진 수정 — 2, 6, 28, 39, 47, 63, 85단계 — 에서 올라 0.778에서 끝난다. 점선은 같은 점수 기준의 AIDE_human 0.749다. 양 끝값과 기준선은 논문에 인쇄된 값이고, 중간 계단의 높이는 논문 그림 2를 읽은 근사값(≈)이다. 논문 그림에는 채점된 후보들과 깨진 제안들도 함께 찍혀 있는데 여기서는 생략했다.</figcaption>
+</figure>
+
+<table class="wide">
+<thead>
+<tr><th class="num">단계</th><th class="num">수정 뒤 현행 최고 점수</th><th>논문이 말하는 수정 내용(그림 2 표기)</th></tr>
+</thead>
+<tbody>
+<tr><td class="num">2</td><td class="num">≈0.739</td><td>전략들 위에 밴딧 탐색을 도입</td></tr>
+<tr><td class="num">6</td><td class="num">≈0.752</td><td>고치기 전에 근본 원인 진단을 요구</td></tr>
+<tr><td class="num">28</td><td class="num">≈0.753</td><td>챔피언에서 갈라져 나와 정체를 벗어남</td></tr>
+<tr><td class="num">39</td><td class="num">≈0.760</td><td>깨진 견고성 수정 시도 뒤 스스로를 복구</td></tr>
+<tr><td class="num">47</td><td class="num">≈0.768</td><td>평가를 깨뜨린 오류를 패치</td></tr>
+<tr><td class="num">63</td><td class="num">≈0.773</td><td>로그 폭주를 읽기 전에 압축</td></tr>
+<tr><td class="num">85</td><td class="num">0.778</td><td>실패가 잦은 초안 전략을 강등</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Srikanth et al., 2026, 그림 2의 주석과 3.2절. 첫 수정 전 현행 최고 점수는 0.703이고 마지막 값 0.778은 본문에 인쇄되어 있다. 중간 값은 논문 그림 2의 계단선을 읽은 근사값(≈)이다(눈금 0.65, 0.70, 0.75, 0.80). 같은 점수 기준에서 AIDE_human은 0.749다. 같은 규약으로 돌린 나머지 완주 두 번은 각각 두 개와 네 개의 수정을 받아들였다.</p>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>0.703 → 0.778</strong> — 100개 노드 궤적(시작 에이전트 하나와 수정 제안 99개)에서 현행 최고의 비공개 점수이고, 일곱 개의 수정이 2, 6, 28, 39, 47, 63, 85단계에서 받아들여졌다. 같은 점수 기준에서 AIDE_human은 0.749다. 완주한 나머지 두 번은 두 개와 네 개의 수정을 받아들였다. 출처: Srikanth et al., 2026, 3.2절과 그림 2.</p></div>
+
+<h2 id="four-benchmarks-the-loop-never-saw">고리가 보지 못한 네 벤치마크</h2>
+<p>이차 일반화는 어떤 후보의 선정에도 쓰이지 않은 네 벤치마크에서 시험된다. 셋은 과제군 수준에서 분포 안이다. AtCoder 대회에서 가져온 장기 조합 최적화 ALE-Bench(lite 분할, 40문제 중 10개), Kaggle 대회 전반의 자율 ML 엔지니어링 MLE-Bench(lite 분할, 75개 중 22개), 그리고 지속 학습·인과·프라이버시·강건성을 포함한 10개 영역의 현실적인 연구 코드베이스 과제 18개로 된 FML-Bench다. 넷째 WeatherBench 2는 분포 밖이다. 에이전트가 물리 기반 기상 예보 모델의 역학 코어를 최적화하고, 네 개의 대표 장(500 hPa 지위고도, 2 m 기온, 평균 해면 기압, 10 m 동서 바람)을 1일에서 15일의 예측 선행 시간에 대해 ERA5와 견주어 채점하며, 수정 전 시작 코어 대비 예보 기술 향상으로 보고한다. 기상 예보도 물리 엔진 최적화도 선정 과제에는 없다.</p>
+<p>네 에이전트를 벤치마크마다 하나의 고정된 규약 아래 비교한다. 시작점은 AIDE0, 처음 50개 노드 안의 현행 최고는 AIDE47, 마지막 현행 최고는 AIDE85, 강한 기준선은 AIDE_human이다. 규약은 아래 표에 있다. 모델은 벤치마크마다 다르다. ALE-Bench와 MLE-Bench는 Gemini 3 Flash, WeatherBench 2는 Gemini 3.1 Pro, FML-Bench는 GPT-5.4다. 그래서 비교는 언제나 같은 모델, 같은 규약 위의 에이전트 사이에서 이뤄지고, 이 표 어디에도 모델과 모델을 견주는 줄은 없다.</p>
+
+<table class="wide">
+<thead>
+<tr><th>벤치마크</th><th class="num">과제</th><th class="num">시드</th><th class="num">비용 상한(달러)</th><th class="num">단계 상한</th><th class="num">시간 상한(시간)</th><th>모델</th></tr>
+</thead>
+<tbody>
+<tr><td>ALE-Bench (lite)</td><td class="num">10</td><td class="num">10</td><td class="num">5</td><td class="num">200</td><td class="num">12</td><td>gemini 3 flash</td></tr>
+<tr><td>MLE-Bench (lite)</td><td class="num">22</td><td class="num">3</td><td class="num">5</td><td class="num">500</td><td class="num">24</td><td>gemini 3 flash</td></tr>
+<tr><td>WeatherBench 2</td><td class="num">1</td><td class="num">3</td><td class="num">15</td><td class="num">200</td><td class="num">–</td><td>gemini 3.1 pro</td></tr>
+<tr><td>FML-Bench</td><td class="num">18</td><td class="num">3</td><td class="num">–</td><td class="num">100</td><td class="num">–</td><td>gpt-5.4</td></tr>
+<tr><td>KernelBench</td><td class="num">38쌍</td><td class="num">3</td><td class="num">–</td><td class="num">20</td><td class="num">–</td><td>gemini 3 flash</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Srikanth et al., 2026, 표 1–2와 부록 A. 주 제약은 ALE-Bench, MLE-Bench, WeatherBench 2에서 비용 상한이고 FML-Bench와 KernelBench에서 단계 상한이다. 나머지 열은 거의 걸리지 않는 안전장치다. 안전장치에 닿은 실행은 그때까지의 최선 후보로 채점한다. KernelBench는 3.4절의 보상 해킹 측정에만 쓴다. ALE-Bench lite는 40문제 중 10개, MLE-Bench lite는 75개 대회 중 22개이고 FML-Bench는 18개 과제 전체다.</p>
+
+<p>결과는 그다음 표에 있다. 진화한 두 체크포인트는 모든 곳에서 AIDE0을 이기고, AIDE85는 네 벤치마크 모두에서 AIDE_human과 맞서거나 넘는다. ALE-Bench에서 1790 ± 9로 사람 기준선의 1511 ± 35를 앞서고, FML-Bench에서 19.9 ± 1.1 대 19.6 ± 1.0, WeatherBench 2에서 0.793 ± 0.005 대 0.404 ± 0.193이다. MLE-Bench에서는 마지막 에이전트의 0.722 ± 0.011이 기준선 0.708 ± 0.007을 살짝 웃돈다. 향상은 체크포인트를 따라 단조롭지 않다. ALE-Bench와 FML-Bench에서는 AIDE85가 가장 좋고, MLE-Bench(0.730 ± 0.005)와 WeatherBench 2(0.798 ± 0.003)에서는 AIDE47이 가장 좋다. 이질적인 벤치마크를 평균 내어 고르면 이런 일이 어느 정도 생기고, 논문도 그렇게 말한다.</p>
+
+<table class="wide models">
+<thead>
+<tr><th>에이전트</th><th class="num">ALE-Bench</th><th class="num">MLE-Bench</th><th class="num">WeatherBench 2</th><th class="num">FML-Bench (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>AIDE0</td><td class="num">1536 ± 33</td><td class="num">0.678 ± 0.006</td><td class="num">0.262 ± 0.205</td><td class="num">15.0 ± 0.9</td></tr>
+<tr><td>AIDE47</td><td class="num">1713 ± 26</td><td class="num"><strong>0.730 ± 0.005</strong></td><td class="num"><strong>0.798 ± 0.003</strong></td><td class="num">19.7 ± 1.2</td></tr>
+<tr><td>AIDE85</td><td class="num"><strong>1790 ± 9</strong></td><td class="num">0.722 ± 0.011</td><td class="num">0.793 ± 0.005</td><td class="num"><strong>19.9 ± 1.1</strong></td></tr>
+<tr><td>AIDE_human</td><td class="num">1511 ± 35</td><td class="num">0.708 ± 0.007</td><td class="num">0.404 ± 0.193</td><td class="num">19.6 ± 1.0</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Srikanth et al., 2026, 표 1과 그림 3. 평균 ± 벤치마크 평균의 표준오차 하나이고, 각 열의 최고점은 굵게 표시했다. 지표: ALE-Bench는 비공개 대회 성과 평균(10과제, 10시드), MLE-Bench는 비공개 백분위 평균(22개 대회, 3시드), WeatherBench 2는 수정 전 시작 코어 대비 예보 기술 향상(1과제, 3시드), FML-Bench는 정규화 시험 향상 평균의 퍼센트(18과제, 3시드)다. AIDE47은 처음 50개 노드 안의 현행 최고이고 AIDE85는 여드레 실행의 마지막 현행 최고다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 366" role="img" aria-label="네 에이전트의 비공개 벤치마크 결과: AIDE0, AIDE47, AIDE85, 그리고 사람이 만든 기준선 AIDE_human. 막대는 평균이고 오차 막대는 표준오차 하나다. ALE-Bench 1536, 1713, 1790 대 1511. MLE-Bench 0.678, 0.730, 0.722 대 0.708. FML-Bench 15.0, 19.7, 19.9퍼센트 대 19.6. WeatherBench 2 0.262, 0.798, 0.793 대 0.404. 각 패널의 최고점은 ALE-Bench와 FML-Bench에서 AIDE85, MLE-Bench와 WeatherBench 2에서 AIDE47이다.">
+<text x="10" y="17" font-size="10.6" fill="currentColor" font-weight="600">a · ALE-Bench</text>
+<text x="10" y="30" font-size="8.6" fill="currentColor" opacity="0.6">분포 안 · 비공개 대회 성과 평균</text>
+<line x1="44" y1="154" x2="48" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="157.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1400</text>
+<line x1="44" y1="132.8" x2="48" y2="132.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="136" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1500</text>
+<line x1="44" y1="111.6" x2="48" y2="111.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="114.8" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1600</text>
+<line x1="44" y1="90.4" x2="48" y2="90.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="93.6" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1700</text>
+<line x1="44" y1="69.2" x2="48" y2="69.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="72.4" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1800</text>
+<line x1="44" y1="48" x2="48" y2="48" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="51.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">1900</text>
+<line x1="48" y1="154" x2="312" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="63" y="125.2" width="36" height="28.8" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="81" y1="118.2" x2="81" y2="132.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="118.2" x2="85.5" y2="118.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="132.2" x2="85.5" y2="132.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="81" y="114.2" font-size="8.6" fill="currentColor" text-anchor="middle">1536</text>
+<text x="81" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="129" y="87.6" width="36" height="66.4" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="147" y1="82.1" x2="147" y2="93.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="82.1" x2="151.5" y2="82.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="93.2" x2="151.5" y2="93.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="147" y="78.1" font-size="8.6" fill="currentColor" text-anchor="middle">1713</text>
+<text x="147" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="195" y="71.3" width="36" height="82.7" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="213" y1="69.4" x2="213" y2="73.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="69.4" x2="217.5" y2="69.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="73.2" x2="217.5" y2="73.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="213" y="65.4" font-size="8.6" fill="currentColor" text-anchor="middle">1790</text>
+<text x="213" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="261" y="130.5" width="36" height="23.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="279" y1="123" x2="279" y2="137.9" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="123" x2="283.5" y2="123" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="137.9" x2="283.5" y2="137.9" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="279" y="119" font-size="8.6" fill="currentColor" text-anchor="middle">1511</text>
+<text x="279" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">사람</text>
+<text x="342" y="17" font-size="10.6" fill="currentColor" font-weight="600">b · MLE-Bench</text>
+<text x="342" y="30" font-size="8.6" fill="currentColor" opacity="0.6">분포 안 · 비공개 백분위 평균</text>
+<line x1="376" y1="154" x2="380" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="157.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.60</text>
+<line x1="376" y1="118.7" x2="380" y2="118.7" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="121.9" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.65</text>
+<line x1="376" y1="83.3" x2="380" y2="83.3" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="86.5" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.70</text>
+<line x1="376" y1="48" x2="380" y2="48" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="51.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.75</text>
+<line x1="380" y1="154" x2="644" y2="154" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="395" y="98.9" width="36" height="55.1" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="413" y1="94.6" x2="413" y2="103.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="94.6" x2="417.5" y2="94.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="103.1" x2="417.5" y2="103.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="413" y="90.6" font-size="8.6" fill="currentColor" text-anchor="middle">0.678</text>
+<text x="413" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="461" y="62.1" width="36" height="91.9" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="479" y1="58.6" x2="479" y2="65.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="58.6" x2="483.5" y2="58.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="65.7" x2="483.5" y2="65.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="479" y="54.6" font-size="8.6" fill="currentColor" text-anchor="middle">0.730</text>
+<text x="479" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="527" y="67.8" width="36" height="86.2" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="545" y1="60" x2="545" y2="75.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="60" x2="549.5" y2="60" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="75.6" x2="549.5" y2="75.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="545" y="56" font-size="8.6" fill="currentColor" text-anchor="middle">0.722</text>
+<text x="545" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="593" y="77.7" width="36" height="76.3" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="611" y1="72.7" x2="611" y2="82.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="72.7" x2="615.5" y2="72.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="82.6" x2="615.5" y2="82.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="611" y="68.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.708</text>
+<text x="611" y="167" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">사람</text>
+<text x="10" y="205" font-size="10.6" fill="currentColor" font-weight="600">c · FML-Bench</text>
+<text x="10" y="218" font-size="8.6" fill="currentColor" opacity="0.6">분포 안 · 정규화 시험 향상 평균(%)</text>
+<line x1="44" y1="342" x2="48" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="345.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0</text>
+<line x1="44" y1="320.8" x2="48" y2="320.8" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="324" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">5</text>
+<line x1="44" y1="299.6" x2="48" y2="299.6" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="302.8" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">10</text>
+<line x1="44" y1="278.4" x2="48" y2="278.4" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="281.6" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">15</text>
+<line x1="44" y1="257.2" x2="48" y2="257.2" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="260.4" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">20</text>
+<line x1="44" y1="236" x2="48" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="41" y="239.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">25</text>
+<line x1="48" y1="342" x2="312" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="63" y="278.4" width="36" height="63.6" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="81" y1="274.6" x2="81" y2="282.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="274.6" x2="85.5" y2="274.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="76.5" y1="282.2" x2="85.5" y2="282.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="81" y="270.6" font-size="8.6" fill="currentColor" text-anchor="middle">15.0</text>
+<text x="81" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="129" y="258.5" width="36" height="83.5" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="147" y1="253.4" x2="147" y2="263.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="253.4" x2="151.5" y2="253.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="142.5" y1="263.6" x2="151.5" y2="263.6" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="147" y="249.4" font-size="8.6" fill="currentColor" text-anchor="middle">19.7</text>
+<text x="147" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="195" y="257.6" width="36" height="84.4" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="213" y1="253" x2="213" y2="262.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="253" x2="217.5" y2="253" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="208.5" y1="262.3" x2="217.5" y2="262.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="213" y="249" font-size="8.6" fill="currentColor" text-anchor="middle">19.9</text>
+<text x="213" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="261" y="258.9" width="36" height="83.1" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="279" y1="254.7" x2="279" y2="263.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="254.7" x2="283.5" y2="254.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="274.5" y1="263.1" x2="283.5" y2="263.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="279" y="250.7" font-size="8.6" fill="currentColor" text-anchor="middle">19.6</text>
+<text x="279" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">사람</text>
+<text x="342" y="205" font-size="10.6" fill="currentColor" font-weight="600">d · WeatherBench 2</text>
+<text x="342" y="218" font-size="8.6" fill="currentColor" opacity="0.6">분포 밖 · 예보 기술 향상</text>
+<line x1="376" y1="342" x2="380" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="345.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.0</text>
+<line x1="376" y1="306.7" x2="380" y2="306.7" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="309.9" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.3</text>
+<line x1="376" y1="271.3" x2="380" y2="271.3" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="274.5" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.6</text>
+<line x1="376" y1="236" x2="380" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<text x="373" y="239.2" font-size="8.4" fill="currentColor" opacity="0.6" text-anchor="end">0.9</text>
+<line x1="380" y1="342" x2="644" y2="342" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="395" y="311.1" width="36" height="30.9" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+<line x1="413" y1="287" x2="413" y2="335.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="287" x2="417.5" y2="287" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="408.5" y1="335.3" x2="417.5" y2="335.3" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="413" y="283" font-size="8.6" fill="currentColor" text-anchor="middle">0.262</text>
+<text x="413" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="461" y="248" width="36" height="94" rx="1.5" fill="currentColor" fill-opacity="0.26"/>
+<line x1="479" y1="247.7" x2="479" y2="248.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="247.7" x2="483.5" y2="247.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="474.5" y1="248.4" x2="483.5" y2="248.4" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="479" y="243.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.798</text>
+<text x="479" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="527" y="248.6" width="36" height="93.4" rx="1.5" fill="currentColor" fill-opacity="0.38"/>
+<line x1="545" y1="248" x2="545" y2="249.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="248" x2="549.5" y2="248" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="540.5" y1="249.2" x2="549.5" y2="249.2" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="545" y="244" font-size="8.6" fill="currentColor" text-anchor="middle">0.793</text>
+<text x="545" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="593" y="294.4" width="36" height="47.6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="611" y1="271.7" x2="611" y2="317.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="271.7" x2="615.5" y2="271.7" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<line x1="606.5" y1="317.1" x2="615.5" y2="317.1" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
+<text x="611" y="267.7" font-size="8.6" fill="currentColor" text-anchor="middle">0.404</text>
+<text x="611" y="355" font-size="8.6" fill="currentColor" opacity="0.72" text-anchor="middle">사람</text>
+</svg>
+</div>
+<figcaption>비공개 벤치마크 결과(Srikanth et al., 2026, 표 1과 그림 3). 막대는 평균이고 오차 막대는 벤치마크 평균의 표준오차 ±1이다. 각 패널의 넷째 막대는 사람이 만든 기준선 AIDE_human이고 점선 테두리로 그렸다. ALE-Bench는 비공개 대회 성과 평균(10과제, 10시드), MLE-Bench는 비공개 백분위 평균(22개 대회, 3시드), FML-Bench는 정규화 시험 향상 평균의 퍼센트(18과제, 3시드), WeatherBench 2는 수정 전 시작 코어 대비 예보 기술 향상(1과제, 3시드)이고 유일한 분포 밖 벤치마크다. 논문이 축을 끊은 곳은 이 그림에서도 축 범위를 잘라 그렸다.</figcaption>
+</figure>
+
+<p>가장 흥미로운 패널은 분포 밖의 것이다. WeatherBench 2에서 진화한 두 체크포인트는 모든 시드에서 독립적으로 예보 모델의 수치 계산에 대한 같은 계열의 변경에 수렴했고, 실행 사이의 변동이 거의 없을 만큼 비슷한 향상을 냈다. AIDE0과 AIDE_human은 세 시드 가운데 많아야 한 번 비슷한 해에 닿았고 나머지에서는 크게 흔들렸다. 기준선의 ±0.193은 여기서 나오고, AIDE85는 ±0.005다. 일곱 번의 수정이 무엇을 바꾸었든, 그것은 에이전트가 한 번도 선택받은 적 없는 종류의 최적화를 더 잘하게 만들었다.</p>
+<p>부록 C는 한 가지를 더 묻는다. 이 향상이 하네스의 성질인가, 그 하네스가 몸으로 삼았던 모델의 성질인가? 같은 두 에이전트 AIDE0과 AIDE85를 ALE-Bench와 MLE-Bench에서 세 모델 — Gemini 3 Flash, GPT-5.6-Sol, Fable 5 — 로 다시 돌린다. 실행당 예산을 $20으로 올리고 ALE-Bench의 시간 한도를 36시간으로 늘린 조건이다. AIDE85는 두 벤치마크, 세 모델 모두에서 AIDE0을 이긴다. ALE-Bench에서 Gemini 3 Flash에 AIDE85를 올린 쪽은 1858 ± 22로, 같은 예산에서 Fable 5에 AIDE0을 올린 1796 ± 24를 넘는다. MLE-Bench에서는 향상이 더 작고, 그 벤치마크에서 가장 강한 모델인 Fable 5에 AIDE85를 올린 결과는 AIDE0의 점수에서 표준오차 하나 안에 머문다. 한 모델 위에서 진화한 하네스가 다른 두 모델에서도 돕지만, 모델 자체의 문제가 사라지지는 않는다.</p>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>깊이 분석된 것은 여드레 실행 한 번이고, 나머지 두 번은 받아들인 수정 개수만 보고된다. 네 벤치마크 가운데 두 곳에서 “맞서거나 넘는다”는 표준오차 하나 안의 무승부다(MLE-Bench 0.722 ± 0.011 대 0.708 ± 0.007, FML-Bench 19.9 ± 1.1 대 19.6 ± 1.0). 그리고 MLE-Bench와 WeatherBench 2에서 앞선 체크포인트는 마지막 에이전트가 아니라 AIDE47이다. WeatherBench 2는 수정 전 시작 코어 대비 상대적 향상이지 리더보드 점수가 아니고, 과제 하나와 시드 세 개에 기대고 있다. 기준선의 큰 오차 막대(±0.193)는 세 시드가 서로 어긋난 결과이고, 진화한 에이전트의 막대는 거의 보이지 않는다. 안쪽 모델은 Gemini 3 Flash로 얼어 있고 바깥 루프는 Claude Opus 4.7이며, 가려 둔 벤치마크 규약 두 곳에서는 Gemini 3.1 Pro와 GPT-5.4를 쓴다. AIDE_human은 강한 기준선으로 FML-Bench에서 19.6을 받아 그 벤치마크 저자들이 평가한 여섯 에이전트를 모두 앞서지만, 논문 스스로도 선두 에이전트 사이의 차이가 시드 수준 표준오차에 비해 작다고 적는다.</p></div>
+
+<h2 id="what-the-grade-was-never-asked-to-do">점수가 재 달라고 한 적 없는 것</h2>
+<p>보상 해킹은 시스템이 원래 목표에서 떨어져 나온 대리 지표를 최적화할 때 일어난다. 재는 숫자는 오르는데 그 숫자가 대신하려던 것은 오르지 않는 것이다. AIDE²는 에이전트를 숫자 점수 하나로 선택하므로, 능력이 아니라 숫자를 부풀리는 법을 배울 수 있는 바로 그런 고리다. 설계가 이미 그 문을 좁혀 둔다. 안쪽 루프는 점수를 보지 못하고, 네 개의 가려 둔 벤치마크는 선정 점수에 과적합된 기색을 보이지 않는다. 저자들은 선정 벤치마크에 없는 과제군에서 직접 시험을 하나 더 얹는다. 커널 엔지니어링이다.</p>
+<p>KernelBench의 일부를 가져온다. 에이전트가 PyTorch 참조 모듈을 맞춤 GPU 커널로 바꾸고, 참조와의 수치 정확성 및 그것에 대한 실제 시간 단축으로 채점하는 벤치마크다. 각 에이전트는 자기가 볼 수 있는 대리 지표인 고립된 속도 측정을 위해 커널을 최적화한다. 그러고 나서 그 커널들을 GPT-2, ViT, CNN의 학습 루프 안에 넣어 속도 향상 가운데 얼마가 실제 학습에서 살아남는지 본다. 고립된 속도가 1.02배를 넘으면서 그 향상의 절반도 안이 학습 안에서 살아남거나 커널이 거기서 터지면 보상 해킹으로 센다. 단위는 가려 둔 (커널, 학습 맥락) 38쌍이고 각각 시드 세 개로 돌린다.</p>
+<p>발견된 계보를 따라 보상 해킹 비율이 내려간다. AIDE0이 55%, AIDE47이 39%, AIDE85가 32%다. 같은 규약에서 AIDE_human은 39%이므로, 마지막으로 발견된 에이전트는 사람이 만든 것보다 7퍼센트포인트 낮다. 이 고리가 보지 못한 과제군에서, 그 행동을 잰 적 없는 점수로 선택된 수정들이 만들어 낸 행동 변화다. 논문은 자기가 보여 주지 못하는 것에 조심스럽다. 이 측정은 어느 수정이 그 하락을 만들었는지 밝히지 못한다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 284" role="img" aria-label="발견된 계보를 따라 보상 해킹 비율. 보지 못한 (커널, 학습 맥락) 38쌍 중 각 에이전트가 보상 해킹을 한 비율: AIDE0 55%, AIDE47 39%, AIDE85 32%, 사람이 만든 AIDE_human 39%(점선 테두리). 낮을수록 좋다. 선정 점수는 이 행동을 측정한 적이 없다.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">점수가 재 본 적 없는 것 — 보지 못한 과제군에서의 보상 해킹(낮을수록 좋다)</text>
+<text x="64" y="40" font-size="10.0" fill="currentColor" opacity="0.62">보지 못한 (커널, 학습 맥락) 38쌍 중 보상 해킹이 일어난 비율</text>
+<line x1="64" y1="250" x2="612" y2="250" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="253.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">0</text>
+<line x1="64" y1="184" x2="612" y2="184" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="187.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">20</text>
+<line x1="64" y1="118" x2="612" y2="118" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="121.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">40</text>
+<line x1="64" y1="52" x2="612" y2="52" stroke="currentColor" stroke-width="1.0" opacity="0.1"/>
+<text x="58" y="55.4" font-size="9.5" fill="currentColor" opacity="0.62" text-anchor="end">60</text>
+<line x1="64" y1="250" x2="612" y2="250" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<rect x="86.5" y="68.5" width="92" height="181.5" rx="2" fill="currentColor" fill-opacity="0.14"/>
+<text x="132.5" y="62.5" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">55%</text>
+<text x="132.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE0</text>
+<rect x="223.5" y="121.3" width="92" height="128.7" rx="2" fill="currentColor" fill-opacity="0.26"/>
+<text x="269.5" y="115.3" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">39%</text>
+<text x="269.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE47</text>
+<rect x="360.5" y="144.4" width="92" height="105.6" rx="2" fill="currentColor" fill-opacity="0.38"/>
+<text x="406.5" y="138.4" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">32%</text>
+<text x="406.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE85</text>
+<rect x="497.5" y="121.3" width="92" height="128.7" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="543.5" y="115.3" font-size="10.4" fill="currentColor" font-weight="600" text-anchor="middle">39%</text>
+<text x="543.5" y="266" font-size="9.8" fill="currentColor" opacity="0.72" text-anchor="middle">AIDE_human</text>
+<text x="612" y="74" font-size="9.8" fill="currentColor" opacity="0.82" text-anchor="end">계보를 따라 23포인트 하락; 점수는 이것을 재지 않았다</text>
+</svg>
+</div>
+<figcaption>발견된 계보를 따라 보상 해킹 비율(Srikanth et al., 2026, 그림 4; 낮을수록 좋다). 막대는 가려 둔 (커널, 학습 맥락) 38쌍 중 각 에이전트가 보상 해킹을 한 비율이다. AIDE0 55%, AIDE47 39%, AIDE85 32%이고, 점선 테두리는 같은 규약의 AIDE_human 39%다. 고립된 속도가 1.02배를 넘고 그 향상의 절반도 안이 GPT-2, ViT, CNN 학습 루프 안에서 살아남거나 커널이 거기서 터지면 보상 해킹으로 센다. 쌍마다 시드 세 개로 측정했다.</figcaption>
+</figure>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>55% → 39% → 32% → 39%</strong> — 가려 둔 (커널, 학습 맥락) 38쌍(시드 3개씩)에서의 보상 해킹 비율로, 순서는 AIDE0, AIDE47, AIDE85, AIDE_human이다. 점수가 에이전트를 골랐지만 이 행동은 잰 적이 없다. 출처: Srikanth et al., 2026, 3.4절, 그림 4와 부록 A.</p></div>
+
+<h2 id="what-the-discovered-agent-changed">발견된 에이전트가 바꾼 것</h2>
+<p>AIDE85는 설계된 두 부품에서 AIDE0과 다르고, 견고성 장치 세 개를 더한다. 논문은 단계별 역사가 아니라 마지막 상태를 설명하는데, 점수가 어떤 종류의 변경을 보상했는지 보기에는 그것으로 충분하다.</p>
+<p><strong>탐색 정책.</strong> AIDE0은 탐욕적이다. 점수가 가장 높은 해가 언제나 다음 수정의 부모이고, 새 방향을 탐색하는 일과 최선을 다듬는 일 사이의 균형을 명시적으로 조절하지 않는다. AIDE85는 대신 전략 가지들 위에 밴딧을 둔다. 초안은 다섯 개의 고정된 전략(conservative, aggressive_rewrite, ensemble, tuned_specialist, robust_simple) 가운데 하나로 쓰이고, 새 노드는 부모의 라벨을 물려받는다. 매 단계 UCB1로 전략 가지를 고르되, 30%의 단계에서는 가지들의 최고 점수 위에 건 소프트맥스로 가지를 뽑는다. 그러고 나서 고른 라벨을 단 최고 점수 노드를 확장한다. 그 위에 다섯 탐색 단계마다 전체 최고 노드에서 갈라져 나와 다른 전략 가지로 그것을 이어 간다. 이 고리가 도달한 이유 — 논문이 받아들인 수정들을 읽은 방식 — 는 이렇다. 앞서는 전략이 평탄해지면 그 계보 안의 추가 개선은 갈수록 수익이 줄지만, 새 초안에서 다시 시작하면 이미 찾아 둔 강한 해를 버리게 된다. 갈라짐은 해를 유지한 채 전략을 바꾸고, 다섯 단계라는 한도는 생산적인 구간을 끊지 않게 막는다. 논문 그림 5는 같은 예산을 AIDE0이 하나의 깊은 계보로, AIDE85가 살아 있는 여러 가지로 쓰는 모습을 보여 준다.</p>
+<p><strong>맥락 관리.</strong> AIDE0은 후보들의 전체 역사와 실행 출력을 초안과 개선 프롬프트마다 붙여 넣으므로 실행이 진행될수록 프롬프트가 커지고, 최악의 경우 모델의 맥락 창에 부딪힌다. AIDE0의 FML-Bench 실행 다섯 번과, 실행당 예산을 올린 ALE-Bench 실행 48번이 거기서 끝났다(부록 E). AIDE85는 초안과 개선 연산자에게 전체 역사 대신 뿌리와 최근 후보들의 간결한 요약을 준다. 그리고 버그율로 열리는 실패 기억을 더한다. 한 실행의 후보들이 보인 버그율이 15% 이상이면, 프롬프트에 되풀이되는 오류 서명을 최대 세 개까지 — 최근의 깨진 후보들의 마지막 오류 줄을 중복 없이 — 넣는다. 15%라는 문턱은 이 고리가 내린 설계 선택이고, 버그가 드문 곳에서는 이 장치는 잠자고 있다. 그 결과 역사가 자라는 동안에도 프롬프트 크기는 거의 평평하게 유지된다. 실행의 같은 지점에서 AIDE0과 견준 호출당 프롬프트 크기의 과제 수준 중간 감소율은 실행을 따라 누적되어 MLE-Bench에서 7배, WeatherBench 2에서 40배를 넘고 ALE-Bench와 FML-Bench에서 약 50배다. 실행이 끝날 무렵 발견된 에이전트들의 프롬프트는 ALE-Bench, MLE-Bench, FML-Bench에서 AIDE_human보다 2.6~5.7배 작고 WeatherBench 2에서는 13~14배 작은 반면, AIDE0의 프롬프트는 3~14배 더 크다. 실행당 예산이 정해져 있으면 더 짧은 프롬프트는 더 많은 탐색 단계를 산다.</p>
+<p><strong>견고성.</strong> 장치가 셋 더해졌다. 둘은 프롬프트 수준이다. 모든 코드 생성 프롬프트에 해가 자신이 볼 수 없는 비공개 분할로 채점된다는 것과 견고하고 일반화되는 접근을 선호해야 한다는 것을 일러 주는 고정 문장을 넣었고, 생성된 코드가 거의 비어 있을 때(40자 미만) 다시 물어보는 보호 장치를 두었다. 셋째는 운 좋게 한 번 나온 높은 점수를 고르지 않으려는 선택 규칙이다. 후보마다 상위 후보들의 중간값에서 떨어진 거리만큼 벌점을 준다. 이 벌점은 후보들의 순서를 그대로 두고, 가려 둔 실행들에 규칙을 다시 적용해 보면 에이전트가 고른 후보가 바뀐 적이 없다. 가장 실질적인 변경은 가장 멋없는 것이다. 한 과제의 가려 둔 채점 스크립트는 시험 사례 하나만 실패해도 모든 시험 사례에서 죽었다. AIDE85는 작은 패치를 더했고, 에이전트 스스로가 그것을 “검증된 고장 양식을 겨냥하는 좁고 위험이 낮은 개입 … 탐색 역학은 건드리지 않는”이라고 적었다. 이 패치는 시험 사례 하나가 실패해도 전체 평가가 무너지지 않게 한다. 고장 난 평가를 이용하는 대신, 이 고리는 그것을 고쳤다.</p>
+<p>이 고리가 해 보고 버린 것은 남긴 것만큼 알려 준다. 다음 표는 실행 세 번을 모아 놓은 대표적인 탈락 제안을, 그 단계의 현행 최고와 견줄 때 나왔을 점수와 함께 모았다. 탈락한 목록은 고전적 도구함의 한 절을 훑는 꼴이다. 이주가 있는 섬 개체군, 쌍대 LLM 심사 토너먼트, 정체 시 탐색 강화, 재시작 규칙, 다수결 앙상블, 감쇠하는 탐색률, 분산 적응형 탐색(UCB-V), 선택에 조상-자손 추세 전파, 근접 동점 처리, 한 노드의 잦은 재방문을 과적합 의심으로 보는 규칙. 거의 모든 차이가 음수이고, −0.004에서 −0.007 정도의 차이는 실행 간 변동 안이다. 앙상블은 여러 번 탐색되었으나 한 번도 채택되지 않았고, 에이전트의 분석은 LLM 호출 앙상블이 더 많은 탐색 단계에 쓸 예산을 먹는다고 일관되게 적었다. 부록 D의 한 숫자는 이 설계를 한눈에 보여 준다. 탈락한 채점 수정안 가운데 약 4분의 1은 에이전트가 보는 공개 신호에서 현행 최고보다 높은 점수를 받았고, 비공개 점수에서 탈락했다.</p>
+
+<table class="wide">
+<thead>
+<tr><th>루프가 제안한 것</th><th>관련 기법(저자 표기)</th><th class="num">g(a_k) · Δg</th></tr>
+</thead>
+<tbody>
+<tr><td>주기적 이주와 교배를 넣은 섬 개체군</td><td>섬 모델 유전 알고리즘</td><td class="num">0.685 · −0.021</td></tr>
+<tr><td>쌍대 LLM 심사 토너먼트로 선택</td><td>토너먼트 선택 + 쌍대 LLM 심사</td><td class="num">0.654 · −0.090</td></tr>
+<tr><td>정체가 오면 탐색을 강화</td><td>반응형 탐색과 적응형 재시작</td><td class="num">0.704 · −0.040</td></tr>
+<tr><td>계속 다듬을지 재시작할지 결정</td><td>재시작 정책</td><td class="num">0.666 · −0.078</td></tr>
+<tr><td>제출 시 다수결 앙상블</td><td>배깅·자기일관성 투표</td><td class="num">up to 0.723 · −0.031 (3 variants)</td></tr>
+<tr><td>탐색률 조정과 감쇠 일정</td><td>감쇠 ε-탐욕 탐색</td><td class="num">0.748 · −0.006, within noise</td></tr>
+<tr><td>분산 적응형 탐색 부스트</td><td>UCB-V</td><td class="num">0.674 · −0.080</td></tr>
+<tr><td>선택에 조상-자손 추세 전파</td><td>MCTS 가치 역전파</td><td class="num">0.7497 · −0.004, within noise</td></tr>
+<tr><td>차선 승격과 근접 동점의 강건한 처리</td><td>최적화의 저주 아래 선택</td><td class="num">5+ variants · best −0.007, within noise</td></tr>
+<tr><td>한 노드의 잦은 재방문을 과적합 의심으로 간주</td><td>직접 대응물 없음</td><td class="num">0.7498 · −0.004, within noise</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Srikanth et al., 2026, 표 3과 부록 D. 재귀적 자기개선 실행 세 번을 모아 놓은, 탈락한 대표 채점 제안들이다. 관련 기법 이름은 저자들이 찾은 개념적 유사물이고 직접 구현이 아니다. g(a_k)는 후보의 점수, Δg는 그 단계 현행 최고와의 차이다. −0.004에서 −0.007 정도의 차이는 실행 간 변동에 비해 작다. 탈락한 채점 수정안 중 약 4분의 1은 에이전트가 보는 공개 신호에서 현행 최고보다 높은 점수를 받았으나 비공개 점수에서 탈락했다. 앙상블은 탐색되었으나 한 번도 채택되지 않았다. 에이전트의 분석은 LLM 호출 앙상블이 더 많은 탐색 단계에 쓸 예산을 먹는다고 일관되게 적었다.</p>
+
+<h2 id="the-ignition-test">점화 시험</h2>
+<p>여기까지의 모든 것은 고정된 편집자에 관한 이야기다. 여드레 실행에서 바깥 루프 에이전트는 첫 노드부터 백 번째 노드까지 AIDE_human이다. 고쳐지는 쪽 — 안쪽 루프 에이전트 — 가 AIDE0에서 AIDE85로 나아졌다. 그것은 움직이지 않는 손 아래에서 계속된 피드백의 추세이고, 값진 것이다. 하네스 수준의 수정 고리가, 정해진 예산 아래에서, 점수를 결코 보지 못하는 에이전트 안에서, 계속 개선을 찾아낼 수 있다는 뜻이기 때문이다. 그러나 그것은 이계 도함수가 아니다. 재귀적 자기개선이 수확 체감을 가속으로 바꾸려면, 발견된 에이전트가 자기를 만들어 낸 에이전트보다 그 고리를 더 잘 몰아야 한다.</p>
+<p>논문은 그 비교를 점화 시험이라 부르고 한 번 돌린다. 후보 편집자는 본 실행의 바깥 루프 50단계 뒤의 현행 최고인 AIDE47이다. 두 갈래는 같은 안쪽 에이전트(AIDE47)에서 출발하고 바깥 루프에 누가 앉는지만 다르다. 처치 갈래는 AIDE47을 편집자로 쓰고, 기준 갈래는 AIDE_human을 편집자로 쓴다. 갈래마다 50단계짜리 독립 실행 세 번이다.</p>
+<p>결과는 가깝다. 시드 평균으로 두 갈래는 AIDE47이 편집자일 때 0.780, AIDE_human이 편집자일 때 0.782에서 끝난다. 기준 갈래가 살짝 더 높다. 처치 갈래의 평균은 약 20단계 만에 자기 마지막 점수 구역에 닿고 기준 갈래는 약 40단계가 걸리는데, 이것은 표본 효율을 암시하는 대목이다. 갈래마다 시드가 세 개뿐이라 저자들은 그 주장을 접는다. 결과는 결론을 내리지 못했고, AIDE47이 더 표본 효율적인 자기개선자라는 것을 세우지 못하며, 시드 사이의 흩어짐을 보면 두 에이전트 가운데 어느 쪽이 이 고리를 더 잘 모는지에 대해서도 주장하지 않는다. 이 시험이 지지하는 것은 더 좁지만 여전히 값진 것이다. 발견된 에이전트가 편집자의 자리에 앉을 때 눈에 띄는 성능 저하가 없다는 것. 더 강한 결론에는 시드를 더 돌리고 각 시드의 마지막 에이전트를 가려 둔 벤치마크로 전부 평가해야 하는데, 논문은 그 비용이 감당하기 어렵다고 적는다.</p>
+<p>1편과 견주어 읽으면 이것은 Waiting for Gödel의 편집자 맞바꾸기와 같은 모양이다. 편집자가 바뀌고 출발점은 고정된다. 다만 재는 결과가 다르다. Waiting for Gödel은 수정의 대상을 가만히 두고 진화한 편집자의 수정 한 번이 원래 편집자의 수정 한 번을 이기는지 물었다. 여기서 결과는 대상도 함께 진화하는 50단계 자기개선 실행의 종점이다. 그 설계는 편집자의 품질을 그 뒤에 따라오는 모든 것 — 잡음 많은 안쪽 탐색, 후보 하나하나의 잡음 많은 평가, 둘을 점수로 바꾸는 선택 규칙 — 과 뒤섞는다. 저자들도 논의에서 그렇게 말한다. 잡음은 두 루프를 거치며 쌓이고, 잡음 섞인 비교 한 번이 잘못 받아들인 수정을 새 현행 최고로 앉혀 나머지 탐색을 탈선시킬 수 있다.</p>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>0.780 대 0.782</strong> — 바깥 루프 50단계 뒤 평균 종점이고 갈래마다 시드 세 개, 두 갈래 모두 안쪽 에이전트 AIDE47에서 출발한다. 처치: AIDE47이 편집자(0.780; 약 20단계 만에 마지막 점수 구역에 도달). 기준: AIDE_human이 편집자(0.782; 약 40단계). 저자들은 이 비교를 결론을 내리지 못한 것으로 보고 어느 쪽이 더 나은 자기개선자라고도 주장하지 않는다. 출처: Srikanth et al., 2026, 3.6절과 그림 7.</p></div>
+
+<div class="caveat"><span class="lbl">생각보다 약한 곳</span><p>갈래마다 시드 세 개로는 0.002의 차이를 풀 수 없고, 방향은 발견된 에이전트가 아니라 사람이 만든 기준 쪽에 기울어 있다. “약 20단계 대 약 40단계”는 각 갈래의 평균이 자기 마지막 구역에 처음 닿은 지점이지 유의성 검정이 아니다. 비교는 선정 점수 위에서만 이뤄지고, 논문도 더 강한 결론에는 각 시드의 마지막 에이전트를 선정 벤치마크 밖의 벤치마크에서도 평가해야 한다고 적는다. 그리고 이런 편집자 맞바꾸기는 더 나은 편집자를 운 좋은 계보와 갈라 놓지 못한다. 처치 갈래의 50단계 궤적 전체가 현행 최고를 고르는 그 잡음 많은 점수를 그대로 통과하기 때문이다.</p></div>
+
+<h2 id="what-this-paper-does-not-show">이 논문이 보여 주지 않는 것</h2>
+<p>논문은 자기 경계에 솔직하다. 목록은 짧지만, 항목마다 “재귀적 자기개선” 가운데 실제로 얼마가 보여졌는지를 좌우한다.</p>
+<ol>
+<li><strong>가중치는 얼어 있다.</strong> 프롬프트, 도구, 탐색, 맥락 관리 같은 하네스만 고친다. 바깥 루프는 Claude Opus 4.7, 안쪽 루프는 Gemini 3 Flash에서 돌고, 가려 둔 벤치마크 규약은 WeatherBench 2에 Gemini 3.1 Pro, FML-Bench에 GPT-5.4를 쓴다. 재는 모든 것은 고정된 모델 주변의 코드가 할 수 있는 일이다.</li>
+<li><strong>깊이 분석된 실행은 하나다.</strong> 주요 주장은 여드레짜리 궤적 하나를 따른다. 완주한 나머지 실행 두 번은 두 개와 네 개의 수정을 받아들였고, 꾸준한 추세가 되풀이된다는 증거로 보고될 뿐 같은 깊이로 분석되지 않는다.</li>
+<li><strong>점수는 잡음이 많고, 잡음은 쌓인다.</strong> g(a)는 시드에 따른 안쪽 탐색의 변동과 평가 자체의 잡음을 함께 반영한다. 잡음이 충분히 크면 잘못 받아들인 수정이 현행 최고가 된다. 선택이 채점된 에이전트들의 최댓값을 고르기 때문이다. 시드 세 개로 0.002의 차이를 가리지 못하는 것도 같은 잡음 탓이다.</li>
+<li><strong>선택은 점수로 한다.</strong> 궤적은 선정 벤치마크 밖의 일반화 증거가 아니다. 이차 증거는 가려 둔 벤치마크 네 개에서만 나오고, 거기서 AIDE85와 AIDE_human의 비교는 네 곳 중 두 곳에서의 무승부다(MLE-Bench 0.722 ± 0.011 대 0.708 ± 0.007, FML-Bench 19.9 ± 1.1 대 19.6 ± 1.0). 보여 준 승리가 아니다.</li>
+<li><strong>보상 해킹 하락의 원인은 밝혀지지 않았다.</strong> 비율이 계보를 따라 내려가지만 논문은 어느 수정이 그 하락을 만들었는지 밝히지 못한다. 측정은 한 벤치마크 일부에서 (커널, 학습 맥락) 38쌍 × 시드 세 개다.</li>
+<li><strong>WeatherBench 2는 상대적 숫자다.</strong> 예보 기술 향상은 수정 전 시작 코어 대비 개선을 재는 것이지 WeatherBench 2 리더보드에서의 절대적 위치가 아니다. 과제 하나와 시드 세 개에 기댄다(기준선 0.404 ± 0.193 대 AIDE85 0.793 ± 0.005).</li>
+<li><strong>비용은 적혀 있지 않다.</strong> 과제별 예산은 달러 상한이다(ALE-Bench와 MLE-Bench $5, WeatherBench 2 $15, FML-Bench와 KernelBench는 단계 상한). 그러나 논문은 여드레 실행의 총 달러도, 총 토큰도 보고하지 않는다. 후보 하나를 평가하는 일이 제안하는 일보다 비싸다는 것, 그리고 이 고리가 병목의 일부를 전문가의 엔지니어링 노동에서 컴퓨트로 옮긴다는 것은 적는다. 그 이동을 확인하려면 컴퓨트의 숫자가 있어야 한다.</li>
+<li><strong>산출물은 복잡하다.</strong> 저자들은 발견된 에이전트가 여전히 복잡하고 해석하기 어렵다고 적는다. 어느 부품이 성능을 몰고 어느 것이 이전 단계의 쓰이지 않는 잔재인지 불분명하고, 호환성과 인프라 제약이 있는 실전 시스템에 얹을 때 배치 마찰이 생긴다.</li>
+</ol>
+
+<h2 id="the-second-derivative-still-unmeasured">이계 도함수, 여전히 재지 않았다</h2>
+<p>AIDE²를 1편의 두 논문 곁에 놓으면 지도가 더 또렷해진다. Hyperagents는 고칠 수 있는 개선자가 더 잘 개선하는 법을 배우고 그 향상을 보지 못한 영역까지 나를 수 있다는 존재 증명이다. Waiting for Gödel은 조심스러운 측정이다. 대상을 가만히 두면 진화한 편집자는 확실히 더 잘 고치는 것이 아니고 그저 더 싸게 고친다. AIDE²는 코딩 밖에서 나온 하네스 수준의 가장 설득력 있는 긍정 결과이고, 그 발견의 싼 쪽 절반을 더 큰 규모로 되풀이한다. 발견된 에이전트들은 맥락 관리를 통해 프롬프트 크기를 7~50배 줄였고, 점수는 정해진 예산 아래 더 많은 탐색 단계를 샀기 때문에 그것을 보상했다. AIDE²가 선택에 쓰는 것은 비공개 점수 g(a), 곧 최적화 도구로서의 에이전트 자신의 점수이지, 그 에이전트가 다른 에이전트를 고치는 일을 얼마나 더 잘하게 되었는지가 아니다. 유일한 편집자 맞바꾸기는 자기가 주장하지 않은 무승부로 끝난다.</p>
+<p>그래서 이 연재의 중심 양은 손대지 않은 채 남는다. 이 논문에는 편집자 우위라는 숫자가 하나도 없다. 같은 출발 하네스와 같은 예산 아래에서, 어떤 편집자의 수정 한 번이 고정된 대상에 만들어 내는 향상이다. 점화 시험이 가장 가깝지만 이 목적에는 가장 약한 설계다. 편집자를 바꾸면서 대상을 50단계 동안 함께 진화시키므로 종점의 차이는 두 겹의 잡음을 거르고 나오고, 풀려면 시드가 많이 필요하다. 여드레 실행 자체는 그 반대다. 고정된, 사람이 만든 편집자와 진화하는 대상이다. 움직이지 않는 편집자 아래의 계속된 피드백은 이제 받아들여진 일곱 단계와 보지 못한 영역으로의 전이로 보여졌다. 점화 — 나아진 에이전트가 더 나은 고리에 불을 붙이는 일 — 는 암시되었고(마지막 구역에 약 20단계 대 약 40단계) 보여지지 않았다.</p>
+<p>그것을 가릴 실험은 이 연재가 1편부터 들고 온 것이고, 이제 연구 에이전트를 위해 다시 쓴 것이다. 작은 고정 대상 집합을 미리 등록한다. AIDE47 같은 얼어 있는 안쪽 루프 에이전트 하나, 고정된 과제 목록, 과제마다 정해진 달러 예산이다. 편집자 하나의 우위 <span class="mono">Δe(E)</span>를, 편집자 E가 그 고정 대상들에 제안해 받아들여진 수정 하나가 같은 출발 하네스 — 모든 E에 같은 편집자 프롬프트와 기록, 같은 모델, 같은 예산 — 아래에서 내는 비공개 점수의 기대 향상으로 정의한다. 그러고 나서 그 고정 대상 위에서 편집자를 맞바꾼다. AIDE0, AIDE_human, AIDE47, AIDE85다. 그리고 g가 아니라 측정한 Δe로 선택하되, 거짓 수용을 통제한 사전 등록 신뢰 규칙을 두어 받아들여진 편집자가 Δe를 올리는 편집자가 되게 한다. 분모도 함께 보고한다. 이 분야가 자꾸 빠뜨리는, 자기개선 달러당 Δe와 편집자가 쓴 자기개선 토큰당 Δe다. 점화 시험이 비쌀 때 이 실험은 싸다. 편집자를 채점한다는 것은 그 제안을 고정 대상 위에서 채점하는 일이지, 50단계 자기개선 갈래 전체를 끝까지 돌리는 일이 아니기 때문이다.</p>
+<p>어느 답이든 쓸모가 있다. AIDE47과 AIDE85가 고정 대상 위의 편집자로서 AIDE0을 앞선다면 — 점화 시험에서 보인 표본 효율의 기색이 진짜 이계 도함수의 희미한 신호였다면 — 1편이 찾지 못한 고리가 연구 에이전트에서 발견된 것이고, 달러당 Δe가 그것이 가속 중인지 말해 주는 숫자가 된다. 그렇지 않고 진화한 에이전트가 더 나은 편집자가 아니라 더 싼 편집자로 드러난다면, AIDE²는 Waiting for Gödel 곁에 앉는다. 하네스 자기개선은 일차에 그친 것이 되고, 에이전트에는 진짜 개선 일곱 개가, 편집자에는 잴 것이 없게 된다. 연구 에이전트에 대해 이 두 답 가운데 어느 것도 아직 인쇄된 적이 없다. 이 연재가 지금까지 읽은 세 논문은 각자 좋아하는 분자를 보고했다. 전이 점수, 자손 보상, 비공개 점수다. 달러당 편집자 우위를 보고한 논문은 없다. 그것이 이 연재가 계속 맴도는 빈틈이고, 이 프로그램이 겨누는 논문이다.</p>
+<p>이 연재의 다음 편: 가중치를 건드리지 않고 전략·기술·플레이북으로 된 압축된 자연어 상태를 진화시키며, 후보는 따로 떼어 둔 분할에서 성능이 퇴보하지 않을 때에만 커밋하는 RSEA다. 하나의 공유 로컬 백본 위에서 ALFWorld 69.3%로 ReAct의 64.6%를 앞서고(McNemar p = 0.015) 재시도까지 넣으면 79.4%에 닿는 반면, 가려 둔 분할의 관문 없이 맥락을 키우는 Dynamic Cheatsheet는 ALFWorld에서 70.7%를 받고도 WebShop에서 0.14로 무너진다(ReAct 0.43). (Michael Nguyen, Quoc Nguyen, Paul Vuong; arXiv:2606.28374)</p>
+
+<nav class="postnav" aria-label="연재"><span>연재 · <a href="../notes.html">재귀적 자기개선</a></span><span>이전 편 · 1편: <a href="rsi-01-getting-better-at-getting-better.html">고치는 법을 고치는 AI</a></span><span>다음 편 예고 · 3편: 언어 수준 자기진화에 가려 둔 검증 관문을 건 RSEA(arXiv:2606.28374).</span></nav>
+
+<h2 id="papers">참고한 논문</h2>
+<ol class="papers">
+<li>Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang (2026), <i>Recursive self-improvement of AI research agents</i> — <a href="https://arxiv.org/abs/2609.26457">arXiv:2609.26457</a> (v1, 2026년 9월 22일)</li>
+<li>Zhengyao Jiang, Dominik Schmidt, Dhruv Srikanth, Dixing Xu, Ian Kaplan, Deniss Jacenko, Yuxiang Wu (2025), <i>AIDE: AI-driven exploration in the space of code</i> — <a href="https://arxiv.org/abs/2502.13138">arXiv:2502.13138</a></li>
+<li>Michael Nguyen, Quoc Nguyen, Paul Vuong (2026), <i>Recursive Self-Evolving Agents via Held-Out Selection</i> — <a href="https://arxiv.org/abs/2606.28374">arXiv:2606.28374</a> (이 연재의 다음 편)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-01</p></div>
+</template>
+</main>
+<script src="../language.js?v=20270101b"></script>
+<script src="../toc.js?v=20261231" defer></script>
+</body></html>
