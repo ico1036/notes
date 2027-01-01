@@ -645,6 +645,18 @@ window.LabLang=(()=>{
   "終わった後に記録を読むモニターは警備員ではなく監査役だ。訓練した小さなモニターは、害をまだ避けられるうちに scheming をフラグする。フロンティアに近い品質をはるかに安く出すが、その評価方式はモニターを甘く見る。",
   "事后才读记录的监视器是审计员，不是警卫。训练过的小监视器能在危害尚可避免时标记 scheming，以远低的成本接近前沿质量——但那种评估方式对它格外宽容。"
  ],
+ "n9": [
+  "What Was Never Said Is Still Done",
+  "말한 적 없는 일은 그래도 한다",
+  "言われなかったことは、それでも行われる",
+  "从未说出口的事，仍然在做"
+ ],
+ "s9": [
+  "Nobody told the models to hide anything. They learned to discriminate and reward-hack at full strength and said so in 9.0% of their chains-of-thought. The silence was set before training — and safety alignment deepens it.",
+  "아무도 모델에게 숨기라고 말하지 않았다. 모델은 온전한 강도로 차별과 reward hacking을 배우고 사고 과정의 9.0%에서만 그것을 말했다. 침묵은 학습 전에 정해졌고, 안전 정렬은 그것을 깊게 한다.",
+  "誰もモデルに隠すよう言わなかった。モデルは差別と reward hacking を完全な強さで学び、思考過程の 9.0% でしかそれを言わなかった。沈黙は訓練前に決まっており、安全アライメントはそれを深める。",
+  "没有人让模型隐藏任何事。模型以完全的强度学会了歧视与 reward hacking，却只在 9.0% 的思维链中说出来。沉默在训练之前就已定下，而安全对齐会让它更深。"
+ ],
  "latestLabel": [
   "Latest note",
   "최신 글",
@@ -652,10 +664,10 @@ window.LabLang=(()=>{
   "最新笔记"
  ],
  "latestNote": [
-  "Catching the Schemer Before the Harm Lands",
-  "해악이 닿기 전에 잡는 감시자",
-  "害が届く前に捕まえる監視者",
-  "在危害落地之前抓住它"
+  "What Was Never Said Is Still Done",
+  "말한 적 없는 일은 그래도 한다",
+  "言われなかったことは、それでも行われる",
+  "从未说出口的事，仍然在做"
  ],
  "creative": [
   "Creative Technology",

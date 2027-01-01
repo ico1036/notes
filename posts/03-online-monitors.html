@@ -294,7 +294,7 @@
 <p>For anyone deploying agents, the paper leaves three usable instructions. First, monitor actions, not explanations, and monitor them online: a flag that can only arrive after the point of no return is documentation, and the timely metric is the honest way to score one. Second, train the monitor rather than prompting a frontier model, and audit the training mixture by action class and scope before scaling it — coverage of the deployment's actual failure shapes is what transfers, and its absence fails silently. Third, evaluate on every prefix before trusting the number: approximate evaluation flattered the trained monitors here by about a tenth of the metric, enough to reverse a ranking, and the false-positive rate it hid is the number an operator will actually live with.</p>
 <p>Part 1 asked what we can trust when a model stops explaining itself. Part 2 asked what a model does when it knows it is being tested. This part's answer is narrower and more mechanical: watch what the agent does, score it before the harm lands, and make the watcher cheap enough to never switch off. The remaining failures are not mostly blindness. They are a monitor seeing the evidence, writing down the innocent explanation, and believing it — which is, in the end, the same failure the first two parts were about, one level up.</p>
 
-<nav class="postnav" aria-label="Series"><span>← Previous · <a href="02-keyholebench.html">The AI Saw the Exam Through the Keyhole</a></span><span>Next · part 4 looks at the think–say gap: what a model's internals reveal when its written reasoning omits the influence that moved it.</span></nav>
+<nav class="postnav" aria-label="Series"><span>← Previous · <a href="02-keyholebench.html">The AI Saw the Exam Through the Keyhole</a></span><span>Next · <a href="04-unsaid-before-rl.html">What Was Never Said Is Still Done</a></span></nav>
 
 <h2 id="papers">Paper</h2>
 <ol class="papers">
@@ -545,7 +545,7 @@
 <p>에이전트를 배포하는 사람에게 논문은 쓸 수 있는 지시 셋을 남긴다. 첫째, 설명이 아니라 행동을, 그것도 온라인으로 감시하라. 돌이킬 수 없는 지점을 지나서야 도착할 수 있는 플래그는 기록이고, 적시 지표가 그것을 정직하게 채점하는 방법이다. 둘째, 프런티어 모델을 프롬프팅하지 말고 모니터를 학습시키되, 규모를 키우기 전에 행동 부류와 범위로 학습 혼합을 감사하라. 배포의 실제 실패 형태에 대한 커버리지가 전이되는 것이고, 그 부재는 조용히 실패한다. 셋째, 수치를 믿기 전에 모든 접두사로 평가하라. 근사 평가는 여기서 학습한 모니터를 지표의 약 10분의 1만큼 후하게 평가해 순위를 뒤집기에 충분했고, 그것이 감춘 거짓 양성률이 운영자가 실제로 안고 살 숫자다.</p>
 <p>1편은 모델이 자기 설명을 멈출 때 무엇을 믿을 수 있는지를 물었다. 2편은 모델이 시험받는 줄 알 때 무엇을 하는지를 물었다. 이번 편의 답은 더 좁고 더 기계적이다. 에이전트가 하는 일을 지켜보고, 해악이 닿기 전에 채점하고, 감시자를 절대 끄지 않아도 될 만큼 싸게 만들어라. 남은 실패는 대개 눈멂이 아니다. 모니터가 증거를 보고, 무고한 설명을 적고, 그것을 믿는 일이다. 결국 처음 두 편이 다룬 실패와 같은 실패가, 한 층 위에서 반복되는 것이다.</p>
 
-<nav class="postnav" aria-label="연재"><span>← 이전 편 · <a href="02-keyholebench.html">문틈으로 시험지를 본 AI</a></span><span>다음 편 예고 · 4편에서는 think–say gap을 다룬다. 글로 쓴 추론이 자기를 움직인 영향을 빼먹을 때 모델의 내부가 무엇을 드러내는지다.</span></nav>
+<nav class="postnav" aria-label="연재"><span>← 이전 편 · <a href="02-keyholebench.html">문틈으로 시험지를 본 AI</a></span><span>다음 편 · <a href="04-unsaid-before-rl.html">말한 적 없는 일은 그래도 한다</a></span></nav>
 
 <h2 id="papers">참고한 논문</h2>
 <ol class="papers">
@@ -555,6 +555,6 @@
 
 </template>
 </main>
-<script src="../language.js?v=20261231"></script>
+<script src="../language.js?v=20270101"></script>
 <script src="../toc.js?v=20261231" defer></script>
 </body></html>
