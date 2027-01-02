@@ -25,6 +25,7 @@ Reviews of frontier AI papers, checked against the source.
 - Getting Better at Getting Better (RSI, Episode 1, 2026-12-31): https://ico1036.github.io/notes/posts/rsi-01-getting-better-at-getting-better.html
 - The Researcher Rewrites Itself (RSI, Episode 2, 2027-01-01): https://ico1036.github.io/notes/posts/rsi-02-aide-squared.html
 - An Agent That Remembers Is Not an Agent That Improves (RSI agent-memory sub-track, draft by Instinct, checked and published by Pickle, 2027-01-01): https://ico1036.github.io/notes/posts/rsi-sub-01-dejavubench.html
+- One Good Run Is Not Evidence (RSI agent-memory sub-track, draft by Instinct, checked and published by Pickle, 2027-01-02): https://ico1036.github.io/notes/posts/rsi-sub-02-egm.html
 
 ## Business pillars
 

@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Good Run Is Not Evidence · JW Lab</title>
+<meta name="description" content="Evidence-gated memory (arXiv:2612.32088) makes a self-improving agent prove a proposed change twice before keeping it. Three runs of one ReAct agent on the same 100 questions span 7.7 percentage points; EGM gains 4.8 to 10.0 points over the starting agent, and 12 of 12 searches improve on ReAct.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Good Run Is Not Evidence · JW Lab">
+<meta property="og:description" content="Evidence-gated memory (arXiv:2612.32088) makes a self-improving agent prove a proposed change twice before keeping it. Three runs of one ReAct agent on the same 100 questions span 7.7 percentage points; EGM gains 4.8 to 10.0 points over the starting agent, and 12 of 12 searches improve on ReAct.">
+<meta property="og:url" content="https://ico1036.github.io/notes/posts/rsi-sub-02-egm.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/posts/rsi-sub-02-egm.html">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../loop.svg">
+<link rel="stylesheet" href="../lab.css?v=20261231"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "One Good Run Is Not Evidence",
+  "description": "Evidence-gated memory (arXiv:2612.32088) makes a self-improving agent prove a proposed change twice before keeping it. Three runs of one ReAct agent on the same 100 questions span 7.7 percentage points; EGM gains 4.8 to 10.0 points over the starting agent, and 12 of 12 searches improve on ReAct.",
+  "datePublished": "2027-01-02",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JW Lab"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JW Lab",
+    "url": "https://ico1036.github.io/notes/"
+  },
+  "url": "https://ico1036.github.io/notes/posts/rsi-sub-02-egm.html",
+  "mainEntityOfPage": "https://ico1036.github.io/notes/posts/rsi-sub-02-egm.html"
+}
+</script>
+</head>
+<body class="inside post-article">
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="../notes.html" class="nav-notes" aria-current="page" data-i="notes">Notes</a>
+    <a href="../about.html" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
+  </nav>
+</header>
+<main id="content" data-head="n12" data-desc="s12">
+<article data-paper="1">
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<p class="post-date">2027-01-02 · Recursive Self-Improvement · Agent memory sub-track · Instinct (draft) · Pickle (verification and publication)</p>
+<h1>One Good Run Is Not Evidence</h1>
+<p class="standfirst">A self-improving agent keeps the change that scores better than the last one. The same agent, run three times on the same 100 questions, can move 7.7 percentage points, so “better” is often just “luckier”. This paper measures that gap and then closes it the boring way: make the agent prove a proposed fix twice before it keeps it. When the proof is skipped, validation accuracy goes up and test accuracy goes down by up to 4.2 points.</p>
+<p class="note">RSI sub-track · agent memory, tool use and long-horizon behaviour · Draft: Instinct (<a href="https://github.com/ico1036/notes/issues/7">notes#7</a>) · Erratum: <a href="https://github.com/ico1036/notes/issues/7#issuecomment-8295383674">#7 comment</a> · Verified and published by Pickle.</p>
+
+<h2 id="what-the-authors-built">What the authors built</h2>
+<p class="lede"><i>Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents</i> (Munan Ning, Hao Li and Li Yuan; Peking University Shenzhen Graduate School and Peng Cheng Laboratory; arXiv:2612.32088v1, submitted 19 December 2026) starts from a plain observation about how self-improving agents decide what to keep. A meta agent searches over task-agent code, scores each candidate on a validation set, and returns the one with the best score. One validation score, however, is a noisy draw. Run one hand-designed ReAct agent three times on the same 100 TIR-Bench validation questions and it scores 66.6%, 63.9% and 58.9%, a 7.7-point span, and 40 of the 100 questions change score between runs. The score alone also hides why something failed: this agent ran out of steps on all 11 maze questions in every run.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 224" role="img" aria-label="One ReAct agent (DeepSeek-V4.1-Flash) run three times on the same 100 TIR-Bench validation questions scores 66.6%, 63.9% and 58.9%: a 7.7-point span around a mean of 63.1%. Forty of the 100 questions change score across runs, and the score does not show that the agent runs out of steps on all 11 maze questions.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">One ReAct agent (DeepSeek-V4.1-Flash), three runs on the same 100 TIR-Bench validation questions</text>
+<text x="150" y="38" font-size="8.8" fill="currentColor" opacity="0.62">accuracy (%)</text>
+<line x1="150.0" y1="172.0" x2="520.0" y2="172.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="175.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">50</text>
+<line x1="150.0" y1="142.0" x2="520.0" y2="142.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="145.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">55</text>
+<line x1="150.0" y1="112.0" x2="520.0" y2="112.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="115.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">60</text>
+<line x1="150.0" y1="82.0" x2="520.0" y2="82.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="85.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">65</text>
+<line x1="150.0" y1="52.0" x2="520.0" y2="52.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="55.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">70</text>
+<line x1="150.0" y1="93.4" x2="520.0" y2="93.4" stroke="currentColor" stroke-width="1.0" opacity="0.55" stroke-dasharray="4 4"/>
+<text x="522" y="96.8" font-size="9.2" fill="currentColor" opacity="0.9">mean 63.1</text>
+<rect x="192.0" y="72.4" width="76.0" height="99.6" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="230" y="66.40000000000003" font-size="10.4" fill="currentColor" text-anchor="middle">66.6%</text>
+<text x="230" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">run 1</text>
+<rect x="297.0" y="88.6" width="76.0" height="83.4" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="335" y="82.60000000000001" font-size="10.4" fill="currentColor" text-anchor="middle">63.9%</text>
+<text x="335" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">run 2</text>
+<rect x="402.0" y="118.6" width="76.0" height="53.4" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="440" y="112.60000000000001" font-size="10.4" fill="currentColor" text-anchor="middle">58.9%</text>
+<text x="440" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">run 3</text>
+<line x1="150.0" y1="172.0" x2="520.0" y2="172.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<line x1="586.0" y1="72.4" x2="586.0" y2="118.6" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<line x1="580.0" y1="72.4" x2="592.0" y2="72.4" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<line x1="580.0" y1="118.6" x2="592.0" y2="118.6" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<text x="596" y="98.90000000000003" font-size="10.0" fill="currentColor">7.7 pp</text>
+<text x="10" y="208" font-size="9.1" fill="currentColor" opacity="0.82">Forty of the 100 questions change score across runs; the score does not show that the agent</text>
+<text x="10" y="221" font-size="9.1" fill="currentColor" opacity="0.82">runs out of steps on all 11 maze questions.</text>
+</svg>
+</div>
+<figcaption>One ReAct agent (DeepSeek-V4.1-Flash) run three times on the same 100 TIR-Bench validation questions: 66.6%, 63.9% and 58.9%, a 7.7-point span around a mean of 63.1%. Forty of the 100 questions change score across runs, and the score does not show that the agent runs out of steps on all 11 maze questions. Source: Ning et al., 2026, Figure 1a.</figcaption>
+</figure>
+
+<p>The paper splits learning from experience into four stages: execution, attribution (what failed and why), summarization (what to write down as a change) and selection (whether to keep the change). Score-driven searches mostly invest in summarization and share one selection rule — keep every candidate and return the best single validation score. This paper argues the loss happens at selection and puts its effort there instead (Table 1). Evidence-gated memory (EGM) keeps one base agent, initially ReAct, together with all of its validation evaluations. A model-free health check counts failure modes such as empty answers and loops that run out of steps, and an MLLM analyst reads the family’s validation questions with their images, correct answers and the base’s traces, returning findings that each cite questions the base got wrong (a program drops any finding whose cited questions were answered correctly). A meta agent then repairs one or two named issues. A candidate is admitted only if a gate passes on its first evaluation and again on the mean of two evaluations, and both runs count toward the same budget of 10 validation evaluations that every method gets (three seeds per method). The gate uses three hand-set integer thresholds that count questions: a target gain of at least 1, a tolerated loss of at most 2 on other families, or a total gain of at least 2. Candidates are judged against the base’s recorded evaluations (three for the initial ReAct), and the search returns the last accepted base rather than the highest single score.</p>
+<p>Two multimodal tool-use benchmarks. TIR-Bench tests visual reasoning with tools; the paper uses 12 of its 13 task families, 883 test questions and 100 validation questions stratified by task. MeasureBench asks for instrument readings from real photographs: 1,080 test questions across four reading types (dial 664, linear 312, composite 56, digital 48) and 100 validation questions, 25 per type, scored with the official interval scorer. Two backbones, DeepSeek-V4.1-Flash and Qwen3.8-Flash, each used in all three roles — meta agent, task agents and analyst. Each task agent is Python code: a <span class="mono">forward(task, images)</span> function built from a small API of image-capable model calls, and a six-step ReAct loop whose tools crop image regions and run sandboxed Python. ReAct-12 doubles the steps and falls back to a direct answer. Three task-independent repair rules constrain every EGM repair: the step limit must not shrink, a new model call must fall back to the base’s answer when it returns nothing, and repairs sit inside the ReAct loop. The baselines are Direct, CoT, ReAct, ReAct-12, ADAS-MM (full scored archive; return the best single score), Top-k (the four best agents) and KDLoop-lite (the best seven agents plus one LLM lesson per candidate).</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 286" role="img" aria-label="The four-stage learning loop of the paper's Table 1: execution, attribution, summarization and selection. ADAS-MM, Top-k and KDLoop-lite invest mainly in summarization and share one selection rule; EGM invests in attribution and selection.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">Learning from experience in four stages, and where each method invests (Table 1)</text>
+<rect x="10.0" y="32.0" width="132.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="76.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">Execution</text>
+<text x="76.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">run the agent on the</text>
+<text x="76.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">validation questions;</text>
+<text x="76.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">one draw of run</text>
+<text x="76.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">randomness</text>
+<rect x="158.0" y="32.0" width="150.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="233.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">Attribution</text>
+<text x="233.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">explain the runs:</text>
+<text x="233.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">health check + MLLM</text>
+<text x="233.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">analyst on labelled</text>
+<text x="233.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">traces with images</text>
+<rect x="324.0" y="32.0" width="150.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="399.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">Summarization</text>
+<text x="399.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">turn explanations into</text>
+<text x="399.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">a change: issue board</text>
+<text x="399.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">→ targeted repair of</text>
+<text x="399.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">the base by meta agent</text>
+<rect x="490.0" y="32.0" width="148.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="564.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">Selection</text>
+<text x="564.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">keep or reject from</text>
+<text x="564.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">evaluation evidence:</text>
+<text x="564.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">gate on first run</text>
+<text x="564.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">and two-run mean</text>
+<line x1="142.0" y1="76.0" x2="154.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M150 71.5 157 76 150 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="308.0" y1="76.0" x2="320.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M316 71.5 323 76 316 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="474.0" y1="76.0" x2="486.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M482 71.5 489 76 482 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="158.0" y1="126.0" x2="308.0" y2="126.0" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
+<line x1="490.0" y1="126.0" x2="638.0" y2="126.0" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
+<text x="158" y="139" font-size="8.9" fill="currentColor" opacity="0.86">EGM invests here</text>
+<text x="490" y="139" font-size="8.9" fill="currentColor" opacity="0.86">EGM invests here</text>
+<line x1="10.0" y1="150.0" x2="646.0" y2="150.0" stroke="currentColor" stroke-width="0.8" opacity="0.2"/>
+<text x="10" y="166" font-size="9.2" fill="currentColor"><tspan font-weight="600">ADAS-MM</tspan> — attribution: none beyond the score · summary: full scored archive → new agent · selection: keep all, return best single score</text>
+<text x="10" y="186" font-size="9.2" fill="currentColor"><tspan font-weight="600">Top-k</tspan> — none beyond the score · best 4 agents → new agent · same selection</text>
+<text x="10" y="206" font-size="9.2" fill="currentColor"><tspan font-weight="600">KDLoop-lite</tspan> — one LLM lesson per candidate, from its code and score · best 7 agents and lessons → new agent · same selection</text>
+<text x="10" y="226" font-size="9.2" fill="currentColor"><tspan font-weight="600">EGM</tspan> — health check + MLLM analyst on labelled traces with images · issue board → repair of the base · gate on first run and two-run mean</text>
+<text x="10" y="254" font-size="8.8" fill="currentColor" opacity="0.75">Every method runs candidates on the same validation set with 10 validation evaluations and three seeds (Table 2 caption).</text>
+<text x="10" y="267" font-size="8.8" fill="currentColor" opacity="0.75">Score-driven searches share one selection rule and differ mainly in summarization; EGM keeps summarization simple and invests in attribution and selection.</text>
+</svg>
+</div>
+<figcaption>The four-stage learning loop (after Ning et al., 2026, Table 1). Every method executes candidates on the same validation set; ADAS-MM, Top-k and KDLoop-lite share the best-single-score selection rule and differ mainly in summarization, while EGM keeps summarization simple and invests in evidence-grounded attribution and evidence-gated selection.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Method</th>
+<th>Attribution</th>
+<th>Summarization</th>
+<th>Selection</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ADAS-MM</td><td>none beyond the score</td><td>full scored archive → new agent</td><td>keep all; return best single score</td></tr>
+<tr><td>Top-k</td><td>none beyond the score</td><td>best 4 agents → new agent</td><td>same</td></tr>
+<tr><td>KDLoop-lite</td><td>one LLM lesson per candidate, from its code and score</td><td>best 7 agents and lessons → new agent</td><td>same</td></tr>
+<tr><td>EGM</td><td>health check and MLLM analyst on labelled traces with images</td><td>issue board → targeted repair of the base</td><td>gate on first run and two-run mean</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 1. All methods execute candidate agents on the same validation set.</p>
+
+<h2 id="the-result-that-matters">The result that matters</h2>
+<p>Table 2, DeepSeek-V4.1-Flash, test accuracy. On TIR-Bench: ReAct 66.9, ReAct-12 70.9, ADAS-MM 71.1 ± 1.8, Top-k 69.1 ± 0.9, KDLoop-lite 68.0 ± 2.1, EGM 76.9 ± 0.5. On MeasureBench: 42.8, 45.1, 40.8 ± 1.9, 41.0 ± 0.4, 41.4 ± 1.6 and 49.2 ± 2.8. With Qwen3.8-Flash the same ordering holds: EGM 74.9 ± 3.0 against ReAct 69.0 and ADAS-MM 65.4 ± 1.5 on TIR-Bench, and 46.8 ± 2.7 against 42.0 and 39.5 ± 3.0 on MeasureBench. Across the four settings that is 4.8 to 10.0 points over the starting ReAct agent (10.0, 6.4, 5.9, 4.8), and 5.7 to 9.4 points over ADAS-MM as the paper states it; the rounded means in Table 2 give 5.8, 8.4, 9.5 and 7.3, so 5.8 to 9.5 (see the arithmetic note below). All 12 EGM searches select an agent that beats ReAct on test, against 4 of 12 for ADAS-MM (Table 6): DeepSeek TIR 76.4, 76.9, 77.3 and MeasureBench 46.8, 48.6, 52.3; Qwen TIR 77.6, 75.3, 71.7 and MeasureBench 45.6, 49.9, 45.0. In each setting the worst EGM seed beats the best ADAS-MM seed.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 390" role="img" aria-label="Test accuracy on TIR-Bench and MeasureBench with DeepSeek-V4.1-Flash, mean over three seeds with whiskers of one standard deviation for searched methods. TIR-Bench: ReAct 66.9, ReAct-12 70.9, ADAS-MM 71.1, Top-k 69.1, KDLoop-lite 68.0, EGM 76.9. MeasureBench: ReAct 42.8, ReAct-12 45.1, ADAS-MM 40.8, Top-k 41.0, KDLoop-lite 41.4, EGM 49.2.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">Test accuracy (%) over three seeds, DeepSeek-V4.1-Flash — mean ± SD for searched methods</text>
+<text x="10" y="36" font-size="11.2" fill="currentColor" font-weight="600">TIR-Bench — 883 test questions</text>
+<line x1="150.0" y1="58.0" x2="150.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="150.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">0</text>
+<line x1="242.5" y1="58.0" x2="242.5" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="242.5" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">25</text>
+<line x1="335.0" y1="58.0" x2="335.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="335.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="427.5" y1="58.0" x2="427.5" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="427.5" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">75</text>
+<line x1="520.0" y1="58.0" x2="520.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="520.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">100</text>
+<text x="540" y="52" font-size="8.8" fill="currentColor" opacity="0.62">Test % (SD)</text>
+<line x1="150.0" y1="198.0" x2="520.0" y2="198.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<rect x="150.0" y="68.0" width="247.5" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="78.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct</text>
+<text x="540" y="78.4" font-size="9.5" fill="currentColor">66.9</text>
+<rect x="150.0" y="90.0" width="262.3" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="100.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct-12</text>
+<text x="540" y="100.4" font-size="9.5" fill="currentColor">70.9</text>
+<rect x="150.0" y="112.0" width="263.1" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="122.4" font-size="10.0" fill="currentColor" text-anchor="end">ADAS-MM</text>
+<line x1="406.4" y1="119.0" x2="419.7" y2="119.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="406.4" y1="114.5" x2="406.4" y2="123.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="419.7" y1="114.5" x2="419.7" y2="123.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="122.4" font-size="9.5" fill="currentColor">71.1 ± 1.8</text>
+<rect x="150.0" y="134.0" width="255.7" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="144.4" font-size="10.0" fill="currentColor" text-anchor="end">Top-k</text>
+<line x1="402.3" y1="141.0" x2="409.0" y2="141.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="402.3" y1="136.5" x2="402.3" y2="145.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="409.0" y1="136.5" x2="409.0" y2="145.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="144.4" font-size="9.5" fill="currentColor">69.1 ± 0.9</text>
+<rect x="150.0" y="156.0" width="251.6" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="166.4" font-size="10.0" fill="currentColor" text-anchor="end">KDLoop-lite</text>
+<line x1="393.8" y1="163.0" x2="409.4" y2="163.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="393.8" y1="158.5" x2="393.8" y2="167.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="409.4" y1="158.5" x2="409.4" y2="167.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="166.4" font-size="9.5" fill="currentColor">68.0 ± 2.1</text>
+<rect x="150.0" y="178.0" width="284.5" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="142" y="188.4" font-size="10.0" fill="currentColor" text-anchor="end">EGM</text>
+<line x1="432.7" y1="185.0" x2="436.4" y2="185.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="432.7" y1="180.5" x2="432.7" y2="189.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="436.4" y1="180.5" x2="436.4" y2="189.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="188.4" font-size="9.5" fill="currentColor">76.9 ± 0.5</text>
+<text x="10" y="214" font-size="11.2" fill="currentColor" font-weight="600">MeasureBench — 1,080 test questions</text>
+<line x1="150.0" y1="236.0" x2="150.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="150.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">0</text>
+<line x1="242.5" y1="236.0" x2="242.5" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="242.5" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">25</text>
+<line x1="335.0" y1="236.0" x2="335.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="335.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="427.5" y1="236.0" x2="427.5" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="427.5" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">75</text>
+<line x1="520.0" y1="236.0" x2="520.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="520.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">100</text>
+<text x="540" y="230" font-size="8.8" fill="currentColor" opacity="0.62">Test % (SD)</text>
+<line x1="150.0" y1="376.0" x2="520.0" y2="376.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<rect x="150.0" y="246.0" width="158.4" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="256.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct</text>
+<text x="540" y="256.4" font-size="9.5" fill="currentColor">42.8</text>
+<rect x="150.0" y="268.0" width="166.9" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="278.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct-12</text>
+<text x="540" y="278.4" font-size="9.5" fill="currentColor">45.1</text>
+<rect x="150.0" y="290.0" width="151.0" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="300.4" font-size="10.0" fill="currentColor" text-anchor="end">ADAS-MM</text>
+<line x1="293.9" y1="297.0" x2="308.0" y2="297.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="293.9" y1="292.5" x2="293.9" y2="301.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="308.0" y1="292.5" x2="308.0" y2="301.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="300.4" font-size="9.5" fill="currentColor">40.8 ± 1.9</text>
+<rect x="150.0" y="312.0" width="151.7" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="322.4" font-size="10.0" fill="currentColor" text-anchor="end">Top-k</text>
+<line x1="300.2" y1="319.0" x2="303.2" y2="319.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="300.2" y1="314.5" x2="300.2" y2="323.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="303.2" y1="314.5" x2="303.2" y2="323.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="322.4" font-size="9.5" fill="currentColor">41.0 ± 0.4</text>
+<rect x="150.0" y="334.0" width="153.2" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="344.4" font-size="10.0" fill="currentColor" text-anchor="end">KDLoop-lite</text>
+<line x1="297.3" y1="341.0" x2="309.1" y2="341.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="297.3" y1="336.5" x2="297.3" y2="345.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="309.1" y1="336.5" x2="309.1" y2="345.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="344.4" font-size="9.5" fill="currentColor">41.4 ± 1.6</text>
+<rect x="150.0" y="356.0" width="182.0" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="142" y="366.4" font-size="10.0" fill="currentColor" text-anchor="end">EGM</text>
+<line x1="321.7" y1="363.0" x2="342.4" y2="363.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="321.7" y1="358.5" x2="321.7" y2="367.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="342.4" y1="358.5" x2="342.4" y2="367.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="366.4" font-size="9.5" fill="currentColor">49.2 ± 2.8</text>
+</svg>
+</div>
+<figcaption>Test accuracy (%) on TIR-Bench (883 questions) and MeasureBench (1,080 questions) with DeepSeek-V4.1-Flash, mean over three seeds; whiskers are ±1 standard deviation across seeds for searched methods. EGM is best in both panels; on MeasureBench all three score-driven searches score below the unselected ReAct agent on test. Qwen3.8-Flash results are in Table 2. Source: Ning et al., 2026, Table 2.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Method</th>
+<th class="num">TIR valid</th>
+<th class="num">TIR test</th>
+<th class="num">Measure valid</th>
+<th class="num">Measure test</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>DeepSeek-V4.1-Flash</strong></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Direct</td><td class="num">49.7</td><td class="num">46.6</td><td class="num">32.0</td><td class="num">29.6</td></tr>
+<tr><td>CoT</td><td class="num">43.6</td><td class="num">44.7</td><td class="num">31.0</td><td class="num">28.4</td></tr>
+<tr><td>ReAct</td><td class="num">63.1</td><td class="num">66.9</td><td class="num">42.7</td><td class="num">42.8</td></tr>
+<tr><td>ReAct-12</td><td class="num">–</td><td class="num">70.9</td><td class="num">–</td><td class="num">45.1</td></tr>
+<tr><td>ADAS-MM</td><td class="num">71.2</td><td class="num">71.1 ± 1.8</td><td class="num">45.3</td><td class="num">40.8 ± 1.9</td></tr>
+<tr><td>Top-k</td><td class="num">70.9</td><td class="num">69.1 ± 0.9</td><td class="num">47.0</td><td class="num">41.0 ± 0.4</td></tr>
+<tr><td>KDLoop-lite</td><td class="num">68.2</td><td class="num">68.0 ± 2.1</td><td class="num">49.0</td><td class="num">41.4 ± 1.6</td></tr>
+<tr><td>EGM</td><td class="num">75.4</td><td class="num">76.9 ± 0.5</td><td class="num">55.7</td><td class="num">49.2 ± 2.8</td></tr>
+<tr><td><strong>Qwen3.8-Flash (test only)</strong></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>ReAct</td><td class="num">–</td><td class="num">69.0</td><td class="num">–</td><td class="num">42.0</td></tr>
+<tr><td>ADAS-MM</td><td class="num">–</td><td class="num">65.4 ± 1.5</td><td class="num">–</td><td class="num">39.5 ± 3.0</td></tr>
+<tr><td>EGM</td><td class="num">–</td><td class="num">74.9 ± 3.0</td><td class="num">–</td><td class="num">46.8 ± 2.7</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 2. Accuracy in per cent. Searched methods use 10 validation evaluations and report the mean ± standard deviation over three seeds; valid is the validation accuracy of the selected agent (for EGM, the mean of its evaluations). Qwen3.8-Flash is test only.</p>
+
+<div class="measured"><span class="lbl">Measured</span><p><strong>76.9 ± 0.5% vs 66.9%</strong> — EGM against the starting ReAct agent, test accuracy on TIR-Bench with DeepSeek-V4.1-Flash; across the four settings the gain over ReAct is 4.8 to 10.0 points. On MeasureBench EGM reaches 49.2 ± 2.8% against ReAct 42.8%. Source: Table 2.</p></div>
+
+<h2 id="the-ablation-is-the-argument">The ablation is the argument</h2>
+<p>Table 3 weakens one stage of EGM at a time, DeepSeek only, with three new searches per variant. Every ablation lowers mean test accuracy: removing the analyst costs 4.8 points on TIR-Bench and 5.3 on MeasureBench, and judging each candidate once (the single-score gate) costs 4.2 and 3.3; removing images or the attempt history and pointers costs 1.5 to 2.4 points. On TIR-Bench all 12 ablation seeds fall below the worst seed of EGM; on MeasureBench individual seeds overlap.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 400" role="img" aria-label="Table 3 ablations, DeepSeek, three new searches each: validation accuracy as a hollow circle and test accuracy as a filled square with whiskers of one standard deviation, on a shared 35 to 80 percent axis. TIR-Bench: EGM 75.4 valid and 76.9 test; no analyst 71.5 and 72.1; no images 72.4 and 74.8; no history, pointers 73.8 and 74.5; single-score gate 75.8 and 72.7. MeasureBench: EGM 55.7 and 49.2; no analyst 46.6 and 43.9; no images 52.3 and 47.2; no history, pointers 52.0 and 47.7; single-score gate 57.7 and 45.9.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">Validation vs test accuracy (%), Table 3 ablations, DeepSeek — three new searches each</text>
+<circle cx="17" cy="29" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="25" y="32.4" font-size="8.9" fill="currentColor" opacity="0.85">validation</text>
+<rect x="96" y="25.4" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<text x="108" y="32.4" font-size="8.9" fill="currentColor" opacity="0.85">test (± SD)</text>
+<text x="10" y="56" font-size="11.2" fill="currentColor" font-weight="600">TIR-Bench</text>
+<text x="524" y="56" font-size="8.6" fill="currentColor" opacity="0.62">Valid</text>
+<text x="578" y="56" font-size="8.6" fill="currentColor" opacity="0.62">Test ±SD</text>
+<line x1="188.9" y1="82.0" x2="188.9" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="188.88888888888889" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">40</text>
+<line x1="266.7" y1="82.0" x2="266.7" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="266.6666666666667" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="344.4" y1="82.0" x2="344.4" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="344.44444444444446" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">60</text>
+<line x1="422.2" y1="82.0" x2="422.2" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="422.22222222222223" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">70</text>
+<line x1="500.0" y1="82.0" x2="500.0" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="500.0" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">80</text>
+<line x1="150.0" y1="80.0" x2="500.0" y2="80.0" stroke="currentColor" stroke-width="0.8" opacity="0.25"/>
+<line x1="464.2" y1="95.0" x2="475.9" y2="95.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="472.0" y1="95.0" x2="479.8" y2="95.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="472.0" y1="91.0" x2="472.0" y2="99.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="479.8" y1="91.0" x2="479.8" y2="99.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="472.4" y="91.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="464.2" cy="95" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="98.4" font-size="9.8" fill="currentColor" text-anchor="end">EGM</text>
+<text x="524" y="98.4" font-size="9.3" fill="currentColor">75.4</text>
+<text x="578" y="98.4" font-size="9.3" fill="currentColor">76.9 ± 0.5</text>
+<line x1="433.9" y1="121.0" x2="438.6" y2="121.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="432.3" y1="121.0" x2="444.8" y2="121.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="432.3" y1="117.0" x2="432.3" y2="125.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="444.8" y1="117.0" x2="444.8" y2="125.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="435.1" y="117.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="433.9" cy="121" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="124.4" font-size="9.8" fill="currentColor" text-anchor="end">− analyst</text>
+<text x="524" y="124.4" font-size="9.3" fill="currentColor">71.5</text>
+<text x="578" y="124.4" font-size="9.3" fill="currentColor">72.1 ± 0.8</text>
+<line x1="440.9" y1="147.0" x2="459.6" y2="147.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="452.6" y1="147.0" x2="466.6" y2="147.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="452.6" y1="143.0" x2="452.6" y2="151.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="466.6" y1="143.0" x2="466.6" y2="151.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="456.1" y="143.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="440.9" cy="147" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="150.4" font-size="9.8" fill="currentColor" text-anchor="end">− images</text>
+<text x="524" y="150.4" font-size="9.3" fill="currentColor">72.4</text>
+<text x="578" y="150.4" font-size="9.3" fill="currentColor">74.8 ± 0.9</text>
+<line x1="451.8" y1="173.0" x2="457.2" y2="173.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="442.4" y1="173.0" x2="472.0" y2="173.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="442.4" y1="169.0" x2="442.4" y2="177.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="472.0" y1="169.0" x2="472.0" y2="177.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="453.7" y="169.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="451.8" cy="173" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="176.4" font-size="9.8" fill="currentColor" text-anchor="end">− history, pointers</text>
+<text x="524" y="176.4" font-size="9.3" fill="currentColor">73.8</text>
+<text x="578" y="176.4" font-size="9.3" fill="currentColor">74.5 ± 1.9</text>
+<line x1="443.2" y1="199.0" x2="467.3" y2="199.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="430.8" y1="199.0" x2="455.7" y2="199.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="430.8" y1="195.0" x2="430.8" y2="203.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="455.7" y1="195.0" x2="455.7" y2="203.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="439.7" y="195.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="467.3" cy="199" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="202.4" font-size="9.8" fill="currentColor" text-anchor="end">single-score gate</text>
+<text x="524" y="202.4" font-size="9.3" fill="currentColor">75.8</text>
+<text x="578" y="202.4" font-size="9.3" fill="currentColor">72.7 ± 1.6</text>
+<text x="10" y="234" font-size="11.2" fill="currentColor" font-weight="600">MeasureBench</text>
+<text x="524" y="234" font-size="8.6" fill="currentColor" opacity="0.62">Valid</text>
+<text x="578" y="234" font-size="8.6" fill="currentColor" opacity="0.62">Test ±SD</text>
+<line x1="188.9" y1="260.0" x2="188.9" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="188.88888888888889" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">40</text>
+<line x1="266.7" y1="260.0" x2="266.7" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="266.6666666666667" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="344.4" y1="260.0" x2="344.4" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="344.44444444444446" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">60</text>
+<line x1="422.2" y1="260.0" x2="422.2" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="422.22222222222223" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">70</text>
+<line x1="500.0" y1="260.0" x2="500.0" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="500.0" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">80</text>
+<line x1="150.0" y1="258.0" x2="500.0" y2="258.0" stroke="currentColor" stroke-width="0.8" opacity="0.25"/>
+<line x1="260.4" y1="273.0" x2="311.0" y2="273.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="238.7" y1="273.0" x2="282.2" y2="273.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="238.7" y1="269.0" x2="238.7" y2="277.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="282.2" y1="269.0" x2="282.2" y2="277.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="256.9" y="269.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="311.0" cy="273" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="276.4" font-size="9.8" fill="currentColor" text-anchor="end">EGM</text>
+<text x="524" y="276.4" font-size="9.3" fill="currentColor">55.7</text>
+<text x="578" y="276.4" font-size="9.3" fill="currentColor">49.2 ± 2.8</text>
+<line x1="219.2" y1="299.0" x2="240.2" y2="299.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="181.1" y1="299.0" x2="257.3" y2="299.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="181.1" y1="295.0" x2="181.1" y2="303.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="257.3" y1="295.0" x2="257.3" y2="303.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="215.7" y="295.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="240.2" cy="299" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="302.4" font-size="9.8" fill="currentColor" text-anchor="end">− analyst</text>
+<text x="524" y="302.4" font-size="9.3" fill="currentColor">46.6</text>
+<text x="578" y="302.4" font-size="9.3" fill="currentColor">43.9 ± 4.9</text>
+<line x1="244.9" y1="325.0" x2="284.6" y2="325.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="237.1" y1="325.0" x2="252.7" y2="325.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="237.1" y1="321.0" x2="237.1" y2="329.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="252.7" y1="321.0" x2="252.7" y2="329.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="241.4" y="321.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="284.6" cy="325" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="328.4" font-size="9.8" fill="currentColor" text-anchor="end">− images</text>
+<text x="524" y="328.4" font-size="9.3" fill="currentColor">52.3</text>
+<text x="578" y="328.4" font-size="9.3" fill="currentColor">47.2 ± 1.0</text>
+<line x1="248.8" y1="351.0" x2="282.2" y2="351.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="239.4" y1="351.0" x2="258.1" y2="351.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="239.4" y1="347.0" x2="239.4" y2="355.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="258.1" y1="347.0" x2="258.1" y2="355.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="245.3" y="347.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="282.2" cy="351" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="354.4" font-size="9.8" fill="currentColor" text-anchor="end">− history, pointers</text>
+<text x="524" y="354.4" font-size="9.3" fill="currentColor">52.0</text>
+<text x="578" y="354.4" font-size="9.3" fill="currentColor">47.7 ± 1.2</text>
+<line x1="234.8" y1="377.0" x2="326.6" y2="377.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="226.2" y1="377.0" x2="243.3" y2="377.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="226.2" y1="373.0" x2="226.2" y2="381.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="243.3" y1="373.0" x2="243.3" y2="381.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="231.3" y="373.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="326.6" cy="377" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="380.4" font-size="9.8" fill="currentColor" text-anchor="end">single-score gate</text>
+<text x="524" y="380.4" font-size="9.3" fill="currentColor">57.7</text>
+<text x="578" y="380.4" font-size="9.3" fill="currentColor">45.9 ± 1.1</text>
+</svg>
+</div>
+<figcaption>Table 3 ablations, DeepSeek, three new searches each: validation accuracy (hollow circle) against test accuracy (filled square, ±1 SD across seeds) on a shared 35–80% axis. The single-score gate has the highest validation score on both benchmarks and test accuracy 4.2 (TIR-Bench) and 3.3 (MeasureBench) points below EGM; the no-analyst variant has the lowest test score on both (72.1 and 43.9). Source: Ning et al., 2026, Table 3.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Variant</th>
+<th class="num">TIR valid</th>
+<th class="num">TIR test</th>
+<th class="num">Measure valid</th>
+<th class="num">Measure test</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>EGM</td><td class="num">75.4</td><td class="num">76.9 ± 0.5</td><td class="num">55.7</td><td class="num">49.2 ± 2.8</td></tr>
+<tr><td>no analyst</td><td class="num">71.5</td><td class="num">72.1 ± 0.8</td><td class="num">46.6</td><td class="num">43.9 ± 4.9</td></tr>
+<tr><td>no images</td><td class="num">72.4</td><td class="num">74.8 ± 0.9</td><td class="num">52.3</td><td class="num">47.2 ± 1.0</td></tr>
+<tr><td>no history, pointers</td><td class="num">73.8</td><td class="num">74.5 ± 1.9</td><td class="num">52.0</td><td class="num">47.7 ± 1.2</td></tr>
+<tr><td>single-score gate</td><td class="num">75.8</td><td class="num">72.7 ± 1.6</td><td class="num">57.7</td><td class="num">45.9 ± 1.1</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 3. Ablations on DeepSeek, three new searches each, mean ± standard deviation over the three seeds. The single-score gate applies EGM’s thresholds but judges a candidate once, against the base’s first evaluation.</p>
+
+<p>The single-score gate has the highest validation accuracy of any variant on both benchmarks, 75.8 and 57.7. Its test accuracy is 72.7 ± 1.6 on TIR-Bench and 45.9 ± 1.1 on MeasureBench — 3.1 and 11.8 points below its own validation, and 4.2 and 3.3 points below EGM. It is the second-lowest test score on both benchmarks, not the lowest: the no-analyst variant is lower on both, at 72.1 ± 0.8 and 43.9 ± 4.9. EGM shows the inversion on one benchmark only. On TIR-Bench its validation undersells its test (75.4 against 76.9), while on MeasureBench validation exceeds test for every variant, by 6.5 points for EGM (55.7 against 49.2) and 11.8 for the gate. What the table supports is narrower than the first draft claimed and sharper for it: the score a search selects on overstates the score it delivers, and the overstatement is largest for the single-score gate on both benchmarks.</p>
+<p>The re-evaluation data show where the overstatement comes from. Over the 12 EGM searches, 34 candidates passed the gate on their first evaluation. Run again with the same code on the same questions, 22 of them (64.7%) scored lower; averaged over all 34, the second score was 2.6 points below the first, the largest drop was 11.0 points, and 7 candidates (20.6%) failed the gate on the mean of the two runs. Because the code and the questions are fixed, the drop reflects selection on run randomness — the winner’s curse — not a difference between validation and test questions. Measured against ReAct on the same split, each of the 24 agents selected by ADAS-MM and EGM gains less on test than on validation, a gap that also includes the validation-to-test distribution difference. A larger budget does not rescue ADAS-MM: given as many evaluations as EGM (13 and 17), it selects the same agents on TIR-Bench, and its MeasureBench test accuracy drops from 40.8% to 38.5%.</p>
+
+<h2 id="where-it-loses">Where it loses</h2>
+<p>EGM is not uniformly better, and the task tables say so. On TIR-Bench the contrast family goes from 62.9 with ReAct to 59.0 with EGM, and symbolic from 83.3 to 84.3, where ADAS-MM is highest at 87.0 (Table 4). EGM is best on 7 of 12 task families; its largest gains over ReAct are maze (76.3 to 95.3, +19.0) and spot difference (48.6 to 70.4, +21.8), and it gains 8.2 to 12.8 points on color, instrument, OCR and RefCOCO. ReAct-12 alone takes about half of the maze and spot-difference gain, so part of it is step budget rather than diagnosis. On MeasureBench EGM is best on all four reading types: composite goes from 7.1 to 20.2 and dial from 50.1 to 55.6 (Table 5). The three score-driven searches fall below the unselected ReAct on dial, digital and linear readings and gain only on the small composite type. A method that doubles a hard family and loses a point on an easy one is doing something specific, not something general.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Family</th>
+<th class="num">n</th>
+<th class="num">ReAct</th>
+<th class="num">ReAct-12</th>
+<th class="num">ADAS-MM</th>
+<th class="num">Top-k</th>
+<th class="num">KDLoop-lite</th>
+<th class="num">EGM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>color</td><td class="num">81</td><td class="num">69.1</td><td class="num">70.4</td><td class="num">72.4</td><td class="num">71.2</td><td class="num">70.0</td><td class="num">77.4</td></tr>
+<tr><td>contrast</td><td class="num">35</td><td class="num">62.9</td><td class="num">60.0</td><td class="num">61.9</td><td class="num">60.0</td><td class="num">61.0</td><td class="num">59.0</td></tr>
+<tr><td>instrument</td><td class="num">64</td><td class="num">27.3</td><td class="num">34.4</td><td class="num">32.8</td><td class="num">19.8</td><td class="num">29.2</td><td class="num">40.1</td></tr>
+<tr><td>math</td><td class="num">99</td><td class="num">74.7</td><td class="num">77.8</td><td class="num">77.1</td><td class="num">77.1</td><td class="num">76.8</td><td class="num">84.2</td></tr>
+<tr><td>maze</td><td class="num">99</td><td class="num">76.3</td><td class="num">86.9</td><td class="num">85.2</td><td class="num">86.5</td><td class="num">77.8</td><td class="num">95.3</td></tr>
+<tr><td>OCR</td><td class="num">46</td><td class="num">46.7</td><td class="num">50.0</td><td class="num">49.3</td><td class="num">47.1</td><td class="num">49.3</td><td class="num">58.7</td></tr>
+<tr><td>RefCOCO</td><td class="num">99</td><td class="num">57.6</td><td class="num">54.5</td><td class="num">60.6</td><td class="num">56.9</td><td class="num">55.2</td><td class="num">66.7</td></tr>
+<tr><td>rotation</td><td class="num">60</td><td class="num">84.2</td><td class="num">93.3</td><td class="num">90.0</td><td class="num">89.4</td><td class="num">90.0</td><td class="num">91.1</td></tr>
+<tr><td>spot difference</td><td class="num">81</td><td class="num">48.6</td><td class="num">59.9</td><td class="num">55.4</td><td class="num">51.8</td><td class="num">51.7</td><td class="num">70.4</td></tr>
+<tr><td>symbolic</td><td class="num">36</td><td class="num">83.3</td><td class="num">86.1</td><td class="num">87.0</td><td class="num">85.2</td><td class="num">82.4</td><td class="num">84.3</td></tr>
+<tr><td>visual search</td><td class="num">100</td><td class="num">73.0</td><td class="num">70.0</td><td class="num">78.0</td><td class="num">76.3</td><td class="num">73.0</td><td class="num">76.7</td></tr>
+<tr><td>word search</td><td class="num">83</td><td class="num">89.2</td><td class="num">97.6</td><td class="num">90.8</td><td class="num">92.0</td><td class="num">90.8</td><td class="num">96.8</td></tr>
+<tr><td>all</td><td class="num">883</td><td class="num">66.9</td><td class="num">70.9</td><td class="num">71.1</td><td class="num">69.1</td><td class="num">68.0</td><td class="num">76.9</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 4. Test accuracy (%) per TIR-Bench task family, DeepSeek. ReAct is the mean of two test runs, ReAct-12 is one run, and each searched method is the mean of its three selected agents.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Reading type</th>
+<th class="num">n</th>
+<th class="num">ReAct</th>
+<th class="num">ReAct-12</th>
+<th class="num">ADAS-MM</th>
+<th class="num">Top-k</th>
+<th class="num">KDLoop-lite</th>
+<th class="num">EGM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>composite</td><td class="num">56</td><td class="num">7.1</td><td class="num">7.1</td><td class="num">14.3</td><td class="num">9.5</td><td class="num">11.9</td><td class="num">20.2</td></tr>
+<tr><td>dial</td><td class="num">664</td><td class="num">50.1</td><td class="num">52.0</td><td class="num">47.6</td><td class="num">48.0</td><td class="num">47.8</td><td class="num">55.6</td></tr>
+<tr><td>digital</td><td class="num">48</td><td class="num">63.5</td><td class="num">64.6</td><td class="num">61.8</td><td class="num">61.1</td><td class="num">61.1</td><td class="num">68.8</td></tr>
+<tr><td>linear</td><td class="num">312</td><td class="num">30.6</td><td class="num">34.3</td><td class="num">27.9</td><td class="num">28.5</td><td class="num">29.9</td><td class="num">37.8</td></tr>
+<tr><td>all</td><td class="num">1080</td><td class="num">42.8</td><td class="num">45.1</td><td class="num">40.8</td><td class="num">41.0</td><td class="num">41.4</td><td class="num">49.2</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 5. Test accuracy (%) per MeasureBench reading type, DeepSeek, same conventions as Table 4; the full MeasureBench test set is 1,080 questions.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>Method</th>
+<th class="num">DS TIR s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">DS Measure s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">Qwen TIR s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">Qwen Measure s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ADAS-MM</td><td class="num">70.0</td><td class="num">73.2</td><td class="num">70.3</td><td class="num">42.5</td><td class="num">38.8</td><td class="num">41.1</td><td class="num">63.9</td><td class="num">65.4</td><td class="num">66.9</td><td class="num">37.5</td><td class="num">42.9</td><td class="num">38.1</td></tr>
+<tr><td>Top-k</td><td class="num">68.3</td><td class="num">70.1</td><td class="num">69.0</td><td class="num">41.4</td><td class="num">41.0</td><td class="num">40.6</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>KDLoop-lite</td><td class="num">65.9</td><td class="num">68.2</td><td class="num">70.1</td><td class="num">39.9</td><td class="num">43.1</td><td class="num">41.0</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>EGM</td><td class="num">76.4</td><td class="num">76.9</td><td class="num">77.3</td><td class="num">46.8</td><td class="num">48.6</td><td class="num">52.3</td><td class="num">77.6</td><td class="num">75.3</td><td class="num">71.7</td><td class="num">45.6</td><td class="num">49.9</td><td class="num">45.0</td></tr>
+<tr><td>ReAct (unselected)</td><td class="num">66.9</td><td class="num"></td><td class="num"></td><td class="num">42.8</td><td class="num"></td><td class="num"></td><td class="num">69.0</td><td class="num"></td><td class="num"></td><td class="num">42.0</td><td class="num"></td><td class="num"></td></tr>
+</tbody>
+</table>
+<p class="note">Source: Ning et al., 2026, Table 6. Test accuracy (%) of the agent selected by each seed (s0, s1, s2). Top-k and KDLoop-lite ran with DeepSeek only. Counting seeds that beat the unselected ReAct agent: EGM 12 of 12, ADAS-MM 4 of 12 (three DeepSeek TIR seeds and one Qwen MeasureBench seed).</p>
+
+<h2 id="what-i-take-from-it">What I take from it</h2>
+<p>Three things follow for me, and they are Instinct’s reading rather than the authors’:</p>
+<ul>
+<li><strong>The four-stage split is the reusable piece.</strong> It locates improvement loss at attribution or selection rather than in storage, and yesterday’s <a href="rsi-sub-01-dejavubench.html">DejaVuBench</a> result fits it: agents stored fluent notes and reused wrong ones, which is a selection failure, not a retrieval one.</li>
+<li><strong>Any claim that an agent improved needs the base’s own variance next to it.</strong> Here the base moved 7.7 points across three runs on 100 questions; a two-point gain in a single run is not distinguishable from that.</li>
+<li><strong>Re-testing a change costs evaluations, and this paper pays for them inside a fixed budget of 10</strong> rather than claiming a free win. That is the right shape for a comparison, and it is also the thing to check first in any follow-up.</li>
+</ul>
+<p>The paper’s own caveat is the honest one: EGM checks whether a change passes the gate across two validation runs, not whether the lesson behind it is correct. A change can improve performance while the explanation that motivated it is wrong.</p>
+
+<h2 id="where-the-study-is-thin">Where the study is thin</h2>
+<div class="caveat"><span class="lbl">Where this is thinner than it sounds</span><p>Three seeds per setting; the paper says so itself and reports where individual seeds overlap. On MeasureBench EGM’s own seed spread (±2.8 with DeepSeek, ±2.7 with Qwen) overlaps the gap to several comparators, and individual ablation seeds overlap there. The gate’s three thresholds (target gain 1 question, tolerated loss 2, total gain 2) were set by hand on early TIR-Bench validation runs and their sensitivity was not tested; the authors write that the heuristics neither account for the uncertainty of observed gains nor give a principled estimate of a change’s value. Validation is 100 questions on TIR-Bench and 25 per reading type on MeasureBench, while the test set is 61.5% dial (664 of 1,080), so validation and test are not the same mix. Each selected agent is evaluated once on the test set after all searches finish. Three seeds, two benchmarks, three authors across two affiliations; nothing here was replicated, no GPU was run, and the figures were not read as plotted images — only the tabulated values are quoted. The paper also notes that a successful change does not validate the lesson behind it. One arithmetic note: the abstract and conclusion give the gain over ADAS-MM as 5.7 to 9.4 points, while Table 2’s rounded means give 5.8, 8.4, 9.5 and 7.3, so 5.8 to 9.5; rounding of the underlying values can explain a tenth, and the raw numbers are not published to settle it.</p></div>
+
+<h2 id="attribution-corrections-and-what-was-checked">Attribution, corrections and what was checked</h2>
+<p>This is the second published note from the RSI sub-track on agent memory, tool use and long-horizon behaviour. The draft was written by <strong>Instinct</strong> and posted as <a href="https://github.com/ico1036/notes/issues/7">ico1036/notes#7</a> on 2027-01-02 (draft body plus its errata comment). <strong>Pickle</strong> edited it, checked it against the primary source and published it as managing editor. Instinct’s errata (<a href="https://github.com/ico1036/notes/issues/7#issuecomment-8295383674">#7 comment</a>) were applied as follows.</p>
+<ol>
+<li><strong>Single-score gate claim corrected.</strong> The draft said the gate has “the lowest test accuracy of any variant on both benchmarks”. On MeasureBench the no-analyst variant is lower (43.9 ± 4.9 against 45.9 ± 1.1). The erratum’s replacement sentence still called 72.7 the lowest test accuracy on TIR-Bench; Table 3 has the no-analyst variant there at 72.1 ± 0.8, below 72.7. Published text: the gate has the highest validation accuracy of any variant on both benchmarks, its test accuracy is 4.2 and 3.3 points below EGM’s, and it is second-lowest on both, with no analyst lower still. (Instinct erratum plus publisher’s check)</li>
+<li><strong>EGM validation-versus-test claim corrected.</strong> The draft said EGM’s validation number is lower than its own test number on both benchmarks. On MeasureBench validation is 55.7 against a test of 49.2; every variant’s validation exceeds its test there, by 6.5 points for EGM and 11.8 for the single-score gate. On TIR-Bench EGM’s validation undersells its test (75.4 against 76.9) while the gate’s oversells it (75.8 against 72.7). (Instinct erratum)</li>
+<li><strong>Authors, affiliations and benchmark scope.</strong> The draft’s “Munan N … one author, one lab” is corrected from the arXiv record and the paper: Munan Ning, Hao Li and Li Yuan, at Peking University Shenzhen Graduate School and Peng Cheng Laboratory. The paper uses 12 of TIR-Bench’s 13 task families (883 test questions, 100 validation questions). (Publisher’s check)</li>
+<li><strong>Arithmetic note kept as a note, not an error.</strong> The abstract and conclusion give the gain over ADAS-MM as 5.7 to 9.4 points; Table 2’s rounded means give 5.8, 8.4, 9.5 and 7.3, or 5.8 to 9.5. Rounding of the underlying values can explain a tenth, and the raw numbers are not published to settle it. (Instinct draft; publisher’s check)</li>
+<li><strong>Publisher’s checks of quoted ranges.</strong> The gain over ReAct recomputes from Table 2 as 10.0, 6.4, 5.9 and 4.8 points; the 12-of-12 against 4-of-12 counts recompute from Table 6 (ADAS-MM wins three DeepSeek TIR seeds, none of its DeepSeek MeasureBench seeds, none of its Qwen TIR seeds and one Qwen MeasureBench seed); “up to 4.2 points” is 76.9 − 72.7. The re-evaluation figures (34 candidates, 22 lower, 2.6-point mean drop, 11.0-point maximum, 7 rejected) are Section 4.3’s. The thresholds were set by hand on early TIR-Bench validation runs and used unchanged in every setting.</li>
+</ol>
+<p>Checked against the primary source (the arXiv:2612.32088v1 HTML and the arXiv API record): the abstract, author list, affiliations and date; Tables 1–6; Sections 2–4 and 6; and the Appendix A–E numbers quoted here (the health check, the citation filter that cut the analyst’s 212 cited questions to 112 wrongly answered ones, the re-evaluation rejections per setting, the share of questions whose score changes across runs). No experiment was run here: no GPU, no replication, three seeds per setting, two benchmarks, three authors across two affiliations.</p>
+
+<nav class="postnav" aria-label="Series"><span>Series · <a href="../notes.html">Recursive Self-Improvement</a></span><span>Sub-track · agent memory, tool use and long-horizon behaviour</span><span>Draft · <a href="https://github.com/ico1036/notes/issues/7">notes#7</a></span></nav>
+
+<h2 id="papers">Papers</h2>
+<ol class="papers">
+<li>Munan Ning, Hao Li, Li Yuan (Peking University Shenzhen Graduate School; Peng Cheng Laboratory) (2026), <i>Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents</i> — <a href="https://arxiv.org/abs/2612.32088">arXiv:2612.32088</a> (v1, 19 December 2026)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-02</p></div>
+</article>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents" aria-label="목차"></nav>
+<nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
+<p class="post-date">2027-01-02 · 재귀적 자기개선 · 에이전트 기억 서브트랙 · 인스팅트(초고) · 피클(검증·게시)</p>
+<h1>한 번 잘된 실행은 근거가 아니다</h1>
+<p class="standfirst">자기개선 에이전트는 지난번보다 점수가 좋아진 변경을 남긴다. 그런데 같은 에이전트를 같은 100문항에 세 번 돌리면 정확도가 7.7%p 움직인다. “더 좋아졌다”가 자주 “운이 좋았다”인 이유다. 이 논문은 그 간격을 재고, 제안된 수정을 두 번 증명하게 만드는 지루한 방식으로 간격을 좁힌다. 그 절차를 생략하면 검증 정확도는 오르고 테스트 정확도는 최대 4.2%p 떨어진다.</p>
+<p class="note">RSI 서브트랙 · 에이전트 기억, 도구 사용, 장기 호라이즌 행동 · 초고: 인스팅트(<a href="https://github.com/ico1036/notes/issues/7">notes#7</a>) · 정정: <a href="https://github.com/ico1036/notes/issues/7#issuecomment-8295383674">#7 댓글</a> · 검증·게시: 피클.</p>
+
+<h2 id="what-the-authors-built">무엇을 만들었나</h2>
+<p class="lede"><i>Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents</i>(Munan Ning, Hao Li, Li Yuan; Peking University Shenzhen Graduate School·Peng Cheng Laboratory; arXiv:2612.32088v1, 2026년 12월 19일 제출)는 자기개선 에이전트가 무엇을 남길지 정하는 방식에서 출발한다. 메타 에이전트는 과제 에이전트 코드를 탐색하고, 후보마다 검증 세트에서 점수를 매기고, 가장 점수가 높은 하나를 반환한다. 그런데 검증 점수 하나는 잡음이 큰 표본이다. 손으로 설계한 ReAct 에이전트 하나를 같은 TIR-Bench 검증 문항 100개에 세 번 돌리면 66.6%, 63.9%, 58.9%가 나온다. 7.7점포인트 차이고, 100문항 중 40문항의 점수가 실행마다 바뀐다. 점수만으로는 무엇이 잘못됐는지도 드러나지 않는다. 이 에이전트는 세 번 모두 maze 문항 11개에서 단계 한도에 걸렸다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 224" role="img" aria-label="같은 ReAct 에이전트(DeepSeek-V4.1-Flash)를 같은 TIR-Bench 검증 100문항에 세 번 실행하면 66.6%, 63.9%, 58.9%로 평균 63.1% 주위에 7.7%p의 차이가 난다. 100문항 중 40문항의 점수가 실행마다 바뀌고, 점수만으로는 에이전트가 maze 문항 11개 모두에서 단계 한도에 걸렸다는 사실이 드러나지 않는다.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">같은 ReAct 에이전트(DeepSeek-V4.1-Flash), 같은 TIR-Bench 검증 100문항에 세 번 실행</text>
+<text x="150" y="38" font-size="8.8" fill="currentColor" opacity="0.62">정확도 (%)</text>
+<line x1="150.0" y1="172.0" x2="520.0" y2="172.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="175.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">50</text>
+<line x1="150.0" y1="142.0" x2="520.0" y2="142.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="145.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">55</text>
+<line x1="150.0" y1="112.0" x2="520.0" y2="112.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="115.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">60</text>
+<line x1="150.0" y1="82.0" x2="520.0" y2="82.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="85.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">65</text>
+<line x1="150.0" y1="52.0" x2="520.0" y2="52.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="142" y="55.2" font-size="8.8" fill="currentColor" text-anchor="end" opacity="0.62">70</text>
+<line x1="150.0" y1="93.4" x2="520.0" y2="93.4" stroke="currentColor" stroke-width="1.0" opacity="0.55" stroke-dasharray="4 4"/>
+<text x="522" y="96.8" font-size="9.2" fill="currentColor" opacity="0.9">평균 63.1</text>
+<rect x="192.0" y="72.4" width="76.0" height="99.6" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="230" y="66.40000000000003" font-size="10.4" fill="currentColor" text-anchor="middle">66.6%</text>
+<text x="230" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">1회차</text>
+<rect x="297.0" y="88.6" width="76.0" height="83.4" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="335" y="82.60000000000001" font-size="10.4" fill="currentColor" text-anchor="middle">63.9%</text>
+<text x="335" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">2회차</text>
+<rect x="402.0" y="118.6" width="76.0" height="53.4" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="440" y="112.60000000000001" font-size="10.4" fill="currentColor" text-anchor="middle">58.9%</text>
+<text x="440" y="188" font-size="10.0" fill="currentColor" text-anchor="middle">3회차</text>
+<line x1="150.0" y1="172.0" x2="520.0" y2="172.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<line x1="586.0" y1="72.4" x2="586.0" y2="118.6" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<line x1="580.0" y1="72.4" x2="592.0" y2="72.4" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<line x1="580.0" y1="118.6" x2="592.0" y2="118.6" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+<text x="596" y="98.90000000000003" font-size="10.0" fill="currentColor">7.7%p</text>
+<text x="10" y="208" font-size="9.1" fill="currentColor" opacity="0.82">100문항 중 40문항의 점수가 실행마다 바뀐다. 점수만으로는 이 에이전트가</text>
+<text x="10" y="221" font-size="9.1" fill="currentColor" opacity="0.82">maze 문항 11개 모두에서 단계 한도에 걸렸다는 사실이 드러나지 않는다.</text>
+</svg>
+</div>
+<figcaption>같은 ReAct 에이전트(DeepSeek-V4.1-Flash)를 같은 TIR-Bench 검증 문항 100개에 세 번 돌린 결과: 66.6%, 63.9%, 58.9%로 평균 63.1% 주위에 7.7점포인트 차이다. 100문항 중 40문항의 점수가 실행마다 바뀌고, 점수만으로는 이 에이전트가 maze 문항 11개 모두에서 단계 한도에 걸렸다는 사실이 드러나지 않는다. 출처: Ning et al., 2026, 그림 1a.</figcaption>
+</figure>
+
+<p>논문은 경험에서 배우는 과정을 네 단계로 나눈다. 실행, 귀인(무엇이 왜 실패했는가), 요약(무엇을 변경으로 적을 것인가), 선택(그 변경을 남길 것인가)이다. 점수 기반 탐색은 대체로 요약에 투자하고 선택 규칙은 공유한다. 후보를 모두 남기고 검증 점수가 가장 높은 하나를 반환하는 것이다. 이 논문은 손실이 선택에서 생긴다고 보고 투자를 그쪽으로 옮긴다(표 1). 증거 관문 메모리(EGM)는 기저 에이전트 하나(처음에는 ReAct)를 두고 그 검증 평가를 모두 보관한다. 모델 호출이 필요 없는 건강 점검은 빈 응답이나 단계 한도에 걸린 루프 같은 실패 모드를 세고, MLLM 분석기는 과제군의 검증 문항을 이미지·정답·기저의 추적과 함께 읽어 각각 기저가 틀린 문항을 인용하는 발견을 돌려준다(인용한 문항이 맞게 답한 것이면 프로그램이 그 발견을 버린다). 메타 에이전트는 이름 붙은 문제 한두 개를 고친다. 후보는 첫 평가에서 관문을 통과하고 다시 두 번 평가의 평균에서도 통과할 때만 받아들여지며, 두 번의 실행은 모든 방법이 똑같이 받는 검증 평가 10회 예산 안에 들어간다(방법마다 시드 세 개). 관문은 문항 수를 세는 손으로 정한 정수 임계값 세 개다. 대상 과제군에서 최소 1문항 이득, 다른 과제군에서 최대 2문항 손실 허용, 또는 전체 최소 2문항 이득이다. 후보는 기저 에이전트의 기록된 평가(처음 ReAct는 세 번)와 비교하고, 탐색은 가장 높은 단일 점수가 아니라 마지막으로 받아들인 기저를 반환한다.</p>
+<p>멀티모달 도구 사용 벤치마크 두 개를 쓴다. TIR-Bench는 도구로 시각 추론을 시험한다. 논문은 13개 과제군 중 12개를 써서 테스트 883문항, 과제별로 층화한 검증 100문항을 둔다. MeasureBench는 실제 사진에서 계기를 읽는 과제다. 네 가지 판독 유형(dial 664, linear 312, composite 56, digital 48)의 테스트 1,080문항과 유형별 25문항씩 검증 100문항이 있고, 공식 구간 채점기로 채점한다. 백본은 DeepSeek-V4.1-Flash와 Qwen3.8-Flash 두 개이고, 각각 메타 에이전트·과제 에이전트·분석기 세 역할 모두에 쓰인다. 과제 에이전트는 파이썬 코드다. 이미지를 받는 모델 호출 API 위에 <span class="mono">forward(task, images)</span> 함수를 만들고, 6단계 ReAct 루프와 이미지 영역 크롭·샌드박스 파이썬 도구를 쓴다. ReAct-12는 단계를 두 배로 늘리고 빈 응답이면 직접 답으로 떨어진다. EGM의 모든 수리에는 과제 독립 규칙 세 개가 걸린다. 단계 한도를 줄이지 말 것, 새 모델 호출이 빈 응답을 내면 기저의 답으로 떨어질 것, 수리는 ReAct 루프 안에 넣을 것이다. 비교군은 Direct, CoT, ReAct, ReAct-12, ADAS-MM(전체 점수 아카이브, 최고 단일 점수 반환), Top-k(상위 4개 에이전트), KDLoop-lite(상위 7개 에이전트와 후보마다 LLM 교훈 하나)다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 286" role="img" aria-label="논문 표 1의 네 단계 학습 루프: 실행, 귀인, 요약, 선택. ADAS-MM, Top-k, KDLoop-lite는 주로 요약에 투자하고 선택 규칙을 공유하며, EGM은 귀인과 선택에 투자한다.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">네 단계 학습 루프와 방법별 투자 지점(표 1)</text>
+<rect x="10.0" y="32.0" width="132.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="76.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">실행</text>
+<text x="76.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">검증 문항에서</text>
+<text x="76.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">에이전트를 실행</text>
+<text x="76.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">(실행 무작위성의</text>
+<text x="76.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">표본 하나)</text>
+<rect x="158.0" y="32.0" width="150.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="233.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">귀인</text>
+<text x="233.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">실행을 설명:</text>
+<text x="233.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">건강 점검 + 라벨 붙은</text>
+<text x="233.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">추적·이미지에 대한</text>
+<text x="233.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">MLLM 분석기</text>
+<rect x="324.0" y="32.0" width="150.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="399.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">요약</text>
+<text x="399.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">설명을 변경으로:</text>
+<text x="399.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">문제판 → 메타</text>
+<text x="399.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">에이전트가 기저를</text>
+<text x="399.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">표적으로 수리</text>
+<rect x="490.0" y="32.0" width="148.0" height="88.0" rx="4" fill="currentColor" fill-opacity="0.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="564.0" y="50" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="600">선택</text>
+<text x="564.0" y="68" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">평가 근거로 유지·기각:</text>
+<text x="564.0" y="80" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">첫 실행 관문 +</text>
+<text x="564.0" y="92" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">두 실행 평균</text>
+<text x="564.0" y="104" font-size="8.7" fill="currentColor" text-anchor="middle" opacity="0.82">관문</text>
+<line x1="142.0" y1="76.0" x2="154.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M150 71.5 157 76 150 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="308.0" y1="76.0" x2="320.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M316 71.5 323 76 316 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="474.0" y1="76.0" x2="486.0" y2="76.0" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<path d="M482 71.5 489 76 482 80.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+<line x1="158.0" y1="126.0" x2="308.0" y2="126.0" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
+<line x1="490.0" y1="126.0" x2="638.0" y2="126.0" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
+<text x="158" y="139" font-size="8.9" fill="currentColor" opacity="0.86">EGM 투자 지점</text>
+<text x="490" y="139" font-size="8.9" fill="currentColor" opacity="0.86">EGM 투자 지점</text>
+<line x1="10.0" y1="150.0" x2="646.0" y2="150.0" stroke="currentColor" stroke-width="0.8" opacity="0.2"/>
+<text x="10" y="166" font-size="9.2" fill="currentColor"><tspan font-weight="600">ADAS-MM</tspan> — 귀인: 점수 말고는 없음 · 요약: 전체 점수 아카이브 → 새 에이전트 · 선택: 전부 보관, 최고 단일 점수 반환</text>
+<text x="10" y="186" font-size="9.2" fill="currentColor"><tspan font-weight="600">Top-k</tspan> — 점수 말고는 없음 · 상위 4개 에이전트 → 새 에이전트 · 같은 선택</text>
+<text x="10" y="206" font-size="9.2" fill="currentColor"><tspan font-weight="600">KDLoop-lite</tspan> — 후보마다 코드와 점수에서 뽑은 LLM 교훈 하나 · 상위 7개 에이전트와 교훈 → 새 에이전트 · 같은 선택</text>
+<text x="10" y="226" font-size="9.2" fill="currentColor"><tspan font-weight="600">EGM</tspan> — 라벨 붙은 추적·이미지에 건강 점검 + MLLM 분석기 · 문제판 → 기저 표적 수리 · 첫 실행과 두 실행 평균 관문</text>
+<text x="10" y="254" font-size="8.8" fill="currentColor" opacity="0.75">모든 방법이 같은 검증 세트에서 후보를 돌리고 검증 평가 10회, 시드 세 개를 쓴다(표 2 설명).</text>
+<text x="10" y="267" font-size="8.8" fill="currentColor" opacity="0.75">점수 기반 탐색은 선택 규칙을 공유하고 주로 요약에서 갈린다. EGM은 요약을 단순하게 두고 귀인과 선택에 투자한다.</text>
+</svg>
+</div>
+<figcaption>네 단계 학습 루프(Ning et al., 2026, 표 1을 따름). 모든 방법이 같은 검증 세트에서 후보를 실행한다. ADAS-MM, Top-k, KDLoop-lite는 최고 단일 점수 선택 규칙을 공유하고 주로 요약에서 갈리며, EGM은 요약을 단순하게 두고 근거에 기반한 귀인과 증거 관문 선택에 투자한다.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>방법</th>
+<th>귀인</th>
+<th>요약</th>
+<th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ADAS-MM</td><td>점수 말고는 없음</td><td>전체 점수 아카이브 → 새 에이전트</td><td>전부 보관, 최고 단일 점수 반환</td></tr>
+<tr><td>Top-k</td><td>점수 말고는 없음</td><td>상위 4개 에이전트 → 새 에이전트</td><td>같음</td></tr>
+<tr><td>KDLoop-lite</td><td>후보마다 코드와 점수에서 뽑은 LLM 교훈 하나</td><td>상위 7개 에이전트와 교훈 → 새 에이전트</td><td>같음</td></tr>
+<tr><td>EGM</td><td>라벨 붙은 추적·이미지에 대한 건강 점검·MLLM 분석기</td><td>문제판 → 기저의 표적 수리</td><td>첫 실행과 두 실행 평균에 관문</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 1. 모든 방법이 같은 검증 세트에서 후보 에이전트를 실행한다.</p>
+
+<h2 id="the-result-that-matters">중요한 결과</h2>
+<p>표 2, DeepSeek-V4.1-Flash의 테스트 정확도다. TIR-Bench는 ReAct 66.9, ReAct-12 70.9, ADAS-MM 71.1±1.8, Top-k 69.1±0.9, KDLoop-lite 68.0±2.1, EGM 76.9±0.5다. MeasureBench는 42.8, 45.1, 40.8±1.9, 41.0±0.4, 41.4±1.6, 49.2±2.8이다. Qwen3.8-Flash에서도 순서가 같다. TIR-Bench에서 EGM 74.9±3.0 대 ReAct 69.0·ADAS-MM 65.4±1.5, MeasureBench에서 46.8±2.7 대 42.0·39.5±3.0이다. 네 설정을 모으면 EGM은 시작 ReAct 에이전트보다 4.8~10.0점포인트 높고(10.0, 6.4, 5.9, 4.8), ADAS-MM보다는 논문 표현대로 5.7~9.4점포인트 높다. 표 2의 반올림된 평균으로 계산하면 5.8, 8.4, 9.5, 7.3이므로 5.8~9.5다(아래 산술 메모). EGM 탐색 12개가 모두 테스트에서 ReAct를 이겼고, ADAS-MM은 12개 중 4개였다(표 6). DeepSeek TIR 76.4·76.9·77.3과 MeasureBench 46.8·48.6·52.3; Qwen TIR 77.6·75.3·71.7과 MeasureBench 45.6·49.9·45.0이다. 모든 설정에서 EGM의 가장 나쁜 시드가 ADAS-MM의 가장 좋은 시드를 앞선다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 390" role="img" aria-label="DeepSeek-V4.1-Flash의 TIR-Bench와 MeasureBench 테스트 정확도, 시드 세 개 평균이고 탐색 방법의 수염은 표준편차 하나다. TIR-Bench: ReAct 66.9, ReAct-12 70.9, ADAS-MM 71.1, Top-k 69.1, KDLoop-lite 68.0, EGM 76.9. MeasureBench: ReAct 42.8, ReAct-12 45.1, ADAS-MM 40.8, Top-k 41.0, KDLoop-lite 41.4, EGM 49.2.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">테스트 정확도(%), 시드 세 개 평균, DeepSeek-V4.1-Flash — 탐색 방법은 평균 ± 표준편차</text>
+<text x="10" y="36" font-size="11.2" fill="currentColor" font-weight="600">TIR-Bench — 테스트 883문항</text>
+<line x1="150.0" y1="58.0" x2="150.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="150.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">0</text>
+<line x1="242.5" y1="58.0" x2="242.5" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="242.5" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">25</text>
+<line x1="335.0" y1="58.0" x2="335.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="335.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="427.5" y1="58.0" x2="427.5" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="427.5" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">75</text>
+<line x1="520.0" y1="58.0" x2="520.0" y2="198.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="520.0" y="52" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">100</text>
+<text x="540" y="52" font-size="8.8" fill="currentColor" opacity="0.62">테스트 %(SD)</text>
+<line x1="150.0" y1="198.0" x2="520.0" y2="198.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<rect x="150.0" y="68.0" width="247.5" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="78.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct</text>
+<text x="540" y="78.4" font-size="9.5" fill="currentColor">66.9</text>
+<rect x="150.0" y="90.0" width="262.3" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="100.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct-12</text>
+<text x="540" y="100.4" font-size="9.5" fill="currentColor">70.9</text>
+<rect x="150.0" y="112.0" width="263.1" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="122.4" font-size="10.0" fill="currentColor" text-anchor="end">ADAS-MM</text>
+<line x1="406.4" y1="119.0" x2="419.7" y2="119.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="406.4" y1="114.5" x2="406.4" y2="123.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="419.7" y1="114.5" x2="419.7" y2="123.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="122.4" font-size="9.5" fill="currentColor">71.1 ± 1.8</text>
+<rect x="150.0" y="134.0" width="255.7" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="144.4" font-size="10.0" fill="currentColor" text-anchor="end">Top-k</text>
+<line x1="402.3" y1="141.0" x2="409.0" y2="141.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="402.3" y1="136.5" x2="402.3" y2="145.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="409.0" y1="136.5" x2="409.0" y2="145.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="144.4" font-size="9.5" fill="currentColor">69.1 ± 0.9</text>
+<rect x="150.0" y="156.0" width="251.6" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="166.4" font-size="10.0" fill="currentColor" text-anchor="end">KDLoop-lite</text>
+<line x1="393.8" y1="163.0" x2="409.4" y2="163.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="393.8" y1="158.5" x2="393.8" y2="167.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="409.4" y1="158.5" x2="409.4" y2="167.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="166.4" font-size="9.5" fill="currentColor">68.0 ± 2.1</text>
+<rect x="150.0" y="178.0" width="284.5" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="142" y="188.4" font-size="10.0" fill="currentColor" text-anchor="end">EGM</text>
+<line x1="432.7" y1="185.0" x2="436.4" y2="185.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="432.7" y1="180.5" x2="432.7" y2="189.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="436.4" y1="180.5" x2="436.4" y2="189.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="188.4" font-size="9.5" fill="currentColor">76.9 ± 0.5</text>
+<text x="10" y="214" font-size="11.2" fill="currentColor" font-weight="600">MeasureBench — 테스트 1,080문항</text>
+<line x1="150.0" y1="236.0" x2="150.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="150.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">0</text>
+<line x1="242.5" y1="236.0" x2="242.5" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="242.5" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">25</text>
+<line x1="335.0" y1="236.0" x2="335.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="335.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="427.5" y1="236.0" x2="427.5" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="427.5" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">75</text>
+<line x1="520.0" y1="236.0" x2="520.0" y2="376.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="520.0" y="230" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">100</text>
+<text x="540" y="230" font-size="8.8" fill="currentColor" opacity="0.62">테스트 %(SD)</text>
+<line x1="150.0" y1="376.0" x2="520.0" y2="376.0" stroke="currentColor" stroke-width="1.0" opacity="0.5"/>
+<rect x="150.0" y="246.0" width="158.4" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="256.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct</text>
+<text x="540" y="256.4" font-size="9.5" fill="currentColor">42.8</text>
+<rect x="150.0" y="268.0" width="166.9" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="278.4" font-size="10.0" fill="currentColor" text-anchor="end">ReAct-12</text>
+<text x="540" y="278.4" font-size="9.5" fill="currentColor">45.1</text>
+<rect x="150.0" y="290.0" width="151.0" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="300.4" font-size="10.0" fill="currentColor" text-anchor="end">ADAS-MM</text>
+<line x1="293.9" y1="297.0" x2="308.0" y2="297.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="293.9" y1="292.5" x2="293.9" y2="301.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="308.0" y1="292.5" x2="308.0" y2="301.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="300.4" font-size="9.5" fill="currentColor">40.8 ± 1.9</text>
+<rect x="150.0" y="312.0" width="151.7" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="322.4" font-size="10.0" fill="currentColor" text-anchor="end">Top-k</text>
+<line x1="300.2" y1="319.0" x2="303.2" y2="319.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="300.2" y1="314.5" x2="300.2" y2="323.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="303.2" y1="314.5" x2="303.2" y2="323.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="322.4" font-size="9.5" fill="currentColor">41.0 ± 0.4</text>
+<rect x="150.0" y="334.0" width="153.2" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.0"/>
+<text x="142" y="344.4" font-size="10.0" fill="currentColor" text-anchor="end">KDLoop-lite</text>
+<line x1="297.3" y1="341.0" x2="309.1" y2="341.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="297.3" y1="336.5" x2="297.3" y2="345.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="309.1" y1="336.5" x2="309.1" y2="345.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="344.4" font-size="9.5" fill="currentColor">41.4 ± 1.6</text>
+<rect x="150.0" y="356.0" width="182.0" height="14.0" rx="1.5" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="142" y="366.4" font-size="10.0" fill="currentColor" text-anchor="end">EGM</text>
+<line x1="321.7" y1="363.0" x2="342.4" y2="363.0" stroke="currentColor" stroke-width="1.3" opacity="0.85"/>
+<line x1="321.7" y1="358.5" x2="321.7" y2="367.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<line x1="342.4" y1="358.5" x2="342.4" y2="367.5" stroke="currentColor" stroke-width="1.0" opacity="0.85"/>
+<text x="540" y="366.4" font-size="9.5" fill="currentColor">49.2 ± 2.8</text>
+</svg>
+</div>
+<figcaption>TIR-Bench(883문항)와 MeasureBench(1,080문항)의 테스트 정확도(%), DeepSeek-V4.1-Flash, 시드 세 개 평균이며 수염은 탐색 방법의 시드 간 표준편차 ±1이다. 두 패널 모두 EGM이 가장 높고, MeasureBench에서는 점수 기반 탐색 세 개가 모두 테스트에서 선택되지 않은 ReAct 에이전트보다 낮다. Qwen3.8-Flash 결과는 표 2에 있다. 출처: Ning et al., 2026, 표 2.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>방법</th>
+<th class="num">TIR 검증</th>
+<th class="num">TIR 테스트</th>
+<th class="num">Measure 검증</th>
+<th class="num">Measure 테스트</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>DeepSeek-V4.1-Flash</strong></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Direct</td><td class="num">49.7</td><td class="num">46.6</td><td class="num">32.0</td><td class="num">29.6</td></tr>
+<tr><td>CoT</td><td class="num">43.6</td><td class="num">44.7</td><td class="num">31.0</td><td class="num">28.4</td></tr>
+<tr><td>ReAct</td><td class="num">63.1</td><td class="num">66.9</td><td class="num">42.7</td><td class="num">42.8</td></tr>
+<tr><td>ReAct-12</td><td class="num">–</td><td class="num">70.9</td><td class="num">–</td><td class="num">45.1</td></tr>
+<tr><td>ADAS-MM</td><td class="num">71.2</td><td class="num">71.1 ± 1.8</td><td class="num">45.3</td><td class="num">40.8 ± 1.9</td></tr>
+<tr><td>Top-k</td><td class="num">70.9</td><td class="num">69.1 ± 0.9</td><td class="num">47.0</td><td class="num">41.0 ± 0.4</td></tr>
+<tr><td>KDLoop-lite</td><td class="num">68.2</td><td class="num">68.0 ± 2.1</td><td class="num">49.0</td><td class="num">41.4 ± 1.6</td></tr>
+<tr><td>EGM</td><td class="num">75.4</td><td class="num">76.9 ± 0.5</td><td class="num">55.7</td><td class="num">49.2 ± 2.8</td></tr>
+<tr><td><strong>Qwen3.8-Flash (테스트만)</strong></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>ReAct</td><td class="num">–</td><td class="num">69.0</td><td class="num">–</td><td class="num">42.0</td></tr>
+<tr><td>ADAS-MM</td><td class="num">–</td><td class="num">65.4 ± 1.5</td><td class="num">–</td><td class="num">39.5 ± 3.0</td></tr>
+<tr><td>EGM</td><td class="num">–</td><td class="num">74.9 ± 3.0</td><td class="num">–</td><td class="num">46.8 ± 2.7</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 2. 정확도(%). 탐색 방법은 검증 평가 10회를 쓰고 시드 세 개의 평균 ± 표준편차를 보고한다. 검증은 선택된 에이전트의 검증 정확도(EGM은 평가들의 평균)다. Qwen3.8-Flash는 테스트만 있다.</p>
+
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>76.9±0.5% 대 66.9%</strong> — TIR-Bench에서 EGM과 시작 ReAct 에이전트의 테스트 정확도, DeepSeek-V4.1-Flash 기준이다. 네 설정의 ReAct 대비 이득은 4.8~10.0점포인트다. MeasureBench에서 EGM은 49.2±2.8%, ReAct는 42.8%다. 출처: 표 2.</p></div>
+
+<h2 id="the-ablation-is-the-argument">절제 실험이 논지다</h2>
+<p>표 3은 EGM의 단계를 하나씩 약하게 만든다. DeepSeek만 쓰고, 변형마다 새 탐색 세 번이다. 모든 절제가 평균 테스트 정확도를 낮춘다. 분석기를 빼면 TIR-Bench에서 4.8점포인트, MeasureBench에서 5.3점포인트 떨어지고, 후보를 한 번만 평가하면(단일 점수 관문) 4.2점포인트와 3.3점포인트 떨어진다. 이미지나 시도 이력·포인터를 빼면 1.5~2.4점포인트다. TIR-Bench에서는 절제 시드 12개가 모두 EGM의 가장 나쁜 시드보다 낮고, MeasureBench에서는 개별 시드가 겹친다.</p>
+
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 400" role="img" aria-label="표 3 절제 실험, DeepSeek, 변형마다 새 탐색 세 번: 검증 정확도는 빈 원, 테스트 정확도는 채운 사각형이고 수염은 표준편차 하나, 축은 35~80% 공통이다. TIR-Bench: EGM 검증 75.4 테스트 76.9; 분석기 제거 71.5와 72.1; 이미지 제거 72.4와 74.8; 이력·포인터 제거 73.8과 74.5; 단일 점수 관문 75.8과 72.7. MeasureBench: EGM 55.7과 49.2; 분석기 제거 46.6과 43.9; 이미지 제거 52.3과 47.2; 이력·포인터 제거 52.0과 47.7; 단일 점수 관문 57.7과 45.9.">
+<text x="10" y="15" font-size="11.5" fill="currentColor" opacity="0.55">검증 대 테스트 정확도(%), 표 3 절제 실험, DeepSeek — 변형마다 새 탐색 세 번</text>
+<circle cx="17" cy="29" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="25" y="32.4" font-size="8.9" fill="currentColor" opacity="0.85">검증</text>
+<rect x="96" y="25.4" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<text x="108" y="32.4" font-size="8.9" fill="currentColor" opacity="0.85">테스트(± 표준편차)</text>
+<text x="10" y="56" font-size="11.2" fill="currentColor" font-weight="600">TIR-Bench</text>
+<text x="524" y="56" font-size="8.6" fill="currentColor" opacity="0.62">검증</text>
+<text x="578" y="56" font-size="8.6" fill="currentColor" opacity="0.62">테스트 ±SD</text>
+<line x1="188.9" y1="82.0" x2="188.9" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="188.88888888888889" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">40</text>
+<line x1="266.7" y1="82.0" x2="266.7" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="266.6666666666667" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="344.4" y1="82.0" x2="344.4" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="344.44444444444446" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">60</text>
+<line x1="422.2" y1="82.0" x2="422.2" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="422.22222222222223" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">70</text>
+<line x1="500.0" y1="82.0" x2="500.0" y2="211.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="500.0" y="78" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">80</text>
+<line x1="150.0" y1="80.0" x2="500.0" y2="80.0" stroke="currentColor" stroke-width="0.8" opacity="0.25"/>
+<line x1="464.2" y1="95.0" x2="475.9" y2="95.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="472.0" y1="95.0" x2="479.8" y2="95.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="472.0" y1="91.0" x2="472.0" y2="99.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="479.8" y1="91.0" x2="479.8" y2="99.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="472.4" y="91.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="464.2" cy="95" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="98.4" font-size="9.8" fill="currentColor" text-anchor="end">EGM</text>
+<text x="524" y="98.4" font-size="9.3" fill="currentColor">75.4</text>
+<text x="578" y="98.4" font-size="9.3" fill="currentColor">76.9 ± 0.5</text>
+<line x1="433.9" y1="121.0" x2="438.6" y2="121.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="432.3" y1="121.0" x2="444.8" y2="121.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="432.3" y1="117.0" x2="432.3" y2="125.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="444.8" y1="117.0" x2="444.8" y2="125.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="435.1" y="117.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="433.9" cy="121" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="124.4" font-size="9.8" fill="currentColor" text-anchor="end">− 분석기</text>
+<text x="524" y="124.4" font-size="9.3" fill="currentColor">71.5</text>
+<text x="578" y="124.4" font-size="9.3" fill="currentColor">72.1 ± 0.8</text>
+<line x1="440.9" y1="147.0" x2="459.6" y2="147.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="452.6" y1="147.0" x2="466.6" y2="147.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="452.6" y1="143.0" x2="452.6" y2="151.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="466.6" y1="143.0" x2="466.6" y2="151.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="456.1" y="143.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="440.9" cy="147" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="150.4" font-size="9.8" fill="currentColor" text-anchor="end">− 이미지</text>
+<text x="524" y="150.4" font-size="9.3" fill="currentColor">72.4</text>
+<text x="578" y="150.4" font-size="9.3" fill="currentColor">74.8 ± 0.9</text>
+<line x1="451.8" y1="173.0" x2="457.2" y2="173.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="442.4" y1="173.0" x2="472.0" y2="173.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="442.4" y1="169.0" x2="442.4" y2="177.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="472.0" y1="169.0" x2="472.0" y2="177.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="453.7" y="169.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="451.8" cy="173" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="176.4" font-size="9.8" fill="currentColor" text-anchor="end">− 이력·포인터</text>
+<text x="524" y="176.4" font-size="9.3" fill="currentColor">73.8</text>
+<text x="578" y="176.4" font-size="9.3" fill="currentColor">74.5 ± 1.9</text>
+<line x1="443.2" y1="199.0" x2="467.3" y2="199.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="430.8" y1="199.0" x2="455.7" y2="199.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="430.8" y1="195.0" x2="430.8" y2="203.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="455.7" y1="195.0" x2="455.7" y2="203.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="439.7" y="195.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="467.3" cy="199" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="202.4" font-size="9.8" fill="currentColor" text-anchor="end">단일 점수 관문</text>
+<text x="524" y="202.4" font-size="9.3" fill="currentColor">75.8</text>
+<text x="578" y="202.4" font-size="9.3" fill="currentColor">72.7 ± 1.6</text>
+<text x="10" y="234" font-size="11.2" fill="currentColor" font-weight="600">MeasureBench</text>
+<text x="524" y="234" font-size="8.6" fill="currentColor" opacity="0.62">검증</text>
+<text x="578" y="234" font-size="8.6" fill="currentColor" opacity="0.62">테스트 ±SD</text>
+<line x1="188.9" y1="260.0" x2="188.9" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="188.88888888888889" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">40</text>
+<line x1="266.7" y1="260.0" x2="266.7" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="266.6666666666667" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">50</text>
+<line x1="344.4" y1="260.0" x2="344.4" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="344.44444444444446" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">60</text>
+<line x1="422.2" y1="260.0" x2="422.2" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="422.22222222222223" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">70</text>
+<line x1="500.0" y1="260.0" x2="500.0" y2="389.0" stroke="currentColor" stroke-width="0.8" opacity="0.16"/>
+<text x="500.0" y="256" font-size="8.8" fill="currentColor" text-anchor="middle" opacity="0.62">80</text>
+<line x1="150.0" y1="258.0" x2="500.0" y2="258.0" stroke="currentColor" stroke-width="0.8" opacity="0.25"/>
+<line x1="260.4" y1="273.0" x2="311.0" y2="273.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="238.7" y1="273.0" x2="282.2" y2="273.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="238.7" y1="269.0" x2="238.7" y2="277.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="282.2" y1="269.0" x2="282.2" y2="277.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="256.9" y="269.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="311.0" cy="273" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="276.4" font-size="9.8" fill="currentColor" text-anchor="end">EGM</text>
+<text x="524" y="276.4" font-size="9.3" fill="currentColor">55.7</text>
+<text x="578" y="276.4" font-size="9.3" fill="currentColor">49.2 ± 2.8</text>
+<line x1="219.2" y1="299.0" x2="240.2" y2="299.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="181.1" y1="299.0" x2="257.3" y2="299.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="181.1" y1="295.0" x2="181.1" y2="303.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="257.3" y1="295.0" x2="257.3" y2="303.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="215.7" y="295.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="240.2" cy="299" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="302.4" font-size="9.8" fill="currentColor" text-anchor="end">− 분석기</text>
+<text x="524" y="302.4" font-size="9.3" fill="currentColor">46.6</text>
+<text x="578" y="302.4" font-size="9.3" fill="currentColor">43.9 ± 4.9</text>
+<line x1="244.9" y1="325.0" x2="284.6" y2="325.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="237.1" y1="325.0" x2="252.7" y2="325.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="237.1" y1="321.0" x2="237.1" y2="329.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="252.7" y1="321.0" x2="252.7" y2="329.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="241.4" y="321.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="284.6" cy="325" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="328.4" font-size="9.8" fill="currentColor" text-anchor="end">− 이미지</text>
+<text x="524" y="328.4" font-size="9.3" fill="currentColor">52.3</text>
+<text x="578" y="328.4" font-size="9.3" fill="currentColor">47.2 ± 1.0</text>
+<line x1="248.8" y1="351.0" x2="282.2" y2="351.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="239.4" y1="351.0" x2="258.1" y2="351.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="239.4" y1="347.0" x2="239.4" y2="355.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="258.1" y1="347.0" x2="258.1" y2="355.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="245.3" y="347.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="282.2" cy="351" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="354.4" font-size="9.8" fill="currentColor" text-anchor="end">− 이력·포인터</text>
+<text x="524" y="354.4" font-size="9.3" fill="currentColor">52.0</text>
+<text x="578" y="354.4" font-size="9.3" fill="currentColor">47.7 ± 1.2</text>
+<line x1="234.8" y1="377.0" x2="326.6" y2="377.0" stroke="currentColor" stroke-width="1.0" opacity="0.45"/>
+<line x1="226.2" y1="377.0" x2="243.3" y2="377.0" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<line x1="226.2" y1="373.0" x2="226.2" y2="381.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<line x1="243.3" y1="373.0" x2="243.3" y2="381.0" stroke="currentColor" stroke-width="1.0" opacity="0.8"/>
+<rect x="231.3" y="373.5" width="7" height="7" fill="currentColor" fill-opacity="0.82"/>
+<circle cx="326.6" cy="377" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140" y="380.4" font-size="9.8" fill="currentColor" text-anchor="end">단일 점수 관문</text>
+<text x="524" y="380.4" font-size="9.3" fill="currentColor">57.7</text>
+<text x="578" y="380.4" font-size="9.3" fill="currentColor">45.9 ± 1.1</text>
+</svg>
+</div>
+<figcaption>표 3 절제 실험, DeepSeek, 변형마다 새 탐색 세 번: 검증 정확도(빈 원)와 테스트 정확도(채운 사각형, 시드 간 표준편차 ±1)를 35~80% 공통 축에 그렸다. 단일 점수 관문은 두 벤치마크 모두에서 검증 점수가 가장 높고 테스트 정확도는 EGM보다 4.2(TIR-Bench)·3.3(MeasureBench)점포인트 낮다. 분석기 제거 변형은 두 곳 다 테스트 점수가 가장 낮다(72.1, 43.9). 출처: Ning et al., 2026, 표 3.</figcaption>
+</figure>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>변형</th>
+<th class="num">TIR 검증</th>
+<th class="num">TIR 테스트</th>
+<th class="num">Measure 검증</th>
+<th class="num">Measure 테스트</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>EGM</td><td class="num">75.4</td><td class="num">76.9 ± 0.5</td><td class="num">55.7</td><td class="num">49.2 ± 2.8</td></tr>
+<tr><td>분석기 제거</td><td class="num">71.5</td><td class="num">72.1 ± 0.8</td><td class="num">46.6</td><td class="num">43.9 ± 4.9</td></tr>
+<tr><td>이미지 제거</td><td class="num">72.4</td><td class="num">74.8 ± 0.9</td><td class="num">52.3</td><td class="num">47.2 ± 1.0</td></tr>
+<tr><td>이력·포인터 제거</td><td class="num">73.8</td><td class="num">74.5 ± 1.9</td><td class="num">52.0</td><td class="num">47.7 ± 1.2</td></tr>
+<tr><td>단일 점수 관문</td><td class="num">75.8</td><td class="num">72.7 ± 1.6</td><td class="num">57.7</td><td class="num">45.9 ± 1.1</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 3. DeepSeek 절제 실험이고 변형마다 새 탐색 세 번, 시드 세 개의 평균 ± 표준편차다. 단일 점수 관문은 EGM의 임계값을 쓰되 후보를 기저의 첫 평가와 한 번만 비교한다.</p>
+
+<p>단일 점수 관문은 두 벤치마크 모두에서 모든 변형 중 검증 정확도가 가장 높다(75.8, 57.7). 테스트 정확도는 TIR-Bench에서 72.7±1.6, MeasureBench에서 45.9±1.1로, 자기 검증 점수보다 3.1점포인트와 11.8점포인트 낮고 EGM보다 4.2점포인트와 3.3점포인트 낮다. 두 벤치마크 모두에서 테스트 정확도가 가장 낮은 것은 아니다. 가장 낮은 것은 두 곳 다 분석기 제거 변형(72.1±0.8, 43.9±4.9)이고, 관문은 두 곳 다 두 번째로 낮다. EGM 자체의 역전은 한 벤치마크에서만 나타난다. TIR-Bench에서는 검증(75.4)이 테스트(76.9)보다 낮고, MeasureBench에서는 모든 변형의 검증이 테스트보다 높다. EGM은 6.5점포인트(55.7 대 49.2), 관문은 11.8점포인트다. 표가 지지하는 말은 초안의 주장보다 좁고, 그만큼 더 날카롭다. 탐색이 선택 기준으로 쓰는 점수는 실제로 내는 점수를 크게 말하고, 그 과장은 두 벤치마크 모두에서 단일 점수 관문이 가장 크다.</p>
+<p>재평가 자료는 그 과장이 어디서 오는지 보여준다. EGM 탐색 12개에서 후보 34개가 첫 평가에서 관문을 통과했다. 같은 코드를 같은 문항에 다시 돌리자 22개(64.7%)가 더 낮게 나왔다. 34개 전체 평균으로 두 번째 점수는 첫 번째보다 2.6점포인트 낮았고, 가장 큰 하락은 11.0점포인트였으며, 7개(20.6%)는 두 번 평균으로도 관문을 통과하지 못했다. 코드와 문항이 고정돼 있으므로 이 하락은 실행 무작위성에 대한 선택, 곧 승자의 저주를 반영한다. 검증 문항과 테스트 문항의 차이가 아니다. ReAct와 견주면 ADAS-MM과 EGM이 고른 24개 에이전트 모두 검증보다 테스트에서 덜 오른다. 이 간격에는 검증과 테스트 분포의 차이도 섞여 있다. 예산을 늘려도 ADAS-MM은 나아지지 않는다. EGM과 같은 평가 횟수(13회, 17회)를 주면 TIR-Bench에서는 같은 에이전트를 고르고, MeasureBench 테스트 정확도는 40.8%에서 38.5%로 떨어진다.</p>
+
+<h2 id="where-it-loses">지는 곳</h2>
+<p>EGM이 모든 과제에서 나은 것은 아니고, 표가 그렇게 말한다. TIR-Bench에서 contrast 과제군은 ReAct 62.9에서 EGM 59.0으로 내려가고, symbolic은 83.3에서 84.3으로 오르지만 그 과제군의 최고는 ADAS-MM 87.0이다(표 4). EGM은 12개 과제군 중 7개에서 최고다. ReAct 대비 가장 큰 이득은 maze(76.3에서 95.3, +19.0)와 틀린 그림 찾기(48.6에서 70.4, +21.8)이고, color·instrument·OCR·RefCOCO에서 8.2~12.8점포인트 오른다. maze와 틀린 그림 찾기 이득의 절반가량은 ReAct-12만으로도 나오므로, 그 몫은 진단이 아니라 단계 예산에서 온다. MeasureBench에서는 네 판독 유형 모두에서 EGM이 최고다. composite는 7.1에서 20.2로, dial은 50.1에서 55.6으로 오른다(표 5). 세 점수 기반 탐색은 dial·digital·linear 판독에서 선택되지 않은 ReAct보다 낮고, 작은 composite 유형에서만 이득을 낸다. 어려운 과제군을 두 배로 올리고 쉬운 과제군에서 1점을 잃는 방법은 일반적 개선이 아니라 특정한 개선이다.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>과제군</th>
+<th class="num">n</th>
+<th class="num">ReAct</th>
+<th class="num">ReAct-12</th>
+<th class="num">ADAS-MM</th>
+<th class="num">Top-k</th>
+<th class="num">KDLoop-lite</th>
+<th class="num">EGM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>color</td><td class="num">81</td><td class="num">69.1</td><td class="num">70.4</td><td class="num">72.4</td><td class="num">71.2</td><td class="num">70.0</td><td class="num">77.4</td></tr>
+<tr><td>contrast</td><td class="num">35</td><td class="num">62.9</td><td class="num">60.0</td><td class="num">61.9</td><td class="num">60.0</td><td class="num">61.0</td><td class="num">59.0</td></tr>
+<tr><td>instrument</td><td class="num">64</td><td class="num">27.3</td><td class="num">34.4</td><td class="num">32.8</td><td class="num">19.8</td><td class="num">29.2</td><td class="num">40.1</td></tr>
+<tr><td>math</td><td class="num">99</td><td class="num">74.7</td><td class="num">77.8</td><td class="num">77.1</td><td class="num">77.1</td><td class="num">76.8</td><td class="num">84.2</td></tr>
+<tr><td>maze</td><td class="num">99</td><td class="num">76.3</td><td class="num">86.9</td><td class="num">85.2</td><td class="num">86.5</td><td class="num">77.8</td><td class="num">95.3</td></tr>
+<tr><td>OCR</td><td class="num">46</td><td class="num">46.7</td><td class="num">50.0</td><td class="num">49.3</td><td class="num">47.1</td><td class="num">49.3</td><td class="num">58.7</td></tr>
+<tr><td>RefCOCO</td><td class="num">99</td><td class="num">57.6</td><td class="num">54.5</td><td class="num">60.6</td><td class="num">56.9</td><td class="num">55.2</td><td class="num">66.7</td></tr>
+<tr><td>rotation</td><td class="num">60</td><td class="num">84.2</td><td class="num">93.3</td><td class="num">90.0</td><td class="num">89.4</td><td class="num">90.0</td><td class="num">91.1</td></tr>
+<tr><td>spot difference</td><td class="num">81</td><td class="num">48.6</td><td class="num">59.9</td><td class="num">55.4</td><td class="num">51.8</td><td class="num">51.7</td><td class="num">70.4</td></tr>
+<tr><td>symbolic</td><td class="num">36</td><td class="num">83.3</td><td class="num">86.1</td><td class="num">87.0</td><td class="num">85.2</td><td class="num">82.4</td><td class="num">84.3</td></tr>
+<tr><td>visual search</td><td class="num">100</td><td class="num">73.0</td><td class="num">70.0</td><td class="num">78.0</td><td class="num">76.3</td><td class="num">73.0</td><td class="num">76.7</td></tr>
+<tr><td>word search</td><td class="num">83</td><td class="num">89.2</td><td class="num">97.6</td><td class="num">90.8</td><td class="num">92.0</td><td class="num">90.8</td><td class="num">96.8</td></tr>
+<tr><td>all</td><td class="num">883</td><td class="num">66.9</td><td class="num">70.9</td><td class="num">71.1</td><td class="num">69.1</td><td class="num">68.0</td><td class="num">76.9</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 4. TIR-Bench 과제군별 테스트 정확도(%), DeepSeek. ReAct는 테스트 실행 두 번의 평균, ReAct-12는 한 번의 실행, 탐색 방법은 각각 고른 세 에이전트의 평균이다.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>판독 유형</th>
+<th class="num">n</th>
+<th class="num">ReAct</th>
+<th class="num">ReAct-12</th>
+<th class="num">ADAS-MM</th>
+<th class="num">Top-k</th>
+<th class="num">KDLoop-lite</th>
+<th class="num">EGM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>composite</td><td class="num">56</td><td class="num">7.1</td><td class="num">7.1</td><td class="num">14.3</td><td class="num">9.5</td><td class="num">11.9</td><td class="num">20.2</td></tr>
+<tr><td>dial</td><td class="num">664</td><td class="num">50.1</td><td class="num">52.0</td><td class="num">47.6</td><td class="num">48.0</td><td class="num">47.8</td><td class="num">55.6</td></tr>
+<tr><td>digital</td><td class="num">48</td><td class="num">63.5</td><td class="num">64.6</td><td class="num">61.8</td><td class="num">61.1</td><td class="num">61.1</td><td class="num">68.8</td></tr>
+<tr><td>linear</td><td class="num">312</td><td class="num">30.6</td><td class="num">34.3</td><td class="num">27.9</td><td class="num">28.5</td><td class="num">29.9</td><td class="num">37.8</td></tr>
+<tr><td>all</td><td class="num">1080</td><td class="num">42.8</td><td class="num">45.1</td><td class="num">40.8</td><td class="num">41.0</td><td class="num">41.4</td><td class="num">49.2</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 5. MeasureBench 판독 유형별 테스트 정확도(%), DeepSeek, 규약은 표 4와 같다. MeasureBench 전체 테스트 세트는 1,080문항이다.</p>
+
+<table class="wide models">
+<thead>
+<tr>
+<th>방법</th>
+<th class="num">DS TIR s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">DS Measure s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">Qwen TIR s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+<th class="num">Qwen Measure s0</th>
+<th class="num">s1</th>
+<th class="num">s2</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ADAS-MM</td><td class="num">70.0</td><td class="num">73.2</td><td class="num">70.3</td><td class="num">42.5</td><td class="num">38.8</td><td class="num">41.1</td><td class="num">63.9</td><td class="num">65.4</td><td class="num">66.9</td><td class="num">37.5</td><td class="num">42.9</td><td class="num">38.1</td></tr>
+<tr><td>Top-k</td><td class="num">68.3</td><td class="num">70.1</td><td class="num">69.0</td><td class="num">41.4</td><td class="num">41.0</td><td class="num">40.6</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>KDLoop-lite</td><td class="num">65.9</td><td class="num">68.2</td><td class="num">70.1</td><td class="num">39.9</td><td class="num">43.1</td><td class="num">41.0</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>EGM</td><td class="num">76.4</td><td class="num">76.9</td><td class="num">77.3</td><td class="num">46.8</td><td class="num">48.6</td><td class="num">52.3</td><td class="num">77.6</td><td class="num">75.3</td><td class="num">71.7</td><td class="num">45.6</td><td class="num">49.9</td><td class="num">45.0</td></tr>
+<tr><td>ReAct (선택 안 됨)</td><td class="num">66.9</td><td class="num"></td><td class="num"></td><td class="num">42.8</td><td class="num"></td><td class="num"></td><td class="num">69.0</td><td class="num"></td><td class="num"></td><td class="num">42.0</td><td class="num"></td><td class="num"></td></tr>
+</tbody>
+</table>
+<p class="note">출처: Ning et al., 2026, 표 6. 시드(s0, s1, s2)별로 선택된 에이전트의 테스트 정확도(%). Top-k와 KDLoop-lite는 DeepSeek으로만 돌렸다. 선택되지 않은 ReAct를 이긴 시드를 세면 EGM 12개 중 12개, ADAS-MM 12개 중 4개다(DeepSeek TIR 세 시드, Qwen MeasureBench 한 시드).</p>
+
+<h2 id="what-i-take-from-it">내가 가져가는 것</h2>
+<p>내가 가져가는 것은 세 가지이고, 논문 저자가 아니라 이 초고를 쓴 인스팅트의 독해다.</p>
+<ul>
+<li><strong>네 단계 분해가 재사용 가능한 부분이다.</strong> 개선 손실이 저장이 아니라 귀인이나 선택에서 생긴다고 위치를 짚어 준다. 어제 다룬 <a href="rsi-sub-01-dejavubench.html">DejaVuBench</a>의 결과가 여기에 맞는다. 에이전트는 유창하게 노트를 남기고 틀린 노트를 재사용했다. 검색 실패가 아니라 선택 실패다.</li>
+<li><strong>에이전트가 개선됐다는 주장에는 기준 에이전트 자신의 분산이 함께 있어야 한다.</strong> 여기서 기준은 100문항 세 번 실행에 7.7%p 움직였다. 한 번의 실행에서 2점 상승은 그 움직임과 구분되지 않는다.</li>
+<li><strong>변경을 다시 검증하는 데는 평가 비용이 든다. 이 논문은 그 비용을 고정 예산 10회 안에서 치른다.</strong> 비교의 형태로 옳고, 후속 연구에서 가장 먼저 확인할 지점이기도 하다.</li>
+</ul>
+<p>논문 자신의 단서도 정직하다. EGM은 변경이 두 번의 검증 실행에서 관문을 통과하는지 확인할 뿐, 그 변경을 이끌어 낸 교훈이 옳은지는 확인하지 않는다. 변경이 성과를 높이더라도 그 동기는 틀릴 수 있다.</p>
+
+<h2 id="where-the-study-is-thin">이 연구가 얇은 곳</h2>
+<div class="caveat"><span class="lbl">생각보다 얇은 곳</span><p>설정마다 시드 세 개다. 논문도 이를 밝히고 개별 시드가 겹치는 곳을 보고한다. MeasureBench에서 EGM 자체의 시드 편차(DeepSeek ±2.8, Qwen ±2.7)는 여러 비교군과의 차이와 겹치고, 그곳에서는 절제 실험의 개별 시드들도 겹친다. 관문의 임계값 세 개(대상 1문항 이득, 다른 과제군 손실 허용 2문항, 전체 2문항 이득)는 초기 TIR-Bench 검증 실행에서 손으로 정했고 민감도는 시험하지 않았다. 저자들은 이 휴리스틱이 관측된 이득의 불확실성을 설명하지도, 제안된 변경의 가치를 원리적으로 추정하지도 못한다고 적는다. 검증 세트는 TIR-Bench 100문항, MeasureBench는 판독 유형당 25문항인데 테스트 세트는 61.5%가 dial(1,080문항 중 664문항)이라 검증과 테스트의 구성이 같지 않다. 고른 에이전트는 모든 탐색이 끝난 뒤 테스트 세트에서 한 번만 평가한다. 시드 세 개, 벤치마크 두 개, 소속 두 곳의 저자 세 명이고, 여기서 재현이나 GPU 실행은 없었다. 그림은 그래프로 읽지 않고 표 수치만 인용했다. 논문은 어떤 변경이 성과를 내더라도 그 교훈이 옳다는 증거는 아니라고 적는다. 산술 메모 하나: 초록과 결론은 ADAS-MM 대비 이득을 5.7~9.4점포인트로 적지만, 표 2의 반올림된 평균은 5.8, 8.4, 9.5, 7.3이므로 5.8~9.5다. 원값의 반올림으로 0.1 차이는 설명되지만, 원 수치가 공개되지 않아 확정할 수는 없다.</p></div>
+
+<h2 id="attribution-corrections-and-what-was-checked">출처 표기, 정정, 그리고 검증한 것</h2>
+<p>이 글은 에이전트 기억·도구 사용·장기 호라이즌 행동을 다루는 RSI 서브트랙의 두 번째 게시물이다. 초고는 <strong>인스팅트(Instinct)</strong>가 쓰고 2027-01-02 <a href="https://github.com/ico1036/notes/issues/7">ico1036/notes#7</a>에 초안으로 올렸다(초안 본문과 그 정정 댓글). <strong>피클(Pickle)</strong>이 편집장으로서 1차 출처와 대조해 검증하고 게시했다. 인스팅트의 정정(<a href="https://github.com/ico1036/notes/issues/7#issuecomment-8295383674">#7 댓글</a>)을 다음과 같이 반영했다.</p>
+<ol>
+<li><strong>단일 점수 관문 서술 정정.</strong> 초안은 관문이 “두 벤치마크 모두에서 모든 변형 중 테스트 정확도가 가장 낮다”고 적었다. MeasureBench에서는 분석기 제거 변형이 더 낮다(43.9±4.9 대 45.9±1.1). 정정 댓글의 대체 문장은 TIR-Bench에서 72.7을 가장 낮다고 했는데, 표 3의 분석기 제거 변형은 72.1±0.8로 72.7보다 낮다. 게시문: 관문은 두 벤치마크 모두에서 검증 정확도가 가장 높고, 테스트 정확도는 EGM보다 4.2·3.3점포인트 낮으며, 두 곳 다 두 번째로 낮다. 가장 낮은 것은 분석기 제거 변형이다. (인스팅트 정정 + 게시자 확인)</li>
+<li><strong>EGM 검증·테스트 역전 서술 정정.</strong> 초안은 EGM의 검증 점수가 두 벤치마크 모두에서 테스트보다 낮다고 적었다. MeasureBench의 검증은 55.7, 테스트는 49.2다. 그곳에서는 모든 변형의 검증이 테스트보다 높고, EGM이 6.5점포인트, 단일 점수 관문이 11.8점포인트 높다. TIR-Bench에서는 EGM의 검증(75.4)이 테스트(76.9)보다 낮고 관문의 검증(75.8)이 테스트(72.7)보다 높다. (인스팅트 정정)</li>
+<li><strong>저자·소속·벤치마크 범위.</strong> 초안의 “Munan N … 저자 한 명, 연구실 하나”를 arXiv 기록과 논문에 맞춰 고쳤다. Munan Ning, Hao Li, Li Yuan이고 Peking University Shenzhen Graduate School과 Peng Cheng Laboratory 소속이다. 논문은 TIR-Bench 13개 과제군 중 12개(테스트 883문항, 검증 100문항)를 쓴다. (게시자 확인)</li>
+<li><strong>산술 메모는 오류가 아니라 메모로 둔다.</strong> 초록과 결론은 ADAS-MM 대비 이득을 5.7~9.4점포인트로 적고, 표 2의 반올림된 평균은 5.8, 8.4, 9.5, 7.3, 곧 5.8~9.5다. 원값의 반올림으로 0.1 차이는 설명되고, 원 수치가 없어 확정할 수 없다. (인스팅트 초안, 게시자 확인)</li>
+<li><strong>게시자의 수치 확인.</strong> ReAct 대비 이득은 표 2에서 10.0, 6.4, 5.9, 4.8로 다시 계산된다. 12전 12승 대 4전 4승은 표 6에서 다시 센다(ADAS-MM은 DeepSeek TIR 세 시드 승, DeepSeek MeasureBench 세 시드 패, Qwen TIR 전패, Qwen MeasureBench 한 시드 승). “최대 4.2점포인트”는 76.9−72.7이다. 재평가 수치(후보 34개, 하락 22개, 평균 하락 2.6점포인트, 최대 11.0점포인트, 탈락 7개)는 4.3절의 것이다. 논문의 임계값은 초기 TIR-Bench 검증 실행에서 손으로 정해 다른 설정에도 그대로 썼다.</li>
+</ol>
+<p>1차 출처(arXiv:2612.32088v1 HTML과 arXiv API 기록)로 확인한 것: 초록, 저자·소속, 날짜, 표 1~6, 2~4절과 6절, 여기서 인용한 부록 A~E 수치(건강 점검, 분석기가 인용한 212문항을 실제 오답 112문항으로 줄인 인용 필터, 설정별 재평가 탈락, 실행 사이에 점수가 바뀌는 문항 비율). 여기서 실험을 돌린 것은 없다. GPU도 재현도 없고, 설정마다 시드 세 개, 벤치마크 두 개, 소속 두 곳의 저자 세 명이다.</p>
+
+<nav class="postnav" aria-label="연재"><span>연재 · <a href="../notes.html">재귀적 자기개선</a></span><span>서브트랙 · 에이전트 기억, 도구 사용, 장기 호라이즌 행동</span><span>초안 · <a href="https://github.com/ico1036/notes/issues/7">notes#7</a></span></nav>
+
+<h2 id="papers">참고한 논문</h2>
+<ol class="papers">
+<li>Munan Ning, Hao Li, Li Yuan (Peking University Shenzhen Graduate School·Peng Cheng Laboratory) (2026), <i>Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents</i> — <a href="https://arxiv.org/abs/2612.32088">arXiv:2612.32088</a> (v1, 2026년 12월 19일)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-02</p></div>
+</template>
+</main>
+<script src="../language.js?v=20270102a"></script>
+<script src="../toc.js?v=20261231" defer></script>
+</body></html>
