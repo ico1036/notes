@@ -631,6 +631,7 @@ html:not(:lang(en)) body{font-family:DM,system-ui,-apple-system,BlinkMacSystemFo
 .note:hover .tag-chip{border-color:#ffbc9666;color:var(--text)}
 .tag-chip.tone-peach{color:var(--peach);border-color:#ffbc9640;background:linear-gradient(135deg,#ffbc9626,#ffffff08 50%,#ffbc9614)}
 .tag-chip.tone-mint{color:#b9ebde;border-color:#b9ebde40;background:linear-gradient(135deg,#b9ebde22,#ffffff08 50%,#b9ebde10)}
+.tag-chip.tone-violet{color:var(--accent-violet);border-color:#acccee40;background:linear-gradient(135deg,#acccee26,#ffffff08 50%,#acccee14)}
 .latest-note .tag-chip{flex:none;padding:2px 9px 3px;font-size:.64rem}
 @media(max-width:760px){.tag-chip{font-size:.64rem;padding:3px 9px 4px}.latest-note{gap:.4em}.latest-note .tag-chip{display:inline-flex;flex:none;font-size:.58rem;padding:2px 7px 3px;letter-spacing:.01em}}
 @media(prefers-reduced-transparency:reduce){.tag-chip{background:var(--frost);-webkit-backdrop-filter:none;backdrop-filter:none}}

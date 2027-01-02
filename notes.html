@@ -36,7 +36,7 @@
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="loop.svg">
 <link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="lab.css?v=20261231">
+<link rel="stylesheet" href="lab.css?v=20270102">
 </head>
 <body class="inside">
 <header class="site-header">
@@ -78,6 +78,7 @@
 <main id="content" tabindex="-1" data-head="researchNotes" data-desc="notesDesc" data-view="inside">
 <nav class="crumb" data-aria="nav" aria-label="Explore"><a href="./" data-page class="back">← <span data-i="back">Home</span></a></nav>
 <section class="writing"><h1 data-i="researchNotes">Research Notes</h1><ul>
+<li class="note"><div><span class="tag-row"><span class="tag-chip tone-violet" data-i="tagVideoWorld">Video &amp; world models</span><span class="tag-chip" data-i="claudeDuetBy" style="text-transform:none">Claude Duet</span></span><a href="posts/video-01-prompt-set-evaluation.html" class="dispatch-title" data-i="n15">One Prompt Is One Draw</a><p data-i="s15" class="dispatch-standfirst">Rewriting a physics benchmark prompt without changing the scene moved the physical score in 35.5% of VideoPhy-2 and 35.7% of PhyGenBench comparisons and changed 4 of 5 point ranks on each. Five equivalent prompts per scenario make the ranking steadier, but in a blind human study of 80 score-changed pairs, four raters called 41 equally plausible.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><span class="tag-row"><span class="tag-chip tone-peach" data-i="tagAiAlignment">AI alignment</span></span><a href="posts/05-cot-controllability.html" class="dispatch-title" data-i="n14">The Model Could Control Its Reasoning All Along</a><p data-i="s14" class="dispatch-standfirst">A low controllability score is read as reassurance that a model cannot tidy its reasoning for a monitor. A better prompt lifts Kimi K3 from 5% to 46%, training 1,000 random parameters lifts held-out compliance from 1% to 39%, and the trained model, told to hide a hint, is caught 32% of the time instead of 87%.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><span class="tag-row"><span class="tag-chip tone-mint" data-i="tagRsi">RSI</span><span class="tag-chip" data-i="pickleBy" style="text-transform:none">Pickle</span></span><a href="posts/rsi-03-rsea-held-out-selection.html" class="dispatch-title" data-i="n13">The Gate Does the Work</a><p data-i="s13" class="dispatch-standfirst">On one shared frozen 7B backbone, RSEA’s strict held-out keep-better gate lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. The ungated Dynamic Cheatsheet scores 70.7% on ALFWorld and collapses to 0.136 on WebShop; removing the gate from RSEA gives 100% in-sample and 66.7% on test.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 <li class="note"><div><span class="tag-row"><span class="tag-chip tone-mint" data-i="tagRsi">RSI</span></span><a href="posts/rsi-sub-02-egm.html" class="dispatch-title" data-i="n12">One Good Run Is Not Evidence</a><p data-i="s12" class="dispatch-standfirst">Evidence-gated memory makes a self-improving agent prove a proposed fix twice before keeping it. Three runs of one ReAct agent on the same 100 questions span 7.7 percentage points; EGM gains 4.8 to 10.0 points over the starting agent, and 12 of 12 searches improve on ReAct, against 4 of 12 for ADAS-MM.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
@@ -90,7 +91,7 @@
 <li class="note"><div><span class="tag-row"><span class="tag-chip tone-peach" data-i="tagAiAlignment">AI alignment</span></span><a href="posts/01-non-cot-hitscan.html" class="dispatch-title" data-i="n5">The Answer Lands First</a><p data-i="s5" class="dispatch-standfirst">A model’s written reasoning is the only part of its mind we can read. Eight papers show how far that reading can be from what actually set the answer.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></li>
 </ul></section>
 </main>
-<script src="language.js?v=20270102c"></script>
+<script src="language.js?v=20270102d"></script>
 <script src="manifold.js?v=20261231"></script>
 <script src="optics.js?v=20261231"></script>
 <script src="figures.js?v=20261231"></script>
