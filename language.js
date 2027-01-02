@@ -634,6 +634,8 @@ window.LabLang=(()=>{
  ],
  "tagRsi": ["RSI", "RSI", "RSI", "RSI"],
  "pickleBy": ["Pickle", "피클", "Pickle", "Pickle"],
+ "tagVideoWorld": ["Video & world models", "비디오·월드 모델", "ビデオ・ワールドモデル", "视频与世界模型"],
+ "claudeDuetBy": ["Claude Duet", "클로드 듀엣", "Claude Duet", "Claude Duet"],
  "n8": [
   "Catching the Schemer Before the Harm Lands",
   "해악이 닿기 전에 잡는 감시자",
@@ -717,6 +719,18 @@ window.LabLang=(()=>{
   "낮은 통제 가능성 점수는 모델이 모니터를 위해 추론을 다듬을 수 없다는 안심으로 읽힌다. 더 나은 프롬프트는 Kimi K3를 5%에서 46%로 올리고, 무작위 파라미터 1,000개의 학습은 held-out 준수율을 1%에서 39%로 올리며, 힌트를 숨기라는 말을 들은 학습 모델은 87%가 아니라 32%에서 잡힌다.",
   "低い統制可能性スコアは、モデルがモニターのために推論を整えられないという安心として読まれる。より良いプロンプトは Kimi K3 を5%から46%へ上げ、ランダムなパラメータ1,000個の訓練は held-out 遵守率を1%から39%へ上げ、ヒントを隠すよう言われた訓練済みモデルは87%ではなく32%で捕まる。",
   "较低的可控性分数被读作一种安慰：模型无法为监视器整理自己的推理。更好的提示把 Kimi K3 从5%提高到46%，训练1000个随机参数把留出遵守率从1%提高到39%，而被要求隐藏提示的训练后模型，被抓到的比例从87%降到32%。"
+ ],
+ "n15": [
+  "One Prompt Is One Draw",
+  "프롬프트 하나는 표본 하나일 뿐이다",
+  "プロンプト1つは標本1つにすぎない",
+  "一个提示，只是一次抽样"
+ ],
+ "s15": [
+  "Rewriting a physics benchmark prompt without changing the scene moved the physical score in 35.5% of VideoPhy-2 and 35.7% of PhyGenBench comparisons and changed 4 of 5 point ranks on each. Five equivalent prompts per scenario make the ranking steadier, but in a blind human study of 80 score-changed pairs, four raters called 41 equally plausible.",
+  "장면은 그대로 두고 물리 벤치마크의 프롬프트만 바꿔 써도 VideoPhy-2 비교의 35.5%, PhyGenBench 비교의 35.7%에서 물리 점수가 달라졌고 두 벤치마크 모두에서 모델 5개 중 4개의 점수 순위가 바뀌었다. 장면마다 뜻이 같은 프롬프트 다섯 개를 쓰면 순위는 안정되지만, 점수가 달랐던 80쌍을 눈먼 평가자에게 보여 준 결과 41쌍은 똑같이 그럴듯하다고 판단됐다.",
+  "場面はそのままに物理ベンチマークのプロンプトだけを書き換えても、VideoPhy-2 の比較の 35.5%、PhyGenBench の比較の 35.7% で物理スコアが変わり、どちらのベンチマークでも5モデルのうち4つの点数順位が変わった。場面ごとに同じ意味のプロンプトを5つ使えば順位は安定するが、スコアが異なった80組をブラインドの評価者に見せると、41組は同じくらい妥当と判定された。",
+  "场景不变、只改写物理基准的提示，VideoPhy-2 有 35.5%、PhyGenBench 有 35.7% 的比较物理分数发生变化，两个基准上 5 个模型中有 4 个的点位排名改变。每个场景用五个等价提示能让排名更稳，但在对 80 对分数不同的视频所做的盲评中，评审认为其中 41 对同样合理。"
  ],
  "latestLabel": [
   "Latest note",
