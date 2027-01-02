@@ -11,6 +11,8 @@ const hexRgb = hex => {
   return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`
 }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
+// Typographic spacing for middle dots in titles that arrive from GitHub (KO copy already carries ' · ').
+const tidyDots = s => String(s ?? '').replace(/\s*·\s*/g, ' · ')
 
 /* ------------------------------------------------------------------ */
 /* 1. Language                                                         */
@@ -305,7 +307,7 @@ function shippedItems() {
   for (const pr of state.prs) {
     items.push({
       at: pr.merged_at, type: 'pr', sha: pr.merge_sha,
-      title: `PR #${pr.number} — ${pr.title}`, url: pr.url
+      title: `PR #${pr.number} — ${tidyDots(pr.title)}`, url: pr.url
     })
   }
   for (const d of state.drafts) {
@@ -405,6 +407,9 @@ function setLang(next) {
 /* ------------------------------------------------------------------ */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const small = matchMedia('(pointer:coarse), (max-width: 830px)').matches
+// Single-column layout (≤960px): the ambient field is composed around the 3D stage instead of the desktop's right side.
+const narrow = matchMedia('(max-width: 960px)')
+let fieldCentered = narrow.matches
 let motionOn = !reduce.matches
 let motionBtnEl = motionBtn
 
@@ -469,6 +474,7 @@ function playbackState() {
   scoreEl.classList.toggle('listening', on && !buffering)
   trackTitle.textContent = buffering && on ? t('soundLoading') : 'Holdout III'
   scrub.hidden = !started || music.ended || !!music.error
+  placeField()
   position.setAttribute('aria-label', t('soundSeek'))
   errorNote.textContent = t('soundError')
   if (!scrubbing) showPosition(music.currentTime)
@@ -509,6 +515,7 @@ window.addEventListener('pageshow', playbackState)
 
 // Ambient particle field: Manifold + WebGL optics, exactly as on the home screen.
 let fieldCanvas = $('field')
+const artEl = $('art')
 let fieldScene = null, fieldPixels = null, fctx = null, fieldDirty = true, fieldPhase = 20, fieldElapsed = 0
 let fieldQuality = 1, fieldLevel = 1, fieldSlow = 0
 
@@ -580,7 +587,7 @@ function drawField(dt, scored) {
   if (motionOn) fieldElapsed += dt * (.44 + .065 * Math.sin(fieldPhase * .081) + (scored ? .46 * swell + .31 * air : 0))
   const pan = .10 * Math.sin(fieldElapsed * .09)
   const tilt = .05 * Math.sin(fieldElapsed * .07 + 1)
-  fieldScene.frame({ t: fieldElapsed, seconds: fieldPhase, swell, drift, air, pulse, pan, tilt, spin: 0, zoom: 1, full: 0, events: [], detail: fieldLevel })
+  fieldScene.frame({ t: fieldElapsed, seconds: fieldPhase, swell, drift, air, pulse, pan, tilt, spin: 0, zoom: 1, full: fieldCentered ? 1 : 0, events: [], detail: fieldLevel })
   if (!fieldScene.gpu) fctx.putImageData(fieldPixels, 0, 0)
   if (!fieldCanvas.className) fieldCanvas.className = 'painted'
   fieldDirty = false
@@ -1203,11 +1210,32 @@ window.__labPreview = { positions: () => (sceneApi && sceneApi.positions ? scene
 fetch('data/lab-state.json').then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then(s => {
   initFromData(s)
   startSceneRenderer()
+  placeField()
 }).catch(() => {
   showDataError()
 })
 
-window.addEventListener('resize', () => { fieldDirty = true; viewDirty = true; sceneDirty = true })
+// The field canvas is anchored to the 3D stage centre on narrow layouts (see lab-preview.css ≤960px).
+function placeField() {
+  if (!fieldCentered) { if (artEl.style.getPropertyValue('--field-shift')) artEl.style.removeProperty('--field-shift'); return }
+  const r = viewportEl.getBoundingClientRect()
+  const center = r.top + window.scrollY + r.height / 2
+  const box = artEl.offsetHeight || fieldCanvas.clientHeight
+  if (!box) return
+  const next = Math.round(center - box / 2) + 'px'
+  if (artEl.style.getPropertyValue('--field-shift') !== next) artEl.style.setProperty('--field-shift', next)
+}
+narrow.addEventListener('change', e => { fieldCentered = e.matches; placeField(); fieldDirty = true })
+if (window.ResizeObserver) {
+  const fieldObserver = new ResizeObserver(() => { placeField(); fieldDirty = true })
+  fieldObserver.observe(viewportEl)
+  // border-box: the intro's padding shift (audio scrub row) changes .lab's border box, not its content box.
+  const labEl = document.getElementById('lab')
+  if (labEl) fieldObserver.observe(labEl, { box: 'border-box' })
+  const introEl = document.querySelector('.intro')
+  if (introEl) fieldObserver.observe(introEl, { box: 'border-box' })
+}
+window.addEventListener('resize', () => { placeField(); resizeField(); fieldDirty = true; viewDirty = true; sceneDirty = true })
 document.addEventListener('visibilitychange', () => { lastNow = 0; fieldDirty = true; sceneDirty = true })
 requestAnimationFrame(tick)
 })()
