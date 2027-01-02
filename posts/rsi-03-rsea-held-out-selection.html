@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gate Does the Work · JW Lab</title>
+<meta name="description" content="RSEA (arXiv:2606.28374) compares six context-evolution methods on one frozen backbone under a strict held-out keep-better gate. It lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. Without the gate the same evolution scores 100% in-sample and 66.7% on test; an ungated cheatsheet collapses from 70.7% to 0.136 on WebShop. The editor is never updated.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Gate Does the Work · JW Lab">
+<meta property="og:description" content="RSEA (arXiv:2606.28374) compares six context-evolution methods on one frozen backbone under a strict held-out keep-better gate. It lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. Without the gate the same evolution scores 100% in-sample and 66.7% on test; an ungated cheatsheet collapses from 70.7% to 0.136 on WebShop. The editor is never updated.">
+<meta property="og:url" content="https://ico1036.github.io/notes/posts/rsi-03-rsea-held-out-selection.html">
+<link rel="canonical" href="https://ico1036.github.io/notes/posts/rsi-03-rsea-held-out-selection.html">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../loop.svg">
+<link rel="stylesheet" href="../lab.css?v=20261231"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Gate Does the Work",
+  "description": "RSEA (arXiv:2606.28374) compares six context-evolution methods on one frozen backbone under a strict held-out keep-better gate. It lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. Without the gate the same evolution scores 100% in-sample and 66.7% on test; an ungated cheatsheet collapses from 70.7% to 0.136 on WebShop. The editor is never updated.",
+  "datePublished": "2027-01-02",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "JW Lab"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JW Lab",
+    "url": "https://ico1036.github.io/notes/"
+  },
+  "url": "https://ico1036.github.io/notes/posts/rsi-03-rsea-held-out-selection.html",
+  "mainEntityOfPage": "https://ico1036.github.io/notes/posts/rsi-03-rsea-held-out-selection.html"
+}
+</script>
+</head>
+<body class="inside post-article">
+<header class="site-header">
+  <a class="site-title" aria-label="JW Lab · Home" data-aria="home" href="../"><img src="../loop.svg" alt="" width="40" height="40">JW Lab</a>
+  <nav aria-label="JW Lab" class="nav-links">
+    <a href="../notes.html" class="nav-notes" aria-current="page" data-i="notes">Notes</a>
+    <a href="../about.html" data-i="about">Founder</a>
+    <label class="language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  <span class="language-output" aria-hidden="true">EN</span>
+  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+  <select id="language" aria-label="Language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</label>
+  </nav>
+</header>
+<main id="content" data-head="n13" data-desc="s13">
+<article data-paper="1">
+<nav class="rail" data-aria="contents" aria-label="Contents"></nav>
+<nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
+<p class="post-date">2027-01-02 · Recursive Self-Improvement · Episode 3 · Pickle</p>
+<h1>The Gate Does the Work</h1>
+<p class="standfirst">On one shared frozen backbone across four benchmarks, RSEA keeps a natural-language rewrite as a working state only if it does not regress on a disjoint held-out split, and freezes it as the answer only on a strict improvement. It lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. The same comparison shows an online cheatsheet with no held-out gate at 70.7% on ALFWorld and 0.136 on WebShop against ReAct’s 0.429. Remove the gate from RSEA and it scores 100% in-sample and 66.7% on test. The gate is the contribution. The editor is never updated.</p>
+
+<h2 id="a-gate-in-place-of-a-better-artifact">A gate in place of a better artifact</h2>
+<p class="lede">The first episode of this series left one object on the table: editor advantage measured on fixed targets under a matched starting harness. The second episode let a research agent rewrite its own code and checked whether the gains carried to tasks the loop had never seen. Both lived on the same side of the line — the thing being changed was the agent’s own machinery, a meta-agent in one case, a harness in the other. This episode takes the other side, the one most deployed systems actually sit on. The model’s weights do not move. What changes is a piece of natural language placed in front of a frozen model: accumulated reflections, an induced workflow, a curated playbook, a cheatsheet, an optimised system prompt. Is there a rule for keeping such a text that makes the loop safe, whichever text one chooses?</p>
+<p>RSEA (<i>Recursive Self-Evolving Agents via Held-Out Selection</i>; Michael Nguyen, Quoc Nguyen and Paul Vuong, School of Information Technology, Monash University Malaysia; arXiv:2606.28374v1, 17 June 2026; 15 pages, 3 figures, 6 tables; v1 only on arXiv as of this writing) answers with a mechanism rather than a better prompt. Its thesis is one sentence: the reliability of context evolution comes less from the artifact being evolved and more from the selection gate that decides whether to commit it. An evolution loop that commits whatever it produces inherits the variance of its own rewrites. A loop that commits a change only when it improves held-out performance cannot do worse than not evolving at all — on that held-out split, at least, and the paper is careful about how far the guarantee reaches.</p>
+<p>The authors also give the failure mode a name. <strong>Context distraction</strong> is an injected artifact that degrades an otherwise-capable base policy. In their study one unguarded online method, Dynamic Cheatsheet, is near-best on ALFWorld at 70.7% and scores 0.136 on WebShop against the ReAct baseline’s 0.429 — a collapse the authors attribute entirely to the context it added. The contrast is the paper’s whole argument in miniature: the same mechanism that is a large, quick reward when context helps is catastrophic when it does not.</p>
+<p>What follows walks through the six methods they re-implemented on one harness, the three-layer state and the two thresholds of the gate, the shared-backbone setup, the ALFWorld result and where its gains come from, the transfer test on three tool-use benchmarks, the two ablations, the cost, and the several places where the tables say less than the abstract does. It ends where this series always ends: with the one quantity the paper never measures.</p>
+
+<h2 id="six-artifacts-three-columns">Six artifacts, three columns</h2>
+<p>Context adaptation fixes the policy and searches for an artifact c, a string injected into the prompt, that improves the frozen model’s behaviour without touching its weights. Methods differ along three axes: the <em>form</em> of c, the <em>update operator</em> that edits c from execution feedback, and the <em>selection rule</em> that decides which c is kept. The paper casts the six methods it studies, plus its own, in exactly that frame. The third column is where they differ most, and where the authors argue reliability is won or lost.</p>
+<table class="wide">
+<thead>
+<tr><th>Method</th><th>Artifact form</th><th>Update operator</th><th>Selection rule</th></tr>
+</thead>
+<tbody>
+<tr><td>Reflexion</td><td>per-task reflection</td><td>verbal self-feedback</td><td>none (within-task retry)</td></tr>
+<tr><td>GEPA</td><td>flat prompt</td><td>reflective mutation</td><td>Pareto on val minibatch</td></tr>
+<tr><td>AWM</td><td>workflow list</td><td>induction from successes</td><td>none (induce &amp; inject)</td></tr>
+<tr><td>ACE</td><td>bullet playbook</td><td>add-only deltas</td><td>val keep-best (non-strict)</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td>single cheatsheet</td><td>online rewrite</td><td>none (no held-out gate)</td></tr>
+<tr><td><strong>RSEA (ours)</strong></td><td>3-layer state</td><td>holistic rewrite of all layers</td><td><strong>strict held-out keep-better</strong></td></tr>
+</tbody>
+</table>
+<p class="note">Source: Nguyen et al., 2026, Table 1. The six baselines are faithful re-implementations on the authors’ harness: the original repositories were opened, the core loops ported, and each method injected at the same point as RSEA and held to the same per-method rollout budget. ACE keeps a validation best but non-strictly; only RSEA commits a candidate to the frozen best state on a strict improvement over a disjoint held-out split.</p>
+<p>Each of the six is a known, published method, and each was reported as a win on the single benchmark where it helped, with weak or non-matched baselines and a backbone or decoding budget that varied between methods. That is the problem the paper sets out to fix: re-run all six on one shared harness, one backbone, the same injection point and the same per-method rollout budget, so that relative merits and failure modes become readable. The authors re-implemented each from the original repositories, porting the core loops.</p>
+<p>The second column also carries a claim. A high-level strategy, a reusable sub-routine and a concrete procedure are not interchangeable kinds of knowledge, yet most methods fold them into one flat string. Reflexion, at the left edge of the table, adapts within a single task across retries and carries nothing across tasks. GEPA optimises a flat prompt by reflective Pareto evolution; AWM a list of induced workflows; ACE an itemised bullet playbook with add-only deltas; Dynamic Cheatsheet a single cheatsheet curated online. Only two of the six put a selection rule on the update — GEPA’s Pareto rule on a validation minibatch and ACE’s non-strict validation keep-best — and neither is the strict, disjoint-split gate the authors propose. “Unguarded commitment,” they write, is the more damaging of the two issues.</p>
+
+<h2 id="three-layers-and-two-thresholds">Three layers and two thresholds</h2>
+<p>RSEA carries a compact state of three natural-language layers: <span class="mono">s = (strategy, skills, playbook)</span>. The <strong>strategy</strong> is an imperative preamble of at most a few sentences — a policy of what to prefer. <strong>Skills</strong> are a short list of reusable sub-routines and conditional rules — a library of reusable moves. The <strong>playbook</strong> is a list of procedures, ordered step sequences distilled from successful trajectories, for recurring task families. At inference the whole state is rendered into a compact preamble and injected immediately ahead of the task in an otherwise canonical ReAct loop; the paper stresses that this injected, evolved state is the only difference from vanilla ReAct.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 393" role="img" aria-label="One generation of RSEA. A three-layer natural-language state (strategy, skills, playbook) is injected as a preamble ahead of a canonical ReAct loop. The state is rolled out on an evolve set to collect trajectories, the same frozen LLM rewrites all three layers into a candidate, and the candidate is scored on a disjoint held-out validation split. If the score does not regress, the candidate becomes the working state (lateral accept); only a strict improvement updates the frozen best state. If nothing strictly improves, the empty state is returned, which is vanilla ReAct.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">one generation of RSEA — the model stays frozen; the text state is rewritten and gated</text>
+<rect x="8" y="26" width="640" height="98" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="46" font-size="12.4" fill="currentColor" font-weight="600">State s_g — three layers of natural language, injected as a preamble</text>
+<text x="20" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">strategy</text>
+<text x="20" y="82" font-size="9.8" fill="currentColor" opacity="0.74">an imperative preamble,</text>
+<text x="20" y="96" font-size="9.8" fill="currentColor" opacity="0.74">≤ a few sentences</text>
+<text x="232" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">skills</text>
+<text x="232" y="82" font-size="9.8" fill="currentColor" opacity="0.74">reusable sub-routines and</text>
+<text x="232" y="96" font-size="9.8" fill="currentColor" opacity="0.74">conditional rules</text>
+<text x="444" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">playbook</text>
+<text x="444" y="82" font-size="9.8" fill="currentColor" opacity="0.74">ordered procedures distilled</text>
+<text x="444" y="96" font-size="9.8" fill="currentColor" opacity="0.74">from successful trajectories</text>
+<text x="20" y="114" font-size="9.7" fill="currentColor" opacity="0.62">injected ahead of a canonical ReAct loop; task LLM = rewrite LLM = one frozen model π</text>
+<line x1="328" y1="124" x2="328" y2="148" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M328 156 l-4 -8 h8 z" fill="currentColor"/>
+<text x="338" y="141" font-size="10.0" fill="currentColor" opacity="0.62">roll out on evolve set D_e</text>
+<rect x="8" y="158" width="316" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="178" font-size="12.0" fill="currentColor" font-weight="600">1 · Evolve set D_e</text>
+<text x="20" y="197" font-size="9.8" fill="currentColor" opacity="0.82">roll the current state out on the evolve set,</text>
+<text x="20" y="213" font-size="9.8" fill="currentColor" opacity="0.82">collect (task, trajectory, env-verified outcome),</text>
+<text x="20" y="229" font-size="9.8" fill="currentColor" opacity="0.66">keep a balanced sample of successes and failures</text>
+<line x1="324" y1="199" x2="351" y2="199" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M359 199 l-8 -4 v8 z" fill="currentColor"/>
+<rect x="364" y="158" width="284" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="376" y="178" font-size="12.0" fill="currentColor" font-weight="600">2 · SelfRewrite — the same frozen LLM</text>
+<text x="376" y="197" font-size="9.8" fill="currentColor" opacity="0.82">rewrites all three layers from the trajectories;</text>
+<text x="376" y="213" font-size="9.8" fill="currentColor" opacity="0.82">may rewrite or drop any layer (not add-only),</text>
+<text x="376" y="229" font-size="9.8" fill="currentColor" opacity="0.66">so the state does not grow without bound</text>
+<line x1="506" y1="240" x2="506" y2="263" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M506 271 l-4 -8 h8 z" fill="currentColor"/>
+<text x="516" y="257" font-size="10.0" fill="currentColor" opacity="0.62">candidate s̃_g</text>
+<rect x="8" y="273" width="640" height="88" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="293" font-size="12.0" fill="currentColor" font-weight="600">3 · Held-out validation split D_v — score v = Eval(π, s̃_g, D_v)</text>
+<text x="20" y="313" font-size="10.0" fill="currentColor" opacity="0.84">v ≥ Eval(π, s, D_v)  →  lateral accept: working state s ← s̃_g (lets the search cross plateaus)</text>
+<text x="20" y="331" font-size="10.0" fill="currentColor" opacity="0.84">v &gt; v*  →  strict best-update: frozen best s* ← s̃_g, v* ← v  (strict improvement only)</text>
+<text x="20" y="351" font-size="10.0" fill="currentColor" opacity="0.7">no strict improvement in any generation → return the empty state: RSEA runs exactly as vanilla ReAct</text>
+<text x="10" y="381" font-size="10.0" fill="currentColor" opacity="0.62">Only the frozen best s* is scored on the held-out test split. Repeat for generations g = 1 … G.</text>
+</svg>
+</div>
+<figcaption>One generation of RSEA (after Nguyen et al., 2026, Figure 2 and Algorithm 1). The three-layer state is injected as a preamble ahead of a canonical ReAct loop. The same frozen LLM rewrites all three layers from evolve-set trajectories; the candidate is scored on a disjoint held-out validation split. A candidate that does not regress becomes the working state (lateral accept); only a strict improvement updates the frozen best, and if nothing strictly improves, the empty state — exactly vanilla ReAct — is returned.</figcaption>
+</figure>
+<p>Evolution works on a development pool split into a disjoint <strong>evolve set</strong> <span class="mono">D_e</span> and <strong>validation set</strong> <span class="mono">D_v</span>. In generation g the current state is rolled out on <span class="mono">D_e</span>, collecting (task, trajectory, env-verified outcome) tuples. The same frozen LLM then acts as its own meta-optimiser: given the current three layers and a balanced sample of successful and failed trajectories, it returns a rewritten triple <span class="mono">s̃_g</span>. The rewrite prompt asks it to derive transferable rules — quoting action phrasings that succeeded, recording where objects or values were found, adding rules that would have averted the observed failures — and to keep every skill and playbook entry a single, general, instance-agnostic string. Unlike add-only methods, the operator may rewrite or drop any layer, so the state does not grow without bound. Unlike a flat-prompt optimiser, it edits the three structured layers at once.</p>
+<p>Selection is the crux, and it has two thresholds rather than one. The candidate <span class="mono">s̃_g</span> is scored on <span class="mono">D_v</span> as <span class="mono">v</span>. If <span class="mono">v ≥ Eval(π, s, D_v)</span>, the candidate becomes the new working state: a <strong>lateral accept</strong> that lets the search cross plateaus. The <strong>frozen best</strong> <span class="mono">s*</span> is updated only when <span class="mono">v &gt; v*</span>, a strict improvement. If no candidate in any generation strictly improves on the empty state, RSEA returns the empty state and reduces exactly to ReAct. Only the frozen best state is ever run on the held-out test split, so no test task touches a selection decision. The selection signal is environment-verified success where it is dense enough (ALFWorld, τ-bench) and the benchmark’s dense reward where success is sparse (WebShop).</p>
+<p>The retry variant <span class="mono">RSEA<sub>R</sub></span> takes the frozen state <span class="mono">s*</span> and injects it into a Reflexion-style multi-trial loop, pairing a good starting policy with within-task self-correction. The paper calls the two orthogonal and cites its ablation section for near-independent gains.</p>
+
+<h2 id="one-backbone-four-benchmarks">One backbone, four benchmarks</h2>
+<p>The setup is built around what the authors call a fairness iron law: every method, theirs and all baselines, uses the same locally served model and the same decoding budget, and the task LLM and the reflection/rewrite LLM are the same model. They serve Qwen2.5-7B-Instruct for ALFWorld, chosen to keep the base agent below ceiling, and Qwen3-30B-A3B-Instruct for the three tool-use benchmarks, with vLLM on 4×A100 and round-robin scheduling so every method shares identical compute.</p>
+<ul>
+<li><strong>ALFWorld</strong> — text household tasks with environment-verified success; a balanced 134-task test set, 5 seeds, and a disjoint 30-task dev pool.</li>
+<li><strong>GAIA</strong> (v1) — Level-1 text tasks with self-built search, fetch and python tools and the official deterministic scorer; 30 tasks.</li>
+<li><strong>τ-bench</strong> (retail) — a tool-calling agent with an LLM user simulator and the official DB-hash reward; 60 held-out evaluation tasks.</li>
+<li><strong>WebShop</strong> — a 1,000-product subset with Lucene retrieval and a dense attribute, option and price reward; 100 held-out evaluation tasks.</li>
+</ul>
+<p>One design detail in the setup matters later. For the tool-use benchmarks the official dev split is saturated for this backbone, so the authors carve disjoint evolve, validation and evaluation slices out of a seed-shuffled test pool, with no leakage between them. Those transfer numbers therefore rest on a single seed of the shuffled split and on modest evaluation sizes. Results are success rate (ALFWorld, GAIA, τ-bench) or mean dense score (WebShop), with multi-seed mean ± 95% confidence interval where applicable and a paired McNemar test over matched (task, seed) cells — over tasks for the transfer benchmarks, which run one seed.</p>
+
+<h2 id="what-the-gate-buys-on-alfworld">What the gate buys on ALFWorld</h2>
+<p>Table 2 of the paper is the full ten-method comparison on the 7B backbone. RSEA’s single-pass prior reaches 69.3% against ReAct’s 64.6%, a gain of 4.7 points that is significant under the paired test (p=0.015). It is also significantly above GEPA at 63.9% (p=0.004) and AWM at 65.4% (p=0.037), and it ties ACE at 66.9% (p=0.20) and Dynamic Cheatsheet at 70.7% (p=0.45). The story of that column is that on a 7B backbone most injected-context baselines barely move over ReAct; an evolved prompt frequently distracts the policy.</p>
+<table class="wide">
+<thead>
+<tr><th>Single-pass</th><th class="num">Succ. (%)</th><th>+ retry</th><th class="num">Succ. (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>ReAct</td><td class="num">64.6 ± 4.3</td><td>Reflexion</td><td class="num">76.4</td></tr>
+<tr><td>GEPA</td><td class="num">63.9 ± 5.3</td><td>GEPA<sub>R</sub></td><td class="num">75.8 ± 5.4</td></tr>
+<tr><td>AWM</td><td class="num">65.4 ± 3.3</td><td>—</td><td class="num">—</td></tr>
+<tr><td>ACE</td><td class="num">66.9 ± 2.5</td><td>ACE<sub>R</sub></td><td class="num">76.7 ± 4.9</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td class="num">70.7 ± 3.4</td><td>—</td><td class="num">—</td></tr>
+<tr><td><strong>RSEA (ours)</strong></td><td class="num"><strong>69.3 ± 9.3</strong> (+4.7)</td><td><strong>RSEA<sub>R</sub> (ours)</strong></td><td class="num"><strong>79.4 ± 7.4</strong> (+14.8)</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Nguyen et al., 2026, Table 2 and Section 6. Success rate on ALFWorld, 134 tasks × 5 seeds, Qwen2.5-7B-Instruct; mean ± 95% CI where reported. Bold = the paper’s bold cells; the green subscripts in the original (+4.7 and +14.8) are McNemar-significant gains over ReAct. McNemar p-values in the text: RSEA vs ReAct 0.015, vs GEPA 0.004, vs AWM 0.037, vs ACE 0.20, vs Dynamic Cheatsheet 0.45; RSEA<sub>R</sub> vs ReAct and vs single-pass RSEA p&lt;10<sup>−4</sup>; RSEA<sub>R</sub> vs Reflexion 0.09, vs ACE<sub>R</sub> 0.13, vs GEPA<sub>R</sub> 0.052. The paper reports no +retry row for AWM or Dynamic Cheatsheet and no CI for Reflexion. RSEA’s ±9.3 is the widest interval in the table.</p>
+<p>Adding the retry loop changes the picture. <span class="mono">RSEA<sub>R</sub></span> reaches 79.4%, 14.8 points over ReAct and significant against both ReAct and single-pass RSEA (p&lt;10<sup>−4</sup> for each). Against the strongest retry baselines the margin is a trend, not a verdict: Reflexion 76.4% (p=0.09), <span class="mono">ACE<sub>R</sub></span> 76.7% (p=0.13), <span class="mono">GEPA<sub>R</sub></span> 75.8% (p=0.052). The paper says “trends above” and that is the accurate reading. Note also two omissions in the retry column: there is no <span class="mono">AWM<sub>R</sub></span> and no <span class="mono">DC<sub>R</sub></span>, so the retry comparison has four rows, not six.</p>
+<p>One fact in the table deserves a pause. RSEA’s 95% interval, ±9.3 points, is the widest of the nine intervals reported in the table, and <span class="mono">RSEA<sub>R</sub></span>’s ±7.4 is wider than every retry baseline (<span class="mono">GEPA<sub>R</sub></span> ±5.4, <span class="mono">ACE<sub>R</sub></span> ±4.9) and than ReAct’s ±4.3. The +4.7 gain is smaller than the half-width of its own interval; it is significant because the McNemar test runs on paired (task, seed) cells — 134 tasks × 5 seeds — where the method and the baseline answer the same cell, not because two independent intervals clear each other. A gate that can return the empty state and freezes only strict wins is buying safety with variance, and the interval is where that price shows.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 316" role="img" aria-label="ALFWorld success rate by task family, 5 seeds, after Table 3 of the paper. Each family has three bars: ReAct, RSEA and RSEA_R. examine: 6.7, 26.7, 44.4. pick_two: 36.5, 43.5, 67.1. pick_and_place: 82.5, 91.7, 99.2. heat: 76.5, 79.1, 87.0. cool: 81.0, 83.8, 88.6. clean: 80.0, 73.5, 79.4.">
+<rect x="10" y="4" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="29" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">ReAct</text>
+<rect x="80" y="4" width="14" height="9" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="99" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">RSEA</text>
+<rect x="146" y="4" width="14" height="9" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="165" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">RSEA_R (retry)</text>
+<text x="102" y="55" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">examine</text>
+<rect x="110" y="36" width="30.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="145.2" y="43.4" font-size="9.0" fill="currentColor" opacity="0.82">6.7</text>
+<rect x="110" y="47" width="120.1" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="235.1" y="54.4" font-size="9.0" fill="currentColor" opacity="0.82">26.7</text>
+<rect x="110" y="58" width="199.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="314.8" y="65.4" font-size="9.0" fill="currentColor" opacity="0.82">44.4</text>
+<text x="102" y="93" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">pick_two</text>
+<rect x="110" y="74" width="164.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="279.2" y="81.4" font-size="9.0" fill="currentColor" opacity="0.82">36.5</text>
+<rect x="110" y="85" width="195.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="310.8" y="92.4" font-size="9.0" fill="currentColor" opacity="0.82">43.5</text>
+<rect x="110" y="96" width="301.9" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="416.9" y="103.4" font-size="9.0" fill="currentColor" opacity="0.82">67.1</text>
+<text x="102" y="131" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">pick_and_place</text>
+<rect x="110" y="112" width="371.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="486.2" y="119.4" font-size="9.0" fill="currentColor" opacity="0.82">82.5</text>
+<rect x="110" y="123" width="412.7" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="527.7" y="130.4" font-size="9.0" fill="currentColor" opacity="0.82">91.7</text>
+<rect x="110" y="134" width="446.4" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="561.4" y="141.4" font-size="9.0" fill="currentColor" opacity="0.82">99.2</text>
+<text x="102" y="169" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">heat</text>
+<rect x="110" y="150" width="344.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="459.2" y="157.4" font-size="9.0" fill="currentColor" opacity="0.82">76.5</text>
+<rect x="110" y="161" width="355.9" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="470.9" y="168.4" font-size="9.0" fill="currentColor" opacity="0.82">79.1</text>
+<rect x="110" y="172" width="391.5" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="506.5" y="179.4" font-size="9.0" fill="currentColor" opacity="0.82">87.0</text>
+<text x="102" y="207" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">cool</text>
+<rect x="110" y="188" width="364.5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="479.5" y="195.4" font-size="9.0" fill="currentColor" opacity="0.82">81.0</text>
+<rect x="110" y="199" width="377.1" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="492.1" y="206.4" font-size="9.0" fill="currentColor" opacity="0.82">83.8</text>
+<rect x="110" y="210" width="398.7" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="513.7" y="217.4" font-size="9.0" fill="currentColor" opacity="0.82">88.6</text>
+<text x="102" y="245" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">clean</text>
+<rect x="110" y="226" width="360" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="475" y="233.4" font-size="9.0" fill="currentColor" opacity="0.82">80.0</text>
+<rect x="110" y="237" width="330.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="445.8" y="244.4" font-size="9.0" fill="currentColor" opacity="0.82">73.5</text>
+<rect x="110" y="248" width="357.3" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="472.3" y="255.4" font-size="9.0" fill="currentColor" opacity="0.82">79.4</text>
+<line x1="110" y1="262" x2="560" y2="262" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="110" y1="262" x2="110" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="110" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="222.5" y1="262" x2="222.5" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="222.5" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="335" y1="262" x2="335" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="335" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="447.5" y1="262" x2="447.5" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="447.5" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<line x1="560" y1="262" x2="560" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="560" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="335" y="298" font-size="9.4" fill="currentColor" opacity="0.6" text-anchor="middle">success rate (%), 134 tasks × 5 seeds — top bar ReAct, middle RSEA, bottom RSEA_R</text>
+</svg>
+</div>
+<figcaption>ALFWorld success rate by task family (Nguyen et al., 2026, Table 3; 134 tasks × 5 seeds, Qwen2.5-7B). Each family has three bars: ReAct, RSEA and RSEA<sub>R</sub>. RSEA’s gains concentrate in the families its evolved skills and playbook address (examine, pick_two, pick_and_place); the single regression is clean, −6.5 points, recovered by retry.</figcaption>
+</figure>
+<p>The per-family breakdown ties the gain to what the evolved state actually says. On <span class="mono">examine</span>, ReAct solves 6.7% and RSEA 26.7% (44.4% with retry), because the evolved skill “use &lt;desklamp&gt; before examining objects” is the precise fix for the base agent’s dominant failure. <span class="mono">pick_two</span> gains 7.0 points (36.5 → 43.5) and <span class="mono">pick_and_place</span> 9.2 (82.5 → 91.7), which the paper credits to the playbook’s take-before-place procedures. <span class="mono">heat</span> and <span class="mono">cool</span> move 2.6 and 2.8 points. The single regression is <span class="mono">clean</span>, down 6.5 points (80.0 → 73.5) — the paper calls it mild distraction — and the retry loop recovers it to 79.4%. The frozen ALFWorld state is quoted in Appendix A: its strategy is to avoid repeating identical actions that return “Nothing happens.”, to take objects before placing them, and to use desklamps for examining objects; its skills include “if not (take &lt;obj&gt; from &lt;recep&gt;), go to another location and try again”; its playbook spells out the pick-and-place sequence. The authors’ reading is that this tight correspondence between human-readable state and per-family gain is something the single-string baselines do not expose.</p>
+<div class="measured"><span class="lbl">Measured</span><p><strong>69.3% vs 64.6%</strong> — RSEA single-pass against ReAct on ALFWorld (134 tasks × 5 seeds, Qwen2.5-7B; McNemar p=0.015); <strong>79.4%</strong> with retry (+14.8 over ReAct, p&lt;10<sup>−4</sup>). RSEA’s 95% interval is ±9.3, the widest in Table 2. Source: Nguyen et al., 2026, Table 2 and Section 6.</p></div>
+
+<h2 id="no-artifact-wins-everywhere">No artifact wins everywhere</h2>
+<p>The same six methods, single-pass, on the four benchmarks together make Table 4. Three findings stand out, and all three cut against a simple story about the winning artifact.</p>
+<table class="wide">
+<thead>
+<tr><th>Method</th><th class="num">ALFWorld ↑ succ. %</th><th class="num">GAIA ↑ acc. %</th><th class="num" style="text-transform:none">τ-bench ↑ succ. %</th><th class="num">WebShop ↑ score</th></tr>
+</thead>
+<tbody>
+<tr><td>ReAct</td><td class="num">64.6</td><td class="num">16.7</td><td class="num">41.7</td><td class="num">0.429</td></tr>
+<tr><td>GEPA</td><td class="num">63.9</td><td class="num">–</td><td class="num">41.7</td><td class="num">0.415</td></tr>
+<tr><td>AWM</td><td class="num">65.4</td><td class="num">–</td><td class="num"><strong>51.7</strong></td><td class="num"><strong>0.460</strong></td></tr>
+<tr><td>ACE</td><td class="num">66.9</td><td class="num">–</td><td class="num">40.0</td><td class="num">0.453</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td class="num"><strong>70.7</strong></td><td class="num">–</td><td class="num">36.7</td><td class="num">0.136</td></tr>
+<tr><td>RSEA (ours)</td><td class="num">69.3⋆</td><td class="num">13.3</td><td class="num">40.0</td><td class="num">0.437</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Nguyen et al., 2026, Table 4 (single-pass methods). ALFWorld: success %, 134 tasks × 5 seeds, 7B. GAIA: accuracy %, 30 tasks, 30B. τ-bench retail: success %, 60 evaluation tasks, 30B. WebShop: mean dense score, 100 evaluation tasks, 30B. Bold = column best as marked in the paper: Dynamic Cheatsheet on ALFWorld (70.7) and AWM on τ-bench and WebShop. ⋆ RSEA vs ReAct on ALFWorld, McNemar p=0.015. The GAIA values for the four baselines other than ReAct are not reported (dash). On τ-bench, WebShop and GAIA the paper reports RSEA statistically tied with ReAct (McNemar p&gt;0.1). The transfer benchmarks use one seed of a shuffled split and report no confidence intervals.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 298" role="img" aria-label="Single-pass comparison across four benchmarks after Table 4 of the paper. ALFWorld success percent, 7B: ReAct 64.6, GEPA 63.9, AWM 65.4, ACE 66.9, Dynamic Cheatsheet 70.7, RSEA 69.3. Tau-bench success percent, 30B: 41.7, 41.7, 51.7, 40.0, 36.7, 40.0. WebShop mean score, 30B: 0.429, 0.415, 0.460, 0.453, 0.136, 0.437. Larger dots mark the column best: Dynamic Cheatsheet on ALFWorld, AWM on tau-bench and WebShop. GAIA reports only ReAct 16.7 and RSEA 13.3.">
+<text x="187" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">ALFWorld — success %</text>
+<line x1="112" y1="232" x2="262" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="112" y1="232" x2="112" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="112" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">60</text>
+<line x1="187" y1="232" x2="187" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="187" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">66</text>
+<line x1="262" y1="232" x2="262" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="262" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">72</text>
+<text x="363" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">τ-bench — success %</text>
+<line x1="288" y1="232" x2="438" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="288" y1="232" x2="288" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">30</text>
+<line x1="348" y1="232" x2="348" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="348" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">40</text>
+<line x1="408" y1="232" x2="408" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="408" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<text x="539" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">WebShop — mean score</text>
+<line x1="464" y1="232" x2="614" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="464" y1="232" x2="464" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="464" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="539" y1="232" x2="539" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="539" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0.25</text>
+<line x1="614" y1="232" x2="614" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="614" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0.5</text>
+<text x="100" y="87.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">ReAct</text>
+<circle cx="169.5" cy="84" r="3.3" fill="currentColor"/>
+<text x="177.5" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8">64.6</text>
+<circle cx="358.2" cy="84" r="3.3" fill="currentColor"/>
+<text x="366.2" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8">41.7</text>
+<circle cx="592.7" cy="84" r="3.3" fill="currentColor"/>
+<text x="584.7" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.429</text>
+<text x="100" y="113.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">GEPA</text>
+<circle cx="160.8" cy="110" r="3.3" fill="currentColor"/>
+<text x="168.8" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8">63.9</text>
+<circle cx="358.2" cy="110" r="3.3" fill="currentColor"/>
+<text x="366.2" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8">41.7</text>
+<circle cx="588.5" cy="110" r="3.3" fill="currentColor"/>
+<text x="580.5" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.415</text>
+<text x="100" y="139.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">AWM</text>
+<circle cx="179.5" cy="136" r="3.3" fill="currentColor"/>
+<text x="187.5" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8">65.4</text>
+<circle cx="418.2" cy="136" r="5.0" fill="currentColor"/>
+<text x="410.2" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">51.7</text>
+<circle cx="602" cy="136" r="5.0" fill="currentColor"/>
+<text x="594" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.460</text>
+<text x="100" y="165.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">ACE</text>
+<circle cx="198.3" cy="162" r="3.3" fill="currentColor"/>
+<text x="190.3" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">66.9</text>
+<circle cx="348" cy="162" r="3.3" fill="currentColor"/>
+<text x="356" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8">40.0</text>
+<circle cx="599.9" cy="162" r="3.3" fill="currentColor"/>
+<text x="591.9" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.453</text>
+<text x="100" y="191.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">Dynamic Cheatsheet</text>
+<circle cx="245.8" cy="188" r="5.0" fill="currentColor"/>
+<text x="237.8" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">70.7</text>
+<circle cx="328.2" cy="188" r="3.3" fill="currentColor"/>
+<text x="336.2" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8">36.7</text>
+<circle cx="504.8" cy="188" r="3.3" fill="currentColor"/>
+<text x="512.8" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8">0.136</text>
+<text x="100" y="217.4" font-size="9.2" fill="currentColor" opacity="0.95" text-anchor="end">RSEA (ours)</text>
+<circle cx="228.2" cy="214" r="3.3" fill="currentColor"/>
+<text x="220.2" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">69.3</text>
+<circle cx="348" cy="214" r="3.3" fill="currentColor"/>
+<text x="356" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8">40.0</text>
+<circle cx="595.1" cy="214" r="3.3" fill="currentColor"/>
+<text x="587.1" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.437</text>
+<text x="10" y="272" font-size="9.4" fill="currentColor" opacity="0.62">Larger dot = column best (paper’s Table 4 bold cells).</text>
+<text x="10" y="288" font-size="9.4" fill="currentColor" opacity="0.62">GAIA column (30 tasks, 30B): ReAct 16.7, RSEA 13.3 — the other four baselines are not reported.</text>
+</svg>
+</div>
+<figcaption>Single-pass comparison across benchmarks (Nguyen et al., 2026, Table 4). ALFWorld: success %, 134 tasks × 5 seeds, 7B. τ-bench retail: success %, 60 evaluation tasks, 30B. WebShop: mean dense score, 100 evaluation tasks, 30B. Larger dots mark the column best as bolded in the paper: Dynamic Cheatsheet on ALFWorld (70.7) and AWM on τ-bench (51.7) and WebShop (0.460). RSEA is statistically tied with ReAct on τ-bench, WebShop and GAIA (p&gt;0.1); the GAIA column reports only ReAct 16.7 and RSEA 13.3.</figcaption>
+</figure>
+<p>First, no single method dominates. RSEA records the significant gain on ALFWorld, but on the 30B tool-use benchmarks the concrete-workflow method AWM is marginally best: 51.7% on τ-bench and 0.460 on WebShop. The authors’ scope condition is clear enough to predict this — an evolved natural-language state helps most when the bottleneck is procedural strategy, and least when a long domain wiki or a detailed tool API already encodes most of what an evolved strategy would add (τ-bench) or when the bottleneck is retrieval and grounding (WebShop, GAIA).</p>
+<p>Second, RSEA never regresses in the statistical sense. On WebShop every evolved candidate hurt the held-out validation score, so the frozen state is empty and RSEA is essentially ReAct: 0.437 against 0.429. On τ-bench (40.0 against 41.7) and GAIA (13.3 against 16.7) the paper reports RSEA statistically tied with ReAct, McNemar p&gt;0.1. GAIA deserves a closer look: only ReAct and RSEA appear in that column, the other four baselines are dashes, the two numbers differ by 3.4 points, which is one task out of 30, and live web retrieval makes the gap flip sign across two independent evaluations of the same frozen states.</p>
+<p>Third, selection is what separates safety from collapse. Dynamic Cheatsheet, with no held-out gate, is the best single-pass score on ALFWorld at 70.7%, collapses to 0.136 on WebShop against ReAct’s 0.429 — 68% lower, the largest gap in the paper’s table by far — and is worst on τ-bench at 36.7%. On τ-bench the held-out validation score climbs over generations where there is signal, from 0.20 to 0.36; on WebShop the strict gate rejects every regressive candidate. The τ-bench evolved strategy in Appendix A is a faithful summary of the retail policy — authenticate by email first, fall back to name and zip code, confirm modifications with the user, never invent order IDs — and the authors note that the 30B agent already follows most of it from the wiki, which is why the held-out gain is neutral.</p>
+<div class="caveat"><span class="lbl">Read the table’s marks closely</span><p>The star (RSEA p=0.015 vs ReAct) is attached to ALFWorld only. On τ-bench and GAIA the RSEA point estimate sits slightly below ReAct (40.0 vs 41.7; 13.3 vs 16.7); “never regresses” is the result of the paired test, not a claim that every mean is higher. Table 4 reports no confidence intervals, the GAIA column has two rows out of six, and the transfer benchmarks run a single seed of a shuffled split. These are the paper’s own stated limits, and they matter when the claim is read outside this table.</p></div>
+
+<h2 id="what-the-gate-prevents">What the gate prevents</h2>
+<p>Two ablations isolate the two design choices that distinguish RSEA from a generic prompt optimiser: the three-layer state and the strict held-out selection. Both use the ALFWorld test set, the identical ReAct loop, and temperature-0.6 multi-seed decoding; only the injected preamble, or the selection rule, changes.</p>
+<table class="wide">
+<thead>
+<tr><th>Variant</th><th class="num">In-sample (%)</th><th class="num">Test (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>Layer · empty (= ReAct)</td><td class="num">–</td><td class="num">64.2</td></tr>
+<tr><td>Layer · strategy only</td><td class="num">–</td><td class="num">67.3</td></tr>
+<tr><td>Layer · skills only</td><td class="num">–</td><td class="num"><strong>69.8</strong></td></tr>
+<tr><td>Layer · playbook only</td><td class="num">–</td><td class="num"><strong>69.8</strong></td></tr>
+<tr><td>Layer · strategy + skills</td><td class="num">–</td><td class="num">67.9</td></tr>
+<tr><td>Layer · full RSEA</td><td class="num">–</td><td class="num">68.5</td></tr>
+<tr><td>Selection · ReAct (empty)</td><td class="num">–</td><td class="num">63.6</td></tr>
+<tr><td>Selection · RSEA, no held-out gate</td><td class="num">100.0</td><td class="num">66.7</td></tr>
+<tr><td>Selection · RSEA, strict gate</td><td class="num">–</td><td class="num">67.3</td></tr>
+</tbody>
+</table>
+<p class="note">Source: Nguyen et al., 2026, Tables 5 and 6 and Section 8. Both ablations run on the ALFWorld test set with the identical ReAct loop and temperature-0.6 multi-seed decoding; the layer ablation uses 54 tasks × 3 seeds. In the selection ablation, “no held-out gate” selects on the evolve set itself. ReAct’s test success reads 64.2 in the layer ablation, 63.6 in the selection ablation and 64.6 in Table 2; the paper does not reconcile the three.</p>
+<p>The layer ablation injects subsets of the frozen ALFWorld state. Every subset beats the empty state: 64.2% for ReAct alone, 67.3% strategy only, 69.8% skills only, 69.8% playbook only, 67.9% strategy plus skills, 68.5% the full state. Each layer on its own lifts success into the 67–70% band, with the concrete layers — skills and playbook — carrying most of the benefit. Combining layers does not add more: the full state at 68.5% is within the multi-seed band, and nominally below either concrete layer alone. The authors read this honestly: the three layers encode overlapping procedural knowledge rather than three orthogonal signals, and the three-layer structure is best seen as an interpretable organisation of that knowledge — and as the substrate the gate operates on — not as a claim that all three are individually necessary. “Every layer helps” is not the same statement as “more layers help”.</p>
+<p>The selection ablation is the paper’s sharpest number. Re-running the evolution with no held-out split — selecting on the evolve set itself — and freezing that result gives a perfect 100% in-sample selection score and 66.7% on test, a 33-point train–test gap. The strict gate lands at 67.3% and ReAct at 63.6%. On ALFWorld even the overfit state edges out ReAct; the danger of unguarded commitment shows where it does everywhere else in this paper — on the transfer benchmarks, where Dynamic Cheatsheet falls to 0.136 on WebShop. The gate, the authors write, not the rewrite operator, is what bounds the downside and makes recursive self-evolution safe to deploy.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 242" role="img" aria-label="Two ablations from the paper’s Tables 5 and 6. Left, selection ablation on the ALFWorld test set: ReAct empty state 63.6, RSEA with no held-out gate 100.0 in-sample and 66.7 on test, RSEA with the strict gate 67.3 on test. Right, layer ablation on 54 tasks times 3 seeds: empty state 64.2, strategy only 67.3, skills only 69.8, playbook only 69.8, strategy plus skills 67.9, full RSEA 68.5.">
+<text x="10" y="18" font-size="10.2" fill="currentColor" font-weight="600" opacity="0.88">Selection ablation — ALFWorld test</text>
+<text x="136" y="48.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">ReAct (empty)</text>
+<rect x="142" y="40" width="92.9" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="238.9" y="48.8" font-size="9.0" fill="currentColor" opacity="0.86">63.6</text>
+<text x="136" y="72.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">no gate — in-sample</text>
+<rect x="142" y="64" width="146" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="292" y="72.8" font-size="9.0" fill="currentColor" opacity="0.86">100.0</text>
+<text x="136" y="96.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">no gate — test</text>
+<rect x="142" y="88" width="97.4" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="243.4" y="96.8" font-size="9.0" fill="currentColor" opacity="0.86">66.7</text>
+<text x="136" y="120.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">strict gate — test</text>
+<rect x="142" y="112" width="98.3" height="11" rx="1.5" fill="currentColor" fill-opacity="0.85"/>
+<text x="244.3" y="120.8" font-size="9.0" fill="currentColor" font-weight="600" opacity="0.86">67.3</text>
+<line x1="142" y1="132" x2="288" y2="132" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="142" y1="132" x2="142" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="142" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="178.5" y1="132" x2="178.5" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="178.5" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="215" y1="132" x2="215" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="215" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="251.5" y1="132" x2="251.5" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="251.5" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<line x1="288" y1="132" x2="288" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="338" y="18" font-size="10.2" fill="currentColor" font-weight="600" opacity="0.88">Layer ablation — ALFWorld test</text>
+<text x="428" y="46.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">ReAct (empty)</text>
+<rect x="434" y="38" width="133.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="571.5" y="46.6" font-size="9.0" fill="currentColor" opacity="0.86">64.2</text>
+<text x="428" y="68.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">strategy only</text>
+<rect x="434" y="60" width="140" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="578" y="68.6" font-size="9.0" fill="currentColor" opacity="0.86">67.3</text>
+<text x="428" y="90.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">skills only</text>
+<rect x="434" y="82" width="145.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.7"/>
+<text x="583.2" y="90.6" font-size="9.0" fill="currentColor" opacity="0.86">69.8</text>
+<text x="428" y="112.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">playbook only</text>
+<rect x="434" y="104" width="145.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.7"/>
+<text x="583.2" y="112.6" font-size="9.0" fill="currentColor" opacity="0.86">69.8</text>
+<text x="428" y="134.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">strategy + skills</text>
+<rect x="434" y="126" width="141.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="579.2" y="134.6" font-size="9.0" fill="currentColor" opacity="0.86">67.9</text>
+<text x="428" y="156.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">full RSEA</text>
+<rect x="434" y="148" width="142.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="580.5" y="156.6" font-size="9.0" fill="currentColor" opacity="0.86">68.5</text>
+<line x1="434" y1="172" x2="590" y2="172" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="434" y1="172" x2="434" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="434" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="486" y1="172" x2="486" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="486" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="538" y1="172" x2="538" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="538" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="590" y1="172" x2="590" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="590" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<text x="10" y="216" font-size="9.3" fill="currentColor" opacity="0.62">Success rate (%). Left: selection rule, in-sample vs test. Right: injected state subset (54 tasks × 3 seeds).</text>
+<text x="10" y="231" font-size="9.3" fill="currentColor" opacity="0.62">ReAct reads 64.2 and 63.6 here and 64.6 in Table 2: different subsets (54 × 3 seeds) and runs.</text>
+</svg>
+</div>
+<figcaption>The two ablations (Nguyen et al., 2026, Tables 5 and 6). Left: the selection ablation on the ALFWorld test set. Without a held-out split the evolution reaches a perfect 100% in-sample score and 66.7% on test, a 33-point gap; the strict gate lands at 67.3% and ReAct at 63.6%. Right: the layer ablation on 54 tasks × 3 seeds. Every subset beats the empty state (64.2%), skills-only and playbook-only tie at 69.8%, and the full state (68.5%) does not exceed the single concrete layers.</figcaption>
+</figure>
+<p>They also distinguish a strict best-update from a non-strict one. With ≥ instead of &gt;, a candidate that merely ties on a small or unrepresentative validation draw can be frozen and then hurt on test; the strict variant returns the simpler, often empty state in that case, which is exactly the fall-back-to-ReAct behaviour seen on WebShop and τ-bench. And they state the limit of the guarantee in the same breath: the strict gate guarantees safety on held-out validation, not on every test draw when that validation set is small.</p>
+
+<h2 id="what-it-costs">What it costs</h2>
+<p>With one backbone and an iso-rollout budget, the cost differences come from two places: the number of meta-LLM calls for rewrites and reflections, and the length of the injected context. RSEA’s evolution is a fixed number of generations G of (evolve rollout + one rewrite + validation rollout); the rewrite is a single call per generation, so the meta-overhead is O(G) calls. The paper’s one concrete count is the τ-bench evolution, which used 190 meta and selection calls in total. At inference RSEA adds only the rendered preamble — at most a few hundred tokens, bounded by construction because the rewrite may drop layers — where online methods grow their context without bound as the test stream goes on. And the strict gate means this overhead is only ever spent to match or beat ReAct, never to underperform it on the validation split. The paper does not report the value of G, the size of the evolve and validation splits, the total number of accepted candidates per benchmark, or dollar and token totals.</p>
+
+<h2 id="what-this-paper-does-not-show">What this paper does not show</h2>
+<ol>
+<li><strong>“Strongest single-pass method” needs reading.</strong> Dynamic Cheatsheet’s 70.7% is higher than RSEA’s 69.3%, and in Table 4 it is the bolded column best. RSEA is statistically tied with it (p=0.45) and with ACE (p=0.20). What the numbers support is narrower and still strong: RSEA is the only single-pass method in Table 2 whose gain over ReAct is marked significant, and the only one whose evolution cannot lower its own held-out validation score.</li>
+<li><strong>The interval is wide, and the retry table is partial.</strong> RSEA ±9.3 and <span class="mono">RSEA<sub>R</sub></span> ±7.4 are the widest intervals in Table 2; the +4.7 single-pass gain is inside its own half-width and rests on the paired test over 670 matched cells. The retry column has no rows for AWM or Dynamic Cheatsheet. Against Reflexion, <span class="mono">ACE<sub>R</sub></span> and <span class="mono">GEPA<sub>R</sub></span> the retry advantage is a trend with p between 0.052 and 0.13, not a significant win.</li>
+<li><strong>Transfer evidence is thin.</strong> One seed of the shuffled split, 30 GAIA tasks, 60 τ-bench tasks, 100 WebShop tasks, no confidence intervals in Table 4, and four of six baselines missing from the GAIA column. The paper says the ≤1-task GAIA gap flips sign between two independent evaluations of the same frozen states.</li>
+<li><strong>Design constants are absent.</strong> The number of generations G, the evolve/validation split sizes, the number of accepted candidates per benchmark, and token or dollar totals are not stated. The only cost figure is the 190 meta and selection calls on τ-bench.</li>
+<li><strong>The ablation’s own numbers.</strong> The full state (68.5%) is below skills-only (69.8%), so “each layer helps” holds for single layers while the combination does not add. In the selection ablation the strict gate beats the ungated test score by 0.6 points (67.3 vs 66.7) on 54 tasks × 3 seeds; ALFWorld does not show the gate’s payoff in test accuracy — the argument for the gate rests on the transfer collapse and on the fallback property. Also, ReAct’s own baseline reads 64.6% in the main table, 64.2% in the layer ablation and 63.6% in the selection ablation, and the paper does not reconcile the three.</li>
+<li><strong>Scope, and the domain of the guarantee.</strong> Weight-frozen natural-language state only; the paper does not compare with code- or weight-updating self-improvement, so the result does not carry over to harness-rewriting loops such as AIDE² in Episode 2. “Monotone-safe” holds on the held-out validation split, not on every test draw when that split is small — the authors say so themselves.</li>
+</ol>
+
+<h2 id="the-editor-is-still-frozen">The editor is still frozen</h2>
+<p>Placed next to the first two episodes, RSEA sharpens the series’ map. Hyperagents made the improver editable and showed transfer to an unseen domain. Waiting for Gödel held the target fixed and found that evolved editors were not reliably better at editing, only cheaper. AIDE² let a research agent rewrite its own harness for eight days and matched or beat a human-built research agent on four unseen benchmarks, but its one ignition test ended 0.780 to 0.782 and was called inconclusive. RSEA adds the cleanest positive mechanism so far, and it is not an improvement claim: a strict held-out gate with a property one can check — never worse than the empty state on the validation split, and the empty state, which is exactly ReAct, whenever nothing strictly improves.</p>
+<p>What it does not add is the second derivative. Algorithm 1 calls <span class="mono">SelfRewrite(π, s, T)</span> with the same frozen π in every generation. The gate scores the candidate state on task success. There is no term that scores the editor — the rewrite prompt and procedure that produced <span class="mono">s̃_g</span> — and nothing in the loop changes it. So RSEA answers a real and separate question: how to apply one fixed editor repeatedly without losing ground. It does not ask whether repeated application makes the editor better, and it reports no editor-advantage number.</p>
+<p>That leaves the gap this series has been circling since its first episode, now with a sharper edge. RSEA makes “safe” precise on one side of the loop — a gate over the task score on a disjoint split — and shows the price is variance: ±9.3 points, the widest interval in its own table. The editor side has no gate and no bound. The open paper is the combination: <strong>gated editor-advantage selection</strong>. At generation g, the rewrite operator e_g produces a candidate state <span class="mono">s̃_g</span>. Keep RSEA’s gate on a disjoint task-validation split (does the state not regress?), and add a second, disjoint meta-validation split that asks whether the editor that produced it is better than its predecessor at improving a <em>fixed</em> reference target — the editor advantage of Episode 1. Accept an update to the editor only when both gates pass at level α_g. Then a union bound over G generations gives P(any accepted editor is harmful) ≤ Σ α_g = α, with sample sizes shared between the two splits. The paper’s own numbers make the question concrete rather than rhetorical: a task gate alone cost it a ±9.3-point interval, and it reports neither G nor its split sizes. The experiment to run is a sweep over validation size and generation count that reports, side by side, test regret on the task split and editor advantage per meta-call on the meta split — the second derivative and its price in one table.</p>
+
+<h2 id="papers">Papers</h2>
+<ol class="papers">
+<li>Michael Nguyen, Quoc Nguyen, Paul Vuong (2026), <i>Recursive Self-Evolving Agents via Held-Out Selection</i> — <a href="https://arxiv.org/abs/2606.28374">arXiv:2606.28374</a> (v1, 17 June 2026)</li>
+<li>Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao (2023), <i>Reflexion: Language Agents with Verbal Reinforcement Learning</i> — <a href="https://arxiv.org/abs/2303.11366">arXiv:2303.11366</a></li>
+<li>Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao (2023), <i>ReAct: Synergizing Reasoning and Acting in Language Models</i> — <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+<li>Lakshya A. Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems et al. (2025), <i>GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</i> — <a href="https://arxiv.org/abs/2507.19457">arXiv:2507.19457</a></li>
+<li>Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried, Graham Neubig (2024), <i>Agent Workflow Memory</i> — <a href="https://arxiv.org/abs/2409.07429">arXiv:2409.07429</a></li>
+<li>Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma et al. (2025), <i>Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</i> — <a href="https://arxiv.org/abs/2510.04618">arXiv:2510.04618</a></li>
+<li>Mirac Suzgun, Mert Yuksekgonul, Federico Bianchi, Dan Jurafsky, James Zou (2025), <i>Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory</i> — <a href="https://arxiv.org/abs/2504.07952">arXiv:2504.07952</a></li>
+<li>Mohit Shridhar, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam Trischler, Matthew Hausknecht (2021), <i>ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</i> — <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a></li>
+<li>Grégoire Mialon, Clémentine Fourrier, Craig Swift, Thomas Wolf, Yann LeCun, Thomas Scialom (2023), <i>GAIA: A Benchmark for General AI Assistants</i> — <a href="https://arxiv.org/abs/2311.12983">arXiv:2311.12983</a></li>
+<li>Shunyu Yao, Noah Shinn, Pedram Razavi, Karthik Narasimhan (2024), <i>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</i> — <a href="https://arxiv.org/abs/2406.12045">arXiv:2406.12045</a></li>
+<li>Shunyu Yao, Howard Chen, John Yang, Karthik Narasimhan (2022), <i>WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents</i> — <a href="https://arxiv.org/abs/2207.01206">arXiv:2207.01206</a></li>
+<li>Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang (2026), <i>Recursive self-improvement of AI research agents</i> — <a href="https://arxiv.org/abs/2609.26457">arXiv:2609.26457</a> (Episode 2)</li>
+<li>Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina (2026), <i>Hyperagents</i> — <a href="https://arxiv.org/abs/2603.19461">arXiv:2603.19461</a> (v2, 1 November 2026); Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (2026), <i>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</i> — <a href="https://arxiv.org/abs/2612.06167">arXiv:2612.06167</a> (Episode 1)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-02</p></div>
+</article>
+<template id="edition-ko">
+<nav class="rail" data-aria="contents" aria-label="목차"></nav>
+<nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
+<p class="post-date">2027-01-02 · 재귀적 자기개선 · 연재 3편 · 피클 · 한국어 편집본 · <a class="edition-link" lang="en" data-original href="?lang=en">English original</a></p>
+<h1>관문이 일을 한다</h1>
+<p class="standfirst">얼어 있는 모델 하나를 네 벤치마크에서 돌린 비교에서, RSEA는 자연어 수정안을 작업 상태로 받아들이는 조건으로 별도의 헬드아웃 분할에서 점수가 떨어지지 않을 것을 요구하고, 최종 답으로 굳히는 조건으로 엄격한 향상만 허용한다. 그 결과 ALFWorld가 64.6%에서 69.3%로 오르고(McNemar p=0.015), 재시도를 붙이면 79.4%가 되며, GAIA·τ-bench·WebShop에서는 유의하게 뒤지지 않는다. 같은 비교에서 헬드아웃 관문이 없는 온라인 치트시트는 ALFWorld에서 70.7%를 받고 WebShop에서는 ReAct의 0.429에 맞서 0.136으로 무너진다. RSEA에서 관문만 빼면 표본 안 100%, 시험 66.7%가 된다. 공헌은 관문이고, 편집자는 한 번도 바뀌지 않는다.</p>
+
+<h2 id="a-gate-in-place-of-a-better-artifact">더 나은 산출물이 아니라 관문</h2>
+<p class="lede">이 연재의 1편은 탁자 위에 한 가지 대상을 남겼다. 같은 출발 하네스 위에서 고정된 대상을 향해 잰 편집자 우위다. 2편은 연구 에이전트에게 자기 코드를 고치게 하고, 그 향상이 고리가 한 번도 보지 못한 과제까지 옮겨 가는지 시험했다. 두 편 모두 같은 선의 같은 쪽에 있었다. 바뀌는 것이 에이전트 자신의 부속이었다. 한쪽은 메타 에이전트였고 다른 쪽은 하네스였다. 이번 편은 선의 반대쪽, 실제로 배치된 시스템 대부분이 앉아 있는 쪽을 다룬다. 모델의 가중치는 움직이지 않는다. 바뀌는 것은 얼어 있는 모델 앞에 놓이는 자연어 한 조각이다. 쌓인 회고, 귀납된 워크플로, 손질된 플레이북, 치트시트, 최적화된 시스템 프롬프트다. 어떤 글을 고르든 고리가 안전해지도록 그 글을 남기는 규칙이 있는가?</p>
+<p>RSEA(《Recursive Self-Evolving Agents via Held-Out Selection》; Michael Nguyen, Quoc Nguyen, Paul Vuong, 모나시 대학교 말레이시아 캠퍼스 정보기술학부; arXiv:2606.28374v1, 2026년 6월 17일; 15쪽, 그림 3개, 표 6개; 이 글을 쓰는 시점까지 arXiv에는 v1뿐)는 더 나은 프롬프트가 아니라 장치로 답한다. 논문의 주장은 한 문장이다. 맥락 진화의 신뢰도는 진화하는 산출물에서 오는 것이 아니라, 그 산출물을 확정할지 정하는 선택 관문에서 온다. 만들어 내는 대로 확정하는 진화 고리는 자기 수정안의 분산을 그대로 물려받는다. 헬드아웃 성능이 오를 때에만 변경을 확정하는 고리는 진화하지 않는 것보다 나빠질 수 없다. 적어도 그 헬드아웃 분할에서는 그렇고, 논문은 이 보장이 어디까지 닿는지에 신경을 쓴다.</p>
+<p>저자들은 실패 양상에도 이름을 붙인다. 맥락 산만(context distraction)은 멀쩡히 작동하던 기본 정책을 망가뜨리는 주입 산출물이다. 이 연구에서 헬드아웃 관문이 없는 온라인 기법 하나인 Dynamic Cheatsheet는 ALFWorld에서 70.7%로 거의 최고였지만, WebShop에서는 ReAct 기준선의 0.429에 맞서 0.136을 받는다. 저자들은 이 붕괴가 더해진 맥락 탓에 전적으로 일어났다고 적는다. 이 대비가 논문 논지의 축소판이다. 맥락이 도움이 될 때는 크고 빠른 보상이 되는 바로 그 장치가, 도움이 되지 않을 때는 파국이 된다.</p>
+<p>이어지는 절에서는 저자들이 하나의 하네스 위에 다시 올린 여섯 기법, 세 겹 상태와 관문의 두 문턱, 같은 모델 하나로 돌리는 실험 설정, ALFWorld 결과와 그 향상이 나오는 지점, 도구 사용 벤치마크 세 개로의 전이 시험, 두 가지 소거 실험, 비용, 그리고 표가 초록보다 적게 말하는 몇 군데를 차례로 본다. 끝은 이 연재가 늘 끝나는 곳이다. 논문이 한 번도 재지 않는 양 앞이다.</p>
+
+<h2 id="six-artifacts-three-columns">여섯 산출물, 세 열</h2>
+<p>맥락 적응은 정책을 고정한 채, 가중치를 건드리지 않고 얼어 있는 모델의 행동을 개선하는 산출물 c, 곧 프롬프트에 주입되는 문자열을 찾는다. 기법들은 세 축에서 갈린다. c의 형태, 실행 피드백으로 c를 고치는 갱신 연산자, 어떤 c를 남길지 정하는 선택 규칙이다. 논문은 연구한 여섯 기법과 자기 기법을 정확히 이 틀에 놓는다. 세 번째 열이 가장 크게 갈리는 곳이고, 저자들이 신뢰도의 승패가 갈린다고 보는 곳이다.</p>
+<table class="wide">
+<thead>
+<tr><th>방법</th><th>산출물 형태</th><th>갱신 연산자</th><th>선택 규칙</th></tr>
+</thead>
+<tbody>
+<tr><td>Reflexion</td><td>과제별 회고</td><td>언어적 자기 피드백</td><td>없음(과제 안 재시도)</td></tr>
+<tr><td>GEPA</td><td>납작한 프롬프트</td><td>성찰적 변이</td><td>검증 미니배치 위 파레토</td></tr>
+<tr><td>AWM</td><td>워크플로 목록</td><td>성공 사례로부터 귀납</td><td>없음(귀납 후 주입)</td></tr>
+<tr><td>ACE</td><td>불릿 플레이북</td><td>덧붙이기만 하는 델타</td><td>검증 최고 유지(비엄격)</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td>치트시트 하나</td><td>온라인 재작성</td><td>없음(헬드아웃 관문 없음)</td></tr>
+<tr><td><strong>RSEA (ours)</strong></td><td>세 겹 상태</td><td>세 층 전체를 한 번에 다시 쓰기</td><td><strong>엄격한 헬드아웃 최고 유지</strong></td></tr>
+</tbody>
+</table>
+<p class="note">출처: Nguyen et al., 2026, 표 1. 여섯 기준선은 저자들 하네스 위의 충실한 재구현이다. 원래 저장소를 열어 핵심 루프를 옮겼고, 모든 기법을 RSEA와 같은 지점에 주입하며 같은 기법별 롤아웃 예산을 지켰다. ACE는 검증 최고를 유지하지만 비엄격하다. 서로 떨어진 헬드아웃 분할에서 엄격한 향상일 때에만 후보를 얼어 있는 최고 상태로 확정하는 것은 RSEA뿐이다.</p>
+<p>여섯 기법은 모두 알려진 기법이고, 각각 도움이 되는 단일 벤치마크에서 이겼다는 보고로 나왔다. 기준선은 약하거나 짝이 맞지 않았고, 기법마다 모델이나 디코딩 예산이 달랐다. 논문이 고치려는 문제가 그것이다. 여섯 기법을 같은 하네스, 같은 모델, 같은 주입 지점, 같은 기법별 롤아웃 예산 위에 다시 올려 상대적 장단과 실패 양상을 읽을 수 있게 만든다. 저자들은 원래 저장소를 열어 핵심 루프를 옮겨 여섯 기법을 모두 직접 다시 구현했다.</p>
+<p>두 번째 열에도 주장이 담겨 있다. 높은 수준의 전략, 재사용할 수 있는 하위 루틴, 구체적인 절차는 서로 바꿔 쓸 수 있는 종류의 지식이 아니다. 그런데 대부분의 기법은 셋을 납작한 문자열 하나에 접어 넣는다. 표의 왼쪽 끝에 있는 Reflexion은 한 과제 안에서 재시도를 거듭하며 적응하지만 과제 사이로 아무것도 나르지 못한다. GEPA는 납작한 프롬프트를 성찰적 파레토 진화로 최적화하고, AWM은 귀납한 워크플로 목록을, ACE는 덧붙이기만 하는 델타로 자라는 불릿 플레이북을, Dynamic Cheatsheet는 온라인에서 손질하는 치트시트 하나를 다룬다. 갱신에 선택 규칙을 붙인 것은 여섯 중 둘뿐이다. GEPA의 검증 미니배치 위 파레토 규칙과 ACE의 비엄격 검증 최고 유지다. 둘 다 저자들이 제안하는, 서로 떨어진 분할 위의 엄격한 관문은 아니다. 저자들이 더 해로운 문제로 꼽는 쪽은 관문 없는 확정이다.</p>
+
+<h2 id="three-layers-and-two-thresholds">세 겹과 두 문턱</h2>
+<p>RSEA는 자연어 세 겹으로 된 작은 상태 <span class="mono">s = (strategy, skills, playbook)</span>를 싣고 다닌다. <strong>전략</strong>은 많아야 몇 문장짜리 명령형 머리말이다. 무엇을 우선할지에 관한 정책이다. <strong>기술</strong>은 재사용할 수 있는 하위 루틴과 조건부 규칙의 짧은 목록이다. 다시 쓸 수 있는 동작의 모음이다. <strong>플레이북</strong>은 성공한 궤적에서 증류한 순서 있는 절차의 목록이고, 되풀이되는 과제군을 위한 것이다. 추론 시에는 상태 전체가 짧은 머리말로 렌더링되어, 그 밖에는 평범한 ReAct 루프의 과제 바로 앞에 주입된다. 논문은 이 주입된 진화 상태가 바닐라 ReAct와의 유일한 차이라고 강조한다.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 393" role="img" aria-label="RSEA의 한 세대. 자연어 세 겹 상태(전략, 기술, 플레이북)가 평범한 ReAct 루프의 과제 앞에 머리말로 주입된다. 상태를 진화 집합에서 굴려 궤적을 모으고, 같은 얼어 있는 LLM이 세 층을 모두 다시 써 후보를 만들고, 후보를 서로 떨어진 헬드아웃 검증 분할에서 채점한다. 점수가 퇴보하지 않으면 후보가 작업 상태가 되고(옆걸음 수용), 엄격한 향상일 때에만 얼어 있는 최고 상태를 갱신한다. 엄격히 나아지는 후보가 없으면 빈 상태, 곧 바닐라 ReAct를 돌려준다.">
+<text x="10" y="16" font-size="11.5" fill="currentColor" opacity="0.55">RSEA의 한 세대 — 모델은 얼어 있고, 다시 쓰이고 관문을 지나는 것은 글 상태다</text>
+<rect x="8" y="26" width="640" height="98" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="46" font-size="12.4" fill="currentColor" font-weight="600">상태 s_g — 자연어 세 겹, 머리말로 렌더링해 주입</text>
+<text x="20" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">전략</text>
+<text x="20" y="82" font-size="9.8" fill="currentColor" opacity="0.74">명령형 머리말,</text>
+<text x="20" y="96" font-size="9.8" fill="currentColor" opacity="0.74">많아야 몇 문장</text>
+<text x="232" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">기술</text>
+<text x="232" y="82" font-size="9.8" fill="currentColor" opacity="0.74">재사용 하위 루틴과</text>
+<text x="232" y="96" font-size="9.8" fill="currentColor" opacity="0.74">조건부 규칙</text>
+<text x="444" y="66" font-size="11.0" fill="currentColor" font-weight="600" opacity="0.9">플레이북</text>
+<text x="444" y="82" font-size="9.8" fill="currentColor" opacity="0.74">성공 궤적에서 증류한</text>
+<text x="444" y="96" font-size="9.8" fill="currentColor" opacity="0.74">순서 있는 절차 목록</text>
+<text x="20" y="114" font-size="9.7" fill="currentColor" opacity="0.62">평범한 ReAct 루프의 과제 바로 앞에 주입; 과제 LLM = 다시 쓰기 LLM = 얼어 있는 모델 π 하나</text>
+<line x1="328" y1="124" x2="328" y2="148" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M328 156 l-4 -8 h8 z" fill="currentColor"/>
+<text x="338" y="141" font-size="10.0" fill="currentColor" opacity="0.62">진화 집합 D_e에서 굴리기</text>
+<rect x="8" y="158" width="316" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="178" font-size="12.0" fill="currentColor" font-weight="600">1 · 진화 집합 D_e</text>
+<text x="20" y="197" font-size="9.8" fill="currentColor" opacity="0.82">현재 상태를 진화 집합에서 굴리고,</text>
+<text x="20" y="213" font-size="9.8" fill="currentColor" opacity="0.82">(과제, 궤적, 환경 검증 결과)를 모은다,</text>
+<text x="20" y="229" font-size="9.8" fill="currentColor" opacity="0.66">성공과 실패 궤적을 고르게 섞어 표본으로</text>
+<line x1="324" y1="199" x2="351" y2="199" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M359 199 l-8 -4 v8 z" fill="currentColor"/>
+<rect x="364" y="158" width="284" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="376" y="178" font-size="12.0" fill="currentColor" font-weight="600">2 · SelfRewrite — 같은 얼어 있는 LLM</text>
+<text x="376" y="197" font-size="9.8" fill="currentColor" opacity="0.82">그 궤적으로 세 층을 모두 다시 쓴다;</text>
+<text x="376" y="213" font-size="9.8" fill="currentColor" opacity="0.82">어느 층이든 다시 쓰거나 버린다 (덧붙이기 아님),</text>
+<text x="376" y="229" font-size="9.8" fill="currentColor" opacity="0.66">그래서 상태가 한없이 자라지 않는다</text>
+<line x1="506" y1="240" x2="506" y2="263" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<path d="M506 271 l-4 -8 h8 z" fill="currentColor"/>
+<text x="516" y="257" font-size="10.0" fill="currentColor" opacity="0.62">후보 s̃_g</text>
+<rect x="8" y="273" width="640" height="88" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="293" font-size="12.0" fill="currentColor" font-weight="600">3 · 헬드아웃 검증 분할 D_v — 점수 v = Eval(π, s̃_g, D_v)</text>
+<text x="20" y="313" font-size="10.0" fill="currentColor" opacity="0.84">v ≥ Eval(π, s, D_v)  →  옆걸음 수용: 작업 상태 s ← s̃_g (고원을 넘게 한다)</text>
+<text x="20" y="331" font-size="10.0" fill="currentColor" opacity="0.84">v &gt; v*  →  엄격한 최고 갱신: 얼어 있는 최고 s* ← s̃_g, v* ← v (엄격한 향상에서만)</text>
+<text x="20" y="351" font-size="10.0" fill="currentColor" opacity="0.7">어느 세대에서도 엄격히 나아지지 않으면 빈 상태를 돌려준다: RSEA는 정확히 바닐라 ReAct</text>
+<text x="10" y="381" font-size="10.0" fill="currentColor" opacity="0.62">테스트 분할에서는 얼어 있는 최고 s* 하나만 채점한다. 세대 g = 1 … G만큼 되풀이.</text>
+</svg>
+</div>
+<figcaption>RSEA의 한 세대(Nguyen et al., 2026, 그림 2와 알고리즘 1을 따름). 세 겹 상태가 평범한 ReAct 루프의 과제 앞에 머리말로 주입된다. 같은 얼어 있는 LLM이 진화 집합 궤적으로 세 층을 모두 다시 쓰고, 후보는 서로 떨어진 헬드아웃 검증 분할에서 채점된다. 퇴보하지 않은 후보가 작업 상태가 되고(옆걸음 수용), 엄격한 향상에서만 얼어 있는 최고를 갱신한다. 엄격히 나아지는 후보가 없으면 빈 상태 — 정확히 바닐라 ReAct — 를 돌려준다.</figcaption>
+</figure>
+<p>진화는 개발 풀을 서로 떨어진 <strong>진화 집합</strong> <span class="mono">D_e</span>와 <strong>검증 집합</strong> <span class="mono">D_v</span>로 나누어 돌아간다. g세대에는 현재 상태를 <span class="mono">D_e</span>에서 굴려 (과제, 궤적, 환경이 검증한 결과) 튜플을 모은다. 그러고 나면 같은 얼어 있는 LLM이 스스로의 메타 최적화자가 된다. 현재의 세 층과, 성공한 궤적과 실패한 궤적을 고르게 섞은 표본을 받아 다시 쓴 세겹 <span class="mono">s̃_g</span>를 낸다. 다시 쓰기 프롬프트는 옮겨 쓸 수 있는 규칙을 궤적에서 끌어내라고 요구한다. 성공한 행동 표현을 그대로 인용하고, 물건이나 값이 어디서 발견됐는지 적고, 관찰된 실패를 피했을 규칙을 더하라고 한다. 그리고 모든 기술과 플레이북 항목을 하나의 일반적이고 사례에 묶이지 않는 문자열로 유지하라고 한다. 덧붙이기만 하는 기법과 달리 이 연산자는 어느 층이든 다시 쓰거나 버릴 수 있어서 상태가 한없이 자라지 않는다. 납작한 프롬프트 최적화기와 달리 세 구조화된 층을 한 번에 고친다.</p>
+<p>선택이 핵심이고, 문턱은 하나가 아니라 둘이다. 후보 <span class="mono">s̃_g</span>는 <span class="mono">D_v</span>에서 <span class="mono">v</span>로 채점된다. <span class="mono">v ≥ Eval(π, s, D_v)</span>이면 후보가 새 작업 상태가 된다. 탐색이 고원을 넘게 하는 옆걸음 수용(lateral accept)이다. 얼어 있는 최고 상태 <span class="mono">s*</span>는 <span class="mono">v &gt; v*</span>일 때, 곧 엄격하게 향상할 때에만 갱신된다. 어느 세대에서도 빈 상태보다 엄격히 나은 후보가 나오지 않으면 RSEA는 빈 상태를 돌려주고, 그때는 정확히 ReAct 그대로가 된다. 테스트 분할에서는 얼어 있는 최고 상태 하나만 실행되므로, 테스트 과제가 선택 결정에 닿는 일은 없다. 선택 신호는 그것이 촘촘한 곳(ALFWorld, τ-bench)에서는 환경이 검증한 성공이고, 성공이 드문 곳(WebShop)에서는 벤치마크의 촘촘한 보상이다.</p>
+<p>재시도 변형 <span class="mono">RSEA<sub>R</sub></span>는 얼어 있는 상태 <span class="mono">s*</span>를 Reflexion식 다중 시도 루프에 주입해, 좋은 시작 정책과 과제 안 자기 수정을 짝지운다. 논문은 둘이 직교한다고 말하며 소거 실험 절을 그 근거로 든다.</p>
+
+<h2 id="one-backbone-four-benchmarks">모델 하나, 벤치마크 넷</h2>
+<p>실험 설정은 저자들이 공정성 철칙이라 부르는 것을 중심으로 짜였다. 자기 기법과 모든 기준선이 같은 로컬 모델과 같은 디코딩 예산을 쓰고, 과제 LLM과 회고·다시 쓰기 LLM이 같은 모델이다. ALFWorld에는 Qwen2.5-7B-Instruct를 쓴다. 기본 에이전트를 천장 아래에 두려는 선택이다. 도구 사용 벤치마크 셋에는 Qwen3-30B-A3B-Instruct를 쓰고, vLLM으로 4×A100에서 돌리며 라운드 로빈으로 배정해 모든 기법이 같은 컴퓨트를 나눈다.</p>
+<ul>
+<li><strong>ALFWorld</strong> — 텍스트 가정 과제, 환경이 검증한 성공. 균형 잡힌 134과제 시험 집합, 시드 5개, 서로 떨어진 30과제 개발 풀.</li>
+<li><strong>GAIA</strong>(v1) — Level-1 텍스트 과제, 직접 만든 search·fetch·python 도구, 공식 결정론 채점기. 30과제.</li>
+<li><strong>τ-bench</strong>(소매) — LLM 사용자 시뮬레이터가 붙은 도구 호출 에이전트, 공식 DB 해시 보상. 헬드아웃 평가 60과제.</li>
+<li><strong>WebShop</strong> — 1,000개 상품 부분 집합, Lucene 검색, 속성·옵션·가격의 촘촘한 보상. 헬드아웃 평가 100과제.</li>
+</ul>
+<p>설정의 디테일 하나가 뒤에서 중요해진다. 도구 사용 벤치마크에서는 공식 개발 분할이 이 모델에 이미 포화되어 있어서, 저자들은 시드로 섞은 시험 풀에서 서로 떨어진 진화·검증·평가 조각을 잘라 쓴다. 조각 사이에 누출은 없다. 그래서 전이 숫자들은 섞인 분할의 시드 하나와 작지 않은 평가 규모에 기댄다. 결과는 성공률(ALFWorld, GAIA, τ-bench) 또는 평균 촘촘한 점수(WebShop)이고, 가능한 곳에서는 다중 시드 평균 ± 95% 신뢰구간을 붙이고, 짝지은 (과제, 시드) 칸 위에서 McNemar 검정을 한다. 시드 하나로 돌리는 전이 벤치마크에서는 과제 위에서 검정한다.</p>
+
+<h2 id="what-the-gate-buys-on-alfworld">ALFWorld에서 관문이 사는 것</h2>
+<p>논문 표 2는 7B 모델 위 열 기법 전체 비교다. RSEA의 단일 패스 사전 지식은 69.3%로 ReAct의 64.6%를 넘는다. +4.7점이고 짝지은 검정에서 유의하다(p=0.015). GEPA 63.9%(p=0.004)와 AWM 65.4%(p=0.037)도 유의하게 앞선다. ACE 66.9%(p=0.20), Dynamic Cheatsheet 70.7%(p=0.45)와는 동점이다. 이 열의 이야기는 7B 모델에서는 주입 맥락 기준선 대부분이 ReAct 위에서 거의 움직이지 못한다는 것이다. 진화한 프롬프트가 정책을 자주 산만하게 만든다.</p>
+<table class="wide">
+<thead>
+<tr><th>단일 패스</th><th class="num">성공률 (%)</th><th>+ 재시도</th><th class="num">성공률 (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>ReAct</td><td class="num">64.6 ± 4.3</td><td>Reflexion</td><td class="num">76.4</td></tr>
+<tr><td>GEPA</td><td class="num">63.9 ± 5.3</td><td>GEPA<sub>R</sub></td><td class="num">75.8 ± 5.4</td></tr>
+<tr><td>AWM</td><td class="num">65.4 ± 3.3</td><td>—</td><td class="num">—</td></tr>
+<tr><td>ACE</td><td class="num">66.9 ± 2.5</td><td>ACE<sub>R</sub></td><td class="num">76.7 ± 4.9</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td class="num">70.7 ± 3.4</td><td>—</td><td class="num">—</td></tr>
+<tr><td><strong>RSEA (ours)</strong></td><td class="num"><strong>69.3 ± 9.3</strong> (+4.7)</td><td><strong>RSEA<sub>R</sub> (ours)</strong></td><td class="num"><strong>79.4 ± 7.4</strong> (+14.8)</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Nguyen et al., 2026, 표 2와 6절. ALFWorld 성공률, 134과제 × 시드 5, Qwen2.5-7B-Instruct; 보고된 곳의 평균 ± 95% 신뢰구간. 굵게 = 논문의 굵은 칸. 원문의 초록 아래첨자(+4.7, +14.8)는 ReAct 대비 McNemar 유의 향상이다. 본문의 McNemar p값: RSEA 대 ReAct 0.015, GEPA 0.004, AWM 0.037, ACE 0.20, Dynamic Cheatsheet 0.45; RSEA<sub>R</sub> 대 ReAct와 단일 패스 RSEA는 p&lt;10<sup>−4</sup>; RSEA<sub>R</sub> 대 Reflexion 0.09, ACE<sub>R</sub> 0.13, GEPA<sub>R</sub> 0.052. 논문은 AWM과 Dynamic Cheatsheet의 +재시도 줄을 보고하지 않고 Reflexion의 신뢰구간도 없다. RSEA의 ±9.3은 표에서 가장 넓은 구간이다.</p>
+<p>재시도 루프를 붙이면 그림이 달라진다. <span class="mono">RSEA<sub>R</sub></span>는 79.4%로 ReAct보다 14.8점 높고, ReAct와 단일 패스 RSEA 양쪽 모두에 대해 유의하다(둘 다 p&lt;10<sup>−4</sup>). 가장 강한 재시도 기준선들과의 차이는 판정이 아니라 경향이다. Reflexion 76.4%(p=0.09), <span class="mono">ACE<sub>R</sub></span> 76.7%(p=0.13), <span class="mono">GEPA<sub>R</sub></span> 75.8%(p=0.052)다. 논문은 “경향적으로 앞선다”고 적었고, 그것이 정확한 독법이다. 재시도 열에는 빠진 줄이 둘 있다. <span class="mono">AWM<sub>R</sub></span>과 <span class="mono">DC<sub>R</sub></span>이 없어서 재시도 비교는 여섯 줄이 아니라 네 줄이다.</p>
+<p>표에서 한 가지는 잠깐 멈춰 볼 만하다. RSEA의 95% 구간 ±9.3점은 표에 보고된 구간 아홉 개 가운데 가장 넓고, <span class="mono">RSEA<sub>R</sub></span>의 ±7.4도 재시도 기준선(<span class="mono">GEPA<sub>R</sub></span> ±5.4, <span class="mono">ACE<sub>R</sub></span> ±4.9)과 ReAct(±4.3)보다 넓다. +4.7점은 자기 구간의 반폭보다 작다. 유의한 이유는 두 독립 구간이 서로를 비껴가서가 아니라, McNemar 검정이 짝지은 (과제, 시드) 칸 134×5 = 670개 위에서 돌기 때문이다. 같은 칸에서 기법과 기준선이 같은 과제를 푼다. 빈 상태를 돌려줄 수 있고 엄격한 승리에서만 얼어붙는 관문이 안전을 분산으로 사는 것이고, 그 값이 보이는 곳이 이 구간이다.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 316" role="img" aria-label="ALFWorld 과제군별 성공률, 시드 5, 논문 표 3. 각 군은 ReAct, RSEA, RSEA_R 세 막대로 이루어진다. examine: 6.7, 26.7, 44.4. pick_two: 36.5, 43.5, 67.1. pick_and_place: 82.5, 91.7, 99.2. heat: 76.5, 79.1, 87.0. cool: 81.0, 83.8, 88.6. clean: 80.0, 73.5, 79.4.">
+<rect x="10" y="4" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="29" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">ReAct</text>
+<rect x="80" y="4" width="14" height="9" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="99" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">RSEA</text>
+<rect x="146" y="4" width="14" height="9" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="165" y="12.6" font-size="9.6" fill="currentColor" opacity="0.78">RSEA_R (재시도)</text>
+<text x="102" y="55" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">examine</text>
+<rect x="110" y="36" width="30.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="145.2" y="43.4" font-size="9.0" fill="currentColor" opacity="0.82">6.7</text>
+<rect x="110" y="47" width="120.1" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="235.1" y="54.4" font-size="9.0" fill="currentColor" opacity="0.82">26.7</text>
+<rect x="110" y="58" width="199.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="314.8" y="65.4" font-size="9.0" fill="currentColor" opacity="0.82">44.4</text>
+<text x="102" y="93" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">pick_two</text>
+<rect x="110" y="74" width="164.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="279.2" y="81.4" font-size="9.0" fill="currentColor" opacity="0.82">36.5</text>
+<rect x="110" y="85" width="195.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="310.8" y="92.4" font-size="9.0" fill="currentColor" opacity="0.82">43.5</text>
+<rect x="110" y="96" width="301.9" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="416.9" y="103.4" font-size="9.0" fill="currentColor" opacity="0.82">67.1</text>
+<text x="102" y="131" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">pick_and_place</text>
+<rect x="110" y="112" width="371.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="486.2" y="119.4" font-size="9.0" fill="currentColor" opacity="0.82">82.5</text>
+<rect x="110" y="123" width="412.7" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="527.7" y="130.4" font-size="9.0" fill="currentColor" opacity="0.82">91.7</text>
+<rect x="110" y="134" width="446.4" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="561.4" y="141.4" font-size="9.0" fill="currentColor" opacity="0.82">99.2</text>
+<text x="102" y="169" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">heat</text>
+<rect x="110" y="150" width="344.2" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="459.2" y="157.4" font-size="9.0" fill="currentColor" opacity="0.82">76.5</text>
+<rect x="110" y="161" width="355.9" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="470.9" y="168.4" font-size="9.0" fill="currentColor" opacity="0.82">79.1</text>
+<rect x="110" y="172" width="391.5" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="506.5" y="179.4" font-size="9.0" fill="currentColor" opacity="0.82">87.0</text>
+<text x="102" y="207" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">cool</text>
+<rect x="110" y="188" width="364.5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="479.5" y="195.4" font-size="9.0" fill="currentColor" opacity="0.82">81.0</text>
+<rect x="110" y="199" width="377.1" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="492.1" y="206.4" font-size="9.0" fill="currentColor" opacity="0.82">83.8</text>
+<rect x="110" y="210" width="398.7" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="513.7" y="217.4" font-size="9.0" fill="currentColor" opacity="0.82">88.6</text>
+<text x="102" y="245" font-size="10.2" fill="currentColor" opacity="0.82" text-anchor="end">clean</text>
+<rect x="110" y="226" width="360" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<text x="475" y="233.4" font-size="9.0" fill="currentColor" opacity="0.82">80.0</text>
+<rect x="110" y="237" width="330.8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.36"/>
+<text x="445.8" y="244.4" font-size="9.0" fill="currentColor" opacity="0.82">73.5</text>
+<rect x="110" y="248" width="357.3" height="8" rx="1.5" fill="currentColor" fill-opacity="0.92"/>
+<text x="472.3" y="255.4" font-size="9.0" fill="currentColor" opacity="0.82">79.4</text>
+<line x1="110" y1="262" x2="560" y2="262" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="110" y1="262" x2="110" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="110" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="222.5" y1="262" x2="222.5" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="222.5" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="335" y1="262" x2="335" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="335" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="447.5" y1="262" x2="447.5" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="447.5" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<line x1="560" y1="262" x2="560" y2="266" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="560" y="278" font-size="9.2" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="335" y="298" font-size="9.4" fill="currentColor" opacity="0.6" text-anchor="middle">성공률(%), 134과제 × 시드 5 — 각 군의 위에서부터 ReAct, RSEA, RSEA_R</text>
+</svg>
+</div>
+<figcaption>ALFWorld 과제군별 성공률(Nguyen et al., 2026, 표 3; 134과제 × 시드 5, Qwen2.5-7B). 군마다 위에서부터 ReAct, RSEA, RSEA<sub>R</sub> 세 막대다. RSEA의 향상은 진화한 기술과 플레이북이 겨냥한 군(examine, pick_two, pick_and_place)에 몰려 있고, 유일한 퇴보는 clean의 −6.5점이며 재시도가 회복한다.</figcaption>
+</figure>
+<p>과제군별 분해는 향상을 진화한 상태가 실제로 말하는 내용에 묶는다. <span class="mono">examine</span>에서 ReAct는 6.7%, RSEA는 26.7%(재시도 44.4%)를 푼다. 진화한 기술 “물건을 살피기 전에 &lt;desklamp&gt;를 쓰라”가 기본 에이전트의 지배적 실패를 정확히 고치기 때문이다. <span class="mono">pick_two</span>는 7.0점(36.5 → 43.5), <span class="mono">pick_and_place</span>는 9.2점(82.5 → 91.7) 오르는데, 논문은 이를 플레이북의 집기-먼저-놓기 절차 덕으로 돌린다. <span class="mono">heat</span>와 <span class="mono">cool</span>은 2.6점과 2.8점 움직인다. 유일한 퇴보는 <span class="mono">clean</span>이고 6.5점 내려간다(80.0 → 73.5). 논문은 가벼운 산만이라 부르고, 재시도 루프가 79.4%로 회복한다. 부록 A에 인용된 ALFWorld의 얼어붙은 상태를 보면, 전략은 “Nothing happens.”를 돌려주는 같은 행동을 되풀이하지 말 것, 놓기 전에 물건을 집을 것, 물건을 살피기 전에 데스크램프를 쓸 것이다. 기술에는 “if not (take &lt;obj&gt; from &lt;recep&gt;), go to another location and try again” 같은 항목이 들어 있고, 플레이북은 pick-and-place 순서를 풀어 적는다. 사람이 읽을 수 있는 상태와 과제군별 향상이 이렇게 맞아떨어지는 것은 문자열 하나짜리 기준선이 드러내지 못하는 성질이라고 저자들은 적는다.</p>
+<div class="measured"><span class="lbl">측정된 것</span><p><strong>69.3% 대 64.6%</strong> — ALFWorld에서 RSEA 단일 패스 대 ReAct(134과제 × 시드 5, Qwen2.5-7B; McNemar p=0.015), 재시도 <strong>79.4%</strong>(ReAct 대비 +14.8, p&lt;10<sup>−4</sup>). RSEA의 95% 구간은 ±9.3으로 표 2에서 가장 넓다. 출처: Nguyen et al., 2026, 표 2와 6절.</p></div>
+
+<h2 id="no-artifact-wins-everywhere">어디서나 이기는 산출물은 없다</h2>
+<p>같은 여섯 기법을 단일 패스로 네 벤치마크에 나란히 놓은 것이 표 4다. 세 가지가 두드러지고, 셋 다 이기는 산출물에 관한 단순한 이야기를 깎아 내린다.</p>
+<table class="wide">
+<thead>
+<tr><th>방법</th><th class="num">ALFWorld ↑ 성공률 %</th><th class="num">GAIA ↑ 정확도 %</th><th class="num" style="text-transform:none">τ-bench ↑ 성공률 %</th><th class="num">WebShop ↑ 점수</th></tr>
+</thead>
+<tbody>
+<tr><td>ReAct</td><td class="num">64.6</td><td class="num">16.7</td><td class="num">41.7</td><td class="num">0.429</td></tr>
+<tr><td>GEPA</td><td class="num">63.9</td><td class="num">–</td><td class="num">41.7</td><td class="num">0.415</td></tr>
+<tr><td>AWM</td><td class="num">65.4</td><td class="num">–</td><td class="num"><strong>51.7</strong></td><td class="num"><strong>0.460</strong></td></tr>
+<tr><td>ACE</td><td class="num">66.9</td><td class="num">–</td><td class="num">40.0</td><td class="num">0.453</td></tr>
+<tr><td>Dynamic Cheatsheet</td><td class="num"><strong>70.7</strong></td><td class="num">–</td><td class="num">36.7</td><td class="num">0.136</td></tr>
+<tr><td>RSEA (ours)</td><td class="num">69.3⋆</td><td class="num">13.3</td><td class="num">40.0</td><td class="num">0.437</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Nguyen et al., 2026, 표 4(단일 패스 기법). ALFWorld: 성공률 %, 134과제 × 시드 5, 7B. GAIA: 정확도 %, 30과제, 30B. τ-bench 소매: 성공률 %, 평가 60과제, 30B. WebShop: 평균 촘촘한 점수, 평가 100과제, 30B. 굵게 = 논문이 표시한 열의 최고: ALFWorld는 Dynamic Cheatsheet(70.7), τ-bench와 WebShop은 AWM. ⋆ ALFWorld에서 RSEA 대 ReAct, McNemar p=0.015. ReAct를 뺀 나머지 네 기준선의 GAIA 값은 보고되지 않았다(줄표). τ-bench, WebShop, GAIA에서 논문은 RSEA가 ReAct와 통계적으로 동점이라고 보고한다(McNemar p&gt;0.1). 전이 벤치마크는 섞은 분할의 시드 하나로 돌고 신뢰구간을 보고하지 않는다.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 298" role="img" aria-label="논문 표 4에 따른 네 벤치마크 단일 패스 비교. ALFWorld 성공률 퍼센트, 7B: ReAct 64.6, GEPA 63.9, AWM 65.4, ACE 66.9, Dynamic Cheatsheet 70.7, RSEA 69.3. τ-bench 성공률 퍼센트, 30B: 41.7, 41.7, 51.7, 40.0, 36.7, 40.0. WebShop 평균 점수, 30B: 0.429, 0.415, 0.460, 0.453, 0.136, 0.437. 큰 점이 열의 최고다: ALFWorld는 Dynamic Cheatsheet, τ-bench와 WebShop은 AWM. GAIA는 ReAct 16.7과 RSEA 13.3만 보고한다.">
+<text x="187" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">ALFWorld — 성공률 %</text>
+<line x1="112" y1="232" x2="262" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="112" y1="232" x2="112" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="112" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">60</text>
+<line x1="187" y1="232" x2="187" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="187" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">66</text>
+<line x1="262" y1="232" x2="262" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="262" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">72</text>
+<text x="363" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">τ-bench — 성공률 %</text>
+<line x1="288" y1="232" x2="438" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="288" y1="232" x2="288" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">30</text>
+<line x1="348" y1="232" x2="348" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="348" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">40</text>
+<line x1="408" y1="232" x2="408" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="408" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<text x="539" y="44" font-size="10.0" fill="currentColor" font-weight="600" opacity="0.86" text-anchor="middle">WebShop — 평균 점수</text>
+<line x1="464" y1="232" x2="614" y2="232" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="464" y1="232" x2="464" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="464" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="539" y1="232" x2="539" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="539" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0.25</text>
+<line x1="614" y1="232" x2="614" y2="236" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="614" y="248" font-size="9.0" fill="currentColor" opacity="0.62" text-anchor="middle">0.5</text>
+<text x="100" y="87.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">ReAct</text>
+<circle cx="169.5" cy="84" r="3.3" fill="currentColor"/>
+<text x="177.5" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8">64.6</text>
+<circle cx="358.2" cy="84" r="3.3" fill="currentColor"/>
+<text x="366.2" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8">41.7</text>
+<circle cx="592.7" cy="84" r="3.3" fill="currentColor"/>
+<text x="584.7" y="87.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.429</text>
+<text x="100" y="113.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">GEPA</text>
+<circle cx="160.8" cy="110" r="3.3" fill="currentColor"/>
+<text x="168.8" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8">63.9</text>
+<circle cx="358.2" cy="110" r="3.3" fill="currentColor"/>
+<text x="366.2" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8">41.7</text>
+<circle cx="588.5" cy="110" r="3.3" fill="currentColor"/>
+<text x="580.5" y="113.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.415</text>
+<text x="100" y="139.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">AWM</text>
+<circle cx="179.5" cy="136" r="3.3" fill="currentColor"/>
+<text x="187.5" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8">65.4</text>
+<circle cx="418.2" cy="136" r="5.0" fill="currentColor"/>
+<text x="410.2" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">51.7</text>
+<circle cx="602" cy="136" r="5.0" fill="currentColor"/>
+<text x="594" y="139.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.460</text>
+<text x="100" y="165.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">ACE</text>
+<circle cx="198.3" cy="162" r="3.3" fill="currentColor"/>
+<text x="190.3" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">66.9</text>
+<circle cx="348" cy="162" r="3.3" fill="currentColor"/>
+<text x="356" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8">40.0</text>
+<circle cx="599.9" cy="162" r="3.3" fill="currentColor"/>
+<text x="591.9" y="165.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.453</text>
+<text x="100" y="191.4" font-size="9.2" fill="currentColor" opacity="0.8" text-anchor="end">Dynamic Cheatsheet</text>
+<circle cx="245.8" cy="188" r="5.0" fill="currentColor"/>
+<text x="237.8" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">70.7</text>
+<circle cx="328.2" cy="188" r="3.3" fill="currentColor"/>
+<text x="336.2" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8">36.7</text>
+<circle cx="504.8" cy="188" r="3.3" fill="currentColor"/>
+<text x="512.8" y="191.2" font-size="8.8" fill="currentColor" opacity="0.8">0.136</text>
+<text x="100" y="217.4" font-size="9.2" fill="currentColor" opacity="0.95" text-anchor="end">RSEA (ours)</text>
+<circle cx="228.2" cy="214" r="3.3" fill="currentColor"/>
+<text x="220.2" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">69.3</text>
+<circle cx="348" cy="214" r="3.3" fill="currentColor"/>
+<text x="356" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8">40.0</text>
+<circle cx="595.1" cy="214" r="3.3" fill="currentColor"/>
+<text x="587.1" y="217.2" font-size="8.8" fill="currentColor" opacity="0.8" text-anchor="end">0.437</text>
+<text x="10" y="272" font-size="9.4" fill="currentColor" opacity="0.62">큰 점 = 그 열의 최고(논문 표 4의 굵은 칸).</text>
+<text x="10" y="288" font-size="9.4" fill="currentColor" opacity="0.62">GAIA 열(30과제, 30B): ReAct 16.7, RSEA 13.3 — 다른 기준선 넷은 보고되지 않음.</text>
+</svg>
+</div>
+<figcaption>벤치마크별 단일 패스 비교(Nguyen et al., 2026, 표 4). ALFWorld: 성공률 %, 134과제 × 시드 5, 7B. τ-bench 소매: 성공률 %, 평가 60과제, 30B. WebShop: 평균 촘촘한 점수, 평가 100과제, 30B. 큰 점은 논문이 굵게 표시한 열의 최고다: ALFWorld는 Dynamic Cheatsheet(70.7), τ-bench(51.7)와 WebShop(0.460)은 AWM. RSEA는 τ-bench, WebShop, GAIA에서 ReAct와 통계적으로 동점이다(p&gt;0.1). GAIA 열은 ReAct 16.7과 RSEA 13.3만 보고한다.</figcaption>
+</figure>
+<p>첫째, 어느 기법 하나도 모든 곳을 지배하지 못한다. RSEA가 ALFWorld에서 유의한 향상을 내지만, 30B 도구 사용 벤치마크에서는 구체적 워크플로를 귀납하는 AWM이 근소하게 최고다. τ-bench 51.7%, WebShop 0.460이다. 저자들의 범위 조건이 이것을 예측하기에 충분히 분명하다. 진화한 자연어 상태는 병목이 절차적 전략일 때 가장 도움이 되고, 긴 도메인 위키나 자세한 도구 API가 진화한 전략이 더할 내용을 이미 대부분 품고 있을 때(τ-bench), 또는 병목이 검색과 근거 찾기일 때(WebShop, GAIA) 가장 덜 도움이 된다.</p>
+<p>둘째, RSEA는 통계적 의미에서 퇴보하지 않는다. WebShop에서는 진화한 후보가 모두 헬드아웃 검증 점수를 해쳐서 얼어붙은 상태가 빈 상태가 되었고, RSEA는 사실상 ReAct다. 0.437 대 0.429다. τ-bench(40.0 대 41.7)와 GAIA(13.3 대 16.7)에서는 논문이 RSEA와 ReAct가 통계적으로 동점이라 보고한다. McNemar p&gt;0.1이다. GAIA는 더 가까이 볼 만하다. 그 열에는 ReAct와 RSEA 둘만 있고 다른 기준선 네 개는 줄표다. 두 숫자의 차이는 3.4점이고, 30과제 중 한 과제다. 실시간 웹 검색 때문에 같은 얼어붙은 상태를 두 번 독립적으로 평가하면 1과제 이하의 차이 부호가 뒤집힌다.</p>
+<p>셋째, 안전과 붕괴를 가르는 것이 선택이다. 헬드아웃 관문이 없는 Dynamic Cheatsheet는 ALFWorld에서 70.7%로 단일 패스 최고지만, WebShop에서는 ReAct의 0.429에 맞서 0.136으로 무너지고(68% 낮다, 논문 표에서 가장 큰 차이다), τ-bench에서는 36.7%로 최하위다. τ-bench에서는 신호가 있는 동안 헬드아웃 검증 점수가 세대를 지나며 0.20에서 0.36으로 오르고, WebShop에서는 엄격한 관문이 퇴보하는 후보를 모두 거절한다. 부록 A의 τ-bench 진화 전략은 소매 정책을 충실히 요약한 것이다. 이메일로 먼저 신원을 확인하고, 없으면 이름과 우편번호로 대신하며, 수정·취소·교환은 도구를 부르기 전에 사용자에게 확인하고, 주문 ID를 지어내지 말고, 배송된 주문만 교환한다는 식이다. 저자들은 30B 에이전트가 이미 그 대부분을 위키에서 따라 하고 있어서 헬드아웃 향상이 중립이라고 적는다.</p>
+<div class="caveat"><span class="lbl">표의 표시를 가까이 읽기</span><p>별표(RSEA p=0.015 대 ReAct)는 ALFWorld에만 붙어 있다. τ-bench와 GAIA에서 RSEA의 점추정치는 ReAct보다 조금 아래다(40.0 대 41.7, 13.3 대 16.7). “퇴보하지 않는다”는 짝지은 검정의 결과이지 모든 평균이 더 높다는 뜻이 아니다. 표 4에는 신뢰구간이 없고, GAIA 열은 여섯 줄 중 두 줄뿐이며, 전이 벤치마크는 섞인 분할의 시드 하나로 돌아간다. 논문 스스로 밝힌 한계이고, 이 표를 벗어나 주장을 읽을 때 중요하다.</p></div>
+
+<h2 id="what-the-gate-prevents">관문이 막는 것</h2>
+<p>소거 실험 둘이 RSEA를 일반 프롬프트 최적화기와 가르는 두 설계, 곧 세 겹 상태와 엄격한 헬드아웃 선택을 각각 분리한다. 둘 다 ALFWorld 시험 집합, 같은 ReAct 루프, 온도 0.6 다중 시드 디코딩을 쓰고, 주입하는 머리말(층 소거) 또는 선택 규칙(선택 소거)만 바꾼다.</p>
+<table class="wide">
+<thead>
+<tr><th>변형</th><th class="num">표본 안 (%)</th><th class="num">시험 (%)</th></tr>
+</thead>
+<tbody>
+<tr><td>층 · 빈 상태 (= ReAct)</td><td class="num">–</td><td class="num">64.2</td></tr>
+<tr><td>층 · 전략만</td><td class="num">–</td><td class="num">67.3</td></tr>
+<tr><td>층 · 기술만</td><td class="num">–</td><td class="num"><strong>69.8</strong></td></tr>
+<tr><td>층 · 플레이북만</td><td class="num">–</td><td class="num"><strong>69.8</strong></td></tr>
+<tr><td>층 · 전략 + 기술</td><td class="num">–</td><td class="num">67.9</td></tr>
+<tr><td>층 · 전체 RSEA</td><td class="num">–</td><td class="num">68.5</td></tr>
+<tr><td>선택 · ReAct (빈 상태)</td><td class="num">–</td><td class="num">63.6</td></tr>
+<tr><td>선택 · RSEA, 헬드아웃 관문 없음</td><td class="num">100.0</td><td class="num">66.7</td></tr>
+<tr><td>선택 · RSEA, 엄격 관문</td><td class="num">–</td><td class="num">67.3</td></tr>
+</tbody>
+</table>
+<p class="note">출처: Nguyen et al., 2026, 표 5·6과 8절. 두 소거 실험 모두 ALFWorld 시험 집합, 똑같은 ReAct 루프, 온도 0.6 다중 시드 디코딩을 쓴다. 층 소거는 54과제 × 시드 3이다. 선택 소거에서 “헬드아웃 관문 없음”은 진화 집합 자체에서 선택한다. ReAct의 시험 성공률은 층 소거에서 64.2, 선택 소거에서 63.6, 표 2에서 64.6으로 읽히는데 논문은 셋을 맞춰 주지 않는다.</p>
+<p>층 소거는 얼어붙은 ALFWorld 상태의 부분집합을 주입한다. 모든 부분집합이 빈 상태를 이긴다. ReAct만으로 64.2%, 전략만 67.3%, 기술만 69.8%, 플레이북만 69.8%, 전략+기술 67.9%, 전체 상태 68.5%다. 층 하나만으로도 성공률이 67~70% 구간으로 오르고, 구체적인 층인 기술과 플레이북이 이득의 대부분을 진다. 층을 겹쳐도 더 오르지 않는다. 전체 상태 68.5%는 다중 시드 폭 안이고, 이름값으로는 구체적 층 하나보다 낮다. 저자들의 독법은 정직하다. 세 층은 서로 직교하는 신호가 아니라 겹치는 절차 지식을 담고, 세 겹 구조는 그 지식을 해석 가능하게 조직한 것 — 그리고 관문이 작동하는 바탕 — 으로 읽는 것이 가장 좋으며, 세 층이 각각 꼭 필요하다는 주장은 아니라는 것이다. “모든 층이 도움이 된다”는 “층이 많을수록 도움이 된다”와 같은 말이 아니다.</p>
+<p>선택 소거가 논문에서 가장 날카로운 숫자다. 헬드아웃 분할 없이, 곧 진화 집합 자체에서 선택하며 진화를 다시 돌려 그 결과를 얼리면 표본 안 선택 점수는 100% 만점, 시험 점수는 66.7%가 된다. 33점짜리 학습-시험 격차다. 엄격한 관문은 67.3%, ReAct는 63.6%다. ALFWorld에서는 과적합된 상태조차 ReAct를 살짝 앞선다. 관문 없는 확정의 위험은 이 논문에서 늘 그랬듯 전이 벤치마크에서 드러난다. Dynamic Cheatsheet가 WebShop에서 0.136으로 떨어지는 곳이다. 다시 쓰기 연산자가 아니라 관문이 하방을 묶고 재귀적 자기 진화를 안전하게 배치할 수 있게 만든다고 저자들은 적는다.</p>
+<figure>
+<div class="fig-scroll">
+<svg viewBox="0 0 656 242" role="img" aria-label="논문 표 5와 표 6의 소거 실험 둘. 왼쪽 선택 소거(ALFWorld 시험): ReAct 빈 상태 63.6, 헬드아웃 관문 없는 RSEA는 표본 안 100.0에 시험 66.7, 엄격 관문 RSEA는 시험 67.3. 오른쪽 층 소거(54과제 × 시드 3): 빈 상태 64.2, 전략만 67.3, 기술만 69.8, 플레이북만 69.8, 전략+기술 67.9, 전체 RSEA 68.5.">
+<text x="10" y="18" font-size="10.2" fill="currentColor" font-weight="600" opacity="0.88">선택 소거 — ALFWorld 시험</text>
+<text x="136" y="48.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">ReAct (빈 상태)</text>
+<rect x="142" y="40" width="92.9" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="238.9" y="48.8" font-size="9.0" fill="currentColor" opacity="0.86">63.6</text>
+<text x="136" y="72.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">관문 없음 — 표본 안</text>
+<rect x="142" y="64" width="146" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="292" y="72.8" font-size="9.0" fill="currentColor" opacity="0.86">100.0</text>
+<text x="136" y="96.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">관문 없음 — 시험</text>
+<rect x="142" y="88" width="97.4" height="11" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="243.4" y="96.8" font-size="9.0" fill="currentColor" opacity="0.86">66.7</text>
+<text x="136" y="120.6" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">엄격 관문 — 시험</text>
+<rect x="142" y="112" width="98.3" height="11" rx="1.5" fill="currentColor" fill-opacity="0.85"/>
+<text x="244.3" y="120.8" font-size="9.0" fill="currentColor" font-weight="600" opacity="0.86">67.3</text>
+<line x1="142" y1="132" x2="288" y2="132" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="142" y1="132" x2="142" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="142" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="178.5" y1="132" x2="178.5" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="178.5" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="215" y1="132" x2="215" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="215" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="251.5" y1="132" x2="251.5" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="251.5" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<line x1="288" y1="132" x2="288" y2="136" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="288" y="148" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">100</text>
+<text x="338" y="18" font-size="10.2" fill="currentColor" font-weight="600" opacity="0.88">층 소거 — ALFWorld 시험</text>
+<text x="428" y="46.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">ReAct (빈 상태)</text>
+<rect x="434" y="38" width="133.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="571.5" y="46.6" font-size="9.0" fill="currentColor" opacity="0.86">64.2</text>
+<text x="428" y="68.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">전략만</text>
+<rect x="434" y="60" width="140" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="578" y="68.6" font-size="9.0" fill="currentColor" opacity="0.86">67.3</text>
+<text x="428" y="90.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">기술만</text>
+<rect x="434" y="82" width="145.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.7"/>
+<text x="583.2" y="90.6" font-size="9.0" fill="currentColor" opacity="0.86">69.8</text>
+<text x="428" y="112.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">플레이북만</text>
+<rect x="434" y="104" width="145.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.7"/>
+<text x="583.2" y="112.6" font-size="9.0" fill="currentColor" opacity="0.86">69.8</text>
+<text x="428" y="134.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">전략 + 기술</text>
+<rect x="434" y="126" width="141.2" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="579.2" y="134.6" font-size="9.0" fill="currentColor" opacity="0.86">67.9</text>
+<text x="428" y="156.4" font-size="9.4" fill="currentColor" opacity="0.82" text-anchor="end">전체 RSEA</text>
+<rect x="434" y="148" width="142.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.34"/>
+<text x="580.5" y="156.6" font-size="9.0" fill="currentColor" opacity="0.86">68.5</text>
+<line x1="434" y1="172" x2="590" y2="172" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<line x1="434" y1="172" x2="434" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="434" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">0</text>
+<line x1="486" y1="172" x2="486" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="486" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">25</text>
+<line x1="538" y1="172" x2="538" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="538" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">50</text>
+<line x1="590" y1="172" x2="590" y2="176" stroke="currentColor" stroke-width="1.0" opacity="0.4"/>
+<text x="590" y="188" font-size="8.8" fill="currentColor" opacity="0.62" text-anchor="middle">75</text>
+<text x="10" y="216" font-size="9.3" fill="currentColor" opacity="0.62">성공률(%). 왼쪽: 선택 규칙, 표본 안 대 시험. 오른쪽: 주입한 상태 부분집합(54과제 × 시드 3).</text>
+<text x="10" y="231" font-size="9.3" fill="currentColor" opacity="0.62">ReAct가 여기서 64.2와 63.6, 표 2에서 64.6인 것은 부분집합(54 × 시드 3)과 실행이 달라서다.</text>
+</svg>
+</div>
+<figcaption>두 소거 실험(Nguyen et al., 2026, 표 5·6). 왼쪽: ALFWorld 시험 집합의 선택 소거. 헬드아웃 분할이 없으면 표본 안 100% 만점에 시험 66.7%로 33점 격차가 생긴다. 엄격한 관문은 67.3%, ReAct는 63.6%다. 오른쪽: 54과제 × 시드 3의 층 소거. 모든 부분집합이 빈 상태(64.2%)를 이기고, 기술만과 플레이북만이 69.8%로 같으며, 전체 상태(68.5%)는 구체적 층 하나를 넘지 못한다.</figcaption>
+</figure>
+<p>저자들은 엄격한 최고 갱신과 비엄격 갱신도 가른다. ≥ 대신 &gt;를 쓰지 않으면 작거나 대표성이 약한 검증 표본에서 겨우 동점을 낸 후보가 얼어붙고, 그러고 나서 시험에서 해칠 수 있다. 엄격한 변형은 그런 경우 더 단순한, 대개 빈 상태를 돌려주고, 그것이 WebShop과 τ-bench에서 관찰된 ReAct로의 후퇴다. 그리고 보장의 한계도 같은 숨에 적는다. 엄격한 관문은 헬드아웃 검증에서 안전을 보장하지, 그 검증 집합이 작을 때 모든 시험 추출에서 안전을 보장하지는 않는다.</p>
+
+<h2 id="what-it-costs">드는 값</h2>
+<p>모델 하나와 같은 롤아웃 예산 아래에서 비용 차이는 두 곳에서 나온다. 다시 쓰기와 회고를 위한 메타 LLM 호출 수, 그리고 주입되는 맥락의 길이다. RSEA의 진화는 정해진 G세대의 (진화 롤아웃 + 다시 쓰기 한 번 + 검증 롤아웃)이고, 다시 쓰기는 세대마다 한 번의 호출이라 메타 부담은 O(G) 호출이다. 논문이 든 구체적인 수는 τ-bench 진화가 메타·선택 호출을 모두 190번 썼다는 것 하나다. 추론 시 RSEA는 렌더링된 머리말만 더한다. 많아야 몇백 토큰이고, 다시 쓰기가 층을 버릴 수 있어서 구조적으로 상한이 있다. 반면 온라인 기법은 시험 스트림이 흐르는 동안 맥락이 끝없이 자란다. 그리고 엄격한 관문 덕에 이 부담은 검증 분할에서 ReAct와 같거나 앞서기 위해서만 쓰이고, 뒤지기 위해서는 결코 쓰이지 않는다. 논문은 G 값, 진화·검증 분할의 크기, 벤치마크별 받아들인 후보 수, 달러와 토큰 총량을 보고하지 않는다.</p>
+
+<h2 id="what-this-paper-does-not-show">이 논문이 보여 주지 않는 것</h2>
+<ol>
+<li><strong>“가장 강한 단일 패스 기법”은 곱씹어 읽어야 한다.</strong> Dynamic Cheatsheet의 70.7%가 RSEA의 69.3%보다 높고, 표 4에서는 그 값이 굵은 열 최고다. RSEA는 그와(p=0.45), ACE와(p=0.20) 통계적으로 동점이다. 숫자가 지지하는 주장은 더 좁지만 여전히 강하다. RSEA는 표 2에서 ReAct 대비 향상이 유의로 표시된 유일한 단일 패스 기법이고, 진화가 자기 헬드아웃 검증 점수를 낮출 수 없는 유일한 기법이다.</li>
+<li><strong>구간이 넓고 재시도 표는 일부다.</strong> RSEA ±9.3과 <span class="mono">RSEA<sub>R</sub></span> ±7.4는 표 2에서 가장 넓은 구간이다. +4.7 단일 패스 향상은 자기 반폭 안에 있고, 670개 짝지은 칸 위의 검정에 기댄다. 재시도 열에는 AWM과 Dynamic Cheatsheet 줄이 없다. Reflexion, <span class="mono">ACE<sub>R</sub></span>, <span class="mono">GEPA<sub>R</sub></span>에 대한 재시도 우위는 p가 0.052에서 0.13 사이인 경향이지 유의한 승리가 아니다.</li>
+<li><strong>전이 근거가 얇다.</strong> 섞은 분할의 시드 하나, GAIA 30과제, τ-bench 60과제, WebShop 100과제, 표 4에 신뢰구간 없음, GAIA 열에 여섯 기준선 중 넷이 빠짐. 논문은 같은 얼어붙은 상태를 두 번 독립 평가하면 1과제 이하의 GAIA 차이 부호가 뒤집힌다고 적는다.</li>
+<li><strong>설계 상수가 빠져 있다.</strong> 세대 수 G, 진화·검증 분할 크기, 벤치마크별 받아들인 후보 수, 토큰·달러 총량이 적혀 있지 않다. 비용 수치는 τ-bench의 메타·선택 호출 190번 하나뿐이다.</li>
+<li><strong>소거 실험 자체의 숫자.</strong> 전체 상태(68.5%)가 기술만(69.8%)보다 낮다. “각 층이 도움이 된다”는 단일 층에서는 성립하지만 조합이 더하지는 않는다. 선택 소거에서 엄격한 관문은 54과제 × 시드 3에서 시험 점수를 관문 없는 쪽보다 0.6점 앞선다(67.3 대 66.7). ALFWorld 시험 정확도는 관문의 값을 보여 주지 못하고, 관문의 논거는 전이에서의 붕괴와 후퇴 성질에 기댄다. 그리고 ReAct 기준선은 본표에서 64.6%, 층 소거에서 64.2%, 선택 소거에서 63.6%로 읽히는데 논문은 셋을 맞춰 주지 않는다.</li>
+<li><strong>범위와 보장의 영역.</strong> 가중치를 얼린 자연어 상태만 다룬다. 코드나 가중치를 고치는 자기개선과 비교하지 않으므로, 2편의 AIDE² 같은 하네스 재작성 고리로 이 결과가 넘어가지는 않는다. “단조 안전”은 헬드아웃 검증 분할에서 성립하지, 그 분할이 작을 때 모든 시험 추출에서 성립하지 않는다. 저자들도 그렇게 적는다.</li>
+</ol>
+
+<h2 id="the-editor-is-still-frozen">편집자는 여전히 얼어 있다</h2>
+<p>1편과 2편 곁에 놓으면 RSEA는 이 연재의 지도를 더 또렷하게 만든다. Hyperagents는 개선자 자체를 고칠 수 있게 만들고 보지 못한 영역으로의 전이를 보였다. Waiting for Gödel은 대상을 고정해 두고 진화한 편집자가 확실히 더 잘 고치는 것이 아니고 그저 더 싸게 고친다는 것을 보였다. AIDE²는 연구 에이전트에게 자기 하네스를 여드레 동안 고치게 해 보지 못한 네 벤치마크에서 사람이 만든 연구 에이전트와 맞서거나 넘었지만, 유일한 점화 시험은 0.780 대 0.782로 끝나 저자들 스스로 결론을 유보했다. RSEA는 여태까지 가장 깨끗한 긍정 메커니즘을 더하는데, 그것은 향상 주장이 아니다. 확인 가능한 성질을 가진 엄격한 헬드아웃 관문이다. 검증 분할에서 빈 상태보다 나빠지지 않고, 엄격히 나아지는 후보가 없으면 빈 상태 — 정확히 ReAct — 를 돌려준다.</p>
+<p>더하지 못하는 것은 이계 도함수다. 알고리즘 1은 세대마다 같은 얼어 있는 π로 <span class="mono">SelfRewrite(π, s, T)</span>를 부른다. 관문은 후보 상태를 과제 성공으로 채점한다. 편집자, 곧 <span class="mono">s̃_g</span>를 만든 다시 쓰기 프롬프트와 절차를 채점하는 항은 없다. 고리 안에서 그 편집자를 바꾸는 것도 없다. 그래서 RSEA는 진짜이고 별개인 질문에 답한다. 하나로 고정된 편집자를 되풀이해 적용하면서도 자리를 잃지 않는 방법이다. 되풀이가 편집자를 더 낫게 만드는지는 묻지 않고, 편집자 우위 숫자도 하나 보고하지 않는다.</p>
+<p>그러면 이 연재가 1편부터 맴돌던 빈틈이 더 날카로워진 채 남는다. RSEA는 고리의 한쪽에서 “안전”을 정밀하게 만들었다. 서로 떨어진 분할 위 과제 점수의 관문이고, 그 값이 분산이라는 것을 보였다. 자기 표에서 가장 넓은 ±9.3점 구간이다. 편집자 쪽에는 관문도 경계도 없다. 열린 논문은 둘의 결합, 곧 <strong>관문 달린 편집자 우위 선택</strong>(gated editor-advantage selection)이다. g세대에서 다시 쓰기 연산자 <span class="mono">e_g</span>가 후보 상태 <span class="mono">s̃_g</span>를 낸다. 서로 떨어진 과제 검증 분할에서 RSEA의 관문을 유지하고(상태가 퇴보하지 않는가?), 그와 떨어진 두 번째 메타 검증 분할을 더해, 그 상태를 만든 편집자가 고정된 참조 대상(1편의 편집자 우위)을 개선하는 데 있어 선임보다 나은지 묻는다. 두 관문을 모두 α_g 수준에서 통과할 때에만 편집자 갱신을 받아들인다. 그러면 G세대 위 합집합 경계로 P(받아들인 편집자가 해롭다) ≤ Σ α_g = α가 나오고, 표본 크기는 두 분할이 나눠 쓴다. 논문의 숫자가 이 질문을 수사가 아니라 구체적인 것으로 만든다. 과제 관문 하나만으로 ±9.3점 구간을 치렀고, 논문은 G도 분할 크기들도 보고하지 않는다. 돌려야 할 실험은 검증 크기와 세대 수를 훑는 것이고, 과제 분할의 시험 후회와 메타 분할에서 메타 호출당 편집자 우위를 한 표에 나란히 보고하는 것이다. 이계 도함수와 그 값을 한 표에.</p>
+
+<h2 id="papers">참고한 논문</h2>
+<ol class="papers">
+<li>Michael Nguyen, Quoc Nguyen, Paul Vuong (2026), <i>Recursive Self-Evolving Agents via Held-Out Selection</i> — <a href="https://arxiv.org/abs/2606.28374">arXiv:2606.28374</a> (v1, 2026년 6월 17일)</li>
+<li>Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao (2023), <i>Reflexion: Language Agents with Verbal Reinforcement Learning</i> — <a href="https://arxiv.org/abs/2303.11366">arXiv:2303.11366</a></li>
+<li>Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao (2023), <i>ReAct: Synergizing Reasoning and Acting in Language Models</i> — <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+<li>Lakshya A. Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems et al. (2025), <i>GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</i> — <a href="https://arxiv.org/abs/2507.19457">arXiv:2507.19457</a></li>
+<li>Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried, Graham Neubig (2024), <i>Agent Workflow Memory</i> — <a href="https://arxiv.org/abs/2409.07429">arXiv:2409.07429</a></li>
+<li>Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma et al. (2025), <i>Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</i> — <a href="https://arxiv.org/abs/2510.04618">arXiv:2510.04618</a></li>
+<li>Mirac Suzgun, Mert Yuksekgonul, Federico Bianchi, Dan Jurafsky, James Zou (2025), <i>Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory</i> — <a href="https://arxiv.org/abs/2504.07952">arXiv:2504.07952</a></li>
+<li>Mohit Shridhar, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam Trischler, Matthew Hausknecht (2021), <i>ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</i> — <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a></li>
+<li>Grégoire Mialon, Clémentine Fourrier, Craig Swift, Thomas Wolf, Yann LeCun, Thomas Scialom (2023), <i>GAIA: A Benchmark for General AI Assistants</i> — <a href="https://arxiv.org/abs/2311.12983">arXiv:2311.12983</a></li>
+<li>Shunyu Yao, Noah Shinn, Pedram Razavi, Karthik Narasimhan (2024), <i>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</i> — <a href="https://arxiv.org/abs/2406.12045">arXiv:2406.12045</a></li>
+<li>Shunyu Yao, Howard Chen, John Yang, Karthik Narasimhan (2022), <i>WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents</i> — <a href="https://arxiv.org/abs/2207.01206">arXiv:2207.01206</a></li>
+<li>Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang (2026), <i>Recursive self-improvement of AI research agents</i> — <a href="https://arxiv.org/abs/2609.26457">arXiv:2609.26457</a> (연재 2편)</li>
+<li>Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina (2026), <i>Hyperagents</i> — <a href="https://arxiv.org/abs/2603.19461">arXiv:2603.19461</a> (v2, 2026년 11월 1일); Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (2026), <i>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</i> — <a href="https://arxiv.org/abs/2612.06167">arXiv:2612.06167</a> (연재 1편)</li>
+</ol>
+<div class="article-foot"><p class="note">JW Lab · 2027-01-02</p></div>
+</template>
+</main>
+<script src="../language.js?v=20270102b"></script>
+<script src="../toc.js?v=20261231" defer></script>
+</body></html>

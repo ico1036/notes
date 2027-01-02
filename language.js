@@ -633,6 +633,7 @@ window.LabLang=(()=>{
   "AI 对齐"
  ],
  "tagRsi": ["RSI", "RSI", "RSI", "RSI"],
+ "pickleBy": ["Pickle", "피클", "Pickle", "Pickle"],
  "n8": [
   "Catching the Schemer Before the Harm Lands",
   "해악이 닿기 전에 잡는 감시자",
@@ -692,6 +693,18 @@ window.LabLang=(()=>{
   "증거 관문 메모리(EGM)는 자기개선 에이전트가 제안한 수정을 두 번 증명하게 만든 뒤 남긴다. 같은 ReAct 에이전트를 같은 100문항에 세 번 돌리면 정확도가 7.7%p 움직인다. EGM은 시작 에이전트보다 4.8~10.0점 높고, 탐색 12개가 모두 ReAct를 이겼으며 ADAS-MM은 12개 중 4개였다.",
   "証拠ゲート付きメモリ（EGM）は、自己改善エージェントが提案した修正を残す前に二度証明させる。同じ ReAct エージェントを同じ100問で3回走らせると精度は 7.7 ポイント動く。EGM は開始エージェントより 4.8〜10.0 ポイント高く、12回の探索すべてが ReAct を上回った（ADAS-MM は12回中4回）。",
   "证据门控记忆（EGM）让自我改进智能体在保留一项修改前先证明它两次。同一个 ReAct 智能体在同样的 100 道题上运行三次，准确率相差 7.7 个百分点。EGM 比起始智能体高 4.8 至 10.0 个百分点，12 次搜索全部胜过 ReAct，而 ADAS-MM 为 12 次中 4 次。"
+ ],
+ "n13": [
+  "The Gate Does the Work",
+  "관문이 일을 한다",
+  "関門が仕事をする",
+  "闸门在干活"
+ ],
+ "s13": [
+  "On one shared frozen 7B backbone, RSEA's strict held-out keep-better gate lifts ALFWorld from 64.6% to 69.3% (McNemar p=0.015) and to 79.4% with retry, and never significantly regresses on GAIA, τ-bench or WebShop. The ungated Dynamic Cheatsheet scores 70.7% on ALFWorld and collapses to 0.136 on WebShop; removing the gate from RSEA gives 100% in-sample and 66.7% on test.",
+  "얼어 있는 7B 모델 하나 위에서 RSEA의 엄격한 헬드아웃 최고 유지 관문은 ALFWorld를 64.6%에서 69.3%로 올리고(McNemar p=0.015) 재시도를 붙이면 79.4%가 되며, GAIA·τ-bench·WebShop에서는 유의하게 뒤지지 않는다. 관문 없는 Dynamic Cheatsheet는 ALFWorld에서 70.7%를 받고 WebShop에서 0.136으로 무너진다. RSEA에서 관문만 빼면 표본 안 100%, 시험 66.7%가 된다.",
+  "凍結した7Bモデル1つ上で、RSEAの厳格なホールドアウト関門はALFWorldを64.6%から69.3%へ引き上げ（McNemar p=0.015）、再試行付きで79.4%に達し、GAIA・τ-bench・WebShopでは有意に劣らない。関門のないDynamic CheatsheetはALFWorldで70.7%を取りながらWebShopで0.136に崩落する。RSEAから関門だけを外すと、サンプル内100%、テスト66.7%になる。",
+  "在同一个冻结的7B模型上，RSEA的严格留出门控把ALFWorld从64.6%提升到69.3%（McNemar p=0.015），加上重试达到79.4%，并且在GAIA、τ-bench、WebShop上从未显著退化。没有门控的Dynamic Cheatsheet在ALFWorld得到70.7%，却在WebShop跌到0.136；把RSEA的门控拿掉，样本内100%、测试66.7%。"
  ],
  "latestLabel": [
   "Latest note",
