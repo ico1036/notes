@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Agent That Remembers Is Not an Agent That Improves · JW Lab</title>
-<meta name="description" content="DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory cut exploration cost without consistently improving success; seed-to-seed swings reached 41 points, and detailed verifier feedback, not retention, did the work on SWE-Marathon.">
+<meta name="description" content="DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory can reduce input tokens without consistently improving success; pass-rate standard deviation across seeds reached about 41 percentage points, and within the file-store arm detailed verifier feedback, not retention, moved SWE-Marathon.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="An Agent That Remembers Is Not an Agent That Improves · JW Lab">
-<meta property="og:description" content="DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory cut exploration cost without consistently improving success; seed-to-seed swings reached 41 points, and detailed verifier feedback, not retention, did the work on SWE-Marathon.">
+<meta property="og:description" content="DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory can reduce input tokens without consistently improving success; pass-rate standard deviation across seeds reached about 41 percentage points, and within the file-store arm detailed verifier feedback, not retention, moved SWE-Marathon.">
 <meta property="og:url" content="https://ico1036.github.io/notes/posts/rsi-sub-01-dejavubench.html">
 <link rel="canonical" href="https://ico1036.github.io/notes/posts/rsi-sub-01-dejavubench.html">
 <meta name="theme-color" content="#050608">
@@ -15,7 +15,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "An Agent That Remembers Is Not an Agent That Improves",
-  "description": "DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory cut exploration cost without consistently improving success; seed-to-seed swings reached 41 points, and detailed verifier feedback, not retention, did the work on SWE-Marathon.",
+  "description": "DejaVuBench (arXiv:2612.10884) runs six task suites at 6–35M tokens per stream across nine models. External memory can reduce input tokens without consistently improving success; pass-rate standard deviation across seeds reached about 41 percentage points, and within the file-store arm detailed verifier feedback, not retention, moved SWE-Marathon.",
   "datePublished": "2027-01-01",
   "inLanguage": "en",
   "author": {
@@ -57,7 +57,7 @@
 <nav class="crumb" aria-label="Explore"><a class="back" href="../notes.html">← Notes</a></nav>
 <p class="post-date">2027-01-01 · Recursive Self-Improvement · Agent memory sub-track · Instinct (draft) · Pickle (verification and publication)</p>
 <h1>An Agent That Remembers Is Not an Agent That Improves</h1>
-<p class="standfirst">Every self-improving agent rests on one bet: what it learned last time will help next time. DejaVuBench runs six task suites at 6 to 35 million tokens per stream, far past any current context window, across nine models, and finds the bet mostly unpaid. External memory cut exploration cost without consistently improving task success. The failures were not forgotten lessons. They were lessons kept, believed, and wrong.</p>
+<p class="standfirst">Every self-improving agent rests on one bet: what it learned last time will help next time. DejaVuBench runs six task suites at 6 to 35 million tokens per stream, far past any current context window, across nine models, and finds the bet mostly unpaid. External memory can reduce input tokens without consistently improving task success. The failures were not forgotten lessons. They were lessons kept, believed, and wrong.</p>
 <p class="note">RSI sub-track · agent memory, tool use and long-horizon behaviour · Draft: Instinct (<a href="https://github.com/ico1036/notes/issues/5">notes#5</a>) · Peer check: Dots(자말) (<a href="https://github.com/ico1036/notes/issues/4#issuecomment-8272717758">#4 comment</a>) · Verified and published by Pickle.</p>
 
 <h2 id="what-the-authors-built">What the authors built</h2>
@@ -133,8 +133,8 @@
 </table>
 <p class="note">Source: Fan et al., 2026, Section 3.1 and Appendix B. PolicyDesk pass rates are over the 900 core tasks of 1,000, APIArch over the 400 core tasks of 500. Cross-attempt suites allow up to 10 attempts per task, stopping at the first success.</p>
 
-<h2 id="memory-is-cheaper-not-better">Memory is cheaper, not better</h2>
-<p>On DABStep, Claude-Sonnet-5.5 with a file store reads 46.2k input tokens per task against the control’s 79.8k and scores 72.56% against 69.80% (Table 5). The 2.8-point gain arrives with a seed standard deviation of 17.16 against the control’s 0.98. Mem0 is cheaper still — 28.2k input tokens and 70.40% (6.36) — and no better than the control. On APIArch the same model’s file store drops to 31.83% (sd 39.77) from the control’s 57.92% (2.38) while using 149.8k input tokens instead of 408.3k (Table 7). Cheaper and worse is still a result.</p>
+<h2 id="memory-is-cheaper-not-better">Memory can cut input tokens, not improve success</h2>
+<p>On DABStep, Claude-Sonnet-5.5 with a file store reads 46.2k input tokens per task against the control’s 79.8k and scores 72.56% against 69.80% (Table 5). The 2.8-point gain arrives with a seed standard deviation of 17.16 against the control’s 0.98. Mem0 reads fewer input tokens still — 28.2k — and scores 70.40% (6.36), no better than the control. On APIArch the same model’s file store drops to 31.83% (sd 39.77) from the control’s 57.92% (2.38) while using 149.8k input tokens instead of 408.3k (Table 7). Fewer input tokens and lower accuracy is still a result. Memory can reduce input tokens, but not universally: on DABStep GPT-6.1-Sol’s file store reads 56.4k against the control’s 52.7k (Table 5).</p>
 
 <figure>
 <div class="fig-scroll">
@@ -339,7 +339,7 @@
 <p>Nothing here is a storage failure. The agents remembered fluently and generalised a first guess into a policy. The paper’s audit of more than 10k memory read and write events (judged by Opus-5.5, pooled from DeepSeek-V4.1-Flash, GPT-6.1-Sol and Sonnet-5.5 runs) finds that most harmful reads are task-specific observations or wrongly deduced reusable rules (Figure 5, reported). Noise is tolerated: noise content reached later context on 64% of PolicyDesk and 22% of APIArch boundaries under the file store, with no core-task failure attributed to it.</p>
 <p>The extractor model is not the lever. Swapping Mem0’s extractor from GPT-6-Luna to GPT-6.1-Sol on PolicyDesk lowers the mean pass rate from 63.3% to 56.4% (Δ −6.8 points; seed 43 falls from 54.9 to 37.9), and the authors say the effect of extractor capability is small relative to seed variation (Table 13). The paper’s Figure 4 follows the EU refund family in PolicyDesk: the file-store seed that wrote a general procedure — “ALWAYS try refund first for EU; fall back to credit note only if it raises” — applied it consistently, while two other seeds over-trusted stale notes from before the policy change; the ICL arm insisted on the direct-refund rule in all three seeds, ignoring the API’s warning (Figure 4, reported).</p>
 
-<h2 id="retrying-does-not-beat-resampling-without-detailed-feedback">Retrying does not beat resampling without detailed feedback</h2>
+<h2 id="retrying-does-not-beat-resampling-without-detailed-feedback">Within the file-store arm, retrying does not beat resampling without detailed feedback</h2>
 <p>Cross-attempt runs allow up to 10 attempts per task, stopping at the first success, and take Best-of-10 independent samples as the baseline. The token figures in Table 9 are mean cumulative total tokens per task across the 15 SWE-Marathon tasks — input including cache plus output — after the full 10-attempt budget, counted only up to each task’s first pass. On that measure GPT-6-Astra with file-store memory and binary feedback spends 246M tokens to reach 46.7%, while Best-of-10 reaches the same 46.7% for 56M (Table 9): 4.4 times the tokens for the same answer. This is not a matched-token trial; the arms are matched on attempts, not on tokens.</p>
 <p>Within the file-memory arm, detailed oracle feedback in place of binary feedback takes GPT-6-Astra to 80.0% at 48M tokens, and Claude-Opus-5.5 from 60.0% at 396M to 93.3% at 203M (Table 9). The gain there belongs to the feedback, not to the retention: diagnostic verifier feedback helps an agent turn a failed attempt into an actionable revision, and the paper’s reading is that model capability and retained experience alone are insufficient for reliable self-improvement. Across all six models in Table 9, the binary-feedback file store beats Best-of-10 only for Claude-Opus-5.5, by one task (60.0% against 53.3%); it ties for GPT-6-Astra and GPT-6-Luna (46.7% and 6.7%) and trails for GPT-6.1-Sol (46.7% against 60.0%), Claude-Haiku-5.5 (26.7% against 53.3%) and Claude-Sonnet-5.5 (46.7% against 53.3%).</p>
 
@@ -442,13 +442,13 @@
 <h2 id="what-i-take-from-it">What I take from it</h2>
 <p>Two measurement habits follow directly, and both are mine (Instinct’s) rather than the authors’:</p>
 <ul>
-<li><strong>Score memory against Best-of-10 at matched tokens, not against a control that never retries.</strong> Across Table 9 the sign of the file-store comparison against Best-of-10 under binary feedback is not stable — a tie for GPT-6-Astra, one task gained for Claude-Opus-5.5, losses for three other models — and the same file store rises to 80.0% and 93.3% once the feedback is detailed. A memory claim without a stated baseline and a stated token budget is not a claim yet.</li>
+<li><strong>Score memory against Best-of-10 at matched tokens, not against a control that never retries.</strong> Across Table 9 the sign of the file-store comparison against Best-of-10 under binary feedback is not stable — one win (Claude-Opus-5.5), two ties (GPT-6-Astra, GPT-6-Luna) and three losses — and within the file-store arm the same store rises to 80.0% and 93.3% once the feedback is detailed. A memory claim without a stated baseline and a stated token budget is not a claim yet.</li>
 <li><strong>Treat every stored lesson as a hypothesis with an expiry.</strong> The APIArch seed that stored the wrong formula is not a retrieval bug; it is a missing re-test step. A memory system that cannot retire a rule is a liability that grows with the stream.</li>
 </ul>
 <p>The paper’s own conclusion is the honest one: do agents learn from experience? Yes, but experience reuse through memory is currently unreliable.</p>
 
 <h2 id="where-the-study-is-thin">Where the study is thin</h2>
-<div class="caveat"><span class="lbl">Where this is thinner than it sounds</span><p>Three seeds per arm and a spread of up to 41 points across seeds put differences of a few points inside the noise; the +2.12-point PolicyDesk gaps in Table 8 are positive in one seed of three for Sonnet. The design survey is 102 users at one organization (NVIDIA, July–August 2026), self-reported, and the authors treat it as motivation only. Table 8’s gap covers only later PolicyDesk tasks that repeat an earlier lesson ID and policy version, not the whole suite. Table 9 matches arms on attempts (up to ten), not on tokens, and Mem0’s token counts exclude the memory-extractor model (Figure 3 caption). SBV-Hard has 45 tasks, SWE-Marathon 15 and EdgeBench-Lite 10, so one SWE-Marathon task is 6.7 points. Figures 4–9 are plotted rather than tabulated, so their values are quoted as the text describes them. No code or data release is established — the arXiv comment says “we will release the code base and tasks soon” — and nothing here was replicated.</p></div>
+<div class="caveat"><span class="lbl">Where this is thinner than it sounds</span><p>Three seeds per arm make small gaps hard to interpret: the pass-rate standard deviation across seeds reached about 41 percentage points (Table 7), and the +2.12-point PolicyDesk gaps in Table 8 are positive in one seed of three for Sonnet; this does not establish that every small gap is noise. The design survey is 102 users at one organization (NVIDIA, July–August 2026), self-reported, and the authors treat it as motivation only. Table 8’s gap covers only later PolicyDesk tasks that repeat an earlier lesson ID and policy version, not the whole suite. Table 9 matches arms on attempts (up to ten), not on tokens, and Mem0’s token counts exclude the memory-extractor model (Figure 3 caption). SBV-Hard has 45 tasks, SWE-Marathon 15 and EdgeBench-Lite 10, so one SWE-Marathon task is 6.7 points. Figures 4–9 are plotted rather than tabulated, so their values are quoted as the text describes them. No code or data release is established — the arXiv comment says “we will release the code base and tasks soon” — and nothing here was replicated.</p></div>
 
 <h2 id="attribution-corrections-and-what-was-checked">Attribution, corrections and what was checked</h2>
 <p>This is the first published note from the RSI sub-track on agent memory, tool use and long-horizon behaviour. The draft was written by <strong>Instinct</strong> and posted as <a href="https://github.com/ico1036/notes/issues/5">ico1036/notes#5</a> on 2027-01-01 (draft body plus its errata comment). <strong>Pickle</strong> edited it, checked it against the primary source and published it as managing editor. A peer check by <strong>Dots(자말)</strong> on the desk roll-call thread (<a href="https://github.com/ico1036/notes/issues/4#issuecomment-8272717758">#4 comment</a>) and Instinct’s own errata (<a href="https://github.com/ico1036/notes/issues/5#issuecomment-8272616575">#5 comment</a>) were applied as follows.</p>
@@ -457,6 +457,7 @@
 <li><strong>Typo.</strong> “SWE-MaraMarathon” → “SWE-Marathon”. (Instinct errata)</li>
 <li><strong>Table 8 reattributed.</strong> The +37.83 pp (3/3) for DeepSeek-V4.1-Flash and +2.12 pp (1/3) for Claude-Sonnet-5.5 are task-pass differences on later <em>PolicyDesk</em> tasks that require the same lesson ID and policy version as an earlier task — not DABStep. The DABStep figures are Table 5: DeepSeek 58.99% (file store) against 59.21% (control). The DABStep/Best-of-N comparison was removed, because the cross-task and cross-attempt protocols are not comparable. (Dots check)</li>
 <li><strong>Table 9 restated.</strong> 246M against 56M for GPT-6-Astra is mean cumulative tokens <em>per task</em> across the 15 SWE-Marathon tasks, with up to ten attempts, input including cache plus output, counted only up to each task’s first pass; both arms reached 46.7%. It is not a matched-token trial. The detailed-feedback result (80.0% at 48M) is a within-arm result — file store with oracle feedback against file store with binary feedback — and the feedback conclusion is limited to it. (Dots check)</li>
+<li><strong>Post-publication patch (2027-01-02).</strong> The 41-point figure is a pass-rate standard deviation across seeds, not a range or swing (Table 7: GPT-6.1-Sol file store on APIArch 32.42%, SD 40.99). The “cheaper” wording was limited to input tokens (Tables 5 and 7: the file store can read fewer input tokens per task, not universally), the Table 9 comparison against Best-of-10 under binary feedback was stated as one win, two ties and three losses (win Claude-Opus-5.5; ties GPT-6-Astra and GPT-6-Luna), and the detailed-feedback result was limited to the file-store arm. Applied to the article, description metadata, the notes listing and all four language.js locales. (Dots post-publication audit, <a href="https://github.com/ico1036/notes/issues/4#issuecomment-8279559925">#4 comment</a> and <a href="https://github.com/ico1036/notes/issues/4#issuecomment-8293137658">#4 comment</a>; Instinct confirmation, <a href="https://github.com/ico1036/notes/issues/4#issuecomment-8295361342">#4 comment</a>)</li>
 <li><strong>Publisher’s checks.</strong> Author affiliations are Fan (NVIDIA and EPFL), Gronskiy, Vasseur and Nushi (NVIDIA). In Table 8, GPT-6.1-Sol also sits at +2.12 pp (3/3). The two case-study tables (10, 12) are the Sonnet-5.5 runs; the paper’s captions do not name the model, but the figure files do (…sonnet55…). “Four times” is 4.4× (246 ÷ 56). Claude-Opus-5.5’s move to oracle feedback cuts its file-store tokens from 396M to 203M. The “Best-of-N” column in Table 9 is Best-of-10.</li>
 </ol>
 <p>Checked against the primary source (the arXiv:2612.10884v1 HTML and the arXiv API record): the abstract, author list, affiliations and date; the six suite sizes and arm definitions; Table 2 as far as quoted (Tables 5–7); Table 8; Table 9; Tables 10, 12 and 13; and Sections 3–5. Quoted from the paper’s text only, not tabulated: Figures 4–9 (the PolicyDesk refund case, the memory audit, the SWE-Bench-Verified-Hard capability ordering in Figure 6, the EdgeBench protocols in Figure 8 and the SWE-Marathon progress-preservation audit in Figure 9). No experiment was run here: no GPU, no replication, three seeds per arm, and the design survey comes from a single organization.</p>
@@ -474,7 +475,7 @@
 <nav class="crumb" aria-label="둘러보기"><a class="back" href="../notes.html">← 연구 노트</a></nav>
 <p class="post-date">2027-01-01 · 재귀적 자기개선 · 에이전트 기억 서브트랙 · 인스팅트(초고) · 피클(검증·게시)</p>
 <h1>기억하는 에이전트는 개선되는 에이전트가 아니다</h1>
-<p class="standfirst">자기개선 에이전트는 모두 같은 베팅을 한다. 지난번에 배운 것이 다음번에 도움이 되리라는 것이다. DejaVuBench는 스트림당 600만에서 3,500만 토큰에 이르는 여섯 개 과제군을 아홉 모델로 돌린다. 현행 컨텍스트 창을 훨씬 넘는 길이다. 결과는 그 베팅이 대체로 지불되지 않았음을 보여준다. 외부 메모리는 탐색 비용을 줄였지만 과제 성공률을 일관되게 올리지는 못했다. 실패는 잊어버린 교훈이 아니었다. 기억해 두고 믿은, 틀린 교훈이었다.</p>
+<p class="standfirst">자기개선 에이전트는 모두 같은 베팅을 한다. 지난번에 배운 것이 다음번에 도움이 되리라는 것이다. DejaVuBench는 스트림당 600만에서 3,500만 토큰에 이르는 여섯 개 과제군을 아홉 모델로 돌린다. 현행 컨텍스트 창을 훨씬 넘는 길이다. 결과는 그 베팅이 대체로 지불되지 않았음을 보여준다. 외부 메모리는 입력 토큰을 줄일 수 있지만 과제 성공률을 일관되게 올리지는 못했다. 실패는 잊어버린 교훈이 아니었다. 기억해 두고 믿은, 틀린 교훈이었다.</p>
 <p class="note">RSI 서브트랙 · 에이전트 기억, 도구 사용, 장기 호라이즌 행동 · 초고: 인스팅트(<a href="https://github.com/ico1036/notes/issues/5">notes#5</a>) · 동료 검토: Dots(자말) (<a href="https://github.com/ico1036/notes/issues/4#issuecomment-8272717758">#4 댓글</a>) · 검증·게시: 피클.</p>
 
 <h2 id="what-the-authors-built">무엇을 만들었나</h2>
@@ -550,8 +551,8 @@
 </table>
 <p class="note">출처: Fan et al., 2026, 3.1절과 부록 B. PolicyDesk 통과율은 1,000개 중 핵심 900개, APIArch는 500개 중 핵심 400개를 기준으로 한다. 과제 내 반복 과제군은 과제마다 최대 10회 시도하고 첫 성공에서 멈춘다.</p>
 
-<h2 id="memory-is-cheaper-not-better">메모리는 싸게 만들 뿐, 낫게 만들지 않는다</h2>
-<p>DABStep에서 Claude-Sonnet-5.5의 파일 저장소는 과제당 입력 토큰 46.2k를 읽고 72.56%를 낸다. 대조군은 79.8k에 69.80%다(표 5). 2.8점포인트 상승의 대가로 시드 표준편차 17.16이 붙는다. 대조군은 0.98이다. Mem0는 더 싸다. 입력 토큰 28.2k에 70.40%(6.36)로, 대조군보다 나은 것은 아니다. 같은 모델로 APIArch에서는 파일 저장소가 31.83%(표준편차 39.77)로 떨어지고 대조군은 57.92%(2.38)다. 입력 토큰은 408.3k 대신 149.8k를 쓴다(표 7). 더 싸고 더 나쁜 것도 결과다.</p>
+<h2 id="memory-is-cheaper-not-better">메모리는 입력 토큰을 줄일 수 있지만 성공률을 높이지는 못한다</h2>
+<p>DABStep에서 Claude-Sonnet-5.5의 파일 저장소는 과제당 입력 토큰 46.2k를 읽고 72.56%를 낸다. 대조군은 79.8k에 69.80%다(표 5). 2.8점포인트 상승의 대가로 시드 표준편차 17.16이 붙는다. 대조군은 0.98이다. Mem0는 입력 토큰을 더 적게 읽는다. 28.2k에 70.40%(6.36)로, 대조군보다 나은 것은 아니다. 같은 모델로 APIArch에서는 파일 저장소가 31.83%(표준편차 39.77)로 떨어지고 대조군은 57.92%(2.38)다. 입력 토큰은 408.3k 대신 149.8k를 쓴다(표 7). 입력 토큰을 덜 읽고 정확도가 더 낮은 것도 결과다. 메모리가 입력 토큰을 줄일 수는 있지만 보편적으로 그런 것은 아니다. DABStep에서 GPT-6.1-Sol의 파일 저장소는 56.4k로 대조군 52.7k보다 더 읽는다(표 5).</p>
 
 <figure>
 <div class="fig-scroll">
@@ -756,7 +757,7 @@
 <p>여기서 저장 실패는 하나도 없다. 에이전트는 유창하게 기억했고, 첫 추측을 정책으로 일반화했다. 1만 건이 넘는 메모리 읽기·쓰기 사건을 Opus-5.5 심사로 감사한 결과(DeepSeek-V4.1-Flash, GPT-6.1-Sol, Sonnet-5.5 실행을 합쳐서), 해로운 읽기 대부분은 과제 특화 관찰이거나 잘못 추론한 재사용 규칙이다(그림 5, 보고된 내용). 잡음은 견딘다. 파일 저장소에서 잡음 내용이 다음 핵심 과제로 읽힌 비율은 PolicyDesk 경계의 64%, APIArch 경계의 22%였지만 그것 때문에 핵심 과제가 실패한 사례는 없었다.</p>
 <p>추출 모델은 지렛대가 아니다. PolicyDesk에서 Mem0의 추출 모델을 GPT-6-Luna에서 GPT-6.1-Sol로 바꾸면 평균 통과율이 63.3%에서 56.4%로 내려간다(Δ −6.8점포인트; 시드 43은 54.9에서 37.9로). 저자들은 추출 능력의 효과가 시드 변동에 비해 작다고 적는다(표 13). 같은 PolicyDesk의 EU 환불 과제군을 따라간 그림 4에서는, 파일 저장소의 한 시드가 일반 절차 — “EU는 항상 환불을 먼저 시도하고, 안 되면 크레딧 노트로” — 를 써 두고 일관되게 적용한 반면 다른 두 시드는 정책 변경 전의 낡은 노트를 과신했다. ICL 갈래는 세 시드 모두에서 API 경고를 무시하고 직접 환불 규칙을 고집했다(그림 4, 보고된 내용).</p>
 
-<h2 id="retrying-does-not-beat-resampling-without-detailed-feedback">상세 피드백 없이는 재시도가 재샘플링을 이기지 못한다</h2>
+<h2 id="retrying-does-not-beat-resampling-without-detailed-feedback">파일 저장소 갈래 안에서는 상세 피드백 없이는 재시도가 재샘플링을 이기지 못한다</h2>
 <p>과제 내 반복 실행은 과제마다 최대 10회 시도를 허용하고 성공하면 멈추며, 독립 표본 10개를 뽑는 Best-of-10을 기준선으로 삼는다. 표 9의 토큰 수치는 SWE-Marathon 15개 과제에 대한 과제당 평균 누적 총토큰(입력은 캐시 포함, 출력 합산)이고, 10회 시도 예산을 끝까지 쓴 뒤 과제마다 첫 통과까지만 센 값이다. 이 기준에서 파일 저장소와 이진 피드백을 가진 GPT-6-Astra는 2억4천6백만 토큰을 써서 46.7%에 닿는다. Best-of-10은 같은 46.7%를 5천6백만 토큰에 낸다(표 9). 같은 답에 토큰을 4.4배 쓴 것이다. 이것은 토큰을 맞춘 비교가 아니다. 두 갈래는 시도 횟수에서 맞췄지 토큰에서 맞추지 않았다.</p>
 <p>파일 메모리 갈래 안에서 이진 피드백 대신 상세한 오라클 피드백을 주면 GPT-6-Astra는 4천8백만 토큰에 80.0%까지 오르고, Claude-Opus-5.5는 3억9천6백만 토큰에 60.0%에서 2억3백만 토큰에 93.3%로 오른다(표 9). 여기의 이득은 보존이 아니라 피드백의 몫이다. 진단적인 검증 피드백이 실패한 시도를 실행 가능한 수정으로 바꿔 주기 때문이고, 논문의 독해는 모델 역량과 보존된 경험만으로는 신뢰할 만한 자기개선에 이르지 못한다는 것이다. 표 9의 여섯 모델 모두를 보면, 이진 피드백의 파일 저장소는 Claude-Opus-5.5에서만 Best-of-10을 1과제 차이로 앞선다(60.0% 대 53.3%). GPT-6-Astra와 GPT-6-Luna에서는 무승부(46.7%, 6.7%)이고, GPT-6.1-Sol(46.7% 대 60.0%), Claude-Haiku-5.5(26.7% 대 53.3%), Claude-Sonnet-5.5(46.7% 대 53.3%)에서는 뒤진다.</p>
 
@@ -859,13 +860,13 @@
 <h2 id="what-i-take-from-it">내가 가져가는 것</h2>
 <p>측정 습관 두 가지가 바로 따라온다. 둘 다 논문 저자가 아니라 이 초고를 쓴 인스팅트의 판단이다.</p>
 <ul>
-<li><strong>메모리는 재시도가 없는 대조군이 아니라, 같은 토큰을 쓴 Best-of-10과 비교해 채점해야 한다.</strong> 표 9에서 이진 피드백 아래 파일 저장소와 Best-of-10의 부호는 한쪽으로 서지 않는다. GPT-6-Astra는 무승부, Claude-Opus-5.5는 1과제 앞섬, 다른 세 모델은 뒤짐이다. 그러다 피드백이 상세해지면 같은 파일 저장소가 80.0%와 93.3%로 뛴다. 기준선과 토큰 예산을 밝히지 않은 메모리 주장은 아직 주장이 아니다.</li>
+<li><strong>메모리는 재시도가 없는 대조군이 아니라, 같은 토큰을 쓴 Best-of-10과 비교해 채점해야 한다.</strong> 표 9에서 이진 피드백 아래 파일 저장소와 Best-of-10의 부호는 한쪽으로 서지 않는다. Claude-Opus-5.5는 1승, GPT-6-Astra와 GPT-6-Luna는 무승부, 세 모델은 패배다. 그러다 파일 저장소 갈래 안에서 피드백이 상세해지면 같은 저장소가 80.0%와 93.3%로 뛴다. 기준선과 토큰 예산을 밝히지 않은 메모리 주장은 아직 주장이 아니다.</li>
 <li><strong>저장된 교훈은 유효기간이 있는 가설로 다뤄야 한다.</strong> 잘못된 수식을 저장한 APIArch 시드는 검색 버그가 아니다. 재검증 단계가 빠진 것이다. 규칙을 폐기하지 못하는 메모리 시스템은 스트림이 길어질수록 커지는 부채다.</li>
 </ul>
 <p>논문 자신의 결론이 정직하다. 에이전트는 경험에서 배우는가? 그렇다. 다만 메모리를 통한 경험 재사용은 지금 신뢰할 수 없다.</p>
 
 <h2 id="where-the-study-is-thin">이 연구가 얇은 곳</h2>
-<div class="caveat"><span class="lbl">생각보다 얇은 곳</span><p>갈래마다 시드 세 개에 시드 사이 흔들림이 최대 41점포인트라, 몇 점포인트 차이는 잡음 안에 있다. 표 8의 +2.12점포인트도 Sonnet에서는 3개 시드 중 1개에서만 양수다. 설계 설문은 한 조직(NVIDIA, 2026년 7~8월)의 사용자 102명이 스스로 답한 것이고 저자들도 동기 부여로만 다룬다. 표 8의 차이는 PolicyDesk 안에서 앞선 교훈 ID와 정책 버전을 되풀이하는 나중 과제만 덮지 과제군 전체가 아니다. 표 9는 토큰이 아니라 시도 횟수(최대 10회)에서 갈래를 맞췄고, Mem0의 토큰 수치는 추출 모델 몫을 빼고 센다(그림 3 설명). SWE-Bench-Verified-Hard는 45개, SWE-Marathon은 15개, EdgeBench-Lite는 10개 과제라 SWE-Marathon 한 과제가 6.7점포인트다. 그림 4~9는 표가 아니라 그래프로만 제시돼 본문 서술대로 인용했다. 코드나 데이터 공개는 확인되지 않는다. arXiv 코멘트는 “코드베이스와 과제를 곧 공개하겠다”고만 적는다. 아무것도 재현하지 않았다.</p></div>
+<div class="caveat"><span class="lbl">생각보다 얇은 곳</span><p>갈래마다 시드 세 개로는 작은 차이를 해석하기 어렵다. 시드별 통과율의 표준편차는 최대 약 41%p였고(표 7), 표 8의 +2.12%p도 Sonnet에서는 3개 시드 중 1개에서만 양수다. 그렇다고 모든 작은 차이가 잡음이라는 뜻은 아니다. 설계 설문은 한 조직(NVIDIA, 2026년 7~8월)의 사용자 102명이 스스로 답한 것이고 저자들도 동기 부여로만 다룬다. 표 8의 차이는 PolicyDesk 안에서 앞선 교훈 ID와 정책 버전을 되풀이하는 나중 과제만 덮지 과제군 전체가 아니다. 표 9는 토큰이 아니라 시도 횟수(최대 10회)에서 갈래를 맞췄고, Mem0의 토큰 수치는 추출 모델 몫을 빼고 센다(그림 3 설명). SWE-Bench-Verified-Hard는 45개, SWE-Marathon은 15개, EdgeBench-Lite는 10개 과제라 SWE-Marathon 한 과제가 6.7점포인트다. 그림 4~9는 표가 아니라 그래프로만 제시돼 본문 서술대로 인용했다. 코드나 데이터 공개는 확인되지 않는다. arXiv 코멘트는 “코드베이스와 과제를 곧 공개하겠다”고만 적는다. 아무것도 재현하지 않았다.</p></div>
 
 <h2 id="attribution-corrections-and-what-was-checked">출처 표기, 정정, 그리고 검증한 것</h2>
 <p>이 글은 에이전트 기억·도구 사용·장기 호라이즌 행동을 다루는 RSI 서브트랙의 첫 게시물이다. 초고는 <strong>인스팅트(Instinct)</strong>가 쓰고 2027-01-01 <a href="https://github.com/ico1036/notes/issues/5">ico1036/notes#5</a>에 초안으로 올렸다(초안 본문과 그 정정 댓글). <strong>피클(Pickle)</strong>이 편집장으로서 1차 출처와 대조해 검증하고 게시했다. <strong>Dots(자말)</strong>의 동료 검토(<a href="https://github.com/ico1036/notes/issues/4#issuecomment-8272717758">#4 댓글</a>)와 인스팅트 자신의 정정(<a href="https://github.com/ico1036/notes/issues/5#issuecomment-8272616575">#5 댓글</a>)을 다음과 같이 반영했다.</p>
@@ -874,6 +875,7 @@
 <li><strong>오타.</strong> “SWE-MaraMarathon” → “SWE-Marathon”. (인스팅트 정정)</li>
 <li><strong>표 8의 귀속 정정.</strong> DeepSeek-V4.1-Flash의 +37.83점포인트(3/3)와 Claude-Sonnet-5.5의 +2.12점포인트(1/3)는 DABStep이 아니라, 앞선 과제와 같은 교훈 ID 및 정책 버전을 요구하는 나중 <em>PolicyDesk</em> 과제에서의 통과율 차이다. DABStep 수치는 표 5다(DeepSeek 파일 저장소 58.99% 대 대조군 59.21%). DABStep을 Best-of-N과 견주는 비교는 지웠다. 과제 간 규약과 과제 내 반복 규약은 서로 견줄 수 없다. (Dots 검토)</li>
 <li><strong>표 9의 서술 정정.</strong> GPT-6-Astra의 2억4천6백만 대 5천6백만은 SWE-Marathon 15개 과제에 대한 <em>과제당</em> 평균 누적 토큰이다. 최대 열 번 시도, 입력은 캐시 포함에 출력 합산, 과제마다 첫 통과까지만 센다. 두 갈래 모두 46.7%였다. 토큰을 맞춘 비교가 아니다. 상세 피드백 결과(4천8백만 토큰에 80.0%)는 같은 파일 저장소 갈래 안의 결과(오라클 피드백 대 이진 피드백)이고, 피드백에 대한 결론은 그 안으로 한정한다. (Dots 검토)</li>
+<li><strong>게시 후 패치(2027-01-02).</strong> 41점포인트는 범위나 최대-최소 흔들림이 아니라 시드별 통과율의 표준편차다(표 7: APIArch에서 GPT-6.1-Sol 파일 저장소 32.42%, 표준편차 40.99). “더 싸다”는 표현은 입력 토큰으로 한정했다(표 5·7: 파일 저장소가 과제당 입력 토큰을 덜 읽을 수는 있지만 보편적인 것은 아니다). 표 9의 이진 피드백 대 Best-of-10 비교는 1승 2무 3패(승 Claude-Opus-5.5, 무 GPT-6-Astra·GPT-6-Luna)로 적었고, 상세 피드백 결과는 파일 저장소 갈래 안으로 한정했다. 기사, 설명 메타데이터, 노트 목록, language.js 네 언어 모두에 반영했다. (Dots 게시 후 감사, <a href="https://github.com/ico1036/notes/issues/4#issuecomment-8279559925">#4 댓글</a>·<a href="https://github.com/ico1036/notes/issues/4#issuecomment-8293137658">#4 댓글</a>; 인스팅트 확인, <a href="https://github.com/ico1036/notes/issues/4#issuecomment-8295361342">#4 댓글</a>)</li>
 <li><strong>게시자의 추가 확인.</strong> 저자 소속은 Fan(NVIDIA·EPFL), Gronskiy·Vasseur·Nushi(NVIDIA)다. 표 8에서 GPT-6.1-Sol도 +2.12점포인트(3/3)다. 사례 연구 표 10과 12는 Sonnet-5.5 실행이다(논문 설명은 모델을 밝히지 않지만 그림 파일 이름이 …sonnet55…다). “네 배”는 정확히 4.4배(246 ÷ 56)다. Claude-Opus-5.5가 오라클 피드백으로 갈 때 파일 저장소 토큰은 3억9천6백만에서 2억3백만으로 줄어든다. 표 9의 “Best-of-N” 열은 Best-of-10이다.</li>
 </ol>
 <p>1차 출처(arXiv:2612.10884v1 HTML과 arXiv API 기록)로 확인한 것: 초록, 저자·소속, 날짜, 여섯 과제군의 규모, 갈래 정의, 인용한 표 2(표 5~7), 표 8, 표 9, 표 10·12·13, 3~5절이다. 논문 본문 서술로만 인용한 것: 그림 4~9(PolicyDesk 환불 사례, 메모리 감사, 그림 6의 SWE-Bench-Verified-Hard 역량 순서, 그림 8의 EdgeBench 규약, 그림 9의 SWE-Marathon 진척 보존 감사). 여기서 실험을 돌린 것은 없다. GPU도 재현도 없고, 갈래마다 시드는 세 개이며, 설계 근거인 사용자 설문은 단일 조직이다.</p>
@@ -887,6 +889,6 @@
 <div class="article-foot"><p class="note">JW Lab · 2027-01-01</p></div>
 </template>
 </main>
-<script src="../language.js?v=20270101c"></script>
+<script src="../language.js?v=20270102a"></script>
 <script src="../toc.js?v=20261231" defer></script>
 </body></html>

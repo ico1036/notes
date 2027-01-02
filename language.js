@@ -676,10 +676,22 @@ window.LabLang=(()=>{
   "会记忆的智能体，不等于会改进的智能体"
  ],
  "s11": [
-  "DejaVuBench ran six task suites at 6–35M tokens per stream across nine models. External memory cut exploration cost without consistently improving success; seed-to-seed swings reached 41 points, and under binary feedback the file store matched or trailed Best-of-10. Detailed verifier feedback, not retention, moved SWE-Marathon.",
-  "DejaVuBench는 스트림당 600만~3,500만 토큰의 여섯 과제군을 아홉 모델로 돌렸다. 외부 메모리는 탐색 비용을 줄였지만 성공률을 일관되게 올리지는 못했다. 시드 사이 흔들림은 최대 41점포인트였고, 이진 피드백에서 파일 저장소는 Best-of-10과 같거나 그 아래였다. SWE-Marathon을 움직인 것은 보존이 아니라 상세한 검증 피드백이었다.",
-  "DejaVuBench はストリームあたり600万〜3,500万トークンの6つのタスク群を9モデルで走らせた。外部メモリは探索コストを下げたが、成功率を一貫して上げはしなかった。シード間の振れ幅は最大41ポイントに達し、二値フィードバックではファイルストアは Best-of-10 と同等かそれ以下だった。SWE-Marathon を動かしたのは保持ではなく、詳しい検証フィードバックだった。",
-  "DejaVuBench 让九个模型在每条流 600万至3500万 token 的六个任务组上运行。外部记忆降低了探索成本，却没有稳定提高成功率；不同种子之间的波动最高达 41 个百分点，在二值反馈下文件存储与 Best-of-10 持平或更低。真正推动 SWE-Marathon 的是详细验证反馈，而不是记忆保持。"
+  "In APIArch, pass-rate standard deviation across seeds reached about 41 percentage points. In SWE-Marathon, file-store memory with binary feedback beat Best-of-10 on one of six models, tied on two, and lost on three.",
+  "APIArch에서 시드별 통과율의 표준편차는 최대 약 41%p였다. SWE-Marathon에서 이진 피드백을 쓴 파일 저장소는 모델 여섯 개 중 하나에서 Best-of-10을 앞섰고, 둘에서 같았으며, 셋에서 뒤졌다.",
+  "APIArch ではシード間の合格率の標準偏差が最大で約 41 ポイントに達した。SWE-Marathon では、二値フィードバックを用いたファイルストアは6モデルのうち1つで Best-of-10 を上回り、2つで並び、3つで下回った。",
+  "在 APIArch 中，不同种子之间通过率的标准差最高约为 41 个百分点。在 SWE-Marathon 中，使用二值反馈的文件存储在六个模型中的一个上胜过 Best-of-10，在两个上持平，在三个上落后。"
+ ],
+ "n12": [
+  "One Good Run Is Not Evidence",
+  "한 번 잘된 실행은 근거가 아니다",
+  "一度うまくいった実行は根拠ではない",
+  "一次成功的运行不是证据"
+ ],
+ "s12": [
+  "Evidence-gated memory makes a self-improving agent prove a proposed fix twice before keeping it. Three runs of one ReAct agent on the same 100 questions span 7.7 percentage points; EGM gains 4.8 to 10.0 points over the starting agent, and 12 of 12 searches improve on ReAct, against 4 of 12 for ADAS-MM.",
+  "증거 관문 메모리(EGM)는 자기개선 에이전트가 제안한 수정을 두 번 증명하게 만든 뒤 남긴다. 같은 ReAct 에이전트를 같은 100문항에 세 번 돌리면 정확도가 7.7%p 움직인다. EGM은 시작 에이전트보다 4.8~10.0점 높고, 탐색 12개가 모두 ReAct를 이겼으며 ADAS-MM은 12개 중 4개였다.",
+  "証拠ゲート付きメモリ（EGM）は、自己改善エージェントが提案した修正を残す前に二度証明させる。同じ ReAct エージェントを同じ100問で3回走らせると精度は 7.7 ポイント動く。EGM は開始エージェントより 4.8〜10.0 ポイント高く、12回の探索すべてが ReAct を上回った（ADAS-MM は12回中4回）。",
+  "证据门控记忆（EGM）让自我改进智能体在保留一项修改前先证明它两次。同一个 ReAct 智能体在同样的 100 道题上运行三次，准确率相差 7.7 个百分点。EGM 比起始智能体高 4.8 至 10.0 个百分点，12 次搜索全部胜过 ReAct，而 ADAS-MM 为 12 次中 4 次。"
  ],
  "latestLabel": [
   "Latest note",
