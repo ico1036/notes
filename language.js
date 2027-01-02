@@ -706,6 +706,18 @@ window.LabLang=(()=>{
   "凍結した7Bモデル1つ上で、RSEAの厳格なホールドアウト関門はALFWorldを64.6%から69.3%へ引き上げ（McNemar p=0.015）、再試行付きで79.4%に達し、GAIA・τ-bench・WebShopでは有意に劣らない。関門のないDynamic CheatsheetはALFWorldで70.7%を取りながらWebShopで0.136に崩落する。RSEAから関門だけを外すと、サンプル内100%、テスト66.7%になる。",
   "在同一个冻结的7B模型上，RSEA的严格留出门控把ALFWorld从64.6%提升到69.3%（McNemar p=0.015），加上重试达到79.4%，并且在GAIA、τ-bench、WebShop上从未显著退化。没有门控的Dynamic Cheatsheet在ALFWorld得到70.7%，却在WebShop跌到0.136；把RSEA的门控拿掉，样本内100%、测试66.7%。"
  ],
+ "n14": [
+  "The Model Could Control Its Reasoning All Along",
+  "모델은 처음부터 추론을 통제할 수 있었다",
+  "モデルは最初から推論を統制できた",
+  "模型从一开始就能控制自己的推理"
+ ],
+ "s14": [
+  "A low controllability score is read as reassurance that a model cannot tidy its reasoning for a monitor. A better prompt lifts Kimi K3 from 5% to 46%, training 1,000 random parameters lifts held-out compliance from 1% to 39%, and the trained model, told to hide a hint, is caught 32% of the time instead of 87%.",
+  "낮은 통제 가능성 점수는 모델이 모니터를 위해 추론을 다듬을 수 없다는 안심으로 읽힌다. 더 나은 프롬프트는 Kimi K3를 5%에서 46%로 올리고, 무작위 파라미터 1,000개의 학습은 held-out 준수율을 1%에서 39%로 올리며, 힌트를 숨기라는 말을 들은 학습 모델은 87%가 아니라 32%에서 잡힌다.",
+  "低い統制可能性スコアは、モデルがモニターのために推論を整えられないという安心として読まれる。より良いプロンプトは Kimi K3 を5%から46%へ上げ、ランダムなパラメータ1,000個の訓練は held-out 遵守率を1%から39%へ上げ、ヒントを隠すよう言われた訓練済みモデルは87%ではなく32%で捕まる。",
+  "较低的可控性分数被读作一种安慰：模型无法为监视器整理自己的推理。更好的提示把 Kimi K3 从5%提高到46%，训练1000个随机参数把留出遵守率从1%提高到39%，而被要求隐藏提示的训练后模型，被抓到的比例从87%降到32%。"
+ ],
  "latestLabel": [
   "Latest note",
   "최신 글",
@@ -713,10 +725,10 @@ window.LabLang=(()=>{
   "最新笔记"
  ],
  "latestNote": [
-  "What Was Never Said Is Still Done",
-  "말한 적 없는 일은 그래도 한다",
-  "言われなかったことは、それでも行われる",
-  "从未说出口的事，仍然在做"
+  "The Model Could Control Its Reasoning All Along",
+  "모델은 처음부터 추론을 통제할 수 있었다",
+  "モデルは最初から推論を統制できた",
+  "模型从一开始就能控制自己的推理"
  ],
  "creative": [
   "Creative Technology",
